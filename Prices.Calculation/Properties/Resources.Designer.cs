@@ -162,16 +162,28 @@ namespace Prices.Calculation.Properties {
                 return ResourceManager.GetString("Error_Type", resourceCulture);
             }
         }
-        
+
         /// <summary>
         ///   Looks up a localized string similar to Units are mandatory..
         /// </summary>
-        internal static string Error_Units {
-            get {
+        internal static string Error_Units
+        {
+            get
+            {
                 return ResourceManager.GetString("Error_Units", resourceCulture);
             }
         }
+        internal static string Error_Ingridients
+        {
+            get
+            {
+                return ResourceManager.GetString("Error_Ingridients", resourceCulture);
+            }
+        }
+
+
         
+
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>

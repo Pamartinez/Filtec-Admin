@@ -1,7 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using Prices.Calculation;
 using Prices.Calculation.Formulas;
-using Prices.Calculation.Materils;
+using Prices.Calculation.Materials;
 using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator

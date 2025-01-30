@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using Library;
 using Models;
+using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services.Interface;
 using Telerik.WinControls.Data;
@@ -85,7 +86,7 @@ namespace Prices.Calculation.Formulas
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(@"Desea borrar el registro?", @"Confirmación", MessageBoxButtons.YesNo,
+            var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {

@@ -25,9 +25,6 @@ namespace Prices.Calculation.Materials
 
         private void Material_Load(object sender, EventArgs e)
         {
-
-            //System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Material));
-            //resources.ApplyResources(this.btn_Add, "btn_Add");
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
             if (Producto != null)

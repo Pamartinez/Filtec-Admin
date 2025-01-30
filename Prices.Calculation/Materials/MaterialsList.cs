@@ -1,12 +1,11 @@
 ﻿using System.ComponentModel;
 using Models;
-using Prices.Calculation.Materials;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Prices.Calculation.Materils
+namespace Prices.Calculation.Materials
 {
     public partial class MaterialsList : BaseForm
     {

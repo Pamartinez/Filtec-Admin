@@ -1,11 +1,11 @@
 using Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Prices.Calculation.Formulas;
-using Prices.Calculation.Materils;
 using Services.Dependency;
 using Prices.Calculation.Services;
 using System.Globalization;
+using Prices.Calculation.Formulas;
+using Prices.Calculation.Materials;
 
 namespace Prices.Calculation
 {
@@ -43,7 +43,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<FormulaLista>();
+            var form = service.GetRequiredService<Formula>();
             Application.Run(form);
         }
 

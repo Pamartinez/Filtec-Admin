@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Prices.Calculation.Formulas;
 using Prices.Calculation.Materials;
-using Prices.Calculation.Materils;
 
 namespace Prices.Calculation.Services
 {

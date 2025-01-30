@@ -1,7 +1,7 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
 using Prices.Calculation.Properties;
 
-namespace Prices.Calculation.Materils
+namespace Prices.Calculation.Materials
 {
     partial class MaterialsList
     {

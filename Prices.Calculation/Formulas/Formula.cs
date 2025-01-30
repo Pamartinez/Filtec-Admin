@@ -2,6 +2,7 @@
 using Library;
 using Models;
 using Prices.Calculation.Helpers;
+using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services.Interface;
 using static System.Decimal;
@@ -182,12 +183,10 @@ namespace Prices.Calculation.Formulas
         {
             var valid = true;
             errorProvider1.Clear();
-            errorProvider1.Validate(txt_Name, "El nombre es requerido.", ref valid);
-            errorProvider1.Validate(dgw_Ingredients, "Los materiales son requeridos", ref valid);
+            errorProvider1.Validate(txt_Name, Resources.Error_Name, ref valid);
+            errorProvider1.Validate(dgw_Ingredients, Resources.Error_Ingridients, ref valid);
             if (valid)
             {
-
-
                 var formula = new Models.Formula
                 {
                     Id = FormulaItem?.Id ?? Guid.Empty,
@@ -197,7 +196,7 @@ namespace Prices.Calculation.Formulas
                     IsGananciaPorcentaje = radioButton_Procentaje.Checked,
                     Cantidad = numericUpDown_unidades.Value.ToType<int>(),
                     Impuesto = numericUpDown_impuesto.Value.ToType<int>(),
-                    UnitOf = ((KeyValuePair<string, List<CustomUnitOf>>)cb_Type.SelectedItem).Key,
+                    UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
                 };
 
@@ -214,16 +213,14 @@ namespace Prices.Calculation.Formulas
                 {
                     _formulasService.Update(formula);
                     OnInformationChange?.Invoke(this, formula);
-                    MessageBox.Show(@"El registro fue actualizado exitosamente.", @"Confirmación", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
                     _formulasService.Add(formula);
                     OnInformationChange?.Invoke(this, formula);
-                    var result = MessageBox.Show(@"Desea agregar otro?", @"Confirmación", MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Information);
+                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)
                     {
                         btn_edit_product.Enabled = btn_delete_product.Enabled = false;

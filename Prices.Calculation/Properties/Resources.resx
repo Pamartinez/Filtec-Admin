@@ -169,4 +169,7 @@
   <data name="DeleteConfirmation" xml:space="preserve">
     <value>Do you want to delete the record?</value>
   </data>
+  <data name="Error_Ingridients" xml:space="preserve">
+    <value>Materials are required.</value>
+  </data>
 </root>

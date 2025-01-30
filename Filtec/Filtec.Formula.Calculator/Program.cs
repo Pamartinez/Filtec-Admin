@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Services.Dependency;
 using System.Globalization;
 using Filtec.Formula.Calculator.Productos;
-using Prices.Calculation.Materils;
+using Prices.Calculation.Materials;
 using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
