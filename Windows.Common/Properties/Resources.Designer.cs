@@ -109,6 +109,15 @@ namespace Windows.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Do you want to delete the record?.
+        /// </summary>
+        internal static string DeleteConfirmation {
+            get {
+                return ResourceManager.GetString("DeleteConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap edit_icon {

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Windows.Common.Properties;
 using Windows.Common.Services;
 using Models;
 using Services.Interface;
@@ -8,7 +9,7 @@ namespace Windows.Common.Materials
 {
     public partial class MaterialesLista : BaseForm
     {
-        private readonly IMaterialesService materialesService;
+        private readonly IMaterialesService _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
         private BindingList<MaterialItem> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
@@ -17,7 +18,7 @@ namespace Windows.Common.Materials
         public MaterialesLista(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             InitializeComponent();
-            this.materialesService = materialesService;
+            this._materialesService = materialesService;
             this._unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _unitTypes = unitOfTypesService.GetUnitTypes();
@@ -41,7 +42,7 @@ namespace Windows.Common.Materials
 
         private void MaterialesLista_Load(object sender, EventArgs e)
         {
-            filter_Tags.AutoCompleteDataSource = new BindingSource(materialesService.GetAllTag(), string.Empty);
+            filter_Tags.AutoCompleteDataSource = new BindingSource(_materialesService.GetAllTag(), string.Empty);
             filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
 
             LoadData();
@@ -78,7 +79,7 @@ namespace Windows.Common.Materials
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(@"Desea borrar el registro?", @"Confirmación", MessageBoxButtons.YesNo,
+            var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
@@ -87,7 +88,7 @@ namespace Windows.Common.Materials
                 {
                     var cells = currentRow.Cells;
                     var id = item.Id;
-                    materialesService.Remove(id);
+                    _materialesService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
                 }
@@ -108,7 +109,7 @@ namespace Windows.Common.Materials
         {
             btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => item.Text).ToHashSet();
-            var products = materialesService.GetList(tags);
+            var products = _materialesService.GetList(tags);
             _dataSource = new BindingList<Models.MaterialItem>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;

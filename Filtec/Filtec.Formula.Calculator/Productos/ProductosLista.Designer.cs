@@ -239,6 +239,7 @@ namespace Filtec.Formula.Calculator.Productos
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.Size = new Size(1725, 581);
             dgw_Products.TabIndex = 2;
+            dgw_Products.TabStop = false;
             // 
             // MaterialName
             // 

@@ -166,4 +166,7 @@
   <data name="Confirmation" xml:space="preserve">
     <value>Confirmation</value>
   </data>
+  <data name="DeleteConfirmation" xml:space="preserve">
+    <value>Do you want to delete the record?</value>
+  </data>
 </root>
