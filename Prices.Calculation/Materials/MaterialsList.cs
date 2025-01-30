@@ -1,13 +1,14 @@
 ﻿using System.ComponentModel;
+using Models;
+using Prices.Calculation.Materials;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
-using Models;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Prices.Calculation.Materials
+namespace Prices.Calculation.Materils
 {
-    public partial class MaterialesLista : BaseForm
+    public partial class MaterialsList : BaseForm
     {
         private readonly IMaterialesService _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
@@ -15,7 +16,7 @@ namespace Prices.Calculation.Materials
         private readonly Dictionary<string, string> _unitTypes;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
-        public MaterialesLista(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             InitializeComponent();
             this._materialesService = materialesService;

@@ -1,6 +1,13 @@
+using Data.Dependency;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Prices.Calculation.Materils;
+using Services.Dependency;
+using Prices.Calculation.Services;
+
 namespace Prices.Calculation
 {
-    internal static class Program
+    public static class Program
     {
         /// <summary>
         ///  The main entry point for the application.
@@ -8,6 +15,36 @@ namespace Prices.Calculation
         [STAThread]
         static void Main()
         {
+
+            ApplicationConfiguration.Initialize();
+
+            var configuration = new ConfigurationBuilder()
+                .AddJsonFile("appsettings.json", true).Build();
+            var servicesCollection = new ServiceCollection();
+            servicesCollection.RegistryServices();
+            servicesCollection.RegistryHandlers(configuration);
+            servicesCollection.RegistryWindowsCommon();
+            RegisterForms(servicesCollection);
+
+            var service = servicesCollection.BuildServiceProvider();
+            servicesCollection.AddSingleton(sp => service);
+
+            var form = service.GetRequiredService<MaterialsList>();
+            Application.Run(form);
+        }
+
+        private static void RegisterForms(IServiceCollection servicesCollection)
+        {
+
+            servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
+        }
+    }
+
+    class IconSetUp : IIconSetUp
+    {
+        public Icon GetIcon()
+        {
+            return null;
         }
     }
 }

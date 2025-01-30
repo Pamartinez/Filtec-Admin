@@ -2,5 +2,5 @@
 
 public interface IIconSetUp
 {
-    public Icon GetIcon();
+    public Icon? GetIcon();
 }

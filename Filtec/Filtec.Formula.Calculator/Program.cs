@@ -5,6 +5,7 @@ using Services.Dependency;
 using System.Globalization;
 using Filtec.Formula.Calculator.Formulas;
 using Filtec.Formula.Calculator.Productos;
+using Prices.Calculation.Materils;
 using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
@@ -43,7 +44,7 @@ namespace Filtec.Formula.Calculator
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<Prices.Calculation.Products.ProductosLista>();
+            var form = service.GetRequiredService<MaterialsList>();
             Application.Run(form);
 
         }
@@ -58,6 +59,7 @@ namespace Filtec.Formula.Calculator
 
             servicesCollection.AddTransient<FormPrincipal>();
 
+            servicesCollection.AddTransient<ProductosLista>();
             servicesCollection.AddTransient<Producto>();
         }
     }

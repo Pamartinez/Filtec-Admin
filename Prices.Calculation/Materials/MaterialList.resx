@@ -299,7 +299,7 @@
     <value>MiddleLeft</value>
   </data>
   <data name="btn_Remove.Location" type="System.Drawing.Point, System.Drawing">
-    <value>600, 48</value>
+    <value>601, 48</value>
   </data>
   <data name="btn_Remove.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -407,7 +407,7 @@
     <value>10, 11</value>
   </data>
   <data name="groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1732, 221</value>
+    <value>1731, 221</value>
   </data>
   <data name="groupBox2.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -424,6 +424,9 @@
   <data name="&gt;&gt;groupBox2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <metadata name="MaterialName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="MaterialName.HeaderText" xml:space="preserve">
     <value>Name</value>
   </data>
@@ -433,6 +436,9 @@
   <data name="MaterialName.Width" type="System.Int32, mscorlib">
     <value>114</value>
   </data>
+  <metadata name="Unidades.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="Unidades.HeaderText" xml:space="preserve">
     <value>Units</value>
   </data>
@@ -442,41 +448,32 @@
   <data name="Unidades.Width" type="System.Int32, mscorlib">
     <value>104</value>
   </data>
-  <data name="Cantidad.HeaderText" xml:space="preserve">
+  <metadata name="Monto.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="Monto.HeaderText" xml:space="preserve">
     <value>Amount</value>
   </data>
-  <data name="Cantidad.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="Monto.MinimumWidth" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
-  <data name="Cantidad.Width" type="System.Int32, mscorlib">
+  <data name="Monto.Width" type="System.Int32, mscorlib">
     <value>136</value>
   </data>
+  <metadata name="Price.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="Price.HeaderText" xml:space="preserve">
-    <value>Purchase Price</value>
+    <value>Price</value>
   </data>
   <data name="Price.MinimumWidth" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
   <data name="Price.Width" type="System.Int32, mscorlib">
-    <value>203</value>
-  </data>
-  <metadata name="PrecioVenta.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="PrecioVenta.HeaderText" xml:space="preserve">
-    <value>Sale Price</value>
-  </data>
-  <data name="PrecioVenta.MinimumWidth" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="PrecioVenta.Width" type="System.Int32, mscorlib">
-    <value>152</value>
+    <value>101</value>
   </data>
   <data name="dgw_Products.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 253</value>
-  </data>
-  <data name="dgw_Products.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 3, 2, 3</value>
+    <value>17, 254</value>
   </data>
   <data name="dgw_Products.RowHeadersWidth" type="System.Int32, mscorlib">
     <value>72</value>
@@ -511,11 +508,8 @@
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
     <value>1765, 852</value>
   </data>
-  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 3, 2, 3</value>
-  </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Products</value>
+    <value>Materials</value>
   </data>
   <data name="&gt;&gt;MaterialName.Name" xml:space="preserve">
     <value>MaterialName</value>
@@ -529,23 +523,17 @@
   <data name="&gt;&gt;Unidades.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;Cantidad.Name" xml:space="preserve">
-    <value>Cantidad</value>
+  <data name="&gt;&gt;Monto.Name" xml:space="preserve">
+    <value>Monto</value>
   </data>
-  <data name="&gt;&gt;Cantidad.Type" xml:space="preserve">
+  <data name="&gt;&gt;Monto.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;Price.Name" xml:space="preserve">
     <value>Price</value>
   </data>
   <data name="&gt;&gt;Price.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;PrecioVenta.Name" xml:space="preserve">
-    <value>PrecioVenta</value>
-  </data>
-  <data name="&gt;&gt;PrecioVenta.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
     <value>waitControl1</value>
@@ -554,7 +542,7 @@
     <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>ProductosLista</value>
+    <value>MaterialsList</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>Prices.Calculation.BaseForm, Prices.Calculation, Culture=neutral, PublicKeyToken=null</value>

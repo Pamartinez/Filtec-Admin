@@ -1,8 +1,8 @@
-﻿using Prices.Calculation.Helpers;
-using Library;
+﻿using Library;
 using Models;
-using Services.Interface;
+using Prices.Calculation.Helpers;
 using Prices.Calculation.Properties;
+using Services.Interface;
 
 namespace Prices.Calculation.Materials
 {

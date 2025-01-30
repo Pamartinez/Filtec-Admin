@@ -1,9 +1,9 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
 using Prices.Calculation.Properties;
 
-namespace Prices.Calculation.Materials
+namespace Prices.Calculation.Materils
 {
-    partial class MaterialesLista
+    partial class MaterialsList
     {
         /// <summary>
         /// Required designer variable.
@@ -32,7 +32,7 @@ namespace Prices.Calculation.Materials
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaterialesLista));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaterialsList));
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
@@ -232,13 +232,13 @@ namespace Prices.Calculation.Materials
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
             // 
-            // MaterialesLista
+            // MaterialsList
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(dgw_Products);
             Controls.Add(groupBox2);
-            Name = "MaterialesLista";
+            Name = "MaterialsList";
             Load += MaterialesLista_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);

@@ -1,7 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 using Prices.Calculation;
 using Filtec.Formula.Calculator.Formulas;
-using Prices.Calculation.Materials;
+using Prices.Calculation.Materils;
 using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
@@ -108,7 +108,7 @@ namespace Filtec.Formula.Calculator
 
         private void button1_Click(object sender, EventArgs e)
         {
-            AbrirFormulario<MaterialesLista>();
+            AbrirFormulario<MaterialsList>();
             button1.BackColor = Color.FromArgb(12, 61, 92);
         }
 

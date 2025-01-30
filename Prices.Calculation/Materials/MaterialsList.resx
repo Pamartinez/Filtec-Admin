@@ -542,7 +542,7 @@
     <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>MaterialesLista</value>
+    <value>MaterialsList</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>Prices.Calculation.BaseForm, Prices.Calculation, Culture=neutral, PublicKeyToken=null</value>

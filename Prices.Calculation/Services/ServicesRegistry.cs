@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Telerik.Windows.Documents.Model.Drawing.Charts;
 using Prices.Calculation.Materials;
-using Prices.Calculation.Products;
+using Prices.Calculation.Materils;
 
 namespace Prices.Calculation.Services
 {
@@ -10,11 +9,8 @@ namespace Prices.Calculation.Services
         public static void RegistryWindowsCommon(this IServiceCollection service)
         {
             service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
-            service.AddTransient<MaterialesLista>();
+            service.AddTransient<MaterialsList>();
             service.AddTransient<Material>();
-
-
-            service.AddTransient<ProductosLista>();
         }
     }
 }
