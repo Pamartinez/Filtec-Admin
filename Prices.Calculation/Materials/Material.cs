@@ -20,7 +20,7 @@ namespace Prices.Calculation.Materials
             InitializeComponent();
             txt_Price.PlaceholderText = 0.ToCurrency();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
-            _unitTypes = unitOfTypesService.GetUnitTypes();
+            _unitTypes = unitOfTypesService.GetUnitTypes(); 
         }
 
         private void Material_Load(object sender, EventArgs e)

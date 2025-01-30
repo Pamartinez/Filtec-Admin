@@ -7,9 +7,6 @@
     <Compile Update="FiltecBaseForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="DescuentoPorVolumen\DescuentoPorVolumen.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="FormPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>

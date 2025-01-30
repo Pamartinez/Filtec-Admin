@@ -2,12 +2,12 @@
 using Models;
 using Prices.Calculation.Helpers;
 
-namespace Filtec.Formula.Calculator.DescuentoPorVolumen
+namespace Prices.Calculation.VolumeDiscount
 {
-    public partial class DescuentoPorVolumen : FiltecBaseForm
+    public partial class VolumeDiscount : BaseForm
     {
         public DescuentoItem? Descuento { get; set; }
-        public DescuentoPorVolumen()
+        public VolumeDiscount()
         {
             InitializeComponent();
         }

@@ -20,6 +20,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="FormPrincipal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="VolumeDiscount\VolumeDiscount.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Formulas\Formula.cs">
       <SubType>Form</SubType>
     </Compile>

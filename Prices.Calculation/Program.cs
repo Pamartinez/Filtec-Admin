@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Services.Dependency;
 using Prices.Calculation.Services;
 using System.Globalization;
-using Prices.Calculation.Formulas;
 using Prices.Calculation.Materials;
 
 namespace Prices.Calculation
@@ -43,14 +42,14 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<Formula>();
+            var form = service.GetRequiredService<Material>();
             Application.Run(form);
         }
 
         private static void RegisterForms(IServiceCollection servicesCollection)
         {
-
-            servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
+            servicesCollection.AddSingleton<IIconSetUp, IconSetUp>(); 
+            servicesCollection.AddTransient<FormPrincipal>();
         }
     }
 

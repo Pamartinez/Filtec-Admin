@@ -2,6 +2,7 @@
 using Models;
 using Services.Interface;
 using Prices.Calculation.Helpers;
+using Prices.Calculation.VolumeDiscount;
 using static System.Decimal;
 
 namespace Filtec.Formula.Calculator.Productos
@@ -108,7 +109,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            var form = new DescuentoPorVolumen.DescuentoPorVolumen();
+            var form = new VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
             if (last != null)
             {
@@ -131,7 +132,7 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 var rowIndex = selectedRow.Index;
 
-                var form = new DescuentoPorVolumen.DescuentoPorVolumen();
+                var form = new VolumeDiscount();
                 var result = _dataSourceDescuentoItems[rowIndex];
                 form.Descuento = result;
 

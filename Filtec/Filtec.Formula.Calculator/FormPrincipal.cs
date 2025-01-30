@@ -66,7 +66,7 @@ namespace Filtec.Formula.Calculator
 
         private void btnCerrar_Click(object sender, EventArgs e)
         {
-            System.Windows.Forms.Application.Exit();
+            Application.Exit();
         }
         //Capturar posicion y tamaño antes de maximizar para restaurar
         int lx, ly;

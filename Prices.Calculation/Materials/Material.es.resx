@@ -59,10 +59,7 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema id="root"
-    xmlns=""
-    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
@@ -126,10 +123,6 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Monto:</value>
   </data>
-
-  <data name="btn_Add.Text" xml:space="preserve">
-    <value>Salvar</value>
-  </data>
   <data name="btn_Close.Text" xml:space="preserve">
     <value>Salir</value>
   </data>
@@ -142,6 +135,9 @@
   <data name="label6.Text" xml:space="preserve">
     <value>Nombre</value>
   </data>
+  <data name="tabPage1.Text" xml:space="preserve">
+    <value>Información</value>
+  </data>
   <data name="tabPage2.Text" xml:space="preserve">
     <value>Etiquetas de Busqueda</value>
   </data>
@@ -150,7 +146,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAyBYAAAJNU0Z0AUkBTAIBAQIB
-        AAG0AQEBtAEBATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
+        AAHcAQEB3AEBATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
         AAEkGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEAAfABygGmAQABMwUAATMB
         AAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEAAYABfAH/AQACUAH/AQAB
         kwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFmAwABmQMAAcwCAAEzAwAC
@@ -247,6 +243,9 @@
         /w4AAQQDAAH/AwABDwH/DgABBAMAAf8DAAEfAf8MAAGAAQABBAMAAf8DAAF/Af8MAAGAAQABBAMAAf8D
         AAF/Af8MAAL/AfwDAAH/AcACAAL/DAAC/wH+AwAB/wHgAQABAwL/DAAC/wH+AwAB/wHgAQABAwL/DAAD
         /wHAAgAB/wH4AQABBwL/DAAD/wHAAgAG/wwAA/8BwAIABv8MAAP/AcACAAb/DAAD/wHwAQABAQb/DAAL
-    </value>
+</value>
+  </data>
+  <data name="btn_Add.Text" xml:space="preserve">
+    <value>Salvar</value>
   </data>
 </root>
