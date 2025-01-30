@@ -62,31 +62,31 @@ namespace Windows.Common.Products
 
         private void btn_Add_Click(object sender, EventArgs e)
         {
-            var form = _dependencyInjectionInvoker.GetForm<Producto>();
-            form.OnInformationChange += (o, item) =>
-            {
-                _dataSource.Add(item);
-                btn_Remove.Enabled = btn_Edit.Enabled = true;
-            };
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog(this);
+            //var form = _dependencyInjectionInvoker.GetForm<Producto>();
+            //form.OnInformationChange += (o, item) =>
+            //{
+            //    _dataSource.Add(item);
+            //    btn_Remove.Enabled = btn_Edit.Enabled = true;
+            //};
+            //form.StartPosition = FormStartPosition.CenterParent;
+            //form.ShowDialog(this);
         }
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: ProductoItem item })
-            {
-                var form = _dependencyInjectionInvoker.GetForm<Producto>();
-                form.ProductoItem = item;
-                form.OnInformationChange += (o, ingredient) =>
-                {
-                    var rowIndex = dgw_Products.CurrentRow.Index;
-                    _dataSource[rowIndex] = ingredient;
-                };
-                form.StartPosition = FormStartPosition.CenterParent;
-                form.ShowDialog(this);
-            }
+            //var currentRow = dgw_Products.CurrentRow;
+            //if (currentRow is { DataBoundItem: ProductoItem item })
+            //{
+            //    var form = _dependencyInjectionInvoker.GetForm<Producto>();
+            //    form.ProductoItem = item;
+            //    form.OnInformationChange += (o, ingredient) =>
+            //    {
+            //        var rowIndex = dgw_Products.CurrentRow.Index;
+            //        _dataSource[rowIndex] = ingredient;
+            //    };
+            //    form.StartPosition = FormStartPosition.CenterParent;
+            //    form.ShowDialog(this);
+            //}
         }
 
         private void btn_Remove_Click(object sender, EventArgs e)

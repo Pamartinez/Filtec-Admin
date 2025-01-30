@@ -33,6 +33,7 @@ namespace Windows.Common.Materials
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaterialesLista));
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButton();
@@ -65,20 +66,21 @@ namespace Windows.Common.Materials
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(filter_Tags);
             resources.ApplyResources(splitContainer1.Panel1, "splitContainer1.Panel1");
+            splitContainer1.Panel1.Controls.Add(filter_Tags);
             // 
             // splitContainer1.Panel2
             // 
+            resources.ApplyResources(splitContainer1.Panel2, "splitContainer1.Panel2");
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
             splitContainer1.TabStop = false;
             // 
             // filter_Tags
             // 
+            resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.AutoCompleteOnly = true;
             filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
-            resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             filter_Tags.ShowClearButton = true;
@@ -87,13 +89,13 @@ namespace Windows.Common.Materials
             // 
             // btn_search
             // 
+            resources.ApplyResources(btn_search, "btn_search");
             btn_search.BackColor = Color.MediumSlateBlue;
             btn_search.BackgroundColor = Color.MediumSlateBlue;
             btn_search.BorderColor = Color.PaleVioletRed;
             btn_search.BorderRadius = 10;
             btn_search.BorderSize = 0;
             btn_search.Cursor = Cursors.Hand;
-            resources.ApplyResources(btn_search, "btn_search");
             btn_search.ForeColor = Color.White;
             btn_search.Image = Resources.search_icon;
             btn_search.Name = "btn_search";
@@ -112,29 +114,29 @@ namespace Windows.Common.Materials
             // 
             // groupBox2
             // 
+            resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Name = "groupBox2";
             groupBox2.TabStop = false;
             // 
             // groupBox_search_by_tag
             // 
-            groupBox_search_by_tag.Controls.Add(splitContainer1);
             resources.ApplyResources(groupBox_search_by_tag, "groupBox_search_by_tag");
+            groupBox_search_by_tag.Controls.Add(splitContainer1);
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
             groupBox_search_by_tag.TabStop = false;
             // 
             // btn_Remove
             // 
+            resources.ApplyResources(btn_Remove, "btn_Remove");
             btn_Remove.BackColor = Color.OrangeRed;
             btn_Remove.BackgroundColor = Color.OrangeRed;
             btn_Remove.BorderColor = Color.PaleVioletRed;
             btn_Remove.BorderRadius = 10;
             btn_Remove.BorderSize = 0;
-            resources.ApplyResources(btn_Remove, "btn_Remove");
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Resources.delete_icon;
             btn_Remove.Name = "btn_Remove";
@@ -145,12 +147,12 @@ namespace Windows.Common.Materials
             // 
             // btn_Edit
             // 
+            resources.ApplyResources(btn_Edit, "btn_Edit");
             btn_Edit.BackColor = Color.Orange;
             btn_Edit.BackgroundColor = Color.Orange;
             btn_Edit.BorderColor = Color.PaleVioletRed;
             btn_Edit.BorderRadius = 10;
             btn_Edit.BorderSize = 0;
-            resources.ApplyResources(btn_Edit, "btn_Edit");
             btn_Edit.ForeColor = Color.White;
             btn_Edit.Image = Resources.edit_icon;
             btn_Edit.Name = "btn_Edit";
@@ -161,12 +163,12 @@ namespace Windows.Common.Materials
             // 
             // btn_Add
             // 
+            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.BackColor = Color.LimeGreen;
             btn_Add.BackgroundColor = Color.LimeGreen;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
-            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Resources.add_icon;
             btn_Add.Name = "btn_Add";
@@ -177,13 +179,21 @@ namespace Windows.Common.Materials
             // 
             // dgw_Products
             // 
+            resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
             dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price });
-            resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;

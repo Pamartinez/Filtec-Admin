@@ -139,6 +139,9 @@
   <data name="btn_Add.Text" xml:space="preserve">
     <value>Agregar</value>
   </data>
+  <data name="groupBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 11</value>
+  </data>
   <data name="MaterialName.HeaderText" xml:space="preserve">
     <value>Nombre</value>
   </data>

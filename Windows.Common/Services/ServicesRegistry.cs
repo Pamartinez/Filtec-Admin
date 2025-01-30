@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Telerik.Windows.Documents.Model.Drawing.Charts;
 using Windows.Common.Materials;
+using Windows.Common.Products;
 
 namespace Windows.Common.Services
 {
@@ -10,6 +12,9 @@ namespace Windows.Common.Services
             service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
             service.AddTransient<MaterialesLista>();
             service.AddTransient<Material>();
+
+
+            service.AddTransient<ProductosLista>();
         }
     }
 }

@@ -30,8 +30,8 @@ namespace Filtec.Formula.Calculator
                     CurrencyGroupSeparator = ","
                 }
             };
-            //Thread.CurrentThread.CurrentCulture = culture;
-            //Thread.CurrentThread.CurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
 
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
@@ -44,7 +44,7 @@ namespace Filtec.Formula.Calculator
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MaterialesLista>();
+            var form = service.GetRequiredService<Windows.Common.Products.ProductosLista>();
             Application.Run(form);
 
         }
@@ -60,7 +60,6 @@ namespace Filtec.Formula.Calculator
             servicesCollection.AddTransient<FormPrincipal>();
 
             servicesCollection.AddTransient<Producto>();
-            servicesCollection.AddTransient<ProductosLista>();
         }
     }
 
