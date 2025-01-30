@@ -1,0 +1,46 @@
+[
+  {
+    "Productos": [
+      {
+        "ProductId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
+        "UnitSymbol": "MILG",
+        "Amount": 4234,
+        "Round": 2
+      },
+      {
+        "ProductId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
+        "UnitSymbol": "KG",
+        "Amount": 2343
+      }
+    ],
+    "Descuentos": [
+      {
+        "Hasta": 10
+      },
+      {
+        "Desde": 11,
+        "Hasta": 20,
+        "Descuento": 1
+      },
+      {
+        "Desde": 21,
+        "Hasta": 22,
+        "Descuento": 2
+      },
+      {
+        "Desde": 23,
+        "Descuento": 3
+      }
+    ],
+    "Round": 2,
+    "Ganancia": 10,
+    "IsGananciaPorcentaje": true,
+    "Cantidad": 12,
+    "Id": "60654db4-b377-47b1-930b-e08f33ac21fa",
+    "Name": "Formula 1",
+    "Tags": [ "Agua", "Suero" ],
+
+    "UnitSymbol": "KG",
+    "UnitOf": "Mass"
+  }
+]

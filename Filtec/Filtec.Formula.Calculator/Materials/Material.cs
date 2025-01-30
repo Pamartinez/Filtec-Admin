@@ -1,0 +1,118 @@
+﻿using Windows.Common.Helpers;
+using Models;
+using Services.Interface;
+using Library;
+
+namespace Filtec.Formula.Calculator.Materials
+{
+    public partial class Material : FiltecBaseForm
+    {
+        private readonly IMaterialesService _materialesService;
+        public event EventHandler<MaterialItem> OnInformationChange;
+        public MaterialItem? Producto { get; internal set; }
+        private readonly Dictionary<string, string> _unitTypes;
+        private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
+
+        public Material(IMaterialesService materialesHandler, IUnitOfTypesService unitOfTypesService)
+        {
+            _materialesService = materialesHandler;
+            InitializeComponent();
+            txt_Price.PlaceholderText = 0.ToCurrency();
+            _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
+            _unitTypes = unitOfTypesService.GetUnitTypes();
+        }
+
+        private void Material_Load(object sender, EventArgs e)
+        {
+            cb_Type.DataSource = new BindingSource(_unitTypes, null);
+
+            if (Producto != null)
+            {
+                var product = Producto;
+                txt_Name.Text = product.Name;
+                txt_Amount.Text = product.Amount.ToString();
+                txt_Price.Text = product.Price.ToString();
+                cb_Type.SelectedValue = product.UnitOf;
+                cb_Units.SelectedValue = product.UnitSymbol;
+                btn_Add.Text = @"Actualizar";
+
+                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), product.Tags);
+
+                if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
+                {
+                    tags_list.Text += tags_list.Delimiter;
+                }
+            }
+        }
+
+        private void cb_Type_SelectedIndexChanged(object sender, System.EventArgs e)
+        {
+            if (cb_Type.SelectedItem != null)
+            {
+                var value = _typeSymbols[cb_Type.SelectedValue.ToString()];
+                cb_Units.DataSource = new BindingSource(value, null);
+            }
+        }
+
+        private void btnSalvar_Click(object sender, System.EventArgs e)
+        {
+            var valid = true;
+            errorProvider1.Clear();
+            errorProvider1.Validate(txt_Name, "El nombre es obligatorio.", ref valid);
+            errorProvider1.Validate(txt_Amount, 1, "El monto es obligatorio. No puede ser 0", ref valid);
+            errorProvider1.Validate(txt_Price, 1, "El precio es obligatorio. No puede ser 0", ref valid);
+            errorProvider1.Validate(cb_Type, "El tipo es obligatorio.", ref valid);
+            errorProvider1.Validate(cb_Units, "Las unidades son obligatorias.", ref valid);
+
+            if (valid)
+            {
+                var product = new MaterialItem
+                {
+                    Id = Producto?.Id ?? Guid.Empty,
+                    Name = txt_Name.Text,
+                    UnitOf = ((KeyValuePair<string, Dictionary<string, string>>)cb_Type.SelectedItem).Key,
+                    UnitSymbol = cb_Units.SelectedValue.ToString(),
+                    Amount = txt_Amount.GetDecimalValue(),
+                    Price = txt_Price.Text.CurrencyToDecimal()
+                };
+
+                foreach (var item in tags_list.Items)
+                {
+                    product.Tags.Add(item.Text);
+                }
+              
+                if (Producto != null)
+                {
+                    _materialesService.Update(product);
+                    OnInformationChange?.Invoke(this, product);
+                    MessageBox.Show(@"El registro fue actualizado exitosamente.", @"Confirmación", MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    Close();
+                }
+                else
+                {
+                    _materialesService.Add(product);
+                    OnInformationChange?.Invoke(this, product);
+                    var result = MessageBox.Show(@"Desea agregar otro?", @"Confirmación", MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Information);
+                    if (result == DialogResult.Yes)
+                    {
+                        cb_Type.SelectedIndex = 0;
+                        txt_Name.Text = "";
+                        txt_Amount.Text = "";
+                        txt_Price.Text = "";
+                    }
+                    else
+                    {
+                        Close();
+                    }
+                }
+            }
+        }
+
+        private void btn_Close_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+    }
+}

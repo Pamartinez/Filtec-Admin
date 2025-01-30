@@ -1,0 +1,40 @@
+[
+  {
+    "Descuentos": [
+      {
+        "Desde": 1,
+        "Hasta": 10
+      },
+      {
+        "Desde": 11,
+        "Hasta": 20,
+        "Descuento": 1
+      },
+      {
+        "Desde": 21,
+        "Hasta": 30,
+        "Descuento": 3
+      },
+      {
+        "Desde": 31,
+        "Hasta": 40,
+        "Descuento": 4
+      }
+    ],
+    "Round": 2,
+    "Ganancia": 10,
+    "IsGananciaPorcentaje": true,
+    "Cantidad": 17,
+    "Impuesto": 1,
+    "UnitSymbol": "L",
+    "UnitOf": "Volume",
+    "PrecioBruto": 113,
+    "Id": "4fb7ae0b-22bf-4780-813a-0c8aac2370f8",
+    "Name": "sdasdasdasdasdasd",
+    "Tags": [
+      "Agua",
+      "Harina",
+      "Azucar"
+    ]
+  }
+]

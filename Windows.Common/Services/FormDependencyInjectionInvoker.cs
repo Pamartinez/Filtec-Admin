@@ -1,0 +1,20 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Windows.Common.Services
+{
+    public interface IFormDependencyInjectionInvoker
+    {
+        T GetForm<T>() where T : Form;
+    }
+
+    internal class FormDependencyInjectionInvoker(IServiceProvider serviceProvider, IIconSetUp iconSetUp) : IFormDependencyInjectionInvoker
+    {
+        public T GetForm<T>() where T : Form
+        {
+            var form = serviceProvider.GetRequiredService<T>();
+            var icon = iconSetUp.GetIcon();
+            form.Icon = icon;
+            return form;
+        }
+    }
+}

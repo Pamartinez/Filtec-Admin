@@ -1,0 +1,321 @@
+﻿using CustomControllers.WindowsForm.DataGridView;
+
+namespace Filtec.Formula.Calculator.Materials
+{
+    partial class MaterialesLista
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            groupBox2 = new GroupBox();
+            groupBox_search_by_tag = new GroupBox();
+            splitContainer1 = new SplitContainer();
+            filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
+            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            checkBox1 = new CheckBox();
+            btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            dgw_Products = new CustomDataGridView();
+            MaterialName = new DataGridViewTextBoxColumn();
+            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            groupBox2.SuspendLayout();
+            groupBox_search_by_tag.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
+            splitContainer1.Panel1.SuspendLayout();
+            splitContainer1.Panel2.SuspendLayout();
+            splitContainer1.SuspendLayout();
+            filter_Tags.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
+            SuspendLayout();
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(groupBox_search_by_tag);
+            groupBox2.Controls.Add(btn_Remove);
+            groupBox2.Controls.Add(btn_Edit);
+            groupBox2.Controls.Add(btn_Add);
+            groupBox2.Location = new Point(11, 11);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(1731, 221);
+            groupBox2.TabIndex = 1;
+            groupBox2.TabStop = false;
+            // 
+            // groupBox_search_by_tag
+            // 
+            groupBox_search_by_tag.Controls.Add(splitContainer1);
+            groupBox_search_by_tag.Location = new Point(978, 24);
+            groupBox_search_by_tag.Name = "groupBox_search_by_tag";
+            groupBox_search_by_tag.Size = new Size(735, 182);
+            groupBox_search_by_tag.TabIndex = 2;
+            groupBox_search_by_tag.TabStop = false;
+            groupBox_search_by_tag.Text = "Etiquetas de busqueda";
+            // 
+            // splitContainer1
+            // 
+            splitContainer1.Dock = DockStyle.Fill;
+            splitContainer1.Location = new Point(3, 35);
+            splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel1
+            // 
+            splitContainer1.Panel1.Controls.Add(filter_Tags);
+            splitContainer1.Panel1.Padding = new Padding(10, 11, 10, 11);
+            // 
+            // splitContainer1.Panel2
+            // 
+            splitContainer1.Panel2.Controls.Add(btn_search);
+            splitContainer1.Panel2.Controls.Add(checkBox1);
+            splitContainer1.Size = new Size(729, 144);
+            splitContainer1.SplitterDistance = 400;
+            splitContainer1.TabIndex = 0;
+            splitContainer1.TabStop = false;
+            // 
+            // filter_Tags
+            // 
+            filter_Tags.AutoCompleteOnly = true;
+            filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
+            filter_Tags.Dock = DockStyle.Fill;
+            filter_Tags.Location = new Point(10, 11);
+            filter_Tags.Margin = new Padding(0);
+            filter_Tags.Multiline = true;
+            filter_Tags.Name = "filter_Tags";
+            filter_Tags.ShowClearButton = true;
+            filter_Tags.Size = new Size(380, 122);
+            filter_Tags.TabIndex = 22;
+            filter_Tags.TabStop = false;
+            filter_Tags.ThemeName = "Fluent";
+            // 
+            // btn_search
+            // 
+            btn_search.BackColor = Color.MediumSlateBlue;
+            btn_search.BackgroundColor = Color.MediumSlateBlue;
+            btn_search.BorderColor = Color.PaleVioletRed;
+            btn_search.BorderRadius = 10;
+            btn_search.BorderSize = 0;
+            btn_search.Cursor = Cursors.Hand;
+            btn_search.FlatStyle = FlatStyle.Flat;
+            btn_search.ForeColor = Color.White;
+            btn_search.Image = Properties.Resources.search_icon;
+            btn_search.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_search.Location = new Point(29, 54);
+            btn_search.Margin = new Padding(4);
+            btn_search.Name = "btn_search";
+            btn_search.Padding = new Padding(12, 0, 0, 0);
+            btn_search.Size = new Size(261, 77);
+            btn_search.TabIndex = 21;
+            btn_search.TabStop = false;
+            btn_search.Text = "Buscar";
+            btn_search.TextColor = Color.White;
+            btn_search.UseVisualStyleBackColor = false;
+            btn_search.Click += btn_search_Click;
+            // 
+            // checkBox1
+            // 
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new Point(29, 11);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(167, 36);
+            checkBox1.TabIndex = 0;
+            checkBox1.TabStop = false;
+            checkBox1.Text = "Auto Buscar";
+            checkBox1.UseVisualStyleBackColor = true;
+            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
+            // 
+            // btn_Remove
+            // 
+            btn_Remove.BackColor = Color.OrangeRed;
+            btn_Remove.BackgroundColor = Color.OrangeRed;
+            btn_Remove.BorderColor = Color.PaleVioletRed;
+            btn_Remove.BorderRadius = 10;
+            btn_Remove.BorderSize = 0;
+            btn_Remove.Enabled = false;
+            btn_Remove.FlatStyle = FlatStyle.Flat;
+            btn_Remove.ForeColor = Color.White;
+            btn_Remove.Image = Properties.Resources.delete_icon;
+            btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Remove.Location = new Point(601, 48);
+            btn_Remove.Margin = new Padding(4);
+            btn_Remove.Name = "btn_Remove";
+            btn_Remove.Padding = new Padding(12, 0, 0, 0);
+            btn_Remove.Size = new Size(261, 77);
+            btn_Remove.TabIndex = 23;
+            btn_Remove.TabStop = false;
+            btn_Remove.Text = "Borrar";
+            btn_Remove.TextColor = Color.White;
+            btn_Remove.UseVisualStyleBackColor = false;
+            btn_Remove.Click += btn_Remove_Click;
+            // 
+            // btn_Edit
+            // 
+            btn_Edit.BackColor = Color.Orange;
+            btn_Edit.BackgroundColor = Color.Orange;
+            btn_Edit.BorderColor = Color.PaleVioletRed;
+            btn_Edit.BorderRadius = 10;
+            btn_Edit.BorderSize = 0;
+            btn_Edit.Enabled = false;
+            btn_Edit.FlatStyle = FlatStyle.Flat;
+            btn_Edit.ForeColor = Color.White;
+            btn_Edit.Image = Properties.Resources.edit_icon;
+            btn_Edit.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Edit.Location = new Point(316, 48);
+            btn_Edit.Margin = new Padding(4);
+            btn_Edit.Name = "btn_Edit";
+            btn_Edit.Padding = new Padding(12, 0, 0, 0);
+            btn_Edit.Size = new Size(261, 77);
+            btn_Edit.TabIndex = 22;
+            btn_Edit.TabStop = false;
+            btn_Edit.Text = "Actualizar";
+            btn_Edit.TextColor = Color.White;
+            btn_Edit.UseVisualStyleBackColor = false;
+            btn_Edit.Click += btn_Edit_Click;
+            // 
+            // btn_Add
+            // 
+            btn_Add.BackColor = Color.LimeGreen;
+            btn_Add.BackgroundColor = Color.LimeGreen;
+            btn_Add.BorderColor = Color.PaleVioletRed;
+            btn_Add.BorderRadius = 10;
+            btn_Add.BorderSize = 0;
+            btn_Add.FlatStyle = FlatStyle.Flat;
+            btn_Add.ForeColor = Color.White;
+            btn_Add.Image = Properties.Resources.add_icon;
+            btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Add.Location = new Point(26, 48);
+            btn_Add.Margin = new Padding(4);
+            btn_Add.Name = "btn_Add";
+            btn_Add.Padding = new Padding(12, 0, 0, 0);
+            btn_Add.Size = new Size(261, 77);
+            btn_Add.TabIndex = 21;
+            btn_Add.TabStop = false;
+            btn_Add.Text = "Agregar";
+            btn_Add.TextColor = Color.White;
+            btn_Add.UseVisualStyleBackColor = false;
+            btn_Add.Click += btn_Add_Click;
+            // 
+            // dgw_Products
+            // 
+            dgw_Products.AllowUserToAddRows = false;
+            dgw_Products.AllowUserToDeleteRows = false;
+            dgw_Products.AllowUserToOrderColumns = true;
+            dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price });
+            dgw_Products.Location = new Point(17, 254);
+            dgw_Products.MultiSelect = false;
+            dgw_Products.Name = "dgw_Products";
+            dgw_Products.ReadOnly = true;
+            dgw_Products.RowHeadersWidth = 72;
+            dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Products.Size = new Size(1725, 581);
+            dgw_Products.TabIndex = 2;
+            // 
+            // MaterialName
+            // 
+            MaterialName.DataPropertyName = "Name";
+            MaterialName.HeaderText = "Nombre";
+            MaterialName.MinimumWidth = 9;
+            MaterialName.Name = "MaterialName";
+            MaterialName.ReadOnly = true;
+            MaterialName.Width = 138;
+            // 
+            // Unidades
+            // 
+            Unidades.DataPropertyName = "UnitSymbol";
+            Unidades.HeaderText = "Unidades";
+            Unidades.MinimumWidth = 9;
+            Unidades.Name = "Unidades";
+            Unidades.ReadOnly = true;
+            Unidades.Width = 149;
+            // 
+            // Monto
+            // 
+            Monto.DataPropertyName = "Amount";
+            Monto.HeaderText = "Cantidad";
+            Monto.MinimumWidth = 9;
+            Monto.Name = "Monto";
+            Monto.ReadOnly = true;
+            Monto.Width = 145;
+            // 
+            // Price
+            // 
+            Price.DataPropertyName = "Price";
+            Price.HeaderText = "Precio";
+            Price.MinimumWidth = 9;
+            Price.Name = "Price";
+            Price.ReadOnly = true;
+            Price.Width = 115;
+            // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
+            // MaterialesLista
+            // 
+            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1765, 852);
+            Controls.Add(dgw_Products);
+            Controls.Add(groupBox2);
+            Name = "MaterialesLista";
+            Text = "Materiales";
+            Load += MaterialesLista_Load;
+            groupBox2.ResumeLayout(false);
+            groupBox_search_by_tag.ResumeLayout(false);
+            splitContainer1.Panel1.ResumeLayout(false);
+            splitContainer1.Panel2.ResumeLayout(false);
+            splitContainer1.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
+            splitContainer1.ResumeLayout(false);
+            filter_Tags.EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private GroupBox groupBox2;
+        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Remove;
+        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Edit;
+        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Add;
+        private GroupBox groupBox_search_by_tag;
+        private SplitContainer splitContainer1;
+        private CustomControllers.WindowsForm.CustomRadAutoCompleteBox filter_Tags;
+        private CustomControllers.WindowsForm.Buttons.ImageButton btn_search;
+        private CheckBox checkBox1;
+        private CustomDataGridView dgw_Products;
+        private CustomControllers.WindowsForm.WaitControl waitControl1;
+        private DataGridViewTextBoxColumn MaterialName;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
+    }
+}
