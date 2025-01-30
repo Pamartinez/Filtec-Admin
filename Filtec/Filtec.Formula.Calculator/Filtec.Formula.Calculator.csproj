@@ -8,12 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Materials\**" />
-    <EmbeddedResource Remove="Materials\**" />
-    <None Remove="Materials\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Update="System.Text.Json" Version="8.0.4" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
   </ItemGroup>

@@ -1,47 +1,60 @@
-﻿using Services.Interface;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Windows.Common.Services;
+using Library;
 using Models;
+using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Filtec.Formula.Calculator.Materials
+namespace Windows.Common.Products
 {
-    public partial class MaterialesLista : FiltecBaseForm
+    public partial class ProductosLista : BaseForm
     {
-        private readonly IMaterialesService materialesService;
+        private readonly IProductosService _productosService;
         private readonly IUnitOfTypesService _unitOfTypesService;
-        private BindingList<MaterialItem> _dataSource;
-        private readonly Dictionary<string, string> _unitTypes;
+        private BindingList<ProductoItem> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        private readonly Dictionary<string, string> _unitTypes;
 
-        public MaterialesLista(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             InitializeComponent();
-            this.materialesService = materialesService;
+            _productosService = productosService;
             this._unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
-            Monto.DoWork +=MontoOnDoWork;
+            PrecioVenta.DoWork += PrecioVenta_DoWork;
+            Price.DoWork += PriceOnDoWork;
+            Cantidad.DoWork += CantidadOnDoWork;
         }
 
-        private object? MontoOnDoWork(object arg)
+        private object? CantidadOnDoWork(object arg)
         {
-            if (arg is not MaterialItem item) return null;
+            if (arg is not ProductoItem item) return null;
 
-            return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
+            return $"{item.Cantidad} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
+        }
+
+        private object? PriceOnDoWork(object arg)
+        {
+            return arg is not ProductoItem item ? null : item.PrecioBruto.ToCurrency();
+        }
+
+        private object? PrecioVenta_DoWork(object arg)
+        {
+            return arg is not ProductoItem item ? null : item.PrecioVenta.ToCurrency();
         }
 
         private object? UnitOfOnDoWork(object arg)
         {
-            if (arg is not MaterialItem item) return null;
+            if (arg is not ProductoItem item) return null;
 
-            return _unitTypes.GetValueOrDefault(item.UnitOf);
+            return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
         }
 
-        private void MaterialesLista_Load(object sender, EventArgs e)
+        private void ProductosLista_Load(object sender, EventArgs e)
         {
-            filter_Tags.AutoCompleteDataSource = new BindingSource(materialesService.GetAllTag(), string.Empty);
+            filter_Tags.AutoCompleteDataSource = new BindingSource(_productosService.GetAllTag(), string.Empty);
             filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
 
             LoadData();
@@ -49,7 +62,7 @@ namespace Filtec.Formula.Calculator.Materials
 
         private void btn_Add_Click(object sender, EventArgs e)
         {
-            var form = _dependencyInjectionInvoker.GetForm<Material>();
+            var form = _dependencyInjectionInvoker.GetForm<Producto>();
             form.OnInformationChange += (o, item) =>
             {
                 _dataSource.Add(item);
@@ -62,10 +75,10 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: MaterialItem item })
+            if (currentRow is { DataBoundItem: ProductoItem item })
             {
-                var form = _dependencyInjectionInvoker.GetForm<Material>();
-                form.Producto = item;
+                var form = _dependencyInjectionInvoker.GetForm<Producto>();
+                form.ProductoItem = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
                     var rowIndex = dgw_Products.CurrentRow.Index;
@@ -83,11 +96,11 @@ namespace Filtec.Formula.Calculator.Materials
             if (result == DialogResult.Yes)
             {
                 var currentRow = dgw_Products.CurrentRow;
-                if (currentRow is { DataBoundItem: MaterialItem item })
+                if (currentRow is { DataBoundItem: ProductoItem item })
                 {
                     var cells = currentRow.Cells;
                     var id = item.Id;
-                    materialesService.Remove(id);
+                    _productosService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
                 }
@@ -108,8 +121,8 @@ namespace Filtec.Formula.Calculator.Materials
         {
             btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => item.Text).ToHashSet();
-            var products = materialesService.GetList(tags);
-            _dataSource = new BindingList<Models.MaterialItem>(products);
+            var products = _productosService.GetListWithPrices(tags);
+            _dataSource = new BindingList<ProductoItem>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;
             btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();

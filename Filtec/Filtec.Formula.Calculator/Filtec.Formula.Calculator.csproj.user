@@ -22,12 +22,6 @@
     <Compile Update="Formulas\Items.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Materials\Material.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Materials\MaterialesLista.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="Productos\Producto.cs">
       <SubType>Form</SubType>
     </Compile>

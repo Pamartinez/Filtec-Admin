@@ -1,8 +1,9 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn;
 
-namespace Filtec.Formula.Calculator.Materials
+namespace Windows.Common.Products
 {
-    partial class MaterialesLista
+    partial class ProductosLista
     {
         /// <summary>
         /// Required designer variable.
@@ -41,11 +42,12 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButton();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButton();
             dgw_Products = new CustomDataGridView();
-            MaterialName = new DataGridViewTextBoxColumn();
-            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            MaterialName = new DataGridViewTextBoxColumn();
+            Unidades = new DataGridViewTextBoxCustomColumn();
+            Cantidad = new DataGridViewTextBoxCustomColumn();
+            Price = new DataGridViewTextBoxCustomColumn();
+            PrecioVenta = new DataGridViewTextBoxCustomColumn();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -62,9 +64,9 @@ namespace Filtec.Formula.Calculator.Materials
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            groupBox2.Location = new Point(11, 11);
+            groupBox2.Location = new Point(10, 11);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1731, 221);
+            groupBox2.Size = new Size(1732, 221);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             // 
@@ -73,10 +75,10 @@ namespace Filtec.Formula.Calculator.Materials
             groupBox_search_by_tag.Controls.Add(splitContainer1);
             groupBox_search_by_tag.Location = new Point(978, 24);
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
-            groupBox_search_by_tag.Size = new Size(735, 182);
+            groupBox_search_by_tag.Size = new Size(735, 183);
             groupBox_search_by_tag.TabIndex = 2;
             groupBox_search_by_tag.TabStop = false;
-            groupBox_search_by_tag.Text = "Etiquetas de busqueda";
+            groupBox_search_by_tag.Text = "Search Tags";
             // 
             // splitContainer1
             // 
@@ -93,8 +95,8 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
-            splitContainer1.Size = new Size(729, 144);
-            splitContainer1.SplitterDistance = 400;
+            splitContainer1.Size = new Size(729, 145);
+            splitContainer1.SplitterDistance = 399;
             splitContainer1.TabIndex = 0;
             splitContainer1.TabStop = false;
             // 
@@ -108,7 +110,7 @@ namespace Filtec.Formula.Calculator.Materials
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             filter_Tags.ShowClearButton = true;
-            filter_Tags.Size = new Size(380, 122);
+            filter_Tags.Size = new Size(379, 123);
             filter_Tags.TabIndex = 22;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
@@ -132,7 +134,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_search.Size = new Size(261, 77);
             btn_search.TabIndex = 21;
             btn_search.TabStop = false;
-            btn_search.Text = "Buscar";
+            btn_search.Text = "Search";
             btn_search.TextColor = Color.White;
             btn_search.UseVisualStyleBackColor = false;
             btn_search.Click += btn_search_Click;
@@ -142,10 +144,10 @@ namespace Filtec.Formula.Calculator.Materials
             checkBox1.AutoSize = true;
             checkBox1.Location = new Point(29, 11);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(167, 36);
+            checkBox1.Size = new Size(169, 36);
             checkBox1.TabIndex = 0;
             checkBox1.TabStop = false;
-            checkBox1.Text = "Auto Buscar";
+            checkBox1.Text = "Auto Search";
             checkBox1.UseVisualStyleBackColor = true;
             checkBox1.CheckedChanged += checkBox1_CheckedChanged;
             // 
@@ -161,14 +163,14 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Properties.Resources.delete_icon;
             btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_Remove.Location = new Point(601, 48);
+            btn_Remove.Location = new Point(600, 48);
             btn_Remove.Margin = new Padding(4);
             btn_Remove.Name = "btn_Remove";
             btn_Remove.Padding = new Padding(12, 0, 0, 0);
             btn_Remove.Size = new Size(261, 77);
             btn_Remove.TabIndex = 23;
             btn_Remove.TabStop = false;
-            btn_Remove.Text = "Borrar";
+            btn_Remove.Text = "Delete";
             btn_Remove.TextColor = Color.White;
             btn_Remove.UseVisualStyleBackColor = false;
             btn_Remove.Click += btn_Remove_Click;
@@ -192,7 +194,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Edit.Size = new Size(261, 77);
             btn_Edit.TabIndex = 22;
             btn_Edit.TabStop = false;
-            btn_Edit.Text = "Actualizar";
+            btn_Edit.Text = "Update";
             btn_Edit.TextColor = Color.White;
             btn_Edit.UseVisualStyleBackColor = false;
             btn_Edit.Click += btn_Edit_Click;
@@ -215,7 +217,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Add.Size = new Size(261, 77);
             btn_Add.TabIndex = 21;
             btn_Add.TabStop = false;
-            btn_Add.Text = "Agregar";
+            btn_Add.Text = "Add";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
@@ -227,8 +229,9 @@ namespace Filtec.Formula.Calculator.Materials
             dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price });
-            dgw_Products.Location = new Point(17, 254);
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Cantidad, Price, PrecioVenta });
+            dgw_Products.Location = new Point(17, 253);
+            dgw_Products.Margin = new Padding(2, 3, 2, 3);
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
@@ -236,58 +239,67 @@ namespace Filtec.Formula.Calculator.Materials
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.Size = new Size(1725, 581);
             dgw_Products.TabIndex = 2;
-            // 
-            // MaterialName
-            // 
-            MaterialName.DataPropertyName = "Name";
-            MaterialName.HeaderText = "Nombre";
-            MaterialName.MinimumWidth = 9;
-            MaterialName.Name = "MaterialName";
-            MaterialName.ReadOnly = true;
-            MaterialName.Width = 138;
-            // 
-            // Unidades
-            // 
-            Unidades.DataPropertyName = "UnitSymbol";
-            Unidades.HeaderText = "Unidades";
-            Unidades.MinimumWidth = 9;
-            Unidades.Name = "Unidades";
-            Unidades.ReadOnly = true;
-            Unidades.Width = 149;
-            // 
-            // Monto
-            // 
-            Monto.DataPropertyName = "Amount";
-            Monto.HeaderText = "Cantidad";
-            Monto.MinimumWidth = 9;
-            Monto.Name = "Monto";
-            Monto.ReadOnly = true;
-            Monto.Width = 145;
-            // 
-            // Price
-            // 
-            Price.DataPropertyName = "Price";
-            Price.HeaderText = "Precio";
-            Price.MinimumWidth = 9;
-            Price.Name = "Price";
-            Price.ReadOnly = true;
-            Price.Width = 115;
+            dgw_Products.TabStop = false;
             // 
             // waitControl1
             // 
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
             // 
-            // MaterialesLista
+            // MaterialName
+            // 
+            MaterialName.DataPropertyName = "Nombre";
+            MaterialName.HeaderText = "Name";
+            MaterialName.MinimumWidth = 9;
+            MaterialName.Name = "MaterialName";
+            MaterialName.ReadOnly = true;
+            MaterialName.Width = 114;
+            // 
+            // Unidades
+            // 
+            Unidades.DataPropertyName = "UnitsSymbol";
+            Unidades.HeaderText = "Units";
+            Unidades.MinimumWidth = 9;
+            Unidades.Name = "Unidades";
+            Unidades.ReadOnly = true;
+            Unidades.Width = 104;
+            // 
+            // Cantidad
+            // 
+            Cantidad.DataPropertyName = "Cantidad";
+            Cantidad.HeaderText = "Amount";
+            Cantidad.MinimumWidth = 9;
+            Cantidad.Name = "Cantidad";
+            Cantidad.ReadOnly = true;
+            Cantidad.Width = 136;
+            // 
+            // Price
+            // 
+            Price.HeaderText = "Purchase Price";
+            Price.MinimumWidth = 9;
+            Price.Name = "Price";
+            Price.ReadOnly = true;
+            Price.Width = 203;
+            // 
+            // PrecioVenta
+            // 
+            PrecioVenta.HeaderText = "Sale Price";
+            PrecioVenta.MinimumWidth = 9;
+            PrecioVenta.Name = "PrecioVenta";
+            PrecioVenta.ReadOnly = true;
+            PrecioVenta.Width = 152;
+            // 
+            // ProductosLista
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1765, 852);
             Controls.Add(dgw_Products);
             Controls.Add(groupBox2);
-            Name = "MaterialesLista";
-            Text = "Materiales";
-            Load += MaterialesLista_Load;
+            Margin = new Padding(2, 3, 2, 3);
+            Name = "ProductosLista";
+            Text = "Productos";
+            Load += ProductosLista_Load;
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
@@ -314,8 +326,9 @@ namespace Filtec.Formula.Calculator.Materials
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private DataGridViewTextBoxColumn MaterialName;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
+        private DataGridViewTextBoxCustomColumn Unidades;
+        private DataGridViewTextBoxCustomColumn Cantidad;
+        private DataGridViewTextBoxCustomColumn Price;
+        private DataGridViewTextBoxCustomColumn PrecioVenta;
     }
 }
