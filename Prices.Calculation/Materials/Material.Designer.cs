@@ -1,6 +1,6 @@
 ﻿using CustomControllers.WindowsForm;
 
-namespace Windows.Common.Materials
+namespace Prices.Calculation.Materials
 {
     partial class Material
     {

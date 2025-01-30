@@ -1,10 +1,10 @@
-﻿using Windows.Common.Helpers;
+﻿using Prices.Calculation.Helpers;
 using Library;
 using Models;
 using Services.Interface;
-using Windows.Common.Properties;
+using Prices.Calculation.Properties;
 
-namespace Windows.Common.Materials
+namespace Prices.Calculation.Materials
 {
     public partial class Material : BaseForm
     {

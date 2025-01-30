@@ -2,7 +2,7 @@
 using CustomControllers.WindowsForm.TextBoxes;
 using Library;
 
-namespace Windows.Common.Helpers;
+namespace Prices.Calculation.Helpers;
 
 public static class ErrorHelperValidate
 {

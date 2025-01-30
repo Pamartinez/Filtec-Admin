@@ -1,11 +1,11 @@
 ﻿using System.ComponentModel;
-using Windows.Common.Services;
+using Prices.Calculation.Services;
 using Library;
 using Models;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Windows.Common.Products
+namespace Prices.Calculation.Products
 {
     public partial class ProductosLista : BaseForm
     {

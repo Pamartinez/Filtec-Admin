@@ -1,8 +1,8 @@
 ﻿using System.Runtime.InteropServices;
-using Windows.Common;
-using Windows.Common.Materials;
-using Windows.Common.Services;
+using Prices.Calculation;
 using Filtec.Formula.Calculator.Formulas;
+using Prices.Calculation.Materials;
+using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
 {

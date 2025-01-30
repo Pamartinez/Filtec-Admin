@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Telerik.Windows.Documents.Model.Drawing.Charts;
-using Windows.Common.Materials;
-using Windows.Common.Products;
+using Prices.Calculation.Materials;
+using Prices.Calculation.Products;
 
-namespace Windows.Common.Services
+namespace Prices.Calculation.Services
 {
      public static class ServicesRegistry
     {

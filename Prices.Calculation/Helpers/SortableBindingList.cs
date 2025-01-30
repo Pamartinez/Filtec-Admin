@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace Windows.Common.Helpers;
+namespace Prices.Calculation.Helpers;
 
 public class SortableBindingList<T> : BindingList<T>
 {

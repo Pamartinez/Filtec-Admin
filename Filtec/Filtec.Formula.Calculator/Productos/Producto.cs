@@ -1,8 +1,7 @@
 ﻿using Library;
 using Models;
 using Services.Interface;
-using System.Windows.Forms;
-using Windows.Common.Helpers;
+using Prices.Calculation.Helpers;
 using static System.Decimal;
 
 namespace Filtec.Formula.Calculator.Productos

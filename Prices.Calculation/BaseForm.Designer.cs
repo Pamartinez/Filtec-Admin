@@ -1,4 +1,4 @@
-﻿namespace Windows.Common
+﻿namespace Prices.Calculation
 {
     partial class BaseForm
     {

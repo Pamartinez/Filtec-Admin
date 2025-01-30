@@ -3,10 +3,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Services.Dependency;
 using System.Globalization;
-using Windows.Common.Materials;
-using Windows.Common.Services;
 using Filtec.Formula.Calculator.Formulas;
 using Filtec.Formula.Calculator.Productos;
+using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
 {
@@ -30,8 +29,8 @@ namespace Filtec.Formula.Calculator
                     CurrencyGroupSeparator = ","
                 }
             };
-            Thread.CurrentThread.CurrentCulture = culture;
-            Thread.CurrentThread.CurrentUICulture = culture;
+            //Thread.CurrentThread.CurrentCulture = culture;
+            //Thread.CurrentThread.CurrentUICulture = culture;
 
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
@@ -44,7 +43,7 @@ namespace Filtec.Formula.Calculator
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<Windows.Common.Products.ProductosLista>();
+            var form = service.GetRequiredService<Prices.Calculation.Products.ProductosLista>();
             Application.Run(form);
 
         }

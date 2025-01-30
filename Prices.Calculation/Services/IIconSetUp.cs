@@ -1,4 +1,4 @@
-﻿namespace Windows.Common.Services;
+﻿namespace Prices.Calculation.Services;
 
 public interface IIconSetUp
 {

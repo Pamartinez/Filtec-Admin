@@ -1,6 +1,6 @@
-﻿using Windows.Common.Services;
+﻿using Prices.Calculation.Services;
 
-namespace Windows.Common
+namespace Prices.Calculation
 {
     public partial class BaseForm : Form
     {

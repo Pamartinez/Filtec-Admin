@@ -1,8 +1,8 @@
 ﻿using Models;
 using System.ComponentModel;
-using Windows.Common.Helpers;
-using Windows.Common.Services;
 using Library;
+using Prices.Calculation.Helpers;
+using Prices.Calculation.Services;
 using Services.Interface;
 using static System.Decimal;
 using Producto = Models.Producto;

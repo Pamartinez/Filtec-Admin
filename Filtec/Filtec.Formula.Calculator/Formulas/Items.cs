@@ -1,7 +1,6 @@
-﻿using Windows.Common.Helpers;
-using Library;
+﻿using Library;
 using Models;
-using Services;
+using Prices.Calculation.Helpers;
 using Services.Interface;
 using Telerik.WinControls.Data;
 

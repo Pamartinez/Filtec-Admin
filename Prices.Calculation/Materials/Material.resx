@@ -356,7 +356,7 @@
     <value>MiddleRight</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>Windows.Common.BaseForm, Windows.Common, Culture=neutral, PublicKeyToken=null</value>
+    <value>Prices.Calculation.BaseForm, Prices.Calculation, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="cb_Type.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
