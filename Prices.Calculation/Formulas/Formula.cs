@@ -1,14 +1,15 @@
-﻿using Models;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Library;
+using Models;
 using Prices.Calculation.Helpers;
 using Prices.Calculation.Services;
 using Services.Interface;
 using static System.Decimal;
 using Producto = Models.Producto;
-namespace Filtec.Formula.Calculator.Formulas
+
+namespace Prices.Calculation.Formulas
 {
-    public partial class Formula : FiltecBaseForm
+    public partial class Formula : BaseForm
     {
         private BindingList<Producto> _dataSource;
         private SortableBindingList<DescuentoItem> _dataSourceDescuentoItems;
@@ -250,43 +251,43 @@ namespace Filtec.Formula.Calculator.Formulas
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            var form = new DescuentoPorVolumen.DescuentoPorVolumen();
-            var last = _dataSourceDescuentoItems.LastOrDefault();
-            if (last != null)
-            {
-                form.Incrementar(last);
-            }
-            form.OnInformationChange += (o, ingredient) =>
-            {
-                _dataSourceDescuentoItems.Add(ingredient);
-                _dataSourceDescuentoItems.ApplySort(p => p.Desde);
-                btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
-            };
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog(this);
+            //var form = new DescuentoPorVolumen.DescuentoPorVolumen();
+            //var last = _dataSourceDescuentoItems.LastOrDefault();
+            //if (last != null)
+            //{
+            //    form.Incrementar(last);
+            //}
+            //form.OnInformationChange += (o, ingredient) =>
+            //{
+            //    _dataSourceDescuentoItems.Add(ingredient);
+            //    _dataSourceDescuentoItems.ApplySort(p => p.Desde);
+            //    btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
+            //};
+            //form.StartPosition = FormStartPosition.CenterParent;
+            //form.ShowDialog(this);
         }
 
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
-            var selectedRow = dataGridView1.CurrentRow;
-            if (selectedRow != null)
-            {
-                var rowIndex = selectedRow.Index;
+            //var selectedRow = dataGridView1.CurrentRow;
+            //if (selectedRow != null)
+            //{
+            //    var rowIndex = selectedRow.Index;
 
-                var form = new DescuentoPorVolumen.DescuentoPorVolumen();
-                var result = _dataSourceDescuentoItems[rowIndex];
-                form.Descuento = result;
+            //    var form = new DescuentoPorVolumen.DescuentoPorVolumen();
+            //    var result = _dataSourceDescuentoItems[rowIndex];
+            //    form.Descuento = result;
 
-                form.OnInformationChange += (o, descuento) =>
-                {
-                    _dataSourceDescuentoItems[rowIndex] = descuento;
-                    _dataSourceDescuentoItems.ApplySort(p => p.Desde);
-                };
+            //    form.OnInformationChange += (o, descuento) =>
+            //    {
+            //        _dataSourceDescuentoItems[rowIndex] = descuento;
+            //        _dataSourceDescuentoItems.ApplySort(p => p.Desde);
+            //    };
 
 
-                form.StartPosition = FormStartPosition.CenterParent;
-                form.ShowDialog(this);
-            }
+            //    form.StartPosition = FormStartPosition.CenterParent;
+            //    form.ShowDialog(this);
+            //}
         }
 
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)

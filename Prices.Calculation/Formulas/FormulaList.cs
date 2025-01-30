@@ -1,13 +1,13 @@
-﻿using Models;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Library;
+using Models;
 using Prices.Calculation.Services;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Filtec.Formula.Calculator.Formulas
+namespace Prices.Calculation.Formulas
 {
-    public partial class FormulaLista : FiltecBaseForm
+    public partial class FormulaLista : BaseForm
     {
         private readonly IFormulasService _formulasService;
         private BindingList<Models.Formula> _dataSource;
@@ -21,10 +21,10 @@ namespace Filtec.Formula.Calculator.Formulas
             Ganancia.DoWork += GananciaOnDoWork;
             PrecioBruto.DoWork += PrecioBrutoOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
-            PrecioUnidad.DoWork += PrecioUnidadoOnDoWork;
+            PrecioUnidad.DoWork += PrecioUnidadOnDoWork;
         }
 
-        private object? PrecioUnidadoOnDoWork(object arg)
+        private object? PrecioUnidadOnDoWork(object arg)
         {
             return arg is not Models.Formula item ? null : item.PrecioPorUnidad.ToCurrency();
         }

@@ -117,31 +117,63 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="Ganancia.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioBruto.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioVenta.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioUnidad.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Ganancia.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioBruto.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioVenta.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PrecioUnidad.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="waitControl1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>169, 17</value>
-  </metadata>
+  <data name="btn_search.Text" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="checkBox1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 36</value>
+  </data>
+  <data name="checkBox1.Text" xml:space="preserve">
+    <value>Búsqueda automática</value>
+  </data>
+  <data name="groupBox_search_by_tag.Text" xml:space="preserve">
+    <value>Etiquetas de Busqueda</value>
+  </data>
+  <data name="btn_Remove.Text" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="btn_Edit.Text" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="btn_Add.Text" xml:space="preserve">
+    <value>Agregar</value>
+  </data>
+  <data name="MaterialName.HeaderText" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="MaterialName.Width" type="System.Int32, mscorlib">
+    <value>138</value>
+  </data>
+  <data name="Unidades.HeaderText" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="Unidades.Width" type="System.Int32, mscorlib">
+    <value>145</value>
+  </data>
+  <data name="Ganancia.HeaderText" xml:space="preserve">
+    <value>Ganancia</value>
+  </data>
+  <data name="Ganancia.Width" type="System.Int32, mscorlib">
+    <value>147</value>
+  </data>
+  <data name="PrecioBruto.HeaderText" xml:space="preserve">
+    <value>Precio Bruto</value>
+  </data>
+  <data name="PrecioBruto.Width" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <data name="PrecioVenta.HeaderText" xml:space="preserve">
+    <value>Precio de venta</value>
+  </data>
+  <data name="PrecioVenta.Width" type="System.Int32, mscorlib">
+    <value>215</value>
+  </data>
+  <data name="PrecioUnidad.HeaderText" xml:space="preserve">
+    <value>Precio unitario</value>
+  </data>
+  <data name="PrecioUnidad.Width" type="System.Int32, mscorlib">
+    <value>204</value>
+  </data>
 </root>

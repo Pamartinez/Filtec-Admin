@@ -126,6 +126,15 @@
   <metadata name="Price.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="HastaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="DescuentoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="PriceColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="imageList1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>151, 17</value>
   </metadata>
@@ -134,7 +143,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA8BwAAAJNU0Z0AUkBTAIBAQMB
-        AAGcAQQBnAEEASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
+        AAGsAQQBrAEEASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
         AP8A/wAZAANGAX0DWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNeAd0D
         XgHtA1oB9QNeAe0DWgHpA1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsD
         FwEf/wCNAAMpAT4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgNgAdsB
@@ -152,7 +161,7 @@
         pQGgAaQB/wH8Ae8B2wH/AfwB7wHbAf8DZQHdAx0BKLwAAmEBXQHRSAADPgFrUAADXAHLAokB+gH/AooB
         +wH/AlYBWw3/A+8B/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/DAAA1MBqgNYAbgDQAH9AfwB7wHbAf8B
         /AHvAdsB/wH8Ae8B2wH/AU8BSwFhAf8B5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BfAFvAXMB/wGXAZMB
-        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AXsBdwFvAfsDRgF+BAG0AAJhAV0B0UgAAz4Ba0wAA1wB
+        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AXcBcwFrAfsDRgF+BAG0AAJhAV0B0UgAAz4Ba0wAA1wB
         ywKJAfoB/wKKAfsB/wJWAVsV/wPtAf8D7QH/A7oB/wJZAc8B/wJjAfkB/wMrAfwsAANPAZsBPwFDAWIB
         /wFCAUUBZAH/AfwB7wHbAf8B/AHvAdsB/wH2AekB1wH/AVEBTQFhAf8B5AHBAZ0B/wFPAUsBYAH/AeQB
         wQGdAf8BgwF0AXYB/wGIAYUBkQH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB
@@ -181,7 +190,7 @@
         dQH/ASwBNQF1Af8BLAE1AXUB/wEsATUBdQH/ASYBLwFmAf8CZAF5Af8B/AHvAdsB/wH8Ae8B2wH/AzYB
         WagAAmEBXQHRDAACUwFRAaIEAAFqAWEBXgHtBAADCwEOAxkBIgMZASIDGQEiAxkBIgMZASIUAAM+AWsY
         AANAAXAYAANcAdkCiwH6Af8CigH7Af8CigH7Af8CQQFJJf8D7gH/A+0B/wOkAf8CfwHhAf8CigH7Af8D
-        KwH8BP8DmgH/AZQBzQF0Af8BhAHUAVkB/wNBAfkQAAMFAQYBiwKAAf4BxAG8AbcB/wExATwBhgH/AVMB
+        KwH8BP8DmgH/AZQBzQF0Af8BhAHUAVkB/wNBAfkQAAMFAQYBhwKAAf4BxAG8AbcB/wExATwBhgH/AVMB
         YwHmAf8BUwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB
         /wFSAWIB4wH/AVMBYwHmAf8BUgFiAeMB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AT8B
         TAGtAf8BVQFXAXAB/wH8Ae8B2wH/AfwB7wHbAf8DRwGBqAACYQFdAdEMAAM3AVoDOwFjAlcBVQGxMAAD
@@ -246,7 +255,7 @@
         MwMjATMDIwEzAyMBMwMjATMDIwEzAyMBMwMjATMDIwEzAwkBDEAAAxIBFwNgAeADWwHkA1sB5ANbAeQD
         XgHiA18B2gNfAdoDXwHaA1EBomAAAwsBDgMxAUwCXAFfAcsBQgGQAb4B/wFHAaEB0AH/AUcBoAHPAf8B
         NwFxAZ0B/wEmASwBUwH/A0MBdQMVARwIAAMKAQ0DBAEFAwwBEP8AzQADJgE4A10B6gEdASQBTAH/AR0B
-        JAFMAf8BHQEkAUwB/wFVAVwBgAH+AyEBL/8A/wD/AP8AtAABQgFNAT4HAAE+AwABKAMAAYADAAEgAwAB
+        JAFMAf8BHQEkAUwB/wFXAV4BgAH+AyEBL/8A/wD/AP8AtAABQgFNAT4HAAE+AwABKAMAAYADAAEgAwAB
         AQEAAQEGAAECFgAD/wEADP8EAAj/AYACAAEDBAAI/wGAAgABAwQAAf4CAAF/Av8B4wL/AfgBHwH/BAAB
         /QL/Ab8C/wHBAv8B+AEfAf8EAAH9Av8BvwL/AYAC/wH4AR8B/wQAAf0C/wG/Av8BAAF/Af8B4AEDAf8E
         AAH9Av8BvwH/Af4BAAE/Af4BAAEBAf8EAAH9Av8BvwH/AfwBAAEfAf4CAAF/BAAB/QL/Ab8B/wH4AQAB
@@ -260,33 +269,6 @@
         +AEPAf8EAAz/BAAM/wQACw==
 </value>
   </data>
-  <metadata name="Unidades.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Amount.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Price.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="HastaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="DescuentoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PriceColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="HastaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="DescuentoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="PriceColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <metadata name="errorProvider1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>322, 17</value>
   </metadata>

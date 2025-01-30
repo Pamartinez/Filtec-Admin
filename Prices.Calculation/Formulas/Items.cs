@@ -4,9 +4,9 @@ using Prices.Calculation.Helpers;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Filtec.Formula.Calculator.Formulas
+namespace Prices.Calculation.Formulas
 {
-    public partial class Items : FiltecBaseForm
+    public partial class Items : BaseForm
     {
         public Producto? Ingredient { get; set; }
 

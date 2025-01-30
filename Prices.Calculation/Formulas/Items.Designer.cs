@@ -1,4 +1,4 @@
-﻿namespace Filtec.Formula.Calculator.Formulas
+﻿namespace Prices.Calculation.Formulas
 {
     partial class Items
     {

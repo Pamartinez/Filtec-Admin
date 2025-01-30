@@ -13,15 +13,6 @@
     <Compile Update="FormPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Formulas\Formula.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formulas\FormulaLista.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Formulas\Items.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="Productos\Producto.cs">
       <SubType>Form</SubType>
     </Compile>

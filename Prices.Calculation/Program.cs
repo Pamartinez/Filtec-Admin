@@ -1,9 +1,11 @@
 using Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Prices.Calculation.Formulas;
 using Prices.Calculation.Materils;
 using Services.Dependency;
 using Prices.Calculation.Services;
+using System.Globalization;
 
 namespace Prices.Calculation
 {
@@ -16,7 +18,19 @@ namespace Prices.Calculation
         static void Main()
         {
 
+
             ApplicationConfiguration.Initialize();
+
+            var culture = new CultureInfo("es-CR")
+            {
+                NumberFormat =
+                {
+                    CurrencyDecimalSeparator = ".",
+                    CurrencyGroupSeparator = ","
+                }
+            };
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
 
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
@@ -29,7 +43,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MaterialsList>();
+            var form = service.GetRequiredService<FormulaLista>();
             Application.Run(form);
         }
 
