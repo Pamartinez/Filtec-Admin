@@ -153,7 +153,15 @@ namespace Prices.Calculation.Properties {
                 return ResourceManager.GetString("Error_Price", resourceCulture);
             }
         }
-        
+
+        internal static string Error_From
+        {
+            get
+            {
+                return ResourceManager.GetString("Error_From", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Type is required..
         /// </summary>

@@ -28,4 +28,9 @@
   <ItemGroup>
     <PackageReference Include="UI.for.WinForms.AllControls.Net70" Version="2023.1.117" />
   </ItemGroup>
+  <ItemGroup>
+    <Reference Include="DevComponents.DotNetBar2">
+      <HintPath>..\dll\DevComponents.DotNetBar2.dll</HintPath>
+    </Reference>
+  </ItemGroup>
 </Project>

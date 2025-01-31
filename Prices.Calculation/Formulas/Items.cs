@@ -117,10 +117,10 @@ namespace Prices.Calculation.Formulas
         private void button1_Click(object sender, EventArgs e)
         {
             var valid = true;
-            errorProvider1.Clear();
-            errorProvider1.Validate(cb_Ingredients, "El nombre es requerido.", ref valid);
-            errorProvider1.Validate(txt_Amount, 1, "El monto es requerido. Tiene que ser mayor que 0.", ref valid);
-            errorProvider1.Validate(cb_Ingredients, "El material es requerido.", ref valid);
+            superValidator1.Clear();
+            superValidator1.Validate(cb_Ingredients, "El nombre es requerido.", ref valid);
+            superValidator1.Validate(txt_Amount, 1, "El monto es requerido. Tiene que ser mayor que 0.", ref valid);
+            superValidator1.Validate(cb_Ingredients, "El material es requerido.", ref valid);
 
             if (valid)
             {

@@ -28,24 +28,37 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BaseForm));
+            superValidator1 = new Custom.DevComponents.DotNetBar.SuperValidator();
+            errorProvider1 = new ErrorProvider(components);
+            highlighter1 = new DevComponents.DotNetBar.Validator.Highlighter();
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
+            // 
+            // superValidator1
+            // 
+            superValidator1.ErrorProvider = errorProvider1;
+            superValidator1.Highlighter = highlighter1;
+            // 
+            // errorProvider1
+            // 
+            errorProvider1.ContainerControl = this;
             // 
             // BaseForm
             // 
-            AutoScaleDimensions = new SizeF(15F, 38F);
+            resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1000, 570);
-            Font = new Font("Segoe UI", 12F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            Margin = new Padding(4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "BaseForm";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "BaseForm";
+            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
-
         }
+
+        public Custom.DevComponents.DotNetBar.SuperValidator superValidator1;
+        private ErrorProvider errorProvider1;
+        private DevComponents.DotNetBar.Validator.Highlighter highlighter1;
     }
 }

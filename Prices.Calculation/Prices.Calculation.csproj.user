@@ -5,6 +5,9 @@
     <Compile Update="BaseForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Custom.DevComponents.DotNetBar\SuperValidator.Validations.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Materials\Material.cs">
       <SubType>Form</SubType>
     </Compile>

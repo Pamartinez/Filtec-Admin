@@ -20,6 +20,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="DevComponents.DotNetBar2">
+      <HintPath>..\dll\DevComponents.DotNetBar2.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Custom.DevComponents.DotNetBar\SuperValidator.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="FormPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -116,7 +116,7 @@
             btn_search.Image = Properties.Resources.search_icon;
             btn_search.ImageAlign = ContentAlignment.MiddleLeft;
             btn_search.Location = new Point(18, 77);
-            btn_search.Margin = new Padding(4, 4, 4, 4);
+            btn_search.Margin = new Padding(4);
             btn_search.Name = "btn_search";
             btn_search.Padding = new Padding(12, 0, 0, 0);
             btn_search.Size = new Size(261, 77);
@@ -229,7 +229,7 @@
             btn_Close.Image = Properties.Resources.exit_icon;
             btn_Close.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Close.Location = new Point(458, 307);
-            btn_Close.Margin = new Padding(4, 4, 4, 4);
+            btn_Close.Margin = new Padding(4);
             btn_Close.Name = "btn_Close";
             btn_Close.Padding = new Padding(12, 0, 0, 0);
             btn_Close.Size = new Size(261, 77);
@@ -253,7 +253,7 @@
             btn_save.Image = Properties.Resources.save_icon;
             btn_save.ImageAlign = ContentAlignment.MiddleLeft;
             btn_save.Location = new Point(175, 307);
-            btn_save.Margin = new Padding(4, 4, 4, 4);
+            btn_save.Margin = new Padding(4);
             btn_save.Name = "btn_save";
             btn_save.Padding = new Padding(12, 0, 0, 0);
             btn_save.Size = new Size(261, 77);
@@ -319,7 +319,7 @@
             ClientSize = new Size(957, 714);
             Controls.Add(panel1);
             Controls.Add(groupBox_search_by_tag);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "Items";
             Text = "Items";
             Load += Items_Load;

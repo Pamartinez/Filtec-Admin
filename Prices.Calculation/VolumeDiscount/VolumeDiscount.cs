@@ -1,6 +1,6 @@
 ﻿using Library;
 using Models;
-using Prices.Calculation.Helpers;
+using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.VolumeDiscount
 {
@@ -26,10 +26,10 @@ namespace Prices.Calculation.VolumeDiscount
         private void btn_save_Click(object sender, EventArgs e)
         {
             var valid = true;
-            errorProvider1.Clear();
-            errorProvider1.Validate(txt_desde, 1, "El valor es requerido. Tiene que ser mayor que 0.", ref valid);
-            errorProvider1.Validate(txt_hasta, (txt_desde.Value.ToType<int>() + 1), $"El valor es requerido. Tiene que ser mayor que {(txt_desde.Value.ToType<int>() + 1)}.", ref valid);
-            errorProvider1.Validate(txt_descuento, 0, "El valor es requerido. Tiene que ser mayor que 0.", ref valid);
+            superValidator1.Clear();
+            superValidator1.Validate(txt_desde, 1, Resources.Error_From, ref valid);
+            superValidator1.Validate(txt_hasta, (txt_desde.Value.ToType<int>() + 1), $"El valor es requerido. Tiene que ser mayor que {(txt_desde.Value.ToType<int>() + 1)}.", ref valid);
+            superValidator1.Validate(txt_descuento, 0, "El valor es requerido. Tiene que ser mayor que 0.", ref valid);
 
             if (valid)
             {

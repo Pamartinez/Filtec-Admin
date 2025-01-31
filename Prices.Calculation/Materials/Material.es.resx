@@ -117,14 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="btn_Add.Text" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="btn_Close.Text" xml:space="preserve">
+    <value>Salir</value>
+  </data>
   <data name="label5.Text" xml:space="preserve">
     <value>Precio:</value>
   </data>
   <data name="label4.Text" xml:space="preserve">
     <value>Monto:</value>
-  </data>
-  <data name="btn_Close.Text" xml:space="preserve">
-    <value>Salir</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
     <value>Medida:</value>
@@ -146,7 +149,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAyBYAAAJNU0Z0AUkBTAIBAQIB
-        AAHcAQEB3AEBATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
+        AAHkAQEB5AEBATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
         AAEkGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEAAfABygGmAQABMwUAATMB
         AAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEAAYABfAH/AQACUAH/AQAB
         kwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFmAwABmQMAAcwCAAEzAwAC
@@ -244,8 +247,5 @@
         AAF/Af8MAAL/AfwDAAH/AcACAAL/DAAC/wH+AwAB/wHgAQABAwL/DAAC/wH+AwAB/wHgAQABAwL/DAAD
         /wHAAgAB/wH4AQABBwL/DAAD/wHAAgAG/wwAA/8BwAIABv8MAAP/AcACAAb/DAAD/wHwAQABAQb/DAAL
 </value>
-  </data>
-  <data name="btn_Add.Text" xml:space="preserve">
-    <value>Salvar</value>
   </data>
 </root>

@@ -182,9 +182,9 @@ namespace Prices.Calculation.Formulas
         private void btn_Add_Click(object sender, EventArgs e)
         {
             var valid = true;
-            errorProvider1.Clear();
-            errorProvider1.Validate(txt_Name, Resources.Error_Name, ref valid);
-            errorProvider1.Validate(dgw_Ingredients, Resources.Error_Ingridients, ref valid);
+            superValidator1.Clear();
+            superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
+            superValidator1.Validate(dgw_Ingredients, Resources.Error_Ingridients, ref valid);
             if (valid)
             {
                 var formula = new Models.Formula

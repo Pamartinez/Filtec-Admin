@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VolumeDiscount));
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButton();
             btn_save = new CustomControllers.WindowsForm.Buttons.ImageButton();
@@ -37,12 +36,10 @@
             txt_hasta = new CustomControllers.WindowsForm.NumericTextBox();
             label3 = new Label();
             txt_descuento = new CustomControllers.WindowsForm.NumericTextBox();
-            errorProvider1 = new ErrorProvider(components);
             groupBox1 = new GroupBox();
             txt_descuentoAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
             txt_hastaAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
             checkBox1 = new CheckBox();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -109,10 +106,6 @@
             resources.ApplyResources(txt_descuento, "txt_descuento");
             txt_descuento.Name = "txt_descuento";
             // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
-            // 
             // groupBox1
             // 
             groupBox1.Controls.Add(txt_descuentoAutoAumento);
@@ -157,7 +150,6 @@
             Controls.Add(label3);
             Name = "VolumeDiscount";
             Load += DescuentoPorVolumen_Load;
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
@@ -173,7 +165,6 @@
         private CustomControllers.WindowsForm.NumericTextBox txt_hasta;
         private Label label3;
         private CustomControllers.WindowsForm.NumericTextBox txt_descuento;
-        private ErrorProvider errorProvider1;
         private GroupBox groupBox1;
         private CustomControllers.WindowsForm.NumericTextBox txt_descuentoAutoAumento;
         private CustomControllers.WindowsForm.NumericTextBox txt_hastaAutoAumento;

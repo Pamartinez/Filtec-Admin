@@ -58,12 +58,12 @@ namespace Prices.Calculation.Materials
         private void btnSalvar_Click(object sender, System.EventArgs e)
         {
             var valid = true;
-            errorProvider1.Clear();
-            errorProvider1.Validate(txt_Name,  Resources.Error_Name, ref valid);
-            errorProvider1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
-            errorProvider1.Validate(txt_Price, 1, Resources.Error_Price, ref valid);
-            errorProvider1.Validate(cb_Type, Resources.Error_Type, ref valid);
-            errorProvider1.Validate(cb_Units, Resources.Error_Units, ref valid);
+            superValidator1.Clear();
+            superValidator1.Validate(txt_Name,  Resources.Error_Name, ref valid);
+            superValidator1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
+            superValidator1.Validate(txt_Price, 1, Resources.Error_Price, ref valid);
+            superValidator1.Validate(cb_Type, Resources.Error_Type, ref valid);
+            superValidator1.Validate(cb_Units, Resources.Error_Units, ref valid);
 
             if (valid)
             {
