@@ -28,8 +28,8 @@ namespace Prices.Calculation.VolumeDiscount
             var valid = true;
             superValidator1.Clear();
             superValidator1.Validate(txt_desde, 1, Resources.Error_From, ref valid);
-            superValidator1.Validate(txt_hasta, (txt_desde.Value.ToType<int>() + 1), $"El valor es requerido. Tiene que ser mayor que {(txt_desde.Value.ToType<int>() + 1)}.", ref valid);
-            superValidator1.Validate(txt_descuento, 0, "El valor es requerido. Tiene que ser mayor que 0.", ref valid);
+            superValidator1.Validate(txt_hasta, txt_desde.Value.ToType<int>() + 1, string.Format(Resources.Error_To, txt_desde.Value.ToType<int>() + 1), ref valid);
+            superValidator1.Validate(txt_descuento, 0, Resources.Error_From, ref valid);
 
             if (valid)
             {
@@ -52,14 +52,12 @@ namespace Prices.Calculation.VolumeDiscount
 
                 if (Descuento != null)
                 {
-                    MessageBox.Show(@"El descuento fue actualizado exitosamente.", "", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
-                    var result = MessageBox.Show(@"Desea agregar otro?", "", MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Information);
+                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)
                     {
                         Incrementar(descuento);

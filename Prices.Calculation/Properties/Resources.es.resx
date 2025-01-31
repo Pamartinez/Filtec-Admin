@@ -156,4 +156,7 @@
   <data name="Error_To" xml:space="preserve">
     <value>El valor es requerido. Tiene que ser mayor que {0}.</value>
   </data>
+  <data name="Error_Material" xml:space="preserve">
+    <value>El material es requerido.</value>
+  </data>
 </root>

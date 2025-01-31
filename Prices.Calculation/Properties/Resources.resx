@@ -178,4 +178,10 @@
   <data name="Error_To" xml:space="preserve">
     <value>The value is required. It must be greater than {0}.</value>
   </data>
+  <data name="Error_Discount" xml:space="preserve">
+    <value>discount</value>
+  </data>
+  <data name="Error_Material" xml:space="preserve">
+    <value>The material is required.</value>
+  </data>
 </root>

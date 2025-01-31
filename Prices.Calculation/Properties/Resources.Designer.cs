@@ -137,6 +137,42 @@ namespace Prices.Calculation.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to discount.
+        /// </summary>
+        internal static string Error_Discount {
+            get {
+                return ResourceManager.GetString("Error_Discount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value is required. It must be greater than 0..
+        /// </summary>
+        internal static string Error_From {
+            get {
+                return ResourceManager.GetString("Error_From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Materials are required..
+        /// </summary>
+        internal static string Error_Ingridients {
+            get {
+                return ResourceManager.GetString("Error_Ingridients", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The material is required..
+        /// </summary>
+        internal static string Error_Material {
+            get {
+                return ResourceManager.GetString("Error_Material", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name is required..
         /// </summary>
         internal static string Error_Name {
@@ -153,15 +189,16 @@ namespace Prices.Calculation.Properties {
                 return ResourceManager.GetString("Error_Price", resourceCulture);
             }
         }
-
-        internal static string Error_From
-        {
-            get
-            {
-                return ResourceManager.GetString("Error_From", resourceCulture);
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value is required. It must be greater than {0}..
+        /// </summary>
+        internal static string Error_To {
+            get {
+                return ResourceManager.GetString("Error_To", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Type is required..
         /// </summary>
@@ -170,28 +207,16 @@ namespace Prices.Calculation.Properties {
                 return ResourceManager.GetString("Error_Type", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Units are mandatory..
         /// </summary>
-        internal static string Error_Units
-        {
-            get
-            {
+        internal static string Error_Units {
+            get {
                 return ResourceManager.GetString("Error_Units", resourceCulture);
             }
         }
-        internal static string Error_Ingridients
-        {
-            get
-            {
-                return ResourceManager.GetString("Error_Ingridients", resourceCulture);
-            }
-        }
-
-
         
-
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>

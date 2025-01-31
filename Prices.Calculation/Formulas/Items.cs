@@ -1,6 +1,6 @@
 ﻿using Library;
 using Models;
-using Prices.Calculation.Helpers;
+using Prices.Calculation.Properties;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
@@ -118,9 +118,9 @@ namespace Prices.Calculation.Formulas
         {
             var valid = true;
             superValidator1.Clear();
-            superValidator1.Validate(cb_Ingredients, "El nombre es requerido.", ref valid);
-            superValidator1.Validate(txt_Amount, 1, "El monto es requerido. Tiene que ser mayor que 0.", ref valid);
-            superValidator1.Validate(cb_Ingredients, "El material es requerido.", ref valid);
+            superValidator1.Validate(cb_Ingredients, Resources.Error_Name, ref valid);
+            superValidator1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
+            superValidator1.Validate(cb_Ingredients, Resources.Error_Material, ref valid);
 
             if (valid)
             {
@@ -142,14 +142,12 @@ namespace Prices.Calculation.Formulas
 
                     if (Ingredient != null)
                     {
-                        MessageBox.Show(@"El material fue actualizado exitosamente.", "", MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
+                        MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         Close();
                     }
                     else
                     {
-                        var result = MessageBox.Show(@"Desea agregar otro?", "", MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Information);
+                        var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                         if (result == DialogResult.Yes)
                         {
                             cb_Ingredients.SelectedIndex = 0;
