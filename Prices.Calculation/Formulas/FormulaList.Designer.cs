@@ -67,22 +67,21 @@ namespace Prices.Calculation.Formulas
             // 
             // splitContainer1.Panel1
             // 
-            resources.ApplyResources(splitContainer1.Panel1, "splitContainer1.Panel1");
             splitContainer1.Panel1.Controls.Add(filter_Tags);
+            resources.ApplyResources(splitContainer1.Panel1, "splitContainer1.Panel1");
             // 
             // splitContainer1.Panel2
             // 
-            resources.ApplyResources(splitContainer1.Panel2, "splitContainer1.Panel2");
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
             splitContainer1.TabStop = false;
             // 
             // filter_Tags
             // 
-            resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.AutoCompleteOnly = true;
             filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
             filter_Tags.BackColor = SystemColors.ControlLightLight;
+            resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             // 
@@ -95,13 +94,13 @@ namespace Prices.Calculation.Formulas
             // 
             // btn_search
             // 
-            resources.ApplyResources(btn_search, "btn_search");
             btn_search.BackColor = Color.MediumSlateBlue;
             btn_search.BackgroundColor = Color.MediumSlateBlue;
             btn_search.BorderColor = Color.PaleVioletRed;
             btn_search.BorderRadius = 10;
             btn_search.BorderSize = 0;
             btn_search.Cursor = Cursors.Hand;
+            resources.ApplyResources(btn_search, "btn_search");
             btn_search.ForeColor = Color.White;
             btn_search.Image = Properties.Resources.search_icon;
             btn_search.Name = "btn_search";
@@ -120,29 +119,29 @@ namespace Prices.Calculation.Formulas
             // 
             // groupBox2
             // 
-            resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
+            resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Name = "groupBox2";
             groupBox2.TabStop = false;
             // 
             // groupBox_search_by_tag
             // 
-            resources.ApplyResources(groupBox_search_by_tag, "groupBox_search_by_tag");
             groupBox_search_by_tag.Controls.Add(splitContainer1);
+            resources.ApplyResources(groupBox_search_by_tag, "groupBox_search_by_tag");
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
             groupBox_search_by_tag.TabStop = false;
             // 
             // btn_Remove
             // 
-            resources.ApplyResources(btn_Remove, "btn_Remove");
             btn_Remove.BackColor = Color.OrangeRed;
             btn_Remove.BackgroundColor = Color.OrangeRed;
             btn_Remove.BorderColor = Color.PaleVioletRed;
             btn_Remove.BorderRadius = 10;
             btn_Remove.BorderSize = 0;
+            resources.ApplyResources(btn_Remove, "btn_Remove");
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Properties.Resources.delete_icon;
             btn_Remove.Name = "btn_Remove";
@@ -153,12 +152,12 @@ namespace Prices.Calculation.Formulas
             // 
             // btn_Edit
             // 
-            resources.ApplyResources(btn_Edit, "btn_Edit");
             btn_Edit.BackColor = Color.Orange;
             btn_Edit.BackgroundColor = Color.Orange;
             btn_Edit.BorderColor = Color.PaleVioletRed;
             btn_Edit.BorderRadius = 10;
             btn_Edit.BorderSize = 0;
+            resources.ApplyResources(btn_Edit, "btn_Edit");
             btn_Edit.ForeColor = Color.White;
             btn_Edit.Image = Properties.Resources.edit_icon;
             btn_Edit.Name = "btn_Edit";
@@ -169,12 +168,12 @@ namespace Prices.Calculation.Formulas
             // 
             // btn_Add
             // 
-            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.BackColor = Color.LimeGreen;
             btn_Add.BackgroundColor = Color.LimeGreen;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
+            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Properties.Resources.add_icon;
             btn_Add.Name = "btn_Add";
@@ -185,7 +184,6 @@ namespace Prices.Calculation.Formulas
             // 
             // dgw_Products
             // 
-            resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
             dgw_Products.AllowUserToOrderColumns = true;
@@ -200,6 +198,7 @@ namespace Prices.Calculation.Formulas
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioBruto, PrecioVenta, PrecioUnidad });
+            resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;

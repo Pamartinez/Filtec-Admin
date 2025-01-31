@@ -26,7 +26,7 @@ namespace Prices.Calculation.Formulas
 
         private void Items_Load(object sender, EventArgs e)
         {
-            txt_Price.PlaceholderText = 0.ToString("C");
+            txt_Price.PlaceholderText = 0.ToCurrency();
             LoadData();
             if (Ingredient != null)
             {
@@ -36,7 +36,7 @@ namespace Prices.Calculation.Formulas
                 cb_Units.SelectedValue = Ingredient.UnitSymbol;
                 currentPrice = Ingredient.Price;
                 txt_Price.Text = currentPrice.ToRoundUp(Ingredient.Round).ToCurrency();
-                btn_save.Text = @"Actualizar";
+                btn_save.Text = Resources.Update;
                 numericUpDown_redondeo.Value = Ingredient.Round;
             }
             else
