@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35219.272
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CustomControllers.WindowsForm", "..\CustomControllers.WindowsForm\CustomControllers.WindowsForm.csproj", "{1A305E45-0915-4A73-8D99-4914314AE230}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CustomControllers.WindowsForm", "CustomControllers.WindowsForm\CustomControllers.WindowsForm.csproj", "{1A305E45-0915-4A73-8D99-4914314AE230}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{BDA7A72F-8170-4A42-86E2-0AAE8E251606}"
 	ProjectSection(SolutionItems) = preProject

@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="Buttons\ImageButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="CustomRadAutoCompleteBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="DataGridView\CustomDataGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="DataGridView\DataGridViewNumericUpDown\DataGridViewNumericUpDownEditingControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Buttons\MyCheckBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="MyTimer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Buttons\RJButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="NumericTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="TextBoxes\RJTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Transparent Panel\AlphaGradientPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Transparent Panel\ColorWithAlpha.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WaitControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

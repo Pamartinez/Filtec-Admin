@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\CustomControllers.WindowsForm\CustomControllers.WindowsForm.csproj" />
+    <ProjectReference Include="..\..\CustomControllers.WindowsForm\CustomControllers.WindowsForm.csproj" />
     <ProjectReference Include="..\..\Data.Json\Data.Json.csproj" />
     <ProjectReference Include="..\..\Prices.Calculation\Prices.Calculation.csproj" />
     <ProjectReference Include="..\..\Services\Services.csproj" />

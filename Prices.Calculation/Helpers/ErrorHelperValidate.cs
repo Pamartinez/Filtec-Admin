@@ -4,7 +4,7 @@ using Library;
 
 namespace Prices.Calculation.Helpers;
 
-public static class ErrorHelperValidate
+public static partial class ErrorHelperValidate
 {
     public static void Validate(this ErrorProvider errorProvider, RJTextBox integerInput, string message, ref bool enter)
     {
