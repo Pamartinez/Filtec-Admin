@@ -16,21 +16,7 @@ namespace Prices.Calculation
         [STAThread]
         static void Main()
         {
-
-
             ApplicationConfiguration.Initialize();
-
-            var culture = new CultureInfo("es-CR")
-            {
-                NumberFormat =
-                {
-                    CurrencyDecimalSeparator = ".",
-                    CurrencyGroupSeparator = ","
-                }
-            };
-            Thread.CurrentThread.CurrentCulture = culture;
-            Thread.CurrentThread.CurrentUICulture = culture;
-
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
             var servicesCollection = new ServiceCollection();
@@ -42,7 +28,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<Material>();
+            var form = service.GetRequiredService<FormPrincipal>();
             Application.Run(form);
         }
 
