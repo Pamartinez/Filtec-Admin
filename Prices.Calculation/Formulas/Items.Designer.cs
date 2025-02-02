@@ -32,7 +32,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Items));
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
-            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             groupBox_search_by_tag = new GroupBox();
             label1 = new Label();
@@ -43,8 +43,8 @@
             txt_Amount = new CustomControllers.WindowsForm.NumericTextBox();
             txt_Price = new TextBox();
             label4 = new Label();
-            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             panel1 = new Panel();
             label5 = new Label();
             numericUpDown_redondeo = new NumericUpDown();
@@ -264,7 +264,7 @@
 
         private GroupBox groupBox_search_by_tag;
         private CheckBox checkBox1;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_search;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_search;
         private CustomControllers.WindowsForm.CustomRadAutoCompleteBox filter_Tags;
         private SplitContainer splitContainer1;
         private Label label1;
@@ -275,8 +275,8 @@
         private CustomControllers.WindowsForm.NumericTextBox txt_Amount;
         private TextBox txt_Price;
         private Label label4;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_save;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_save;
         private Panel panel1;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private Label label5;

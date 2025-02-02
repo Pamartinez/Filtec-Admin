@@ -33,12 +33,17 @@
             panel1 = new Panel();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
-            rjButton2 = new CustomControllers.WindowsForm.Buttons.RJButton();
-            rjButton1 = new CustomControllers.WindowsForm.Buttons.RJButton();
+            btn_Recipe = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            btn_Materials = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             tabPage2 = new TabPage();
+            groupBox1 = new GroupBox();
+            MdiChild = new RadioButton();
+            radioButton2 = new RadioButton();
             panel1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
+            tabPage2.SuspendLayout();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // tabPage3
@@ -67,7 +72,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1172, 279);
+            panel1.Size = new Size(1787, 279);
             panel1.TabIndex = 0;
             // 
             // tabControl1
@@ -78,84 +83,134 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1172, 279);
+            tabControl1.Size = new Size(1787, 279);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(rjButton2);
-            tabPage1.Controls.Add(rjButton1);
+            tabPage1.Controls.Add(btn_Recipe);
+            tabPage1.Controls.Add(btn_Materials);
             tabPage1.Location = new Point(4, 34);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1164, 241);
+            tabPage1.Size = new Size(1779, 241);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Forms";
             tabPage1.UseVisualStyleBackColor = true;
             // 
-            // rjButton2
+            // btn_Recipe
             // 
-            rjButton2.BackColor = Color.MediumSlateBlue;
-            rjButton2.BackgroundColor = Color.MediumSlateBlue;
-            rjButton2.BackgroundImageLayout = ImageLayout.Center;
-            rjButton2.BorderColor = Color.PaleVioletRed;
-            rjButton2.BorderRadius = 10;
-            rjButton2.BorderSize = 0;
-            rjButton2.FlatAppearance.BorderSize = 0;
-            rjButton2.FlatStyle = FlatStyle.Flat;
-            rjButton2.ForeColor = Color.White;
-            rjButton2.Location = new Point(245, 27);
-            rjButton2.Name = "rjButton2";
-            rjButton2.Size = new Size(181, 181);
-            rjButton2.TabIndex = 1;
-            rjButton2.Text = "Recipe";
-            rjButton2.TextAlign = ContentAlignment.BottomCenter;
-            rjButton2.TextColor = Color.White;
-            rjButton2.UseVisualStyleBackColor = false;
+            btn_Recipe.BackColor = Color.MediumSlateBlue;
+            btn_Recipe.BackgroundColor = Color.MediumSlateBlue;
+            btn_Recipe.BackgroundImageLayout = ImageLayout.Center;
+            btn_Recipe.BorderColor = Color.PaleVioletRed;
+            btn_Recipe.BorderRadius = 10;
+            btn_Recipe.BorderSize = 0;
+            btn_Recipe.FlatAppearance.BorderSize = 0;
+            btn_Recipe.FlatStyle = FlatStyle.Flat;
+            btn_Recipe.ForeColor = Color.White;
+            btn_Recipe.Image = Properties.Resources.recipes;
+            btn_Recipe.Location = new Point(245, 27);
+            btn_Recipe.Margin = new Padding(4);
+            btn_Recipe.Name = "btn_Recipe";
+            btn_Recipe.Padding = new Padding(11, 0, 0, 0);
+            btn_Recipe.Size = new Size(181, 181);
+            btn_Recipe.TabIndex = 1;
+            btn_Recipe.TabStop = false;
+            btn_Recipe.Text = "Recipe";
+            btn_Recipe.TextAlign = ContentAlignment.BottomCenter;
+            btn_Recipe.TextColor = Color.White;
+            btn_Recipe.UseVisualStyleBackColor = false;
+            btn_Recipe.Click += btn_Recipe_Click;
             // 
-            // rjButton1
+            // btn_Materials
             // 
-            rjButton1.BackColor = Color.MediumSlateBlue;
-            rjButton1.BackgroundColor = Color.MediumSlateBlue;
-            rjButton1.BackgroundImageLayout = ImageLayout.Center;
-            rjButton1.BorderColor = Color.PaleVioletRed;
-            rjButton1.BorderRadius = 10;
-            rjButton1.BorderSize = 0;
-            rjButton1.FlatAppearance.BorderSize = 0;
-            rjButton1.FlatStyle = FlatStyle.Flat;
-            rjButton1.ForeColor = Color.White;
-            rjButton1.Location = new Point(17, 27);
-            rjButton1.Name = "rjButton1";
-            rjButton1.Size = new Size(181, 181);
-            rjButton1.TabIndex = 0;
-            rjButton1.Text = "Productos";
-            rjButton1.TextAlign = ContentAlignment.BottomCenter;
-            rjButton1.TextColor = Color.White;
-            rjButton1.UseVisualStyleBackColor = false;
+            btn_Materials.BackColor = Color.MediumSlateBlue;
+            btn_Materials.BackgroundColor = Color.MediumSlateBlue;
+            btn_Materials.BackgroundImageLayout = ImageLayout.Center;
+            btn_Materials.BorderColor = Color.PaleVioletRed;
+            btn_Materials.BorderRadius = 10;
+            btn_Materials.BorderSize = 0;
+            btn_Materials.FlatAppearance.BorderSize = 0;
+            btn_Materials.FlatStyle = FlatStyle.Flat;
+            btn_Materials.ForeColor = Color.White;
+            btn_Materials.Image = Properties.Resources.products;
+            btn_Materials.Location = new Point(17, 27);
+            btn_Materials.Margin = new Padding(4);
+            btn_Materials.Name = "btn_Materials";
+            btn_Materials.Padding = new Padding(11, 0, 0, 0);
+            btn_Materials.Size = new Size(181, 181);
+            btn_Materials.TabIndex = 0;
+            btn_Materials.TabStop = false;
+            btn_Materials.Text = "Materials";
+            btn_Materials.TextAlign = ContentAlignment.BottomCenter;
+            btn_Materials.TextColor = Color.White;
+            btn_Materials.UseVisualStyleBackColor = false;
+            btn_Materials.Click += btn_Materials_Click;
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(groupBox1);
             tabPage2.Location = new Point(4, 34);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1164, 241);
+            tabPage2.Size = new Size(1779, 241);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Configuration";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(MdiChild);
+            groupBox1.Controls.Add(radioButton2);
+            groupBox1.Location = new Point(27, 25);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(300, 182);
+            groupBox1.TabIndex = 1;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Form";
+            // 
+            // MdiChild
+            // 
+            MdiChild.AutoSize = true;
+            MdiChild.Checked = true;
+            MdiChild.Location = new Point(29, 41);
+            MdiChild.Name = "MdiChild";
+            MdiChild.Size = new Size(101, 29);
+            MdiChild.TabIndex = 0;
+            MdiChild.TabStop = true;
+            MdiChild.Text = "Inserted";
+            MdiChild.UseVisualStyleBackColor = true;
+            MdiChild.CheckedChanged += MdiChild_CheckedChanged;
+            // 
+            // radioButton2
+            // 
+            radioButton2.AutoSize = true;
+            radioButton2.Location = new Point(29, 88);
+            radioButton2.Name = "radioButton2";
+            radioButton2.Size = new Size(96, 29);
+            radioButton2.TabIndex = 0;
+            radioButton2.Text = "Pop Up";
+            radioButton2.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1172, 791);
+            ClientSize = new Size(1787, 1226);
             Controls.Add(panel1);
+            IsMdiContainer = true;
             Margin = new Padding(2);
+            MinimumSize = new Size(1787, 1226);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "MainForm";
             panel1.ResumeLayout(false);
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
+            tabPage2.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -165,8 +220,11 @@
         private Panel panel1;
         private TabControl tabControl1;
         private TabPage tabPage1;
-        private CustomControllers.WindowsForm.Buttons.RJButton rjButton1;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Materials;
         private TabPage tabPage2;
-        private CustomControllers.WindowsForm.Buttons.RJButton rjButton2;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Recipe;
+        private GroupBox groupBox1;
+        private RadioButton MdiChild;
+        private RadioButton radioButton2;
     }
 }

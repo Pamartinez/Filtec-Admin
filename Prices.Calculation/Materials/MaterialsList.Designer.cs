@@ -36,19 +36,20 @@ namespace Prices.Calculation.Materials
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
-            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             groupBox2 = new GroupBox();
             groupBox_search_by_tag = new GroupBox();
-            btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -240,6 +241,7 @@ namespace Prices.Calculation.Materials
             Controls.Add(groupBox2);
             Name = "MaterialsList";
             Load += MaterialesLista_Load;
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             splitContainer1.Panel2.PerformLayout();
@@ -255,13 +257,13 @@ namespace Prices.Calculation.Materials
         #endregion
 
         private GroupBox groupBox2;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Remove;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Edit;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Add;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private GroupBox groupBox_search_by_tag;
         private SplitContainer splitContainer1;
         private CustomControllers.WindowsForm.CustomRadAutoCompleteBox filter_Tags;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_search;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_search;
         private CheckBox checkBox1;
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;

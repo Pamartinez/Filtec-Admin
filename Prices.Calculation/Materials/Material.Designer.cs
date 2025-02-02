@@ -26,8 +26,8 @@ namespace Prices.Calculation.Materials
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Material));
-            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             label5 = new Label();
@@ -214,8 +214,8 @@ namespace Prices.Calculation.Materials
             ResumeLayout(false);
         }
 
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Add;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Close;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
         private TabControl tabControl1;
         private TabPage tabPage1;
         private Label label5;

@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VolumeDiscount));
-            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             label1 = new Label();
             txt_desde = new CustomControllers.WindowsForm.NumericTextBox();
             txt_hasta = new CustomControllers.WindowsForm.NumericTextBox();
@@ -158,8 +158,8 @@
 
         #endregion
 
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_save;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_save;
         private Label label1;
         private CustomControllers.WindowsForm.NumericTextBox txt_desde;
         private CustomControllers.WindowsForm.NumericTextBox txt_hasta;

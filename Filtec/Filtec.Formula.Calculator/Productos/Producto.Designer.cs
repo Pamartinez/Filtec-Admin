@@ -54,8 +54,8 @@ namespace Filtec.Formula.Calculator.Productos
             radioButton_Neto = new RadioButton();
             label1 = new Label();
             numericUpDown_redondeo = new NumericUpDown();
-            btn_Close = new ImageButton();
-            btn_Add = new ImageButton();
+            btn_Close = new ImageButtonMiddleLeft();
+            btn_Add = new ImageButtonMiddleLeft();
             label6 = new Label();
             label5 = new Label();
             txt_Name = new TextBox();
@@ -67,9 +67,9 @@ namespace Filtec.Formula.Calculator.Productos
             DescuentoColumn = new DataGridViewTextBoxCustomColumn();
             PriceColumn = new DataGridViewTextBoxCustomColumn();
             groupBox4 = new GroupBox();
-            btn_BorrarDescuento = new ImageButton();
-            btn_ActualizarDescuento = new ImageButton();
-            btn_AgregarDescuento = new ImageButton();
+            btn_BorrarDescuento = new ImageButtonMiddleLeft();
+            btn_ActualizarDescuento = new ImageButtonMiddleLeft();
+            btn_AgregarDescuento = new ImageButtonMiddleLeft();
             tabPage3 = new TabPage();
             tags_list = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             imageList1 = new ImageList(components);
@@ -645,8 +645,8 @@ namespace Filtec.Formula.Calculator.Productos
         private RadioButton radioButton_Neto;
         private Label label1;
         private NumericUpDown numericUpDown_redondeo;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Add;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private Label label6;
         private Label label5;
         private TextBox txt_Name;
@@ -654,9 +654,9 @@ namespace Filtec.Formula.Calculator.Productos
         private TabPage tabPage2;
         private CustomDataGridView dataGridView1;
         private GroupBox groupBox4;
-        private ImageButton btn_BorrarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_ActualizarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_AgregarDescuento;
+        private ImageButtonMiddleLeft btn_BorrarDescuento;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_ActualizarDescuento;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
         private TabPage tabPage3;
         private CustomControllers.WindowsForm.CustomRadAutoCompleteBox tags_list;
         private ImageList imageList1;

@@ -32,16 +32,16 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             groupBox_search_by_tag = new GroupBox();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
-            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
-            btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButton();
-            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButton();
+            btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxCustomColumn();
@@ -49,6 +49,7 @@ namespace Filtec.Formula.Calculator.Productos
             Price = new DataGridViewTextBoxCustomColumn();
             PrecioVenta = new DataGridViewTextBoxCustomColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -229,14 +230,14 @@ namespace Filtec.Formula.Calculator.Productos
             dgw_Products.AllowUserToDeleteRows = false;
             dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Cantidad, Price, PrecioVenta });
             dgw_Products.Location = new Point(17, 253);
@@ -309,6 +310,7 @@ namespace Filtec.Formula.Calculator.Productos
             Name = "ProductosLista";
             Text = "Productos";
             Load += ProductosLista_Load;
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
@@ -324,13 +326,13 @@ namespace Filtec.Formula.Calculator.Productos
         #endregion
 
         private GroupBox groupBox2;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Remove;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Edit;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_Add;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private GroupBox groupBox_search_by_tag;
         private SplitContainer splitContainer1;
         private CustomControllers.WindowsForm.CustomRadAutoCompleteBox filter_Tags;
-        private CustomControllers.WindowsForm.Buttons.ImageButton btn_search;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_search;
         private CheckBox checkBox1;
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;

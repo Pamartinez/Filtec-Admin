@@ -1,4 +1,5 @@
-﻿using Prices.Calculation.Materials;
+﻿using Prices.Calculation.Formulas;
+using Prices.Calculation.Materials;
 using Prices.Calculation.Services;
 
 namespace Prices.Calculation
@@ -12,9 +13,86 @@ namespace Prices.Calculation
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+
+        private void btn_Materials_Click(object sender, EventArgs e)
         {
-            var form = _dependencyInjectionInvoker.GetForm<MaterialsList>();
+            ShowForm<MaterialsList>();
+        }
+
+        private void btn_Recipe_Click(object sender, EventArgs e)
+        {
+            ShowForm<FormulaList>();
+        }
+
+        private void MdiChild_CheckedChanged(object sender, EventArgs e)
+        {
+            if (MdiChild.Checked)
+            {
+                IsMdiContainer = true;
+                var size = new Size(1787, 1226);
+                MinimumSize = size;
+                ClientSize = size;
+            }
+            else
+            {
+                IsMdiContainer = false;
+                var size = new Size(502, 270);
+                MinimumSize = size;
+                ClientSize = size;
+            }  
+            
+            // Center the form on the screen
+            CenterFormOnScreen();
+        }
+
+        private void CenterFormOnScreen()
+        {
+            this.StartPosition = FormStartPosition.Manual; // Ensure manual positioning
+            this.Location = new Point(
+                (Screen.PrimaryScreen.WorkingArea.Width - this.Width) / 2,
+                (Screen.PrimaryScreen.WorkingArea.Height - this.Height) / 2
+            );
+        }
+        public void ShowForm<T>() where T : Form
+        {
+            Cursor = Cursors.WaitCursor;
+            var doc = _dependencyInjectionInvoker.GetForm<T>();
+            if (doc != null)
+            {
+                var form = MdiChildren.FirstOrDefault(var => var.Text == doc.Text);
+                if (form != null)
+                {
+                    Cursor = Cursors.Default;
+                    form.Focus();
+                    return;
+                }
+
+                try
+                {
+                    if (MdiChild.Checked)
+                    {
+                        doc.MdiParent = this;
+                        doc.MinimizeBox = false;
+                        doc.MaximizeBox = false;
+                        doc.Dock = DockStyle.Fill;
+                        doc.Show();
+                        doc.Update();
+                        Cursor = Cursors.Default;
+
+                    }
+                    else
+                    {
+                        doc.ShowDialog();
+                        doc.Activate();
+                        doc.Focus();
+                    }
+                }
+                catch (Exception ex)
+                {
+                }
+            }
+            Cursor = Cursors.Default;
         }
     }
 }
+
