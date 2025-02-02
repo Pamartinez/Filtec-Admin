@@ -1,7 +1,4 @@
-﻿using CustomControllers.WindowsForm;
-using DevComponents.DotNetBar.Validator;
-
-namespace Prices.Calculation.Custom.DevComponents.DotNetBar
+﻿namespace CustomControllers.WindowsForm.SuperValidator
 {
     public partial class SuperValidator
     {
@@ -15,7 +12,7 @@ namespace Prices.Calculation.Custom.DevComponents.DotNetBar
             ShowError(cb, message, () => cb.SelectedIndex == -1, ref enter);
         }
 
-        public void Validate(DataGridView dgv, string message, ref bool enter)
+        public void Validate(System.Windows.Forms.DataGridView dgv, string message, ref bool enter)
         {
             ShowError(dgv, message, () => dgv.Rows.Count == 0, ref enter);
         }
@@ -35,13 +32,13 @@ namespace Prices.Calculation.Custom.DevComponents.DotNetBar
         {
             if (validFunc())
             {
-                highlighter.SetHighlightColor(control, highlightColor);
+                //highlighter.SetHighlightColor(control, highlightColor);
                 errorProvider.SetError(control, message);
                 enter = false;
             }
             else
             {
-                highlighter.SetHighlightColor(control, eHighlightColor.None);
+                //highlighter.SetHighlightColor(control, eHighlightColor.None);
             }
         }
     }

@@ -107,7 +107,7 @@ namespace Prices.Calculation
 
         private void button2_Click(object sender, EventArgs e)
         {
-            AbrirFormulario<FormulaLista>(button2);
+            AbrirFormulario<FormulaList>(button2);
         }
 
         [DllImport("user32.DLL", EntryPoint = "SendMessage")]

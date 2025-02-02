@@ -9,8 +9,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Services\**" />
+    <Compile Remove="TextBoxes\**" />
     <EmbeddedResource Remove="Services\**" />
+    <EmbeddedResource Remove="TextBoxes\**" />
     <None Remove="Services\**" />
+    <None Remove="TextBoxes\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="UI.for.WinForms.AllControls.Net70" Version="2023.1.117" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
@@ -26,11 +32,8 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="UI.for.WinForms.AllControls.Net70" Version="2023.1.117" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="DevComponents.DotNetBar2">
-      <HintPath>..\dll\DevComponents.DotNetBar2.dll</HintPath>
-    </Reference>
+    <None Update="Resources\SuperValidator.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>

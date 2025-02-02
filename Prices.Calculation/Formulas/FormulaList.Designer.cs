@@ -2,7 +2,7 @@
 
 namespace Prices.Calculation.Formulas
 {
-    partial class FormulaLista
+    partial class FormulaList
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@ namespace Prices.Calculation.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormulaLista));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormulaList));
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
@@ -254,7 +254,7 @@ namespace Prices.Calculation.Formulas
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(dgw_Products);
             Controls.Add(groupBox2);
-            Name = "FormulaLista";
+            Name = "FormulaList";
             Load += FormulaLista_Load;
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);

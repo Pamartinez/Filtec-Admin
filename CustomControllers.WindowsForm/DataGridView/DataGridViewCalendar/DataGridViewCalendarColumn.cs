@@ -1,6 +1,6 @@
 namespace CustomControllers.WindowsForm.DataGridView.DataGridViewCalendar;
 
-[ToolboxBitmap("MonthCalendar.bmp")]
+[System.Drawing.ToolboxBitmap("MonthCalendar.bmp")]
 public class DataGridViewCalendarColumn : DataGridViewColumn
 {
     public DataGridViewCalendarColumn()

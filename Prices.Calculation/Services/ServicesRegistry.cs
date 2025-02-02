@@ -13,7 +13,7 @@ namespace Prices.Calculation.Services
             service.AddTransient<Material>();
 
 
-            service.AddTransient<FormulaLista>();
+            service.AddTransient<FormulaList>();
             service.AddTransient<Formula>();
             service.AddTransient<Items>();
         }

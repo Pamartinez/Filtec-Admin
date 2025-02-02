@@ -30,8 +30,8 @@ namespace Prices.Calculation.Materials
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButton();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
-            txt_Price = new NumericTextBox();
             label5 = new Label();
+            txt_Price = new NumericTextBox();
             txt_Amount = new NumericTextBox();
             label4 = new Label();
             cb_Units = new ComboBox();
@@ -43,6 +43,7 @@ namespace Prices.Calculation.Materials
             tabPage2 = new TabPage();
             tags_list = new CustomRadAutoCompleteBox();
             imageList1 = new ImageList(components);
+            ((System.ComponentModel.ISupportInitialize)this.superValidator1).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -51,12 +52,12 @@ namespace Prices.Calculation.Materials
             // 
             // btn_Add
             // 
-            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.BackColor = SystemColors.Highlight;
             btn_Add.BackgroundColor = SystemColors.Highlight;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
+            resources.ApplyResources(btn_Add, "btn_Add");
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Properties.Resources.save_icon;
             btn_Add.Name = "btn_Add";
@@ -67,12 +68,12 @@ namespace Prices.Calculation.Materials
             // 
             // btn_Close
             // 
-            resources.ApplyResources(btn_Close, "btn_Close");
             btn_Close.BackColor = Color.Firebrick;
             btn_Close.BackgroundColor = Color.Firebrick;
             btn_Close.BorderColor = Color.PaleVioletRed;
             btn_Close.BorderRadius = 10;
             btn_Close.BorderSize = 0;
+            resources.ApplyResources(btn_Close, "btn_Close");
             btn_Close.ForeColor = Color.White;
             btn_Close.Image = Properties.Resources.exit_icon;
             btn_Close.Name = "btn_Close";
@@ -83,18 +84,17 @@ namespace Prices.Calculation.Materials
             // 
             // tabControl1
             // 
-            resources.ApplyResources(tabControl1, "tabControl1");
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            resources.ApplyResources(tabControl1, "tabControl1");
             tabControl1.ImageList = imageList1;
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             // 
             // tabPage1
             // 
-            resources.ApplyResources(tabPage1, "tabPage1");
-            tabPage1.Controls.Add(txt_Price);
             tabPage1.Controls.Add(label5);
+            tabPage1.Controls.Add(txt_Price);
             tabPage1.Controls.Add(txt_Amount);
             tabPage1.Controls.Add(label4);
             tabPage1.Controls.Add(btn_Close);
@@ -105,25 +105,26 @@ namespace Prices.Calculation.Materials
             tabPage1.Controls.Add(label2);
             tabPage1.Controls.Add(txt_Name);
             tabPage1.Controls.Add(label6);
+            resources.ApplyResources(tabPage1, "tabPage1");
             tabPage1.Name = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // txt_Price
-            // 
-            resources.ApplyResources(txt_Price, "txt_Price");
-            txt_Price.DecimalPlaces = 0;
-            txt_Price.Name = "txt_Price";
-            txt_Price.TabStop = false;
             // 
             // label5
             // 
             resources.ApplyResources(label5, "label5");
             label5.Name = "label5";
             // 
+            // txt_Price
+            // 
+            txt_Price.DecimalPlaces = 0;
+            resources.ApplyResources(txt_Price, "txt_Price");
+            txt_Price.Name = "txt_Price";
+            txt_Price.TabStop = false;
+            // 
             // txt_Amount
             // 
-            resources.ApplyResources(txt_Amount, "txt_Amount");
             txt_Amount.DecimalPlaces = 0;
+            resources.ApplyResources(txt_Amount, "txt_Amount");
             txt_Amount.Name = "txt_Amount";
             txt_Amount.TabStop = false;
             // 
@@ -134,9 +135,9 @@ namespace Prices.Calculation.Materials
             // 
             // cb_Units
             // 
-            resources.ApplyResources(cb_Units, "cb_Units");
             cb_Units.DisplayMember = "Value";
             cb_Units.FormattingEnabled = true;
+            resources.ApplyResources(cb_Units, "cb_Units");
             cb_Units.Name = "cb_Units";
             cb_Units.TabStop = false;
             cb_Units.ValueMember = "Key";
@@ -148,9 +149,9 @@ namespace Prices.Calculation.Materials
             // 
             // cb_Type
             // 
-            resources.ApplyResources(cb_Type, "cb_Type");
             cb_Type.DisplayMember = "Value";
             cb_Type.FormattingEnabled = true;
+            resources.ApplyResources(cb_Type, "cb_Type");
             cb_Type.Name = "cb_Type";
             cb_Type.TabStop = false;
             cb_Type.ValueMember = "Key";
@@ -174,16 +175,16 @@ namespace Prices.Calculation.Materials
             // 
             // tabPage2
             // 
-            resources.ApplyResources(tabPage2, "tabPage2");
             tabPage2.Controls.Add(tags_list);
+            resources.ApplyResources(tabPage2, "tabPage2");
             tabPage2.Name = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
             // 
             // tags_list
             // 
-            resources.ApplyResources(tags_list, "tags_list");
             tags_list.AutoCompleteOnly = false;
             tags_list.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
+            resources.ApplyResources(tags_list, "tags_list");
             tags_list.Multiline = true;
             tags_list.Name = "tags_list";
             tags_list.ShowClearButton = true;
@@ -204,6 +205,7 @@ namespace Prices.Calculation.Materials
             Controls.Add(tabControl1);
             Name = "Material";
             Load += Material_Load;
+            ((System.ComponentModel.ISupportInitialize)this.superValidator1).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();
@@ -216,7 +218,6 @@ namespace Prices.Calculation.Materials
         private CustomControllers.WindowsForm.Buttons.ImageButton btn_Close;
         private TabControl tabControl1;
         private TabPage tabPage1;
-        private NumericTextBox txt_Price;
         private Label label5;
         private NumericTextBox txt_Amount;
         private Label label4;
@@ -229,5 +230,6 @@ namespace Prices.Calculation.Materials
         private TabPage tabPage2;
         private ImageList imageList1;
         private CustomRadAutoCompleteBox tags_list;
+        private NumericTextBox txt_Price;
     }
 }

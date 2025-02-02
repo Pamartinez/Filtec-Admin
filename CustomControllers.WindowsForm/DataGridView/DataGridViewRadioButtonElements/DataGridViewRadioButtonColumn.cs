@@ -7,7 +7,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
     /// <summary>
     /// Custom column type dedicated to the DataGridViewRadioButtonCell cell type.
     /// </summary>
-    [ToolboxBitmap("RadioButton.bmp")]
+    [System.Drawing.ToolboxBitmap("RadioButton.bmp")]
     public class DataGridViewRadioButtonColumn : DataGridViewColumn
     {
         /// <summary>

@@ -172,9 +172,9 @@ namespace Filtec.Formula.Calculator.Productos
         private void btn_Add_Click(object sender, EventArgs e)
         {
             var valid = true;
-            errorProvider1.Clear();
-            errorProvider1.Validate(txt_Name, "El nombre es requerido.", ref valid);
-            errorProvider1.Validate(txt_Price,1, "El precio es obligatorio. No puede ser 0", ref valid);
+            superValidator1.Clear();
+            superValidator1.Validate(txt_Name, "El nombre es requerido.", ref valid);
+            superValidator1.Validate(txt_Price,1, "El precio es obligatorio. No puede ser 0", ref valid);
             if (valid)
             {
 

@@ -25,6 +25,12 @@
     <Compile Update="NumericTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="SuperValidator\SuperValidator.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="SuperValidator\SuperValidator.Validations.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="TextBoxes\RJTextBox.cs">
       <SubType>UserControl</SubType>
     </Compile>

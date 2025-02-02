@@ -3,7 +3,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
     /// <summary>
     /// Defines the editing control for the DataGridViewNumericUpDownCell custom cell type.
     /// </summary>
-    [ToolboxBitmap("NumericUpDown.bmp")]
+    [System.Drawing.ToolboxBitmap("NumericUpDown.bmp")]
     class DataGridViewNumericUpDownEditingControl : NumericUpDown, IDataGridViewEditingControl
     {
         // Needed to forward keyboard messages to the child TextBox control.

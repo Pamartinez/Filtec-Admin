@@ -1,4 +1,6 @@
-﻿namespace Prices.Calculation
+﻿using CustomControllers.WindowsForm.SuperValidator;
+
+namespace Prices.Calculation
 {
     partial class BaseForm
     {
@@ -30,20 +32,9 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BaseForm));
-            superValidator1 = new Custom.DevComponents.DotNetBar.SuperValidator();
-            errorProvider1 = new ErrorProvider(components);
-            highlighter1 = new DevComponents.DotNetBar.Validator.Highlighter();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
+            superValidator1 = new SuperValidator(components);
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             SuspendLayout();
-            // 
-            // superValidator1
-            // 
-            superValidator1.ErrorProvider = errorProvider1;
-            superValidator1.Highlighter = highlighter1;
-            // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
             // 
             // BaseForm
             // 
@@ -53,12 +44,10 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "BaseForm";
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ResumeLayout(false);
         }
 
-        public Custom.DevComponents.DotNetBar.SuperValidator superValidator1;
-        private ErrorProvider errorProvider1;
-        private DevComponents.DotNetBar.Validator.Highlighter highlighter1;
+        public SuperValidator superValidator1;
     }
 }

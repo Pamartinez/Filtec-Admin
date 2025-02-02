@@ -3,7 +3,7 @@ using System.Timers;
 
 namespace CustomControllers.WindowsForm;
 
-[ToolboxBitmap(typeof(System.Windows.Forms.Timer))]
+[System.Drawing.ToolboxBitmap(typeof(System.Windows.Forms.Timer))]
 public class MyTimer : Component
 {
     private System.Timers.Timer timer = new System.Timers.Timer();

@@ -8,13 +8,13 @@ using Telerik.WinControls.Data;
 
 namespace Prices.Calculation.Formulas
 {
-    public partial class FormulaLista : BaseForm
+    public partial class FormulaList : BaseForm
     {
         private readonly IFormulasService _formulasService;
         private BindingList<Models.Formula> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
-        public FormulaLista(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             InitializeComponent();
             _formulasService = formulasService;
