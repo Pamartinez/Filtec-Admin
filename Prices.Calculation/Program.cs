@@ -1,6 +1,7 @@
 using Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Prices.Calculation.Materials;
 using Services.Dependency;
 using Prices.Calculation.Services;
 
@@ -26,7 +27,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MainForm>();
+            var form = service.GetRequiredService<Material>();
             Application.Run(form);
         }
 

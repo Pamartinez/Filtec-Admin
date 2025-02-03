@@ -21,5 +21,5 @@ public partial class BaseForm : Form
         }
 
         base.WndProc(ref m);
-    } 
+    }
 }

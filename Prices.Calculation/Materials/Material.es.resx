@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btn_Add.Error" xml:space="preserve">
-    <value />
-  </data>
   <assembly alias="DevComponents.DotNetBar2" name="DevComponents.DotNetBar2, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04" />
   <data name="btn_Add.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -138,9 +135,6 @@
   <data name="btn_Add.Text" xml:space="preserve">
     <value>Salvar</value>
   </data>
-  <data name="btn_Close.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="btn_Close.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -155,9 +149,6 @@
   </data>
   <data name="btn_Close.Text" xml:space="preserve">
     <value>Salir</value>
-  </data>
-  <data name="tabPage1.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="tabPage1.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -174,9 +165,6 @@
   <data name="tabPage1.Text" xml:space="preserve">
     <value>Información</value>
   </data>
-  <data name="tabPage2.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="tabPage2.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -191,9 +179,6 @@
   </data>
   <data name="tabPage2.Text" xml:space="preserve">
     <value>Etiquetas de Busqueda</value>
-  </data>
-  <data name="tabControl1.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="tabControl1.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -311,9 +296,6 @@
         /wHAAgAB/wH4AQABBwL/DAAD/wHAAgAG/wwAA/8BwAIABv8MAAP/AcACAAb/DAAD/wHwAQABAQb/DAAL
 </value>
   </data>
-  <data name="label5.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="label5.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -329,9 +311,6 @@
   <data name="label5.Text" xml:space="preserve">
     <value>Precio:</value>
   </data>
-  <data name="txt_Amount.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="txt_Amount.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -343,9 +322,6 @@
   </data>
   <data name="txt_Amount.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="label4.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="label4.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -362,9 +338,6 @@
   <data name="label4.Text" xml:space="preserve">
     <value>Monto:</value>
   </data>
-  <data name="cb_Units.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="cb_Units.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -376,9 +349,6 @@
   </data>
   <data name="cb_Units.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="label3.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="label3.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -395,9 +365,6 @@
   <data name="label3.Text" xml:space="preserve">
     <value>Medida:</value>
   </data>
-  <data name="cb_Type.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="cb_Type.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -409,9 +376,6 @@
   </data>
   <data name="cb_Type.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="label2.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="label2.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -428,9 +392,6 @@
   <data name="label2.Text" xml:space="preserve">
     <value>Tipo:</value>
   </data>
-  <data name="txt_Name.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="txt_Name.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -442,9 +403,6 @@
   </data>
   <data name="txt_Name.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="label6.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="label6.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
@@ -461,9 +419,6 @@
   <data name="label6.Text" xml:space="preserve">
     <value>Nombre</value>
   </data>
-  <data name="tags_list.Error" xml:space="preserve">
-    <value />
-  </data>
   <data name="tags_list.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>
   </data>
@@ -475,9 +430,6 @@
   </data>
   <data name="tags_list.IconPadding" type="System.Int32, mscorlib">
     <value>0</value>
-  </data>
-  <data name="txt_Price.Error" xml:space="preserve">
-    <value />
   </data>
   <data name="txt_Price.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>

@@ -137,7 +137,7 @@ namespace Prices.Calculation.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to discount.
+        ///   Looks up a localized string similar to The discount is required..
         /// </summary>
         internal static string Error_Discount {
             get {

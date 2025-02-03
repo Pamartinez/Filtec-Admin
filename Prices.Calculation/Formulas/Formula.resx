@@ -224,7 +224,7 @@
     <value>btn_delete_product</value>
   </data>
   <data name="&gt;&gt;btn_delete_product.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;btn_delete_product.Parent" xml:space="preserve">
     <value>groupBox2</value>
@@ -263,7 +263,7 @@
     <value>btn_edit_product</value>
   </data>
   <data name="&gt;&gt;btn_edit_product.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;btn_edit_product.Parent" xml:space="preserve">
     <value>groupBox2</value>
@@ -299,7 +299,7 @@
     <value>btn_add_product</value>
   </data>
   <data name="&gt;&gt;btn_add_product.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;btn_add_product.Parent" xml:space="preserve">
     <value>groupBox2</value>
@@ -358,63 +358,6 @@
   <data name="&gt;&gt;tabPage1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="DesdeColumn.HeaderText" xml:space="preserve">
-    <value>From</value>
-  </data>
-  <data name="DesdeColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="DesdeColumn.Width" type="System.Int32, mscorlib">
-    <value>105</value>
-  </data>
-  <metadata name="HastaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="HastaColumn.HeaderText" xml:space="preserve">
-    <value>To</value>
-  </data>
-  <data name="HastaColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="HastaColumn.Width" type="System.Int32, mscorlib">
-    <value>75</value>
-  </data>
-  <metadata name="DescuentoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="DescuentoColumn.HeaderText" xml:space="preserve">
-    <value>Discount</value>
-  </data>
-  <data name="DescuentoColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="DescuentoColumn.Width" type="System.Int32, mscorlib">
-    <value>144</value>
-  </data>
-  <metadata name="PriceColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="PriceColumn.HeaderText" xml:space="preserve">
-    <value>Price</value>
-  </data>
-  <data name="PriceColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="PriceColumn.Width" type="System.Int32, mscorlib">
-    <value>101</value>
-  </data>
-  <data name="dataGridView1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 179</value>
-  </data>
-  <data name="dataGridView1.RowHeadersWidth" type="System.Int32, mscorlib">
-    <value>72</value>
-  </data>
-  <data name="dataGridView1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1472, 813</value>
-  </data>
-  <data name="dataGridView1.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
   <data name="&gt;&gt;dataGridView1.Name" xml:space="preserve">
     <value>dataGridView1</value>
   </data>
@@ -426,129 +369,6 @@
   </data>
   <data name="&gt;&gt;dataGridView1.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="btn_BorrarDescuento.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btn_BorrarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn_BorrarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btn_BorrarDescuento.Location" type="System.Drawing.Point, System.Drawing">
-    <value>599, 48</value>
-  </data>
-  <data name="btn_BorrarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="btn_BorrarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>12, 0, 0, 0</value>
-  </data>
-  <data name="btn_BorrarDescuento.Size" type="System.Drawing.Size, System.Drawing">
-    <value>261, 77</value>
-  </data>
-  <data name="btn_BorrarDescuento.TabIndex" type="System.Int32, mscorlib">
-    <value>23</value>
-  </data>
-  <data name="btn_BorrarDescuento.Text" xml:space="preserve">
-    <value>Delete</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Name" xml:space="preserve">
-    <value>btn_BorrarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Enabled" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btn_ActualizarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn_ActualizarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Location" type="System.Drawing.Point, System.Drawing">
-    <value>316, 48</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>12, 0, 0, 0</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Size" type="System.Drawing.Size, System.Drawing">
-    <value>261, 77</value>
-  </data>
-  <data name="btn_ActualizarDescuento.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
-  </data>
-  <data name="btn_ActualizarDescuento.Text" xml:space="preserve">
-    <value>Update</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Name" xml:space="preserve">
-    <value>btn_ActualizarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="btn_AgregarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="btn_AgregarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btn_AgregarDescuento.Location" type="System.Drawing.Point, System.Drawing">
-    <value>26, 48</value>
-  </data>
-  <data name="btn_AgregarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="btn_AgregarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>12, 0, 0, 0</value>
-  </data>
-  <data name="btn_AgregarDescuento.Size" type="System.Drawing.Size, System.Drawing">
-    <value>261, 77</value>
-  </data>
-  <data name="btn_AgregarDescuento.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="btn_AgregarDescuento.Text" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Name" xml:space="preserve">
-    <value>btn_AgregarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 7</value>
-  </data>
-  <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>910, 153</value>
-  </data>
-  <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
   </data>
   <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
     <value>groupBox4</value>
@@ -590,21 +410,6 @@
     <value>tabControl1</value>
   </data>
   <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="tags_list.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="tags_list.Location" type="System.Drawing.Point, System.Drawing">
-    <value>10, 10</value>
-  </data>
-  <data name="tags_list.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>0, 0, 0, 0</value>
-  </data>
-  <data name="tags_list.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1497, 988</value>
-  </data>
-  <data name="tags_list.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
   <data name="&gt;&gt;tags_list.Name" xml:space="preserve">
@@ -657,7 +462,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA7BwAAAJNU0Z0AUkBTAIBAQMB
-        AAEQAQUBEAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
+        AAEYAQUBGAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
         AP8A/wAZAANGAX0DWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNeAd0D
         XgHtA1oB9QNeAe0DWgHpA1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsD
         FwEf/wCNAAMpAT4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgNgAdsB
@@ -675,7 +480,7 @@
         pQGgAaQB/wH8Ae8B2wH/AfwB7wHbAf8DZQHdAx0BKLwAAmEBXQHRSAADPgFrUAADXAHLAokB+gH/AooB
         +wH/AlYBWw3/A+8B/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/DAAA1MBqgNYAbgDQAH9AfwB7wHbAf8B
         /AHvAdsB/wH8Ae8B2wH/AU8BSwFhAf8B5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BfAFvAXMB/wGXAZMB
-        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AWMCXwH7A0YBfgQBtAACYQFdAdFIAAM+AWtMAANcAcsC
+        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AWECXwH7A0YBfgQBtAACYQFdAdFIAAM+AWtMAANcAcsC
         iQH6Af8CigH7Af8CVgFbFf8D7QH/A+0B/wO6Af8CWQHPAf8CYwH5Af8DKwH8LAADTwGbAT8BQwFiAf8B
         QgFFAWQB/wH8Ae8B2wH/AfwB7wHbAf8B9gHpAdcB/wFRAU0BYQH/AeQBwQGdAf8BTwFLAWAB/wHkAcEB
         nQH/AYMBdAF2Af8BiAGFAZEB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8D
@@ -769,7 +574,7 @@
         MwMjATMDIwEzAyMBMwMjATMDIwEzAyMBMwMjATMDCQEMQAADEgEXA2AB4ANbAeQDWwHkA1sB5ANeAeID
         XwHaA18B2gNfAdoDUQGiYAADCwEOAzEBTAJcAV8BywFCAZABvgH/AUcBoQHQAf8BRwGgAc8B/wE3AXEB
         nQH/ASYBLAFTAf8DQwF1AxUBHAgAAwoBDQMEAQUDDAEQ/wDNAAMmATgDXQHqAR0BJAFMAf8BHQEkAUwB
-        /wEdASQBTAH/AWEBaAGAAf4DIQEv/wD/AP8A/wC0AAFCAU0BPgcAAT4DAAEoAwABgAMAASADAAEBAQAB
+        /wEdASQBTAH/AWIBaQGAAf4DIQEv/wD/AP8A/wC0AAFCAU0BPgcAAT4DAAEoAwABgAMAASADAAEBAQAB
         AQYAAQIWAAP/AQAM/wQACP8BgAIAAQMEAAj/AYACAAEDBAAB/gIAAX8C/wHjAv8B+AEfAf8EAAH9Av8B
         vwL/AcEC/wH4AR8B/wQAAf0C/wG/Av8BgAL/AfgBHwH/BAAB/QL/Ab8C/wEAAX8B/wHgAQMB/wQAAf0C
         /wG/Af8B/gEAAT8B/gEAAQEB/wQAAf0C/wG/Af8B/AEAAR8B/gIAAX8EAAH9Av8BvwH/AfgBAAEPAf4C
@@ -803,6 +608,273 @@
   </data>
   <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
     <value>1</value>
+  </data>
+  <data name="DesdeColumn.HeaderText" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="DesdeColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="DesdeColumn.Width" type="System.Int32, mscorlib">
+    <value>105</value>
+  </data>
+  <metadata name="HastaColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="HastaColumn.HeaderText" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="HastaColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="HastaColumn.Width" type="System.Int32, mscorlib">
+    <value>75</value>
+  </data>
+  <metadata name="DescuentoColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="DescuentoColumn.HeaderText" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="DescuentoColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="DescuentoColumn.Width" type="System.Int32, mscorlib">
+    <value>144</value>
+  </data>
+  <metadata name="PriceColumn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="PriceColumn.HeaderText" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="PriceColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>9</value>
+  </data>
+  <data name="PriceColumn.Width" type="System.Int32, mscorlib">
+    <value>101</value>
+  </data>
+  <data name="dataGridView1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 179</value>
+  </data>
+  <data name="dataGridView1.RowHeadersWidth" type="System.Int32, mscorlib">
+    <value>72</value>
+  </data>
+  <data name="dataGridView1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1472, 813</value>
+  </data>
+  <data name="dataGridView1.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;dataGridView1.Name" xml:space="preserve">
+    <value>dataGridView1</value>
+  </data>
+  <data name="&gt;&gt;dataGridView1.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.DataGridView.CustomDataGridView, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;dataGridView1.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;dataGridView1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Name" xml:space="preserve">
+    <value>btn_BorrarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Name" xml:space="preserve">
+    <value>btn_ActualizarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Name" xml:space="preserve">
+    <value>btn_AgregarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 7</value>
+  </data>
+  <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>910, 153</value>
+  </data>
+  <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btn_BorrarDescuento.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btn_BorrarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_BorrarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btn_BorrarDescuento.Location" type="System.Drawing.Point, System.Drawing">
+    <value>599, 48</value>
+  </data>
+  <data name="btn_BorrarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btn_BorrarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>12, 0, 0, 0</value>
+  </data>
+  <data name="btn_BorrarDescuento.Size" type="System.Drawing.Size, System.Drawing">
+    <value>261, 77</value>
+  </data>
+  <data name="btn_BorrarDescuento.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="btn_BorrarDescuento.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Name" xml:space="preserve">
+    <value>btn_BorrarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_BorrarDescuento.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Enabled" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btn_ActualizarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_ActualizarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Location" type="System.Drawing.Point, System.Drawing">
+    <value>316, 48</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>12, 0, 0, 0</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Size" type="System.Drawing.Size, System.Drawing">
+    <value>261, 77</value>
+  </data>
+  <data name="btn_ActualizarDescuento.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="btn_ActualizarDescuento.Text" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Name" xml:space="preserve">
+    <value>btn_ActualizarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_ActualizarDescuento.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="btn_AgregarDescuento.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btn_AgregarDescuento.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btn_AgregarDescuento.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 48</value>
+  </data>
+  <data name="btn_AgregarDescuento.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btn_AgregarDescuento.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>12, 0, 0, 0</value>
+  </data>
+  <data name="btn_AgregarDescuento.Size" type="System.Drawing.Size, System.Drawing">
+    <value>261, 77</value>
+  </data>
+  <data name="btn_AgregarDescuento.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="btn_AgregarDescuento.Text" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Name" xml:space="preserve">
+    <value>btn_AgregarDescuento</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.Parent" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;btn_AgregarDescuento.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="tags_list.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="tags_list.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 10</value>
+  </data>
+  <data name="tags_list.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 0, 0</value>
+  </data>
+  <data name="tags_list.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1497, 988</value>
+  </data>
+  <data name="tags_list.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;tags_list.Name" xml:space="preserve">
+    <value>tags_list</value>
+  </data>
+  <data name="&gt;&gt;tags_list.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.CustomRadAutoCompleteBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;tags_list.Parent" xml:space="preserve">
+    <value>tabPage3</value>
+  </data>
+  <data name="&gt;&gt;tags_list.ZOrder" xml:space="preserve">
+    <value>0</value>
   </data>
   <data name="cb_Type.Location" type="System.Drawing.Point, System.Drawing">
     <value>121, 100</value>
@@ -1119,18 +1191,6 @@
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
-  <data name="txt_ganancia.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 105</value>
-  </data>
-  <data name="txt_ganancia.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 39</value>
-  </data>
-  <data name="txt_ganancia.TabIndex" type="System.Int32, mscorlib">
-    <value>30</value>
-  </data>
-  <data name="txt_ganancia.Text" xml:space="preserve">
-    <value>10</value>
-  </data>
   <data name="&gt;&gt;txt_ganancia.Name" xml:space="preserve">
     <value>txt_ganancia</value>
   </data>
@@ -1143,21 +1203,6 @@
   <data name="&gt;&gt;txt_ganancia.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="radioButton_Procentaje.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="radioButton_Procentaje.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 53</value>
-  </data>
-  <data name="radioButton_Procentaje.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 36</value>
-  </data>
-  <data name="radioButton_Procentaje.TabIndex" type="System.Int32, mscorlib">
-    <value>28</value>
-  </data>
-  <data name="radioButton_Procentaje.Text" xml:space="preserve">
-    <value>Percentage</value>
-  </data>
   <data name="&gt;&gt;radioButton_Procentaje.Name" xml:space="preserve">
     <value>radioButton_Procentaje</value>
   </data>
@@ -1169,21 +1214,6 @@
   </data>
   <data name="&gt;&gt;radioButton_Procentaje.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="radioButton_Neto.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="radioButton_Neto.Location" type="System.Drawing.Point, System.Drawing">
-    <value>184, 53</value>
-  </data>
-  <data name="radioButton_Neto.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 36</value>
-  </data>
-  <data name="radioButton_Neto.TabIndex" type="System.Int32, mscorlib">
-    <value>29</value>
-  </data>
-  <data name="radioButton_Neto.Text" xml:space="preserve">
-    <value>Flat</value>
   </data>
   <data name="&gt;&gt;radioButton_Neto.Name" xml:space="preserve">
     <value>radioButton_Neto</value>
@@ -1297,7 +1327,7 @@
     <value>btn_Close</value>
   </data>
   <data name="&gt;&gt;btn_Close.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;btn_Close.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -1333,7 +1363,7 @@
     <value>btn_Add</value>
   </data>
   <data name="&gt;&gt;btn_Add.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButton, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;btn_Add.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -1439,6 +1469,84 @@
   </data>
   <data name="&gt;&gt;groupBox1.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="txt_ganancia.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 105</value>
+  </data>
+  <data name="txt_ganancia.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 39</value>
+  </data>
+  <data name="txt_ganancia.TabIndex" type="System.Int32, mscorlib">
+    <value>30</value>
+  </data>
+  <data name="txt_ganancia.Text" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;txt_ganancia.Name" xml:space="preserve">
+    <value>txt_ganancia</value>
+  </data>
+  <data name="&gt;&gt;txt_ganancia.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;txt_ganancia.Parent" xml:space="preserve">
+    <value>groupBox3</value>
+  </data>
+  <data name="&gt;&gt;txt_ganancia.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="radioButton_Procentaje.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radioButton_Procentaje.Location" type="System.Drawing.Point, System.Drawing">
+    <value>24, 53</value>
+  </data>
+  <data name="radioButton_Procentaje.Size" type="System.Drawing.Size, System.Drawing">
+    <value>157, 36</value>
+  </data>
+  <data name="radioButton_Procentaje.TabIndex" type="System.Int32, mscorlib">
+    <value>28</value>
+  </data>
+  <data name="radioButton_Procentaje.Text" xml:space="preserve">
+    <value>Percentage</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Procentaje.Name" xml:space="preserve">
+    <value>radioButton_Procentaje</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Procentaje.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Procentaje.Parent" xml:space="preserve">
+    <value>groupBox3</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Procentaje.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="radioButton_Neto.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radioButton_Neto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 53</value>
+  </data>
+  <data name="radioButton_Neto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 36</value>
+  </data>
+  <data name="radioButton_Neto.TabIndex" type="System.Int32, mscorlib">
+    <value>29</value>
+  </data>
+  <data name="radioButton_Neto.Text" xml:space="preserve">
+    <value>Flat</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Neto.Name" xml:space="preserve">
+    <value>radioButton_Neto</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Neto.Type" xml:space="preserve">
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Neto.Parent" xml:space="preserve">
+    <value>groupBox3</value>
+  </data>
+  <data name="&gt;&gt;radioButton_Neto.ZOrder" xml:space="preserve">
+    <value>2</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>

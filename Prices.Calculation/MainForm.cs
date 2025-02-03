@@ -7,6 +7,7 @@ namespace Prices.Calculation
     public partial class MainForm : Form
     {
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+
         public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
@@ -26,22 +27,22 @@ namespace Prices.Calculation
 
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
+            var size = new Size(1809, 1250);
             if (MdiChild.Checked)
             {
                 IsMdiContainer = true;
-                var size = new Size(1787, 1226);
-                MinimumSize = size;
-                ClientSize = size;
             }
             else
             {
                 IsMdiContainer = false;
-                var size = new Size(502, 270);
-                MinimumSize = size;
-                ClientSize = size;
-            }  
-            
-            // Center the form on the screen
+                size = new Size(502, 320);
+            }
+
+            MinimumSize = size;
+            ClientSize = size;
+            Width = size.Width;
+            Height = size.Height;
+
             CenterFormOnScreen();
         }
 
@@ -51,9 +52,11 @@ namespace Prices.Calculation
             this.Location = new Point(
                 (Screen.PrimaryScreen.WorkingArea.Width - this.Width) / 2,
                 (Screen.PrimaryScreen.WorkingArea.Height - this.Height) / 2
-            );
+               
+            ); 
         }
-        public void ShowForm<T>() where T : Form
+
+        public void ShowForm<T>() where T : BaseForm
         {
             Cursor = Cursors.WaitCursor;
             var doc = _dependencyInjectionInvoker.GetForm<T>();
@@ -74,6 +77,7 @@ namespace Prices.Calculation
                         doc.MdiParent = this;
                         doc.MinimizeBox = false;
                         doc.MaximizeBox = false;
+                        doc.FormBorderStyle = FormBorderStyle.FixedToolWindow;
                         doc.Dock = DockStyle.Fill;
                         doc.Show();
                         doc.Update();

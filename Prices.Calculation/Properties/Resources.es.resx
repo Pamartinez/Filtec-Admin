@@ -159,4 +159,7 @@
   <data name="Error_Material" xml:space="preserve">
     <value>El material es requerido.</value>
   </data>
+  <data name="Error_Discount" xml:space="preserve">
+    <value>El descuento es requerido.</value>
+  </data>
 </root>

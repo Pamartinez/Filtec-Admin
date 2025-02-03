@@ -142,4 +142,7 @@
   <data name="btn_Close.Text" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>% Descuento:</value>
+  </data>
 </root>

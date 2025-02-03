@@ -170,7 +170,7 @@
     <value>Update</value>
   </data>
   <data name="Error_Discount" xml:space="preserve">
-    <value>discount</value>
+    <value>The discount is required.</value>
   </data>
   <data name="Error_From" xml:space="preserve">
     <value>The value is required. It must be greater than 0.</value>

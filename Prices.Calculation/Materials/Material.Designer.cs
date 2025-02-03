@@ -43,7 +43,7 @@ namespace Prices.Calculation.Materials
             tabPage2 = new TabPage();
             tags_list = new CustomRadAutoCompleteBox();
             imageList1 = new ImageList(components);
-            ((System.ComponentModel.ISupportInitialize)this.superValidator1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -205,7 +205,7 @@ namespace Prices.Calculation.Materials
             Controls.Add(tabControl1);
             Name = "Material";
             Load += Material_Load;
-            ((System.ComponentModel.ISupportInitialize)this.superValidator1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();

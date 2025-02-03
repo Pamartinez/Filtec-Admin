@@ -29,8 +29,8 @@ namespace Filtec.Formula.Calculator
                     CurrencyGroupSeparator = ","
                 }
             };
-            //Thread.CurrentThread.CurrentCulture = culture;
-            //Thread.CurrentThread.CurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
 
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
