@@ -6,6 +6,6 @@ using Models;
 namespace Data.Json;
 
 internal class ProductostHandler(FolderJson confFolderJson)
-    : BaseHandlerWithTags<ProductoItem>(null , confFolderJson, "productos.json"), IProductosHandler
+    : BaseHandlerWithTags<ProductoItem>(confFolderJson, "productos.json"), IProductosHandler
 {
 }

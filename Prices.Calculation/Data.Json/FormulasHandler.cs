@@ -4,8 +4,8 @@ using Data.Json.Handlers;
 
 namespace Data.Json
 {
-    internal class FormulasHandler(FolderJson confFolderJson, ISearchTagsFormulasHandler searchTagsFormulasHandler)
-        : BaseHandlerWithTags<Models.Formula>(searchTagsFormulasHandler, confFolderJson, "formulas.json"), IFormulasHandler
+    internal class FormulasHandler(FolderJson confFolderJson)
+        : BaseHandlerWithTags<Models.Formula>( confFolderJson, "formulas.json"), IFormulasHandler
     {
     }
 }

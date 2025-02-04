@@ -5,8 +5,8 @@ using Models;
 
 namespace Data.Json
 {
-    internal class MaterialsHandler(FolderJson confFolderJson, ISearchTagsMaterialsHandler searchTagsMaterialsHandler)
-        : BaseHandlerWithTags<MaterialItem>(searchTagsMaterialsHandler, confFolderJson, "materiales.json"), IMaterials
+    internal class MaterialsHandler(FolderJson confFolderJson)
+        : BaseHandlerWithTags<MaterialItem>(confFolderJson, "materiales.json"), IMaterials
     {
     }
 }

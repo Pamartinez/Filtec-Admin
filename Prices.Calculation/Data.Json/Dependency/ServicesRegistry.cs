@@ -23,8 +23,8 @@ namespace Data.Dependency
             service.AddSingleton<IFormulasHandler, FormulasHandler>();
             service.AddSingleton<IProductosHandler, ProductostHandler>();
             service.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
-            service.AddSingleton<ISearchTagsMaterialsHandler, SearchTagsMaterialsHandler>();
-            service.AddSingleton<ISearchTagsFormulasHandler, SearchTagsFormulasHandler>();
+            //service.AddSingleton<ISearchTagsMaterialsHandler, SearchTagsMaterialsHandler>();
+            //service.AddSingleton<ISearchTagsFormulasHandler, SearchTagsFormulasHandler>();
         }
     }
 }

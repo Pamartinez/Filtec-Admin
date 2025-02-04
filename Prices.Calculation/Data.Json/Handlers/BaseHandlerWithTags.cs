@@ -1,5 +1,4 @@
-﻿using Data.Interface;
-using Data.Interface.Handlers;
+﻿using Data.Interface.Handlers;
 using Data.Json.Dependency;
 using Models.BaseItems;
 
@@ -7,7 +6,6 @@ namespace Data.Json.Handlers;
 
 internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
 {
-
     protected BaseHandlerWithTags(FolderJson confFolderJson, string jsonFileName) : base(confFolderJson, jsonFileName)
     {
        
@@ -15,23 +13,9 @@ internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags
 
     public List<Guid> GetAllTags()
     {
-        var items = Repo.s.DistinctBy(p => p.SearchTagId).Select(p => p.SearchTagId).ToList();
-        return items;
-    }
-
-    public virtual List<T> GetList(List<Guid> searchTagIds)
-    {
-        if (searchTagIds.Any())
-        {
-            var searchTags = _baseSearchTagsFormulasHandler.GetAll(searchTagIds);
-            var results = from tags in searchTags
-                join r in Repo on tags.Id equals r.Id
-                orderby r.Name
-                select r;
-            return results.ToList();
-        }
-
-        return GetList();
+        var items = GetList();
+        var tags = items.SelectMany(item => item.SearchTagsIds).Distinct().OrderBy(p => p).ToList();
+        return tags;
     }
 }
 //internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
