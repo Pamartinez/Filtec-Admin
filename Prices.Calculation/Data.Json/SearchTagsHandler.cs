@@ -1,14 +1,15 @@
 ﻿using Data.Interface;
 using Data.Json.Dependency;
+using Data.Json.Handlers;
 using Models;
 
 namespace Data.Json;
 
 internal class SearchTagsHandler(FolderJson confFolderJson)
-    : BaseHandler<SearchTags>(confFolderJson, "searchtags.json"), ISearchTagsHandler
+    : BaseHandler<SearchTag>(confFolderJson, "searchtags.json"), ISearchTagsHandler
 {
-    public List<SearchTags> GetList(List<Guid> ids)
-    {
-        return Repo.Where(item => ids.Contains(item.Id)).OrderBy(p => p.Name).ToList();
-    }
+    //public List<SearchTag> GetList(List<Guid> ids)
+    //{
+    //    return Repo.Where(item => ids.Contains(item.Id)).OrderBy(p => p.Name).ToList();
+    //}
 }

@@ -12,6 +12,7 @@ namespace Services.Dependency
             service.AddSingleton<IMaterialesService, MaterialesService>();
             service.AddSingleton<IFormulasService, FormulasService>();
             service.AddSingleton<IProductosService, ProductosService>();
+            service.AddSingleton<ISearchTagsServices, SearchTagsServices>();
         }
     }
 }

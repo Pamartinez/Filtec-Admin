@@ -1,6 +1,4 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
-using CustomControllers.WindowsForm.SuperValidator;
-using Prices.Calculation.Materials;
 using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.SearchTags
@@ -34,12 +32,12 @@ namespace Prices.Calculation.SearchTags
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            dgw_Products = new CustomDataGridView();
-            Name = new DataGridViewTextBoxColumn();
+            dgw_SearchTags = new CustomDataGridView();
+            ColumnName = new DataGridViewTextBoxColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_SearchTags).BeginInit();
             SuspendLayout();
             // 
             // groupBox2
@@ -65,6 +63,7 @@ namespace Prices.Calculation.SearchTags
             btn_Remove.TabStop = false;
             btn_Remove.TextColor = Color.White;
             btn_Remove.UseVisualStyleBackColor = false;
+            btn_Remove.Click += btn_Remove_Click;
             // 
             // btn_Edit
             // 
@@ -80,6 +79,7 @@ namespace Prices.Calculation.SearchTags
             btn_Edit.TabStop = false;
             btn_Edit.TextColor = Color.White;
             btn_Edit.UseVisualStyleBackColor = false;
+            btn_Edit.Click += btn_Edit_Click;
             // 
             // btn_Add
             // 
@@ -95,13 +95,14 @@ namespace Prices.Calculation.SearchTags
             btn_Add.TabStop = false;
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
+            btn_Add.Click += btn_Add_Click;
             // 
-            // dgw_Products
+            // dgw_SearchTags
             // 
-            dgw_Products.AllowUserToAddRows = false;
-            dgw_Products.AllowUserToDeleteRows = false;
-            dgw_Products.AllowUserToOrderColumns = true;
-            dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgw_SearchTags.AllowUserToAddRows = false;
+            dgw_SearchTags.AllowUserToDeleteRows = false;
+            dgw_SearchTags.AllowUserToOrderColumns = true;
+            dgw_SearchTags.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = SystemColors.Control;
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
@@ -109,37 +110,39 @@ namespace Prices.Calculation.SearchTags
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name });
-            resources.ApplyResources(dgw_Products, "dgw_Products");
-            dgw_Products.MultiSelect = false;
-            dgw_Products.Name = "dgw_Products";
-            dgw_Products.ReadOnly = true;
-            dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Products.TabStop = false;
+            dgw_SearchTags.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgw_SearchTags.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName });
+            resources.ApplyResources(dgw_SearchTags, "dgw_SearchTags");
+            dgw_SearchTags.MultiSelect = false;
+            dgw_SearchTags.Name = "dgw_SearchTags";
+            dgw_SearchTags.ReadOnly = true;
+            dgw_SearchTags.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_SearchTags.TabStop = false;
             // 
-            // Name
+            // ColumnName
             // 
-            Name.DataPropertyName = "Name";
-            resources.ApplyResources(Name, "Name");
-            Name.Name = "Name";
-            Name.ReadOnly = true;
+            ColumnName.DataPropertyName = "Name";
+            resources.ApplyResources(ColumnName, "ColumnName");
+            ColumnName.Name = "ColumnName";
+            ColumnName.ReadOnly = true;
             // 
             // waitControl1
             // 
-            waitControl1.SelectControl = dgw_Products;
+            waitControl1.SelectControl = dgw_SearchTags;
             waitControl1.Visible = false;
             // 
             // SearchTagsList
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(dgw_Products);
+            Controls.Add(dgw_SearchTags);
             Controls.Add(groupBox2);
+            Name = "SearchTagsList";
+            Load += SearchTagsList_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_SearchTags).EndInit();
             ResumeLayout(false);
         }
 
@@ -147,8 +150,8 @@ namespace Prices.Calculation.SearchTags
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
-        private CustomDataGridView dgw_Products;
+        private CustomDataGridView dgw_SearchTags;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
-        private DataGridViewTextBoxColumn Name;
+        private DataGridViewTextBoxColumn ColumnName;
     }
 }

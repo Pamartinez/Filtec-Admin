@@ -5,30 +5,8 @@ using Data.Json.Dependency;
 using Library;
 using Models;
 
-namespace Data.Json
+namespace Data.Json.Handlers
 {
-    internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWitTags
-    {
-        protected BaseHandlerWithTags(FolderJson confFolderJson, string jsonFileName): base(confFolderJson, jsonFileName)
-        {
-        }
-
-        public virtual List<T> GetList(List<Guid> tags = null)
-        {
-            if (tags?.Any() ?? false)
-                return Repo.Where(item => item.Tags.Any(tags.Contains)).OrderBy(p => p.Name).ToList();
-
-            return Repo.OrderBy(p => p.Name).ToList();
-        }
-
-        public virtual List<Guid> GetAllTag()
-        {
-            var items = GetList();
-            var tags = items.SelectMany(item => item.Tags).Distinct().OrderBy(p=>p).ToList();
-            return tags;
-        }
-    }
-
     internal abstract class BaseHandler<T> : IHandler<T> where T : BaseItem
     {
         internal List<T> Repo { get; }
@@ -56,6 +34,11 @@ namespace Data.Json
             };
         }
 
+        public virtual List<T> GetList()
+        {
+            return Repo.OrderBy(p => p.Name).ToList();
+        }
+
 
         public virtual T Get(Guid id)
         {
@@ -65,9 +48,10 @@ namespace Data.Json
 
         public virtual bool Add(T item)
         {
+            item.Id = Guid.NewGuid();
             Repo.Add(item);
 
-            Salvar();
+            Save();
             return true;
         }
 
@@ -76,21 +60,20 @@ namespace Data.Json
             var index = Repo.FindIndex(p => p.Id == item.Id);
             Repo[index] = item;
 
-            Salvar();
+            Save();
             return true;
         }
 
         public virtual bool Remove(Guid id)
         {
-            var index = Repo.FindIndex(p => p.Id == id);
-            Repo.RemoveAt(index);
+            Repo.RemoveAll(p => p.Id == id);
 
-            Salvar();
+            Save();
             return true;
 
         }
 
-        private void Salvar()
+        internal void Save()
         {
             var json = Repo.ToJson(Options);
             File.WriteAllText(Path, json);

@@ -1,6 +1,5 @@
 ﻿using Library;
 using Models;
-using Prices.Calculation.Helpers;
 using Prices.Calculation.Properties;
 using Services.Interface;
 
@@ -8,15 +7,15 @@ namespace Prices.Calculation.Materials
 {
     public partial class Material : BaseForm
     {
-        private readonly IMaterialesService materialesService;
+        private readonly IMaterialesService _materialesService;
         public event EventHandler<MaterialItem> OnInformationChange;
-        public MaterialItem? Producto { get; internal set; }
+        public MaterialItem? MaterialItem { get; internal set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
         public Material(IMaterialesService materialesHandler, IUnitOfTypesService unitOfTypesService)
         {
-            materialesService = materialesHandler;
+            _materialesService = materialesHandler;
             InitializeComponent();
             txt_Price.PlaceholderText = 0.ToCurrency();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
@@ -27,9 +26,9 @@ namespace Prices.Calculation.Materials
         {
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
-            if (Producto != null)
+            if (MaterialItem != null)
             {
-                var product = Producto;
+                var product = MaterialItem;
                 txt_Name.Text = product.Name;
                 txt_Amount.Text = product.Amount.ToString();
                 txt_Price.Text = product.Price.ToString();
@@ -67,9 +66,9 @@ namespace Prices.Calculation.Materials
 
             if (valid)
             {
-                var product = new MaterialItem
+                var model = new MaterialItem
                 {
-                    Id = Producto?.Id ?? Guid.Empty,
+                    Id = MaterialItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
                     UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
@@ -79,20 +78,20 @@ namespace Prices.Calculation.Materials
 
                 foreach (var item in tags_list.Items)
                 {
-                    product.Tags.Add(Guid.Parse(item.Value.ToString()));
+                    model.Tags.Add(Guid.Parse(item.Value.ToString()));
                 }
               
-                if (Producto != null)
+                if (MaterialItem != null)
                 {
-                    materialesService.Update(product);
-                    OnInformationChange?.Invoke(this, product);
+                    _materialesService.Update(model);
+                    OnInformationChange?.Invoke(this, model);
                     MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
-                    materialesService.Add(product);
-                    OnInformationChange?.Invoke(this, product);
+                    _materialesService.Add(model);
+                    OnInformationChange?.Invoke(this, model);
                     var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)
                     {

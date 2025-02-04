@@ -1,20 +1,75 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Prices.Calculation.Services;
+using Services.Interface;
 using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.SearchTags
 {
     public partial class SearchTagsList : BaseForm
     {
-        public SearchTagsList()
+        private readonly ISearchTagsServices _searchTagsServices;
+        private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        private BindingList<Models.SearchTag> _dataSource;
+
+        public SearchTagsList(ISearchTagsServices searchTagsServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
+            _searchTagsServices = searchTagsServices;
+            _dependencyInjectionInvoker = dependencyInjectionInvoker;
             InitializeComponent();
+        }
+
+        private void SearchTagsList_Load(object sender, EventArgs e)
+        {
+            var searchTags = _searchTagsServices.GetList();
+            _dataSource = new BindingList<Models.SearchTag>(searchTags);
+            dgw_SearchTags.DataSource = _dataSource;
+        }
+
+        private void btn_Add_Click(object sender, EventArgs e)
+        {
+            var form = _dependencyInjectionInvoker.GetForm<SearchTag>();
+            form.OnInformationChange += (o, item) =>
+            {
+                _dataSource.Add(item);
+                btn_Remove.Enabled = btn_Edit.Enabled = true;
+            };
+            form.StartPosition = FormStartPosition.CenterParent;
+            form.ShowDialog(this);
+        }
+
+        private void btn_Edit_Click(object sender, EventArgs e)
+        {
+            var currentRow = dgw_SearchTags.CurrentRow;
+            if (currentRow is { DataBoundItem: Models.SearchTag item })
+            {
+                var form = _dependencyInjectionInvoker.GetForm<SearchTag>();
+                form.SearchTagItem = item;
+                form.OnInformationChange += (o, model) =>
+                {
+                    var rowIndex = dgw_SearchTags.CurrentRow.Index;
+                    _dataSource[rowIndex] = model;
+                };
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ShowDialog(this);
+            }
+        }
+
+        private void btn_Remove_Click(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                var currentRow = dgw_SearchTags.CurrentRow;
+                if (currentRow is { DataBoundItem: Models.SearchTag item })
+                {
+                    var cells = currentRow.Cells;
+                    var id = item.Id;
+                    _searchTagsServices.Remove(id);
+                    var rowIndex = dgw_SearchTags.CurrentRow.Index;
+                    _dataSource.RemoveAt(rowIndex);
+                }
+            }
         }
     }
 }

@@ -4,9 +4,9 @@ using Services.Interface;
 
 namespace Services
 {
-    internal class MaterialesService : BaseServiceWitTags<MaterialItem, IMateriales>, IMaterialesService
+    internal class MaterialesService : BaseServiceWitTags<MaterialItem, IMaterials>, IMaterialesService
     {
-        public MaterialesService(IMateriales handler) : base(handler)
+        public MaterialesService(IMaterials handler) : base(handler)
         {
         }
     }

@@ -2,7 +2,7 @@
 
 namespace Data.Interface;
 
-public interface ISearchTagsHandler : IHandler<SearchTags>
+public interface ISearchTagsHandler : IHandler<SearchTag>
 {
-    List<SearchTags> GetList(List<Guid> ids);
+    //List<SearchTag> GetList(List<Guid> ids);
 }

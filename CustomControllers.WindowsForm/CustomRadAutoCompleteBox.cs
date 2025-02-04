@@ -3,7 +3,7 @@ using Telerik.WinControls.UI;
 
 namespace CustomControllers.WindowsForm
 {
-    public sealed class CustomRadAutoCompleteBox : RadAutoCompleteBox
+    public class CustomRadAutoCompleteBox : RadAutoCompleteBox
     {
         private SuggestMode _suggestMode;
 

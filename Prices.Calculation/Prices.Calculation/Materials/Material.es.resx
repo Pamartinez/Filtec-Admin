@@ -148,7 +148,7 @@
     <value>0</value>
   </data>
   <data name="btn_Close.Text" xml:space="preserve">
-    <value>Salir</value>
+    <value>Cancelar</value>
   </data>
   <data name="tabPage1.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
     <value>None</value>

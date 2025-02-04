@@ -1,6 +1,6 @@
 ﻿namespace Models
 {
-    public class MaterialItem : BaseItemWitTags
+    public class MaterialItem : BaseItem
     {
         public string UnitSymbol { get; set; }
         public string UnitOf { get; set; }

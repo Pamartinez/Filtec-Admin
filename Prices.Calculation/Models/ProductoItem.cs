@@ -1,6 +1,6 @@
 ﻿namespace Models;
 
-public class ProductoItem : BaseItemWitTags, IProducto
+public class ProductoItem : BaseItem, IProducto
 {
     public List<DescuentoItem> Descuentos { get; set; } = [];
     public int Round { get; set; }

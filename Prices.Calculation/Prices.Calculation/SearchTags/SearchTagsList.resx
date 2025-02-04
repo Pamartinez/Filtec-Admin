@@ -259,34 +259,37 @@
   <data name="&gt;&gt;groupBox2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="Name.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="ColumnName.HeaderText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ColumnName.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="Name.Width" type="System.Int32, mscorlib">
+  <data name="ColumnName.Width" type="System.Int32, mscorlib">
     <value>114</value>
   </data>
-  <data name="dgw_Products.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="dgw_SearchTags.Location" type="System.Drawing.Point, System.Drawing">
     <value>17, 254</value>
   </data>
-  <data name="dgw_Products.RowHeadersWidth" type="System.Int32, mscorlib">
+  <data name="dgw_SearchTags.RowHeadersWidth" type="System.Int32, mscorlib">
     <value>72</value>
   </data>
-  <data name="dgw_Products.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="dgw_SearchTags.Size" type="System.Drawing.Size, System.Drawing">
     <value>1725, 581</value>
   </data>
-  <data name="dgw_Products.TabIndex" type="System.Int32, mscorlib">
+  <data name="dgw_SearchTags.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="&gt;&gt;dgw_Products.Name" xml:space="preserve">
-    <value>dgw_Products</value>
+  <data name="&gt;&gt;dgw_SearchTags.Name" xml:space="preserve">
+    <value>dgw_SearchTags</value>
   </data>
-  <data name="&gt;&gt;dgw_Products.Type" xml:space="preserve">
+  <data name="&gt;&gt;dgw_SearchTags.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.CustomDataGridView, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;dgw_Products.Parent" xml:space="preserve">
+  <data name="&gt;&gt;dgw_SearchTags.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;dgw_Products.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;dgw_SearchTags.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <metadata name="waitControl1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -310,10 +313,10 @@
   <data name="&gt;&gt;superValidator1.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.SuperValidator.SuperValidator, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;Name.Name" xml:space="preserve">
-    <value>Name</value>
+  <data name="&gt;&gt;ColumnName.Name" xml:space="preserve">
+    <value>ColumnName</value>
   </data>
-  <data name="&gt;&gt;Name.Type" xml:space="preserve">
+  <data name="&gt;&gt;ColumnName.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">

@@ -2,7 +2,7 @@
 
 namespace Models
 {
-    public class Formula : BaseItemWitTags, IProducto
+    public class Formula : BaseItem, IProducto
     {
         public List<Producto> Productos { get; set; } = [];
         public List<DescuentoItem> Descuentos { get; set; } = [];

@@ -1,0 +1,72 @@
+﻿using Models;
+using Prices.Calculation.Properties;
+using Services.Interface;
+using System.Diagnostics;
+
+namespace Prices.Calculation.SearchTags
+{
+    public partial class SearchTag : BaseForm
+    {
+        public event EventHandler<Models.SearchTag> OnInformationChange;
+        private readonly ISearchTagsServices _searchTagsServices;
+        public Models.SearchTag? SearchTagItem { get; internal set; }
+
+        public SearchTag(ISearchTagsServices searchTagsServices)
+        {
+            this._searchTagsServices = searchTagsServices;
+            InitializeComponent();
+        }
+
+        private void SearchTag_Load(object sender, EventArgs e)
+        {
+            if (SearchTagItem != null)
+            {
+                txt_Name.Text = SearchTagItem.Name;
+                btn_Add.Text = Resources.Update;
+            }
+        }
+
+        private void btn_Add_Click(object sender, EventArgs e)
+        {
+            var valid = true;
+            superValidator1.Clear();
+            superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
+
+            if (valid)
+            {
+                var model = new Models.SearchTag
+                {
+                    Id = SearchTagItem?.Id ?? Guid.Empty,
+                    Name = txt_Name.Text,
+                };
+
+                if (SearchTagItem != null)
+                {
+                    _searchTagsServices.Update(model);
+                    OnInformationChange?.Invoke(this, model);
+                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Close();
+                }
+                else
+                {
+                    _searchTagsServices.Add(model);
+                    OnInformationChange?.Invoke(this, model);
+                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    if (result == DialogResult.Yes)
+                    {
+                        txt_Name.Text = "";
+                    }
+                    else
+                    {
+                        Close();
+                    }
+                }
+            }
+        }
+
+        private void btn_Close_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+    }
+}

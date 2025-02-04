@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Prices.Calculation.Formulas;
 using Prices.Calculation.Materials;
+using Prices.Calculation.SearchTags;
 
 namespace Prices.Calculation.Services
 {
@@ -16,6 +17,11 @@ namespace Prices.Calculation.Services
             service.AddTransient<FormulaList>();
             service.AddTransient<Formula>();
             service.AddTransient<Items>();
+
+
+            service.AddTransient<SearchTagsList>();
+            service.AddTransient<SearchTag>();
+
         }
     }
 }

@@ -2,13 +2,9 @@
 
 namespace Services.Interface
 {
-    public interface IBaseServiceWitTags<T> where T : BaseItemWitTags
+
+    public interface IBaseServiceWitTags<T> :IBaseService<T> where T : BaseItem
     {
-        T Get(Guid id);
-        bool Add(T item);
-        bool Update(T item);
-        bool Remove(Guid id);
-        List<T> GetList(List<Guid> tags = null);
-        List<Guid> GetAllTag();
+        List<T> GetList(List<Guid> tags);
     }
 }

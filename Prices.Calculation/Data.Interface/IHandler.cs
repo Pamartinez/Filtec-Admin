@@ -1,18 +1,15 @@
 ﻿using Models;
+using System.ComponentModel;
 
 namespace Data.Interface
 {
-    public interface IHandler<T> where  T: BaseItem
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public interface IHandler<T> where T : BaseItem
     {
+        List<T> GetList();
         T Get(Guid id);
-        bool Add(T product);
-        bool Update(T product);
+        bool Add(T item);
+        bool Update(T item);
         bool Remove(Guid id);
-    }
-
-    public interface IHandlerWitTags<T> : IHandler<T> where T : BaseItemWitTags
-    {
-        List<T> GetList(List<Guid> tags = null);
-        List<Guid> GetAllTag();
     }
 }

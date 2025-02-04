@@ -11,9 +11,9 @@ namespace Prices.Calculation.Materials
     {
         private readonly IMaterialesService materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
+        private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private BindingList<MaterialItem> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
-        private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
         public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
@@ -66,7 +66,7 @@ namespace Prices.Calculation.Materials
             if (currentRow is { DataBoundItem: MaterialItem item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<Material>();
-                form.Producto = item;
+                form.MaterialItem = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
                     var rowIndex = dgw_Products.CurrentRow.Index;
