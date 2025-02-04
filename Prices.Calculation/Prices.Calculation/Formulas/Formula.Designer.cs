@@ -1,5 +1,6 @@
 ﻿using CustomControllers.WindowsForm;
 using CustomControllers.WindowsForm.DataGridView;
+using Prices.Calculation.Controller;
 
 namespace Prices.Calculation.Formulas
 {
@@ -32,9 +33,9 @@ namespace Prices.Calculation.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Formula));
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             dgw_Ingredients = new CustomDataGridView();
@@ -57,7 +58,7 @@ namespace Prices.Calculation.Formulas
             btn_ActualizarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_AgregarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage3 = new TabPage();
-            tags_list = new CustomRadAutoCompleteBox();
+            tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             groupBox1 = new GroupBox();
             cb_Type = new ComboBox();
@@ -93,7 +94,7 @@ namespace Prices.Calculation.Formulas
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox4.SuspendLayout();
             tabPage3.SuspendLayout();
-            tags_list.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).BeginInit();
@@ -125,14 +126,14 @@ namespace Prices.Calculation.Formulas
             dgw_Ingredients.AllowUserToDeleteRows = false;
             dgw_Ingredients.AllowUserToOrderColumns = true;
             dgw_Ingredients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Control;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Ingredients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Ingredients.Columns.AddRange(new DataGridViewColumn[] { Nombre, Unidades, Amount, Price });
             resources.ApplyResources(dgw_Ingredients, "dgw_Ingredients");
@@ -242,14 +243,14 @@ namespace Prices.Calculation.Formulas
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AllowUserToOrderColumns = true;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = SystemColors.Control;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
             resources.ApplyResources(dataGridView1, "dataGridView1");
@@ -354,8 +355,9 @@ namespace Prices.Calculation.Formulas
             // 
             // tags_list
             // 
+            tags_list.AutoCompleteDisplayMember = "Name";
             tags_list.AutoCompleteOnly = false;
-            tags_list.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
+            tags_list.AutoCompleteValueMember = "Id";
             tags_list.BackColor = SystemColors.ControlLightLight;
             resources.ApplyResources(tags_list, "tags_list");
             tags_list.Multiline = true;
@@ -364,6 +366,7 @@ namespace Prices.Calculation.Formulas
             // 
             // 
             tags_list.RootElement.ControlBounds = new Rectangle(10, 10, 1497, 988);
+            tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
             tags_list.TabStop = false;
             tags_list.ThemeName = "Fluent";
@@ -417,11 +420,11 @@ namespace Prices.Calculation.Formulas
             // cb_Units
             // 
             cb_Units.DisplayMember = "Value";
+            cb_Units.ValueMember = "Key";
             cb_Units.FormattingEnabled = true;
             resources.ApplyResources(cb_Units, "cb_Units");
             cb_Units.Name = "cb_Units";
             cb_Units.TabStop = false;
-            cb_Units.ValueMember = "Key";
             // 
             // label8
             // 
@@ -605,7 +608,7 @@ namespace Prices.Calculation.Formulas
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox4.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
-            tags_list.EndInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).EndInit();
@@ -626,7 +629,7 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_edit_product;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_add_product;
         private CustomDataGridView dgw_Ingredients;
-        private CustomRadAutoCompleteBox tags_list;
+        private AutoCompleteBox tags_list;
         private TabPage tabPage2;
         private GroupBox groupBox4;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarDescuento;

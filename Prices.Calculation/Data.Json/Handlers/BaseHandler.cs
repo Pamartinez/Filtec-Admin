@@ -1,9 +1,9 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
-using Data.Interface;
+using Data.Interface.Handlers;
 using Data.Json.Dependency;
 using Library;
-using Models;
+using Models.BaseItems;
 
 namespace Data.Json.Handlers
 {
@@ -40,7 +40,7 @@ namespace Data.Json.Handlers
         }
 
 
-        public virtual T Get(Guid id)
+        public virtual T? Get(Guid id)
         {
             var item = Repo.FirstOrDefault(p => p.Id == id);
             return item;

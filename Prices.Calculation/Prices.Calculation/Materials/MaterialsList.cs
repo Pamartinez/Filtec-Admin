@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Data.Interface;
 using Models;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
@@ -9,21 +10,32 @@ namespace Prices.Calculation.Materials
 {
     public partial class MaterialsList : BaseForm
     {
-        private readonly IMaterialesService materialesService;
+        private readonly IMaterialesService _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         private BindingList<MaterialItem> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
         {
             InitializeComponent();
-            this.materialesService = materialesService;
-            this._unitOfTypesService = unitOfTypesService;
+            _materialesService = materialesService;
+            _unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
+            _searchTagsHandler = searchTagsHandler;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
             Monto.DoWork +=MontoOnDoWork;
+        }
+
+        private void MaterialesLista_Load(object sender, EventArgs e)
+        {
+            var tags = _materialesService.GetAllTags();
+            var source = _searchTagsHandler.GetList(tags);
+            filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
+
+            LoadData();
         }
 
         private object? MontoOnDoWork(object arg)
@@ -38,14 +50,6 @@ namespace Prices.Calculation.Materials
             if (arg is not MaterialItem item) return null;
 
             return _unitTypes.GetValueOrDefault(item.UnitOf);
-        }
-
-        private void MaterialesLista_Load(object sender, EventArgs e)
-        {
-            filter_Tags.AutoCompleteDataSource = new BindingSource(materialesService.GetAllTag(), string.Empty);
-            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
-
-            LoadData();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -88,7 +92,7 @@ namespace Prices.Calculation.Materials
                 {
                     var cells = currentRow.Cells;
                     var id = item.Id;
-                    materialesService.Remove(id);
+                    _materialesService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
                 }
@@ -109,7 +113,7 @@ namespace Prices.Calculation.Materials
         {
             btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
-            var products = materialesService.GetList(tags);
+            var products = _materialesService.GetList(tags);
             _dataSource = new BindingList<Models.MaterialItem>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;

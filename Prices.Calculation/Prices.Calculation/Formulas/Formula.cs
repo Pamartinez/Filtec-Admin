@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Data.Interface;
 using Library;
 using Models;
 using Prices.Calculation.Helpers;
@@ -16,18 +17,21 @@ namespace Prices.Calculation.Formulas
         private BindingList<Producto> _dataSource;
         private SortableBindingList<DescuentoItem> _dataSourceDescuentoItems;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-        private readonly IFormulasService formulasService;
+
+        private readonly IFormulasService _formulasService;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
         public event EventHandler<Models.Formula> OnInformationChange;
         public Models.Formula? FormulaItem { get; set; }
 
         public Formula(IFormDependencyInjectionInvoker dependencyInjectionInvoker,
-            IUnitOfTypesService unitOfTypesService, IFormulasService formulasService)
+            IUnitOfTypesService unitOfTypesService, IFormulasService formulasService, ISearchTagsHandler searchTagsHandler)
         {
             InitializeComponent();
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
-            this.formulasService = formulasService;
+            _formulasService = formulasService;
+            _searchTagsHandler = searchTagsHandler;
             txt_PriceBruto.PlaceholderText = 0.ToString("C");
             _unitTypes = unitOfTypesService.GetUnitTypes();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
@@ -36,16 +40,19 @@ namespace Prices.Calculation.Formulas
             PriceColumn.DoWork += PriceColumn_DoWork;
             DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
             Price.DoWork+=PriceOnDoWork;
+            tags_list.SearchTagsHandler = searchTagsHandler;
         }
 
         private void Formula_Load(object sender, EventArgs e)
         {
+            tags_list.SetAutoCompleteDataSource();
             numericUpDown_unidades.Maximum = MaxValue;
 
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
             if (FormulaItem != null)
             {
+                btn_Add.Text = Resources.Update;
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
@@ -53,12 +60,17 @@ namespace Prices.Calculation.Formulas
                 _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>(new List<DescuentoItem>(formula.Descuentos));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
-                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), formula.Tags);
-
-                if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
+                if (FormulaItem.SearchTagsIds.Any())
                 {
-                    tags_list.Text += tags_list.Delimiter;
+                  var tags =  _searchTagsHandler.GetList(FormulaItem.SearchTagsIds);
+                  tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
+
+                  if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
+                  {
+                      tags_list.Text += tags_list.Delimiter;
+                  }
                 }
+
 
                 numericUpDown_impuesto.Value = formula.Impuesto.ToType<decimal>();
                 numericUpDown_redondeo.Value = formula.Round;
@@ -201,25 +213,21 @@ namespace Prices.Calculation.Formulas
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
                 };
 
-                foreach (var item in tags_list.Items)
-                {
-                    formula.Tags.Add(Guid.Parse(item.Value.ToString()));
-                }
-
 
                 formula.Productos = _dataSource.ToList();
                 formula.Descuentos = _dataSourceDescuentoItems.ToList();
+                formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
                 if (FormulaItem != null)
                 {
-                    formulasService.Update(formula);
+                    _formulasService.Update(formula);
                     OnInformationChange?.Invoke(this, formula);
                     MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
-                    formulasService.Add(formula);
+                    _formulasService.Add(formula);
                     OnInformationChange?.Invoke(this, formula);
                     var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)

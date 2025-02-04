@@ -1,11 +1,10 @@
-﻿using System.Text.Json.Serialization;
+﻿using Models.BaseItems;
+using System.Text.Json.Serialization;
 
 namespace Models
 {
-    public class Formula : BaseItem, IProducto
+    public class Formula : BaseItemWithTags, IProducto
     {
-        public List<Producto> Productos { get; set; } = [];
-        public List<DescuentoItem> Descuentos { get; set; } = [];
         public int Round { get; set; }
         public decimal Ganancia { get; set; }
         public bool IsGananciaPorcentaje { get; set; }
@@ -22,6 +21,8 @@ namespace Models
 
         [JsonIgnore]
         public decimal PrecioPorUnidad { get; set; }
+        public List<Producto> Productos { get; set; } = [];
+        public List<DescuentoItem> Descuentos { get; set; } = [];
     }
 
     public class Producto

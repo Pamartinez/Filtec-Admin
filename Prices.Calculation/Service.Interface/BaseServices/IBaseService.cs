@@ -1,6 +1,6 @@
-﻿using Models;
+﻿using Models.BaseItems;
 
-namespace Services.Interface;
+namespace Services.Interface.BaseServices;
 
 public interface IBaseService<T> where T : BaseItem
 {

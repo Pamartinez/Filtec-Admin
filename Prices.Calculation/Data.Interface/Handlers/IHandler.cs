@@ -1,13 +1,13 @@
-﻿using Models;
+﻿using Models.BaseItems;
 using System.ComponentModel;
 
-namespace Data.Interface
+namespace Data.Interface.Handlers
 {
     [EditorBrowsable(EditorBrowsableState.Never)]
     public interface IHandler<T> where T : BaseItem
     {
         List<T> GetList();
-        T Get(Guid id);
+        T? Get(Guid id);
         bool Add(T item);
         bool Update(T item);
         bool Remove(Guid id);

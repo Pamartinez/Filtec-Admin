@@ -1,31 +1,42 @@
 ﻿using CustomControllers.WindowsForm;
 using Data.Interface;
-using Telerik.WinControls.Data;
-using Telerik.WinControls.UI;
+using Models;
 
-namespace Prices.Calculation.Controller
+namespace Prices.Calculation.Controller;
+
+public class AutoCompleteBox : CustomRadAutoCompleteBox
 {
-    public class AutoCompleteBox: CustomRadAutoCompleteBox
+    public ISearchTagsHandler SearchTagsHandler { get; set; }
+    private List<SearchTag> Source = new();
+
+    public void SetAutoCompleteDataSource()
     {
-        public ISearchTagsHandler SearchTagsHandler { get; set; }
-
-        public AutoCompleteBox()
+        if (SearchTagsHandler != null)
         {
-            AutoCompleteDisplayMember = "Name";
-            AutoCompleteValueMember = "Id";
-            Items.CollectionChanged += OnItemsCollectionChanged;
-        }
-
-        protected override void OnLoad(Size desiredSize)
-        {
-            MessageBox.Show("");
-            if (SearchTagsHandler != null)
-                AutoCompleteDataSource = new BindingSource(SearchTagsHandler.GetList(), string.Empty);
-        }
-
-        private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
-        {
-            RadTokenizedTextItemCollection items = sender as RadTokenizedTextItemCollection;
+            Source = SearchTagsHandler.GetList();
+            AutoCompleteDataSource = new BindingSource(Source, string.Empty);
         }
     }
+
+    public List<Guid> GetAllTagsIds()
+    {
+
+        var results = Items.Where(p => p.Value != null).Select(p => Guid.Parse(p.Value.ToString())).ToList();
+        var newItems = Items.Where(p => p.Value == null).DistinctBy(p=>p.Text.ToLower());
+        if (newItems.Any())
+        {
+            foreach (var item in newItems)
+            {
+                var searchTags = new SearchTag { Name = item.Text };
+                SearchTagsHandler.Add(searchTags);
+                Source.Add(searchTags);
+                results.Add(searchTags.Id);
+            }
+
+            AutoCompleteDataSource = new BindingSource(Source, string.Empty);
+        }
+
+        return results.Distinct().ToList();
+    }
+
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Data.Interface;
 using Library;
 using Models;
 using Prices.Calculation.Properties;
@@ -13,31 +14,27 @@ namespace Prices.Calculation.Formulas
         private readonly IFormulasService formulasService;
         private BindingList<Models.Formula> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        private readonly ISearchTagsHandler _searchTagsHandler;
 
-        public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
         {
             InitializeComponent();
             this.formulasService = formulasService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
+            _searchTagsHandler = searchTagsHandler;
             Ganancia.DoWork += GananciaOnDoWork;
             PrecioBruto.DoWork += PrecioBrutoOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
             PrecioUnidad.DoWork += PrecioUnidadOnDoWork;
         }
 
-        private object? PrecioUnidadOnDoWork(object arg)
+        private void FormulaLista_Load(object sender, EventArgs e)
         {
-            return arg is not Models.Formula item ? null : item.PrecioPorUnidad.ToCurrency();
-        }
-
-        private object? PrecioVenta_DoWork(object arg)
-        {
-            return arg is not Models.Formula item ? null : item.PrecioVenta.ToCurrency();
-        }
-
-        private object? PrecioBrutoOnDoWork(object arg)
-        {
-            return arg is not Models.Formula item ? null : item.PrecioBruto.ToCurrency();
+            var tags = formulasService.GetAllTags();
+            var source = _searchTagsHandler.GetList(tags);
+            filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
+            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
+            LoadData();
         }
 
         private object? GananciaOnDoWork(object arg)
@@ -56,15 +53,6 @@ namespace Prices.Calculation.Formulas
             };
             form.StartPosition = FormStartPosition.CenterParent;
             form.ShowDialog(this);
-        }
-
-        private void FormulaLista_Load(object sender, EventArgs e)
-        {
-            var tags = formulasService.GetAllTag();
-            filter_Tags.AutoCompleteDataSource = new BindingSource(tags, string.Empty);
-            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
-
-            LoadData();
         }
 
         private void btn_Edit_Click(object sender, EventArgs e)
@@ -114,13 +102,16 @@ namespace Prices.Calculation.Formulas
 
         private void LoadData()
         {
-            btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
-            var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
-            var items = formulasService.GetListWithPrices(tags);
-            _dataSource = new BindingList<Models.Formula>(items);
-            dgw_Products.DataSource = _dataSource;
-            btn_Add.Enabled = true;
-            btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+            if (filter_Tags.Items.Any())
+            {
+                btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+                var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
+                var items = formulasService.GetListWithPrices(tags);
+                _dataSource = new BindingList<Models.Formula>(items);
+                dgw_Products.DataSource = _dataSource;
+                btn_Add.Enabled = true;
+                btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+            }
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -133,6 +124,21 @@ namespace Prices.Calculation.Formulas
             waitControl1.Visible = true;
             LoadData();
             waitControl1.Visible = false;
+        }
+
+        private object? PrecioUnidadOnDoWork(object arg)
+        {
+            return arg is not Models.Formula item ? null : item.PrecioPorUnidad.ToCurrency();
+        }
+
+        private object? PrecioVenta_DoWork(object arg)
+        {
+            return arg is not Models.Formula item ? null : item.PrecioVenta.ToCurrency();
+        }
+
+        private object? PrecioBrutoOnDoWork(object arg)
+        {
+            return arg is not Models.Formula item ? null : item.PrecioBruto.ToCurrency();
         }
     }
 }

@@ -1,6 +1,8 @@
-﻿namespace Models
+﻿using Models.BaseItems;
+
+namespace Models
 {
-    public class MaterialItem : BaseItem
+    public class MaterialItem : BaseItemWithTags
     {
         public string UnitSymbol { get; set; }
         public string UnitOf { get; set; }

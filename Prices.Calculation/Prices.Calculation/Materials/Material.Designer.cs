@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm;
+using Prices.Calculation.Controller;
 
 namespace Prices.Calculation.Materials
 {
@@ -41,13 +42,13 @@ namespace Prices.Calculation.Materials
             txt_Name = new TextBox();
             label6 = new Label();
             tabPage2 = new TabPage();
-            tags_list = new CustomRadAutoCompleteBox();
+            tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
-            tags_list.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
             SuspendLayout();
             // 
             // btn_Add
@@ -182,11 +183,13 @@ namespace Prices.Calculation.Materials
             // 
             // tags_list
             // 
+            tags_list.AutoCompleteDisplayMember = "Name";
             tags_list.AutoCompleteOnly = false;
-            tags_list.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
+            tags_list.AutoCompleteValueMember = "Id";
             resources.ApplyResources(tags_list, "tags_list");
             tags_list.Multiline = true;
             tags_list.Name = "tags_list";
+            tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
             tags_list.TabStop = false;
             tags_list.ThemeName = "Fluent";
@@ -210,7 +213,7 @@ namespace Prices.Calculation.Materials
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();
             tabPage2.ResumeLayout(false);
-            tags_list.EndInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
             ResumeLayout(false);
         }
 
@@ -229,7 +232,7 @@ namespace Prices.Calculation.Materials
         private Label label6;
         private TabPage tabPage2;
         private ImageList imageList1;
-        private CustomRadAutoCompleteBox tags_list;
+        private AutoCompleteBox tags_list;
         private NumericTextBox txt_Price;
     }
 }

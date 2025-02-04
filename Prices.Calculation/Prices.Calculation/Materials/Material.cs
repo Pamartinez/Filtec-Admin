@@ -1,5 +1,7 @@
-﻿using Library;
+﻿using Data.Interface;
+using Library;
 using Models;
+using Prices.Calculation.Formulas;
 using Prices.Calculation.Properties;
 using Services.Interface;
 
@@ -8,18 +10,21 @@ namespace Prices.Calculation.Materials
     public partial class Material : BaseForm
     {
         private readonly IMaterialesService _materialesService;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         public event EventHandler<MaterialItem> OnInformationChange;
         public MaterialItem? MaterialItem { get; internal set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
-        public Material(IMaterialesService materialesHandler, IUnitOfTypesService unitOfTypesService)
+        public Material(IMaterialesService materialesHandler, IUnitOfTypesService unitOfTypesService, ISearchTagsHandler searchTagsHandler)
         {
             _materialesService = materialesHandler;
+            _searchTagsHandler = searchTagsHandler;
             InitializeComponent();
             txt_Price.PlaceholderText = 0.ToCurrency();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
-            _unitTypes = unitOfTypesService.GetUnitTypes(); 
+            _unitTypes = unitOfTypesService.GetUnitTypes();
+            tags_list.SearchTagsHandler = searchTagsHandler;
         }
 
         private void Material_Load(object sender, EventArgs e)
@@ -36,7 +41,8 @@ namespace Prices.Calculation.Materials
                 cb_Units.SelectedValue = product.UnitSymbol;
                 btn_Add.Text = Resources.Update;
 
-                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), product.Tags);
+                var tags = _searchTagsHandler.GetList(MaterialItem.SearchTagsIds);
+                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
                 if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
                 {
@@ -76,11 +82,9 @@ namespace Prices.Calculation.Materials
                     Price = txt_Price.Text.CurrencyToDecimal()
                 };
 
-                foreach (var item in tags_list.Items)
-                {
-                    model.Tags.Add(Guid.Parse(item.Value.ToString()));
-                }
-              
+
+                model.SearchTagsIds = tags_list.GetAllTagsIds();
+
                 if (MaterialItem != null)
                 {
                     _materialesService.Update(model);

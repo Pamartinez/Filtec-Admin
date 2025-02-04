@@ -5,7 +5,7 @@ namespace CustomControllers.WindowsForm
 {
     public class CustomRadAutoCompleteBox : RadAutoCompleteBox
     {
-        private SuggestMode _suggestMode;
+        private SuggestMode _suggestMode =SuggestMode.Contains;
 
         private readonly StringComparison _stringComparison = StringComparison.InvariantCultureIgnoreCase;
 
@@ -14,7 +14,9 @@ namespace CustomControllers.WindowsForm
             this.Multiline = true;
             this.ShowClearButton = true;
             this.ThemeName = "Fluent";
-            this.ListElement.Filter = DefaultFilter;
+            this.ListElement.Filter = DefaultFilter; 
+            AutoCompleteDisplayMember = "Name";
+            AutoCompleteValueMember = "Id";
 
             DropDownMinSize = DropDownMinSize with { Height = 200 };
 

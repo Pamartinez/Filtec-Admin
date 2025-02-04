@@ -1,4 +1,5 @@
 ﻿using Models;
+using Services.Interface.BaseServices;
 
 namespace Services.Interface
 {

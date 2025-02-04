@@ -1,8 +1,8 @@
-﻿using Data.Interface;
-using Models;
-using Services.Interface;
+﻿using Data.Interface.Handlers;
+using Models.BaseItems;
+using Services.Interface.BaseServices;
 
-namespace Services;
+namespace Services.BaseServices;
 
 internal class BaseService<T, H>(H handler) : IBaseService<T>
     where T : BaseItem

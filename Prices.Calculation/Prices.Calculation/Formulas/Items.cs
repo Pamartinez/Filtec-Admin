@@ -1,4 +1,5 @@
-﻿using Library;
+﻿using Data.Interface;
+using Library;
 using Models;
 using Prices.Calculation.Properties;
 using Services.Interface;
@@ -14,11 +15,13 @@ namespace Prices.Calculation.Formulas
         private readonly Dictionary<string, string> _unitOfTypeList;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
         private readonly IConverterService _converterService;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         private decimal currentPrice = 0;
-        public Items(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IConverterService converterService)
+        public Items(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IConverterService converterService, ISearchTagsHandler searchTagsHandler)
         {
             this.materialesService = materialesService;
             _converterService = converterService;
+            _searchTagsHandler = searchTagsHandler;
             _unitOfTypeList = unitOfTypesService.GetUnitTypes();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             InitializeComponent();
@@ -41,10 +44,11 @@ namespace Prices.Calculation.Formulas
             }
             else
             {
-                filter_Tags.AutoCompleteDataSource = new BindingSource(materialesService.GetAllTag(), string.Empty);
+                var tags = materialesService.GetAllTags();
+                var source = _searchTagsHandler.GetList(tags);
+                filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
                 filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
             }
-
         }
 
         private void LoadData()

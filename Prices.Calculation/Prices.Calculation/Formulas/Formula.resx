@@ -358,257 +358,6 @@
   <data name="&gt;&gt;tabPage1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="&gt;&gt;dataGridView1.Name" xml:space="preserve">
-    <value>dataGridView1</value>
-  </data>
-  <data name="&gt;&gt;dataGridView1.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.CustomDataGridView, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;dataGridView1.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;dataGridView1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="tabPage2.ImageKey" xml:space="preserve">
-    <value>deal.png</value>
-  </data>
-  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 41</value>
-  </data>
-  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1517, 1008</value>
-  </data>
-  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="tabPage2.Text" xml:space="preserve">
-    <value>Volume Discount</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;tags_list.Name" xml:space="preserve">
-    <value>tags_list</value>
-  </data>
-  <data name="&gt;&gt;tags_list.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.CustomRadAutoCompleteBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;tags_list.Parent" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;tags_list.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="tabPage3.ImageKey" xml:space="preserve">
-    <value>tags_icon.png</value>
-  </data>
-  <data name="tabPage3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 41</value>
-  </data>
-  <data name="tabPage3.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>10, 10, 10, 10</value>
-  </data>
-  <data name="tabPage3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1517, 1008</value>
-  </data>
-  <data name="tabPage3.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="tabPage3.Text" xml:space="preserve">
-    <value>Search tags</value>
-  </data>
-  <data name="&gt;&gt;tabPage3.Name" xml:space="preserve">
-    <value>tabPage3</value>
-  </data>
-  <data name="&gt;&gt;tabPage3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tabPage3.Parent" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;tabPage3.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <metadata name="imageList1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>200, 17</value>
-  </metadata>
-  <data name="imageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
-    <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
-        LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
-        SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA7BwAAAJNU0Z0AUkBTAIBAQMB
-        AAEYAQUBGAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
-        AP8A/wAZAANGAX0DWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNeAd0D
-        XgHtA1oB9QNeAe0DWgHpA1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsD
-        FwEf/wCNAAMpAT4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgNgAdsB
-        mwGHAYAB/wI9AVkB/wGbAYcBgAH/AUEBQAFbAf8DPQFnAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkB
-        XgM5AV4DOQFeAzkBXgMMARCkAAJCAUEBcgNdAcwDXQHMA10BzANdAcwDXQHMA10BzANdAcwDXQHMA10B
-        zANdAcwDXQHMA10BzANdAcwDXQHMA10BzANdAcwCVAFTAaZoAANcAdkCVwHHAf8COAFeAftcAANdAcwB
-        5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BWgFUAWUB/wMWAR3MAANDAXZIAAFkAmAB22AAA18B1QJmAfgB
-        /wJjAfkB/wJjAfkB/wMrAfxYAANfAdUB5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BYQFZAWgB/wMgAS7M
-        AAJhAV0B0UgAAz4Ba1wAA1wBywKJAfoB/wKKAfsB/wJSAVMB/wJZAdAB/wJjAfkB/wMrAfxUAANgAeAB
-        5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BZwFfAWoB/wMqAUDMAAJhAV0B0UgAAz4Ba1gAA1wBywKJAfoB
-        /wKKAfsB/wJXAVkB/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/EgAAykBPgNLAYsDXAH4AeQBwQGdAf8B
-        TwFLAWAB/wHkAcEBnQH/AW4BZAFtAf8DYQHeA1EBnQM4AVsDDAEQwAACYQFdAdFIAAM+AWtUAANcAcsC
-        iQH6Af8CigH7Af8CVgFbBf8D7wH/A+0B/wO6Af8CWQHPAf8CYwH5Af8DKwH8NAADHQEoA1UBrwM8AWQD
-        WgG9AfwB7wHbAf8B/AHvAdsB/wFQAU0BYwH/AeQBwQGdAf8BTwFLAWAB/wHkAcEBnQH/AXUBaQFwAf8B
-        pQGgAaQB/wH8Ae8B2wH/AfwB7wHbAf8DZQHdAx0BKLwAAmEBXQHRSAADPgFrUAADXAHLAokB+gH/AooB
-        +wH/AlYBWw3/A+8B/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/DAAA1MBqgNYAbgDQAH9AfwB7wHbAf8B
-        /AHvAdsB/wH8Ae8B2wH/AU8BSwFhAf8B5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BfAFvAXMB/wGXAZMB
-        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AWECXwH7A0YBfgQBtAACYQFdAdFIAAM+AWtMAANcAcsC
-        iQH6Af8CigH7Af8CVgFbFf8D7QH/A+0B/wO6Af8CWQHPAf8CYwH5Af8DKwH8LAADTwGbAT8BQwFiAf8B
-        QgFFAWQB/wH8Ae8B2wH/AfwB7wHbAf8B9gHpAdcB/wFRAU0BYQH/AeQBwQGdAf8BTwFLAWAB/wHkAcEB
-        nQH/AYMBdAF2Af8BiAGFAZEB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8D
-        TwGXtAACYQFdAdEMAAMbASYCWwFZAcADPAFmMAADPgFrSAADXAHLAokB+gH/AooB+wH/AlYBWxn/A/YB
-        /wPtAf8D7QH/A7oB/wJZAc8B/wJjAfkB/wMrAfwkAAMWAR4DYgHcAa8BqQGqAf8B2AHOAcQB/wH8Ae8B
-        2wH/AfwB7wHbAf8B5wHcAc4B/wFYAVMBZAH/AeQBwQGdAf8BUgFOAWIB/wHkAcEBnQH/AYkBegF5Af8B
-        eQF3AYYB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AdQBygHBAf8BrAGmAagB/wM+AWqw
-        AAJhAV0B0QwAAloBWAG3BAABbAJhAesEAAMtAUUCVAFTAakCVAFTAakCVAFTAakCVAFTAakCVAFTAakU
-        AAM+AWtEAANbAdACiQH6Af8CigH7Af8CVgFbHf8D/QH/A+0B/wPtAf8D7QH/A7oB/wJZAc8B/wJjAfkB
-        /wEzAjQB/xwABAIDYQHRAfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wHYAc8B
-        xAH/AV8BWAFnAf8B5AHBAZ0B/wHUAbQBlgH/AeQBwQGdAf8BkAF/AXwB/wFpAWoBfQH/AfwB7wHbAf8B
-        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B9AHoAdYB/wHrAeAB0QH/A2MB6QMEAQWsAAJhAV0B0RAAA00B
-        kgMGAQcwAAM+AWsYAAMEAQUDXQHMAzgBWwNWAbIDUQGeFAADXQHPAokB+gH/AooB+wH/AlYBWyH/A/0B
-        /wPtAf8D7QH/A+0B/wOlAf8CcAHgAf8CYwH5Af8DgAH+AysB/BgAAzMBUQH8Ae8B2wH/AfwB7wHbAf8B
-        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wJsAX8B/wE2ATgBVgH/AWYBXgFqAf8BZgFeAWoB
-        /wFmAV4BagH/AUkBRwFeAf8BNgE7AVwB/wHhAdYBygH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB
-        7wHbAf8B/AHvAdsB/wH8Ae8B2wH/A1EBnqwAAmEBXQHRSAADPgFrGAADXAHZEAADTgGXAzABSwgAA10B
-        zgKJAfoB/wKKAfsB/wJWAVsl/wP1Af8D7QH/A+0B/wOkAf8CfwHhAf8CigH7Af8DgAH+AXABtAFLAf8B
-        fgHSAVAB/wE7AV4BNwH7FAADUgGgAfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB
-        /wH8Ae8B2wH/ASABJgFOAf8BNwE2AVgB/wE/ATwBXAH/AT8BPAFcAf8BPwE8AVwB/wE/ATwBXQH/AR0B
-        JAFMAf8BxQG+AbgB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB
-        /wH8Ae8B2wH/AxcBH6gAAmEBXQHREAADJQE2NAADPgFrGAADWwHkFAADEwEZA1YBswNbAdACiQH6Af8C
-        igH7Af8CWAFdKf8D7QH/A+0B/wOhAf8CfwHhAf8CigH7Af8DgAH+A+0B/wN7Af8BfgHSAVAB/wF6AckB
-        TwH/FAADYQHZAc8BxgG/Af8BJAEsAV0B/wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB/wEsATUBdQH/ASwB
-        NQF1Af8BLAE1AXUB/wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB/wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB
-        /wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB/wEmAS8BZgH/AmQBeQH/AfwB7wHbAf8B/AHvAdsB/wM2AVmo
-        AAJhAV0B0QwAAlMBUQGiBAABagFhAV4B7QQAAwsBDgMZASIDGQEiAxkBIgMZASIDGQEiFAADPgFrGAAD
-        QAFwGAADXAHZAosB+gH/AooB+wH/AooB+wH/AkEBSSX/A+4B/wPtAf8DpAH/An8B4QH/AooB+wH/AysB
-        /AT/A5oB/wGUAc0BdAH/AYQB1AFZAf8DQQH5EAADBQEGA4AB/gHEAbwBtwH/ATEBPAGGAf8BUwFjAeYB
-        /wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AVIB
-        YgHjAf8BUwFjAeYB/wFSAWIB4wH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BPwFMAa0B
-        /wFVAVcBcAH/AfwB7wHbAf8B/AHvAdsB/wNHAYGoAAJhAV0B0QwAAzcBWgM7AWMCVwFVAbEwAAM+AWsc
-        AANGAYAQAAMzAVICsAH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CQQFJHf8D7gH/A+0B/wOkAf8C
-        fwHhAf8CigH7Af8DKwH8BP8BoQGiAaEB/wGUAc0BdAH/AZ4B3gF7Af8DXAH4FAADIQEvAfwB7wHbAf8B
-        xAG8AbcB/wExATwBhgH/AVMBYwHmAf8BQQFOAbEB/wEhASgBVwH/ASgBMQFsAf8BPQFJAaUB/wEsATYB
-        eAH/ASwBNQF1Af8BOQFFAZ0B/wEeASUBTwH/ATsBRwGiAf8BHgElAU8B/wE+AUoBqAH/ASEBKAFXAf8B
-        LwE5AX4B/wFTAWMB5gH/AT8BTAGtAf8BVQFXAXAB/wH8Ae8B2wH/AfwB7wHbAf8DTgGWqAACYQFdAdFI
-        AAM+AWscAANGAX4QAANQAZoCsQH8Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CQQFJFf8D
-        7gH/A+0B/wOkAf8CfwHhAf8CigH7Af8DKwH8BP8BowGkAaMB/wGTAcwBcwH/AZ4B3gF7Af8DUwH0GAAD
-        KAE8AfwB7wHbAf8BxAG8AbcB/wExATwBhgH/AVMBYwHmAf8BPwFMAa0B/wErATQBcwH/AT8BTAGtAf8B
-        KwE0AXMB/wEnATABaQH/ASsBNAF1Af8BPQFJAakB/wEeASUBTwH/AR8BJgFRAf8BHwEmAVIB/wE/AUwB
-        rQH/ASsBNAFzAf8BUwFjAeYB/wFTAWMB5gH/AT8BTAGtAf8BVQFXAXAB/wH8Ae8B2wH/AfwB7wHbAf8D
-        UQGeqAACYQFdAdFIAAM+AWsgAANhAesMAANQAZ0CsQH8Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8C
-        igH7Af8CigH7Af8CQQFJDf8D7gH/A+0B/wOjAf8CfwHhAf8CigH7Af8DKwH8BP8BowGkAaMB/wGSAcsB
-        cwH/AZ4B3gF7Af8DUwH0HAADGwElAfwB7wHbAf8BxAG8AbcB/wExATwBhgH/AVMBYwHmAf8BPwFMAa0B
-        /wEoATABaQH/ATYBQQGTAf8BLgE3AXoB/wEpATIBbgH/ATEBOwGFAf8BQQFOAbQB/wEsATUBdQH/AScB
-        LwFnAf8BLgE5AX0B/wE/AUwBrQH/ASsBNAFzAf8BUwFjAeYB/wFTAWMB5gH/AT8BTAGtAf8BVQFXAXAB
-        /wH8Ae8B2wH/AfwB7wHbAf8DTAGQqAACYQFdAdEQAAMxAUw0AAM+AWskAANcAdkIAANSAaACsQH8Af8C
-        igH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8CQQFJBf8D7gH/A+0B/wOjAf8C
-        fwHhAf8CigH7Af8DKwH8BP8BoAGhAaAB/wGTAcwBcwH/AZ4B3gF7Af8DUwH0JAADbwH3AcQBvAG3Af8B
-        MQE8AYYB/wFTAWMB5gH/AUMBUAG2Af8BHQEkAUwB/wEiASoBWgH/AUkBVwHIAf8BLgE4AX0B/wEdASQB
-        TAH/ATUBQAGRAf8BPwFLAawB/wEhASkBVwH/AUIBTgGzAf8BQwFQAbYB/wEyATwBhgH/AVMBYwHmAf8B
-        UwFjAeYB/wE/AUwBrQH/AVUBVwFwAf8B/AHvAdsB/wH8Ae8B2wH/A0QBd6gAAmEBXQHRDAACVAFTAakE
-        AAFnAWIBWQHvBAADGgEkAzYBWAM2AVgDNgFYAzYBWAM2AVgUAAM+AWsoAANhAesEAANSAaMCsQH8Af8C
-        igH7Af8CQAFHAf8DewH/AkcBUAH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AkMBSAH/A+0B/wOjAf8C
-        fwHhAf8CigH7Af8DKwH8BP8BnwGgAZ8B/wGTAcwBcwH/AZ4B3gF7Af8DUwH0KAADYQHeAVsBXAF0Af8B
-        JQEtAWEB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwB
-        hQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8B
-        MQE8AYUB/wEqATMBbwH/ATIBNwFZAf8BggGAAY0B/wHpAd4BzwH/Ay4BR6gAAmEBXQHRDAADMQFNA0QB
-        egJTAVEBojAAAz4BaywAA1ABmgNdAdECsQH8Af8CXAGNCf8D7QH/AmUBpwH/AooB+wH/AooB+wH/AooB
-        +wH/AooB+wH/AkMBRwH/An8B4QH/AooB+wH/AysB/AT/AZ8BoAGfAf8BkwHMAXMB/wGeAd4BewH/A1MB
-        9CgAAxsBJQFGAU4BcwH/AakBtAHPAf8BhwGRAa8B/wGEAY4BrAH/AV4BZwGIAf8BJgEqAVAB/wE/ATwB
-        XAH/AT8BOwFdAf8BSgFDAWIB/wEjASkBTwH/AVoBYgGEAf8BHQEkAUwB/wFCAT4BXgH/AUMBPwFfAf8B
-        PwE8AVwB/wE2ATUBWAH/AUQBTAFwAf8BhAGOAawB/wGEAY4BrAH/AZwBpgHDAf8BaQFzAZMB/wOAAf4D
-        CQEMqAACYQFdAdFIAAM+AWswAANTAacCWQFwAf8CNgE5Af8DWwH/A6YB/wPtAf8CXQGNAf8CigH7Af8C
-        igH7Af8CigH7Af8CigH7Af8CigH7Af8CigH7Af8DKwH8BP8BnwGgAZ8B/wGSAcsBcwH/AZ4B3gF7Af8D
-        UwH0LAADDwETAl8BYgHlAWMBbAGOAf8BYwFsAY4B/wFjAWwBjgH/AUkBUQF1Af8BIwEoAU8B/wI0AVcB
-        /wI0AVcB/wI0AVcB/wEeASUBTQH/AVcBYAGCAf8BHQEkAUwB/wErAS4BUwH/AjQBVwH/AjQBVwH/AS4B
-        MAFVAf8BNwE/AWUB/wFjAWwBjgH/AWMBbAGOAf8BYwFsAY4B/wFIAVABcwH/A04BlawAAmEBXQHRSAAD
-        PgFrMAADVAGrArEB/AH/Ao8B+gH/AmQBaAH/A+gB/wJXAVgB/wKKAfsB/wKKAfsB/wKKAfsB/wKKAfsB
-        /wKKAfsB/wKKAfsB/wNNAfoBQgFHAUAB/wGfAaABnwH/AZIBywFzAf8BngHeAXsB/wNTAfQ0AAMPARMD
-        VgGrAcEBuQG1Af8BwQG5AbUB/wG6AbIBsAH/AZYBkgGZAf8BlgGSAZkB/wGWAZIBmQH/AmgBfAH/ASQB
-        KgFSAf8BkAGYAbwB/wGkAa0BzwH/AT8BRgFtAf8BlgGSAZkB/wGWAZIBmQH/AZYBkgGZAf8BsAKqAf8B
-        wQG5AbUB/wHBAbkBtQH/AcEBuQG1Af8DXQHHsAACYQFdAdFIAAM+AWswAANTAaoCsQH8Af8CsQH8Af8C
-        qAH8Af8CpwH8Af8CpwH8Af8CpwH8Af8CqgH8Af8CqgH8Af8CqgH8Af8CqgH8Af8DQAH9AZ4B3gF7Af8B
-        ngHeAXsB/wGVAdABdQH/AZ4B3gF7Af8DUwH0PAADAwEEA1gBuAH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB
-        /wH8Ae8B2wH/AfwB7wHbAf8BZAFlAXoB/wGyAboB3QH/AdUB3gL/AdUB3gL/AUsBUwF5Af8B/AHvAdsB
-        /wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8DaAH0AyoBQLAAAmEBXQHRSAAD
-        PgFrMAADCwEOAm8BkwH/ApgB1AH/ApgB1AH/ApgB1AH/ApgB1AH/ApgB1AH/ApQBzwH/ApABxwH/Ao8B
-        xgH/A0AB/QGeAd4BewH/AZ4B3gF7Af8BngHeAXsB/wGeAd4BewH/A1MB9EQAAxMBGgNlAewB/AHvAdsB
-        /wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wFVAVcBcAH/AdUB3gL/AdUB3gL/AdUB3gL/AUsBUwF5Af8B
-        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/A28B9wMnAToDFwEfsAACXwFcAchI
-        AANCAXQ0AAMcAScBiwGnAX0B/wG/AekBpwH/Ab8B6QGnAf8BoQHfAX8B/wGeAd4BewH/AZ4B3gF7Af8B
-        ngHeAXsB/wGeAd4BewH/AZ4B3gF7Af8BngHeAXsB/wGeAd4BewH/AZ4B3gF7Af8DWgH1TAADEAEVA1IB
-        pAH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wFSAVQBbgH/AaQBrQHQAf8BpAGtAdAB/wGkAa0B0AH/AT8B
-        RgFtAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wNhAdEDUAGbA2EB6wNRAaGwAAMbASUD
-        LQFEQAAEAgJhAV0B0TgAAxwBJwGNAagBfQH/Ab8B6QGnAf8BvwHpAacB/wG/AekBpwH/Ab8B6QGnAf8B
-        vwHpAacB/wG/AekBpwH/Ab8B6QGnAf8BvwHpAacB/wG/AekBpwH/A00B+lgAAysBQgNlAeMB/AHvAdsB
-        /wFAAUQBYwH/AR0BJAFMAf8BHQEkAUwB/wEdASQBTAH/AR8BJgFOAf8BwAG4AbUB/wH8Ae8B2wH/AfwB
-        7wHbAf8DRwGCBAADRgF+A14B1wNXAby4AAMjATMDIwEzAyMBMwMjATMDIwEzAyMBMwMjATMDIwEzAyMB
-        MwMjATMDIwEzAyMBMwMjATMDIwEzAyMBMwMjATMDCQEMQAADEgEXA2AB4ANbAeQDWwHkA1sB5ANeAeID
-        XwHaA18B2gNfAdoDUQGiYAADCwEOAzEBTAJcAV8BywFCAZABvgH/AUcBoQHQAf8BRwGgAc8B/wE3AXEB
-        nQH/ASYBLAFTAf8DQwF1AxUBHAgAAwoBDQMEAQUDDAEQ/wDNAAMmATgDXQHqAR0BJAFMAf8BHQEkAUwB
-        /wEdASQBTAH/AWIBaQGAAf4DIQEv/wD/AP8A/wC0AAFCAU0BPgcAAT4DAAEoAwABgAMAASADAAEBAQAB
-        AQYAAQIWAAP/AQAM/wQACP8BgAIAAQMEAAj/AYACAAEDBAAB/gIAAX8C/wHjAv8B+AEfAf8EAAH9Av8B
-        vwL/AcEC/wH4AR8B/wQAAf0C/wG/Av8BgAL/AfgBHwH/BAAB/QL/Ab8C/wEAAX8B/wHgAQMB/wQAAf0C
-        /wG/Af8B/gEAAT8B/gEAAQEB/wQAAf0C/wG/Af8B/AEAAR8B/gIAAX8EAAH9Av8BvwH/AfgBAAEPAf4C
-        AAF/BAAB/QHHAf8BvwH/AfABAAEHAfwCAAE/BAAB/QHUAQ8BvwH/AeABAAEDAfgCAAEfBAAB/QHnAf8B
-        vwEHAcABAAEBAfgCAAEfBAAB/QL/Ab8BeQGAAgAB+AIAAQ8EAAH9Ae8B/wG/AXwDAAH4AgABDwQAAf0B
-        1AEPAb8BfgMAAfACAAEPBAAB/QHHAf8BvwG8AgABAQHwAgABDwQAAf0C/wG/AbwCAAEDAfACAAEPBAAB
-        /QL/Ab8B3AIAAQcB8AIAAQ8EAAH9Ae8B/wG/AewCAAEPAfgCAAEPBAAB/QHUAQ8BvwH0AgABHwH4AgAB
-        DwQAAf0BxwH/Ab8B+AIAAT8B8AIAAQ8EAAH9Av8BvwH8AgABfwHwAgABHwQAAf0C/wG/AfwCAAH/AfgC
-        AAE/BAAB/QL/Ab8B/AEAAQEB/wH8AgABPwQAAf0C/wG/AfwBAAEDAf8B/gIAAT8EAAH9Av8BvwH+AQAB
-        BwL/AgABPwQAAfwC/wE/Af8BAAEPAv8BwAECAT8EAAH/AgABfwH/AYABHwL/AeABBgE/BAAJ/wH4AQ8B
-        /wQADP8EAAz/BAAL
-</value>
-  </data>
-  <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 426</value>
-  </data>
-  <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1525, 1053</value>
-  </data>
-  <data name="tabControl1.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Name" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="DesdeColumn.HeaderText" xml:space="preserve">
     <value>From</value>
   </data>
@@ -677,63 +426,6 @@
   </data>
   <data name="&gt;&gt;dataGridView1.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Name" xml:space="preserve">
-    <value>btn_BorrarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_BorrarDescuento.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Name" xml:space="preserve">
-    <value>btn_ActualizarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_ActualizarDescuento.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Name" xml:space="preserve">
-    <value>btn_AgregarDescuento</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.Parent" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;btn_AgregarDescuento.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 7</value>
-  </data>
-  <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>910, 153</value>
-  </data>
-  <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
-    <value>groupBox4</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="&gt;&gt;groupBox4.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="btn_BorrarDescuento.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -849,6 +541,57 @@
   <data name="&gt;&gt;btn_AgregarDescuento.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
+  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 7</value>
+  </data>
+  <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>910, 153</value>
+  </data>
+  <data name="groupBox4.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Name" xml:space="preserve">
+    <value>groupBox4</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;groupBox4.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="tabPage2.ImageKey" xml:space="preserve">
+    <value>deal.png</value>
+  </data>
+  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 41</value>
+  </data>
+  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1517, 1008</value>
+  </data>
+  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Volume Discount</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
   <data name="tags_list.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
@@ -868,13 +611,198 @@
     <value>tags_list</value>
   </data>
   <data name="&gt;&gt;tags_list.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.CustomRadAutoCompleteBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>Prices.Calculation.Controller.AutoCompleteBox, Prices.Calculation, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tags_list.Parent" xml:space="preserve">
     <value>tabPage3</value>
   </data>
   <data name="&gt;&gt;tags_list.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="tabPage3.ImageKey" xml:space="preserve">
+    <value>tags_icon.png</value>
+  </data>
+  <data name="tabPage3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 41</value>
+  </data>
+  <data name="tabPage3.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>10, 10, 10, 10</value>
+  </data>
+  <data name="tabPage3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1517, 1008</value>
+  </data>
+  <data name="tabPage3.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="tabPage3.Text" xml:space="preserve">
+    <value>Search tags</value>
+  </data>
+  <data name="&gt;&gt;tabPage3.Name" xml:space="preserve">
+    <value>tabPage3</value>
+  </data>
+  <data name="&gt;&gt;tabPage3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPage3.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;tabPage3.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <metadata name="imageList1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>200, 17</value>
+  </metadata>
+  <data name="imageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
+    <value>
+        AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
+        LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
+        SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA6hwAAAJNU0Z0AUkBTAIBAQMB
+        AAFAAQUBQAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
+        AP8A/wAZAANGAX0DWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNeAd0D
+        XgHtA1oB9QNeAe0DWgHpA1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsD
+        FwEf/wCNAAMpAT4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgNgAdsB
+        mwGHAYAB/wI9AVkB/wGbAYcBgAH/AUEBQAFbAf8DPQFnAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkB
+        XgM5AV4DOQFeAzkBXgMMARCkAAJCAUEBcgNdAcwDXQHMA10BzANdAcwDXQHMA10BzANdAcwDXQHMA10B
+        zANdAcwDXQHMA10BzANdAcwDXQHMA10BzANdAcwCVAFTAaZoAANcAdkCVwHHAf8COAFeAftcAANdAcwB
+        5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BWgFUAWUB/wMWAR3MAANDAXZIAAFkAmAB22AAA18B1QJmAfgB
+        /wJjAfkB/wJjAfkB/wMrAfxYAANfAdUB5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BYQFZAWgB/wMgAS7M
+        AAJhAV0B0UgAAz4Ba1wAA1wBywKJAfoB/wKKAfsB/wJSAVMB/wJZAdAB/wJjAfkB/wMrAfxUAANgAeAB
+        5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BZwFfAWoB/wMqAUDMAAJhAV0B0UgAAz4Ba1gAA1wBywKJAfoB
+        /wKKAfsB/wJXAVkB/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/EgAAykBPgNLAYsDXAH4AeQBwQGdAf8B
+        TwFLAWAB/wHkAcEBnQH/AW4BZAFtAf8DYQHeA1EBnQM4AVsDDAEQwAACYQFdAdFIAAM+AWtUAANcAcsC
+        iQH6Af8CigH7Af8CVgFbBf8D7wH/A+0B/wO6Af8CWQHPAf8CYwH5Af8DKwH8NAADHQEoA1UBrwM8AWQD
+        WgG9AfwB7wHbAf8B/AHvAdsB/wFQAU0BYwH/AeQBwQGdAf8BTwFLAWAB/wHkAcEBnQH/AXUBaQFwAf8B
+        pQGgAaQB/wH8Ae8B2wH/AfwB7wHbAf8DZQHdAx0BKLwAAmEBXQHRSAADPgFrUAADXAHLAokB+gH/AooB
+        +wH/AlYBWw3/A+8B/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/DAAA1MBqgNYAbgDQAH9AfwB7wHbAf8B
+        /AHvAdsB/wH8Ae8B2wH/AU8BSwFhAf8B5AHBAZ0B/wFPAUsBYAH/AeQBwQGdAf8BfAFvAXMB/wGXAZMB
+        mgH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/A18B+wNGAX4EAbQAAmEBXQHRSAADPgFrTAADXAHLAokB
+        +gH/AooB+wH/AlYBWxX/A+0B/wPtAf8DugH/AlkBzwH/AmMB+QH/AysB/CwAA08BmwE/AUMBYgH/AUIB
+        RQFkAf8B/AHvAdsB/wH8Ae8B2wH/AfYB6QHXAf8BUQFNAWEB/wHkAcEBnQH/AU8BSwFgAf8B5AHBAZ0B
+        /wGDAXQBdgH/AYgBhQGRAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/A08B
+        l7QAAmEBXQHRDAADGwEmAlsBWQHAAzwBZjAAAz4Ba0gAA1wBywKJAfoB/wKKAfsB/wJWAVsZ/wP2Af8D
+        7QH/A+0B/wO6Af8CWQHPAf8CYwH5Af8DKwH8JAADFgEeA2IB3AGvAakBqgH/AdgBzgHEAf8B/AHvAdsB
+        /wH8Ae8B2wH/AecB3AHOAf8BWAFTAWQB/wHkAcEBnQH/AVIBTgFiAf8B5AHBAZ0B/wGJAXoBeQH/AXkB
+        dwGGAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wHUAcoBwQH/AawBpgGoAf8DPgFqsAAC
+        YQFdAdEMAAJaAVgBtwQAAWwCYQHrBAADLQFFAlQBUwGpAlQBUwGpAlQBUwGpAlQBUwGpAlQBUwGpFAAD
+        PgFrRAADWwHQAokB+gH/AooB+wH/AlYBWx3/A/0B/wPtAf8D7QH/A+0B/wO6Af8CWQHPAf8CYwH5Af8B
+        MwI0Af8cAAQCA2EB0QH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B2AHPAcQB
+        /wFfAVgBZwH/AeQBwQGdAf8B1AG0AZYB/wHkAcEBnQH/AZABfwF8Af8BaQFqAX0B/wH8Ae8B2wH/AfwB
+        7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfQB6AHWAf8B6wHgAdEB/wNjAekDBAEFrAACYQFdAdEQAANNAZID
+        BgEHMAADPgFrGAADBAEFA10BzAM4AVsDVgGyA1EBnhQAA10BzwKJAfoB/wKKAfsB/wJWAVsh/wP9Af8D
+        7QH/A+0B/wPtAf8DpQH/AnAB4AH/AmMB+QH/A4AB/gMrAfwYAAMzAVEB/AHvAdsB/wH8Ae8B2wH/AfwB
+        7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8CbAF/Af8BNgE4AVYB/wFmAV4BagH/AWYBXgFqAf8B
+        ZgFeAWoB/wFJAUcBXgH/ATYBOwFcAf8B4QHWAcoB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B
+        2wH/AfwB7wHbAf8B/AHvAdsB/wNRAZ6sAAJhAV0B0UgAAz4BaxgAA1wB2RAAA04BlwMwAUsIAANdAc4C
+        iQH6Af8CigH7Af8CVgFbJf8D9QH/A+0B/wPtAf8DpAH/An8B4QH/AooB+wH/A4AB/gFwAbQBSwH/AX4B
+        0gFQAf8BOwFeATcB+xQAA1IBoAH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B
+        /AHvAdsB/wEgASYBTgH/ATcBNgFYAf8BPwE8AVwB/wE/ATwBXAH/AT8BPAFcAf8BPwE8AV0B/wEdASQB
+        TAH/AcUBvgG4Af8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B
+        /AHvAdsB/wMXAR+oAAJhAV0B0RAAAyUBNjQAAz4BaxgAA1sB5BQAAxMBGQNWAbMDWwHQAokB+gH/AooB
+        +wH/AlgBXSn/A+0B/wPtAf8DoQH/An8B4QH/AooB+wH/A4AB/gPtAf8DewH/AX4B0gFQAf8BegHJAU8B
+        /xQAA2EB2QHPAcYBvwH/ASQBLAFdAf8BLAE1AXUB/wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB/wEsATUB
+        dQH/ASwBNQF1Af8BLAE1AXUB/wEsATUBdQH/ASwBNQF1Af8BLAE1AXUB/wEsATUBdQH/ASwBNQF1Af8B
+        LAE1AXUB/wEsATUBdQH/ASwBNQF1Af8BJgEvAWYB/wJkAXkB/wH8Ae8B2wH/AfwB7wHbAf8DNgFZqAAC
+        YQFdAdEMAAJTAVEBogQAAWoBYQFeAe0EAAMLAQ4DGQEiAxkBIgMZASIDGQEiAxkBIhQAAz4BaxgAA0AB
+        cBgAA1wB2QKLAfoB/wKKAfsB/wKKAfsB/wJBAUkl/wPuAf8D7QH/A6QB/wJ/AeEB/wKKAfsB/wMrAfwE
+        /wOaAf8BlAHNAXQB/wGEAdQBWQH/A0EB+RAAAwUBBgOAAf4BxAG8AbcB/wExATwBhgH/AVMBYwHmAf8B
+        UwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFSAWIB
+        4wH/AVMBYwHmAf8BUgFiAeMB/wFTAWMB5gH/AVMBYwHmAf8BUwFjAeYB/wFTAWMB5gH/AT8BTAGtAf8B
+        VQFXAXAB/wH8Ae8B2wH/AfwB7wHbAf8DRwGBqAACYQFdAdEMAAM3AVoDOwFjAlcBVQGxMAADPgFrHAAD
+        RgGAEAADMwFSArAB+wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AkEBSR3/A+4B/wPtAf8DpAH/An8B
+        4QH/AooB+wH/AysB/AT/AaEBogGhAf8BlAHNAXQB/wGeAd4BewH/A1wB+BQAAyEBLwH8Ae8B2wH/AcQB
+        vAG3Af8BMQE8AYYB/wFTAWMB5gH/AUEBTgGxAf8BIQEoAVcB/wEoATEBbAH/AT0BSQGlAf8BLAE2AXgB
+        /wEsATUBdQH/ATkBRQGdAf8BHgElAU8B/wE7AUcBogH/AR4BJQFPAf8BPgFKAagB/wEhASgBVwH/AS8B
+        OQF+Af8BUwFjAeYB/wE/AUwBrQH/AVUBVwFwAf8B/AHvAdsB/wH8Ae8B2wH/A04BlqgAAmEBXQHRSAAD
+        PgFrHAADRgF+EAADUAGaArEB/AH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AkEBSRX/A+4B
+        /wPtAf8DpAH/An8B4QH/AooB+wH/AysB/AT/AaMBpAGjAf8BkwHMAXMB/wGeAd4BewH/A1MB9BgAAygB
+        PAH8Ae8B2wH/AcQBvAG3Af8BMQE8AYYB/wFTAWMB5gH/AT8BTAGtAf8BKwE0AXMB/wE/AUwBrQH/ASsB
+        NAFzAf8BJwEwAWkB/wErATQBdQH/AT0BSQGpAf8BHgElAU8B/wEfASYBUQH/AR8BJgFSAf8BPwFMAa0B
+        /wErATQBcwH/AVMBYwHmAf8BUwFjAeYB/wE/AUwBrQH/AVUBVwFwAf8B/AHvAdsB/wH8Ae8B2wH/A1EB
+        nqgAAmEBXQHRSAADPgFrIAADYQHrDAADUAGdArEB/AH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AooB
+        +wH/AooB+wH/AkEBSQ3/A+4B/wPtAf8DowH/An8B4QH/AooB+wH/AysB/AT/AaMBpAGjAf8BkgHLAXMB
+        /wGeAd4BewH/A1MB9BwAAxsBJQH8Ae8B2wH/AcQBvAG3Af8BMQE8AYYB/wFTAWMB5gH/AT8BTAGtAf8B
+        KAEwAWkB/wE2AUEBkwH/AS4BNwF6Af8BKQEyAW4B/wExATsBhQH/AUEBTgG0Af8BLAE1AXUB/wEnAS8B
+        ZwH/AS4BOQF9Af8BPwFMAa0B/wErATQBcwH/AVMBYwHmAf8BUwFjAeYB/wE/AUwBrQH/AVUBVwFwAf8B
+        /AHvAdsB/wH8Ae8B2wH/A0wBkKgAAmEBXQHREAADMQFMNAADPgFrJAADXAHZCAADUgGgArEB/AH/AooB
+        +wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AkEBSQX/A+4B/wPtAf8DowH/An8B
+        4QH/AooB+wH/AysB/AT/AaABoQGgAf8BkwHMAXMB/wGeAd4BewH/A1MB9CQAA28B9wHEAbwBtwH/ATEB
+        PAGGAf8BUwFjAeYB/wFDAVABtgH/AR0BJAFMAf8BIgEqAVoB/wFJAVcByAH/AS4BOAF9Af8BHQEkAUwB
+        /wE1AUABkQH/AT8BSwGsAf8BIQEpAVcB/wFCAU4BswH/AUMBUAG2Af8BMgE8AYYB/wFTAWMB5gH/AVMB
+        YwHmAf8BPwFMAa0B/wFVAVcBcAH/AfwB7wHbAf8B/AHvAdsB/wNEAXeoAAJhAV0B0QwAAlQBUwGpBAAB
+        ZwFiAVkB7wQAAxoBJAM2AVgDNgFYAzYBWAM2AVgDNgFYFAADPgFrKAADYQHrBAADUgGjArEB/AH/AooB
+        +wH/AkABRwH/A3sB/wJHAVAB/wKKAfsB/wKKAfsB/wKKAfsB/wKKAfsB/wJDAUgB/wPtAf8DowH/An8B
+        4QH/AooB+wH/AysB/AT/AZ8BoAGfAf8BkwHMAXMB/wGeAd4BewH/A1MB9CgAA2EB3gFbAVwBdAH/ASUB
+        LQFhAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB
+        /wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEBPAGFAf8BMQE8AYUB/wExATwBhQH/ATEB
+        PAGFAf8BKgEzAW8B/wEyATcBWQH/AYIBgAGNAf8B6QHeAc8B/wMuAUeoAAJhAV0B0QwAAzEBTQNEAXoC
+        UwFRAaIwAAM+AWssAANQAZoDXQHRArEB/AH/AlwBjQn/A+0B/wJlAacB/wKKAfsB/wKKAfsB/wKKAfsB
+        /wKKAfsB/wJDAUcB/wJ/AeEB/wKKAfsB/wMrAfwE/wGfAaABnwH/AZMBzAFzAf8BngHeAXsB/wNTAfQo
+        AAMbASUBRgFOAXMB/wGpAbQBzwH/AYcBkQGvAf8BhAGOAawB/wFeAWcBiAH/ASYBKgFQAf8BPwE8AVwB
+        /wE/ATsBXQH/AUoBQwFiAf8BIwEpAU8B/wFaAWIBhAH/AR0BJAFMAf8BQgE+AV4B/wFDAT8BXwH/AT8B
+        PAFcAf8BNgE1AVgB/wFEAUwBcAH/AYQBjgGsAf8BhAGOAawB/wGcAaYBwwH/AWkBcwGTAf8DgAH+AwkB
+        DKgAAmEBXQHRSAADPgFrMAADUwGnAlkBcAH/AjYBOQH/A1sB/wOmAf8D7QH/Al0BjQH/AooB+wH/AooB
+        +wH/AooB+wH/AooB+wH/AooB+wH/AooB+wH/AysB/AT/AZ8BoAGfAf8BkgHLAXMB/wGeAd4BewH/A1MB
+        9CwAAw8BEwJfAWIB5QFjAWwBjgH/AWMBbAGOAf8BYwFsAY4B/wFJAVEBdQH/ASMBKAFPAf8CNAFXAf8C
+        NAFXAf8CNAFXAf8BHgElAU0B/wFXAWABggH/AR0BJAFMAf8BKwEuAVMB/wI0AVcB/wI0AVcB/wEuATAB
+        VQH/ATcBPwFlAf8BYwFsAY4B/wFjAWwBjgH/AWMBbAGOAf8BSAFQAXMB/wNOAZWsAAJhAV0B0UgAAz4B
+        azAAA1QBqwKxAfwB/wKPAfoB/wJkAWgB/wPoAf8CVwFYAf8CigH7Af8CigH7Af8CigH7Af8CigH7Af8C
+        igH7Af8CigH7Af8DTQH6AUIBRwFAAf8BnwGgAZ8B/wGSAcsBcwH/AZ4B3gF7Af8DUwH0NAADDwETA1YB
+        qwHBAbkBtQH/AcEBuQG1Af8BugGyAbAB/wGWAZIBmQH/AZYBkgGZAf8BlgGSAZkB/wJoAXwB/wEkASoB
+        UgH/AZABmAG8Af8BpAGtAc8B/wE/AUYBbQH/AZYBkgGZAf8BlgGSAZkB/wGWAZIBmQH/AbACqgH/AcEB
+        uQG1Af8BwQG5AbUB/wHBAbkBtQH/A10Bx7AAAmEBXQHRSAADPgFrMAADUwGqArEB/AH/ArEB/AH/AqgB
+        /AH/AqcB/AH/AqcB/AH/AqcB/AH/AqoB/AH/AqoB/AH/AqoB/AH/AqoB/AH/A0AB/QGeAd4BewH/AZ4B
+        3gF7Af8BlQHQAXUB/wGeAd4BewH/A1MB9DwAAwMBBANYAbgB/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B
+        /AHvAdsB/wH8Ae8B2wH/AWQBZQF6Af8BsgG6Ad0B/wHVAd4C/wHVAd4C/wFLAVMBeQH/AfwB7wHbAf8B
+        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/A2gB9AMqAUCwAAJhAV0B0UgAAz4B
+        azAAAwsBDgJvAZMB/wKYAdQB/wKYAdQB/wKYAdQB/wKYAdQB/wKYAdQB/wKUAc8B/wKQAccB/wKPAcYB
+        /wNAAf0BngHeAXsB/wGeAd4BewH/AZ4B3gF7Af8BngHeAXsB/wNTAfREAAMTARoDZQHsAfwB7wHbAf8B
+        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8BVQFXAXAB/wHVAd4C/wHVAd4C/wHVAd4C/wFLAVMBeQH/AfwB
+        7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8B/AHvAdsB/wNvAfcDJwE6AxcBH7AAAl8BXAHISAAD
+        QgF0NAADHAEnAYsBpwF9Af8BvwHpAacB/wG/AekBpwH/AaEB3wF/Af8BngHeAXsB/wGeAd4BewH/AZ4B
+        3gF7Af8BngHeAXsB/wGeAd4BewH/AZ4B3gF7Af8BngHeAXsB/wGeAd4BewH/A1oB9UwAAxABFQNSAaQB
+        /AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8BUgFUAW4B/wGkAa0B0AH/AaQBrQHQAf8BpAGtAdAB/wE/AUYB
+        bQH/AfwB7wHbAf8B/AHvAdsB/wH8Ae8B2wH/AfwB7wHbAf8DYQHRA1ABmwNhAesDUQGhsAADGwElAy0B
+        REAABAICYQFdAdE4AAMcAScBjQGoAX0B/wG/AekBpwH/Ab8B6QGnAf8BvwHpAacB/wG/AekBpwH/Ab8B
+        6QGnAf8BvwHpAacB/wG/AekBpwH/Ab8B6QGnAf8BvwHpAacB/wNNAfpYAAMrAUIDZQHjAfwB7wHbAf8B
+        QAFEAWMB/wEdASQBTAH/AR0BJAFMAf8BHQEkAUwB/wEfASYBTgH/AcABuAG1Af8B/AHvAdsB/wH8Ae8B
+        2wH/A0cBggQAA0YBfgNeAdcDVwG8uAADIwEzAyMBMwMjATMDIwEzAyMBMwMjATMDIwEzAyMBMwMjATMD
+        IwEzAyMBMwMjATMDIwEzAyMBMwMjATMDIwEzAwkBDEAAAxIBFwNgAeADWwHkA1sB5ANbAeQDXgHiA18B
+        2gNfAdoDXwHaA1EBomAAAwsBDgMxAUwCXAFfAcsBQgGQAb4B/wFHAaEB0AH/AUcBoAHPAf8BNwFxAZ0B
+        /wEmASwBUwH/A0MBdQMVARwIAAMKAQ0DBAEFAwwBEP8AzQADJgE4A10B6gEdASQBTAH/AR0BJAFMAf8B
+        HQEkAUwB/wFnAW4BgAH+AyEBL/8A/wD/AP8AtAABQgFNAT4HAAE+AwABKAMAAYADAAEgAwABAQEAAQEG
+        AAECFgAD/wEADP8EAAj/AYACAAEDBAAI/wGAAgABAwQAAf4CAAF/Av8B4wL/AfgBHwH/BAAB/QL/Ab8C
+        /wHBAv8B+AEfAf8EAAH9Av8BvwL/AYAC/wH4AR8B/wQAAf0C/wG/Av8BAAF/Af8B4AEDAf8EAAH9Av8B
+        vwH/Af4BAAE/Af4BAAEBAf8EAAH9Av8BvwH/AfwBAAEfAf4CAAF/BAAB/QL/Ab8B/wH4AQABDwH+AgAB
+        fwQAAf0BxwH/Ab8B/wHwAQABBwH8AgABPwQAAf0B1AEPAb8B/wHgAQABAwH4AgABHwQAAf0B5wH/Ab8B
+        BwHAAQABAQH4AgABHwQAAf0C/wG/AXkBgAIAAfgCAAEPBAAB/QHvAf8BvwF8AwAB+AIAAQ8EAAH9AdQB
+        DwG/AX4DAAHwAgABDwQAAf0BxwH/Ab8BvAIAAQEB8AIAAQ8EAAH9Av8BvwG8AgABAwHwAgABDwQAAf0C
+        /wG/AdwCAAEHAfACAAEPBAAB/QHvAf8BvwHsAgABDwH4AgABDwQAAf0B1AEPAb8B9AIAAR8B+AIAAQ8E
+        AAH9AccB/wG/AfgCAAE/AfACAAEPBAAB/QL/Ab8B/AIAAX8B8AIAAR8EAAH9Av8BvwH8AgAB/wH4AgAB
+        PwQAAf0C/wG/AfwBAAEBAf8B/AIAAT8EAAH9Av8BvwH8AQABAwH/Af4CAAE/BAAB/QL/Ab8B/gEAAQcC
+        /wIAAT8EAAH8Av8BPwH/AQABDwL/AcABAgE/BAAB/wIAAX8B/wGAAR8C/wHgAQYBPwQACf8B+AEPAf8E
+        AAz/BAAM/wQACw==
+</value>
+  </data>
+  <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>18, 426</value>
+  </data>
+  <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1525, 1053</value>
+  </data>
+  <data name="tabControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Name" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
+    <value>1</value>
   </data>
   <data name="cb_Type.Location" type="System.Drawing.Point, System.Drawing">
     <value>121, 100</value>
@@ -1191,6 +1119,18 @@
   <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
     <value>12</value>
   </data>
+  <data name="txt_ganancia.Location" type="System.Drawing.Point, System.Drawing">
+    <value>31, 105</value>
+  </data>
+  <data name="txt_ganancia.Size" type="System.Drawing.Size, System.Drawing">
+    <value>238, 39</value>
+  </data>
+  <data name="txt_ganancia.TabIndex" type="System.Int32, mscorlib">
+    <value>30</value>
+  </data>
+  <data name="txt_ganancia.Text" xml:space="preserve">
+    <value>10</value>
+  </data>
   <data name="&gt;&gt;txt_ganancia.Name" xml:space="preserve">
     <value>txt_ganancia</value>
   </data>
@@ -1203,6 +1143,21 @@
   <data name="&gt;&gt;txt_ganancia.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="radioButton_Procentaje.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radioButton_Procentaje.Location" type="System.Drawing.Point, System.Drawing">
+    <value>24, 53</value>
+  </data>
+  <data name="radioButton_Procentaje.Size" type="System.Drawing.Size, System.Drawing">
+    <value>157, 36</value>
+  </data>
+  <data name="radioButton_Procentaje.TabIndex" type="System.Int32, mscorlib">
+    <value>28</value>
+  </data>
+  <data name="radioButton_Procentaje.Text" xml:space="preserve">
+    <value>Percentage</value>
+  </data>
   <data name="&gt;&gt;radioButton_Procentaje.Name" xml:space="preserve">
     <value>radioButton_Procentaje</value>
   </data>
@@ -1214,6 +1169,21 @@
   </data>
   <data name="&gt;&gt;radioButton_Procentaje.ZOrder" xml:space="preserve">
     <value>1</value>
+  </data>
+  <data name="radioButton_Neto.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="radioButton_Neto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 53</value>
+  </data>
+  <data name="radioButton_Neto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 36</value>
+  </data>
+  <data name="radioButton_Neto.TabIndex" type="System.Int32, mscorlib">
+    <value>29</value>
+  </data>
+  <data name="radioButton_Neto.Text" xml:space="preserve">
+    <value>Flat</value>
   </data>
   <data name="&gt;&gt;radioButton_Neto.Name" xml:space="preserve">
     <value>radioButton_Neto</value>
@@ -1469,84 +1439,6 @@
   </data>
   <data name="&gt;&gt;groupBox1.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="txt_ganancia.Location" type="System.Drawing.Point, System.Drawing">
-    <value>31, 105</value>
-  </data>
-  <data name="txt_ganancia.Size" type="System.Drawing.Size, System.Drawing">
-    <value>238, 39</value>
-  </data>
-  <data name="txt_ganancia.TabIndex" type="System.Int32, mscorlib">
-    <value>30</value>
-  </data>
-  <data name="txt_ganancia.Text" xml:space="preserve">
-    <value>10</value>
-  </data>
-  <data name="&gt;&gt;txt_ganancia.Name" xml:space="preserve">
-    <value>txt_ganancia</value>
-  </data>
-  <data name="&gt;&gt;txt_ganancia.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;txt_ganancia.Parent" xml:space="preserve">
-    <value>groupBox3</value>
-  </data>
-  <data name="&gt;&gt;txt_ganancia.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="radioButton_Procentaje.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="radioButton_Procentaje.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 53</value>
-  </data>
-  <data name="radioButton_Procentaje.Size" type="System.Drawing.Size, System.Drawing">
-    <value>157, 36</value>
-  </data>
-  <data name="radioButton_Procentaje.TabIndex" type="System.Int32, mscorlib">
-    <value>28</value>
-  </data>
-  <data name="radioButton_Procentaje.Text" xml:space="preserve">
-    <value>Percentage</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Procentaje.Name" xml:space="preserve">
-    <value>radioButton_Procentaje</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Procentaje.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Procentaje.Parent" xml:space="preserve">
-    <value>groupBox3</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Procentaje.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="radioButton_Neto.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="radioButton_Neto.Location" type="System.Drawing.Point, System.Drawing">
-    <value>184, 53</value>
-  </data>
-  <data name="radioButton_Neto.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 36</value>
-  </data>
-  <data name="radioButton_Neto.TabIndex" type="System.Int32, mscorlib">
-    <value>29</value>
-  </data>
-  <data name="radioButton_Neto.Text" xml:space="preserve">
-    <value>Flat</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Neto.Name" xml:space="preserve">
-    <value>radioButton_Neto</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Neto.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Neto.Parent" xml:space="preserve">
-    <value>groupBox3</value>
-  </data>
-  <data name="&gt;&gt;radioButton_Neto.ZOrder" xml:space="preserve">
-    <value>2</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>

@@ -77,7 +77,6 @@
             // filter_Tags
             // 
             filter_Tags.AutoCompleteOnly = false;
-            filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
             resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
@@ -138,11 +137,11 @@
             // 
             // cb_Units
             // 
-            cb_Units.DisplayMember = "Name";
+            cb_Units.DisplayMember = "Value";
+            cb_Units.ValueMember = "Key";
             cb_Units.FormattingEnabled = true;
             resources.ApplyResources(cb_Units, "cb_Units");
             cb_Units.Name = "cb_Units";
-            cb_Units.ValueMember = "Unit";
             cb_Units.SelectedIndexChanged += cb_Units_SelectedIndexChanged;
             // 
             // label3

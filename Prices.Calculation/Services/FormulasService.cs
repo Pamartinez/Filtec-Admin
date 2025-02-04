@@ -2,6 +2,7 @@
 using Services.Interface;
 using Models;
 using System.Collections.Concurrent;
+using Services.BaseServices;
 
 namespace Services
 {
@@ -9,7 +10,7 @@ namespace Services
     {
         private readonly IMaterialesService materialesService;
         private readonly IConverterService _converterService;
-        public FormulasService(IFormulasHandler handler, IMaterialesService materialesService, IConverterService converterService, IUnitOfTypesService unitOfTypesService) : base(handler)
+        public FormulasService(IFormulasHandler handler, IMaterialesService materialesService, IConverterService converterService) : base(handler)
         {
             this.materialesService = materialesService;
             _converterService = converterService;

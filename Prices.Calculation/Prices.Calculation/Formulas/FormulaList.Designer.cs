@@ -55,7 +55,7 @@ namespace Prices.Calculation.Formulas
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
-            filter_Tags.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
@@ -263,7 +263,7 @@ namespace Prices.Calculation.Formulas
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
-            filter_Tags.EndInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();

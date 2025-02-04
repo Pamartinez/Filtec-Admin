@@ -1,4 +1,6 @@
-﻿namespace Services.Interface
+﻿using Services.Interface.BaseServices;
+
+namespace Services.Interface
 {
     public interface IFormulasService : IBaseServiceWitTags<Models.Formula>
     {

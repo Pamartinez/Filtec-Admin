@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Models.BaseItems;
+using System.ComponentModel;
 using System.Text.Json.Serialization;
 
 namespace Models;

@@ -79,7 +79,6 @@ namespace Prices.Calculation.Materials
             // filter_Tags
             // 
             filter_Tags.AutoCompleteOnly = true;
-            filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
             resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
