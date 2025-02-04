@@ -11,12 +11,22 @@ internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags
        
     }
 
-    public List<Guid> GetAllTags()
+    public virtual List<Guid> GetAllTags()
     {
         var items = GetList();
         var tags = items.SelectMany(item => item.SearchTagsIds).Distinct().OrderBy(p => p).ToList();
         return tags;
     }
+
+    public virtual List<T> GetList(List<Guid> tags)
+    {
+        if (!tags.Any()) return GetList();
+
+        var items = Repo.Where(item => item.SearchTagsIds.Any(tags.Contains)).OrderBy(p => p.Name).ToList();
+        return items;
+
+    }
+
 }
 //internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
 //{

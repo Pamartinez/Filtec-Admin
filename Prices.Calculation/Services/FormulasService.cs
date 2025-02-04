@@ -44,7 +44,7 @@ namespace Services
 
         public List<Formula> GetListWithPrices(List<Guid> tags)
         {
-            var items = Handler.GetList().Where(p=>p.SearchTagsIds.Contains());
+            var items = Handler.GetList(tags);
             var products = materialesService.GetList();
             var cache = new ConcurrentDictionary<Guid, MaterialItem>();
             foreach (var item in items)
