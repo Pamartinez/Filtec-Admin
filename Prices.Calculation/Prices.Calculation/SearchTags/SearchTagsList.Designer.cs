@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn;
 using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.SearchTags
@@ -34,6 +35,7 @@ namespace Prices.Calculation.SearchTags
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_SearchTags = new CustomDataGridView();
             ColumnName = new DataGridViewTextBoxColumn();
+            CreateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox2.SuspendLayout();
@@ -112,7 +114,7 @@ namespace Prices.Calculation.SearchTags
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             dgw_SearchTags.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_SearchTags.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName });
+            dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
             resources.ApplyResources(dgw_SearchTags, "dgw_SearchTags");
             dgw_SearchTags.MultiSelect = false;
             dgw_SearchTags.Name = "dgw_SearchTags";
@@ -126,6 +128,13 @@ namespace Prices.Calculation.SearchTags
             resources.ApplyResources(ColumnName, "ColumnName");
             ColumnName.Name = "ColumnName";
             ColumnName.ReadOnly = true;
+            // 
+            // CreateDateTime
+            // 
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            resources.ApplyResources(CreateDateTime, "CreateDateTime");
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
             // 
             // waitControl1
             // 
@@ -153,5 +162,6 @@ namespace Prices.Calculation.SearchTags
         private CustomDataGridView dgw_SearchTags;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private DataGridViewTextBoxColumn ColumnName;
+        private DataGridViewDateTimeColumn CreateDateTime;
     }
 }

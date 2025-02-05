@@ -133,8 +133,8 @@
   <data name="delete_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\delete_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Error_Units" xml:space="preserve">
-    <value>Units are mandatory.</value>
+  <data name="Error_Discount" xml:space="preserve">
+    <value>The discount is required.</value>
   </data>
   <data name="products" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\products.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -160,17 +160,20 @@
   <data name="Error_Amount" xml:space="preserve">
     <value>The amount is required. It cannot be 0.</value>
   </data>
-  <data name="Error_To" xml:space="preserve">
-    <value>The value is required. It must be greater than {0}.</value>
-  </data>
   <data name="Error_Name" xml:space="preserve">
     <value>Name is required.</value>
+  </data>
+  <data name="recipes" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\recipes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Update</value>
   </data>
-  <data name="Error_Discount" xml:space="preserve">
-    <value>The discount is required.</value>
+  <data name="deal" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\deal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Error_To" xml:space="preserve">
+    <value>The value is required. It must be greater than {0}.</value>
   </data>
   <data name="Error_From" xml:space="preserve">
     <value>The value is required. It must be greater than 0.</value>
@@ -184,10 +187,10 @@
   <data name="Error_Price" xml:space="preserve">
     <value>Price is required. It cannot be 0.</value>
   </data>
-  <data name="deal" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\deal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Error_Units" xml:space="preserve">
+    <value>Units are mandatory.</value>
   </data>
-  <data name="recipes" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\recipes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="search" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\search.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

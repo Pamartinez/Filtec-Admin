@@ -170,4 +170,10 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Materiales</value>
   </data>
+  <data name="CreateDateTime.HeaderText" xml:space="preserve">
+    <value>Creado</value>
+  </data>
+  <data name="UpdateDateTime.HeaderText" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
 </root>

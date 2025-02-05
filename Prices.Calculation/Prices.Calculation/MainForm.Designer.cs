@@ -40,6 +40,7 @@
             groupBox1 = new GroupBox();
             MdiChild = new RadioButton();
             radioButton2 = new RadioButton();
+            imageButtonMiddleCenter1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             panel1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -75,6 +76,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(imageButtonMiddleCenter1);
             tabPage1.Controls.Add(btn_Recipe);
             tabPage1.Controls.Add(btn_Materials);
             resources.ApplyResources(tabPage1, "tabPage1");
@@ -145,6 +147,23 @@
             radioButton2.Name = "radioButton2";
             radioButton2.UseVisualStyleBackColor = true;
             // 
+            // imageButtonMiddleCenter1
+            // 
+            imageButtonMiddleCenter1.BackColor = Color.MediumSlateBlue;
+            imageButtonMiddleCenter1.BackgroundColor = Color.MediumSlateBlue;
+            resources.ApplyResources(imageButtonMiddleCenter1, "imageButtonMiddleCenter1");
+            imageButtonMiddleCenter1.BorderColor = Color.PaleVioletRed;
+            imageButtonMiddleCenter1.BorderRadius = 10;
+            imageButtonMiddleCenter1.BorderSize = 0;
+            imageButtonMiddleCenter1.FlatAppearance.BorderSize = 0;
+            imageButtonMiddleCenter1.ForeColor = Color.White;
+            imageButtonMiddleCenter1.Image = Properties.Resources.search;
+            imageButtonMiddleCenter1.Name = "imageButtonMiddleCenter1";
+            imageButtonMiddleCenter1.TabStop = false;
+            imageButtonMiddleCenter1.TextColor = Color.White;
+            imageButtonMiddleCenter1.UseVisualStyleBackColor = false;
+            imageButtonMiddleCenter1.Click += imageButtonMiddleCenter1_Click;
+            // 
             // MainForm
             // 
             resources.ApplyResources(this, "$this");
@@ -173,5 +192,6 @@
         private GroupBox groupBox1;
         private RadioButton MdiChild;
         private RadioButton radioButton2;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter imageButtonMiddleCenter1;
     }
 }

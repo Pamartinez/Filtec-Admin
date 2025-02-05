@@ -61,6 +61,15 @@ namespace CustomControllers.WindowsForm.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MM/dd/yyyy hh:mm tt.
+        /// </summary>
+        internal static string DateFormart {
+            get {
+                return ResourceManager.GetString("DateFormart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap picture_Image {

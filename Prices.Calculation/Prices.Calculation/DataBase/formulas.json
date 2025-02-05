@@ -1,5 +1,8 @@
 [
   {
+    "Id": "60654db4-b377-47b1-930b-e08f33ac21fa",
+    "Name": "Formula 1",
+    "UpdateDateTime": "2025-02-05T10:37:16.1190077-07:00",
     "Round": 2,
     "Ganancia": 10,
     "IsGananciaPorcentaje": true,
@@ -38,10 +41,12 @@
         "Descuento": 3
       }
     ],
-    "Id": "60654db4-b377-47b1-930b-e08f33ac21fa",
-    "Name": "Formula 1"
+    "SearchTagsIds": []
   },
   {
+    "Id": "04014e51-439f-49ab-8e95-a1b32b4cf879",
+    "Name": "testffff",
+    "UpdateDateTime": "2025-02-05T10:20:57.9289188-07:00",
     "Round": 1,
     "Ganancia": 10,
     "IsGananciaPorcentaje": true,
@@ -57,7 +62,8 @@
       }
     ],
     "Descuentos": [],
-    "Id": "04014e51-439f-49ab-8e95-a1b32b4cf879",
-    "Name": "testffff"
+    "SearchTagsIds": [
+      "b3f16688-f8e9-4ab8-8316-ebb87f1ed822"
+    ]
   }
 ]

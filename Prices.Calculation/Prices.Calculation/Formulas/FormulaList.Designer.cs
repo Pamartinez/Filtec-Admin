@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn;
 
 namespace Prices.Calculation.Formulas
 {
@@ -49,6 +50,8 @@ namespace Prices.Calculation.Formulas
             PrecioBruto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             PrecioVenta = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            CreateDateTime = new DataGridViewDateTimeColumn();
+            UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -79,8 +82,10 @@ namespace Prices.Calculation.Formulas
             // 
             // filter_Tags
             // 
+            filter_Tags.AutoCompleteDisplayMember = "Name";
             filter_Tags.AutoCompleteOnly = true;
             filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
+            filter_Tags.AutoCompleteValueMember = "Id";
             filter_Tags.BackColor = SystemColors.ControlLightLight;
             resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
@@ -198,7 +203,7 @@ namespace Prices.Calculation.Formulas
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioBruto, PrecioVenta, PrecioUnidad });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioBruto, PrecioVenta, PrecioUnidad, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
@@ -243,6 +248,20 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(PrecioUnidad, "PrecioUnidad");
             PrecioUnidad.Name = "PrecioUnidad";
             PrecioUnidad.ReadOnly = true;
+            // 
+            // CreateDateTime
+            // 
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            resources.ApplyResources(CreateDateTime, "CreateDateTime");
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            // 
+            // UpdateDateTime
+            // 
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            resources.ApplyResources(UpdateDateTime, "UpdateDateTime");
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
             // 
             // waitControl1
             // 
@@ -289,5 +308,7 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioBruto;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioVenta;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioUnidad;
+        private DataGridViewDateTimeColumn CreateDateTime;
+        private DataGridViewDateTimeColumn UpdateDateTime;
     }
 }

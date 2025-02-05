@@ -126,10 +126,13 @@
   <data name="btn_Add.Text" xml:space="preserve">
     <value>Agregar</value>
   </data>
-  <data name="MaterialName.HeaderText" xml:space="preserve">
-    <value>Nombre</value>
-  </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Etiquetas de Busqueda</value>
+  </data>
+  <data name="ColumnName.HeaderText" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="CreateDateTime.HeaderText" xml:space="preserve">
+    <value>Creado</value>
   </data>
 </root>

@@ -103,16 +103,13 @@ namespace Prices.Calculation.Formulas
 
         private void LoadData()
         {
-            if (filter_Tags.Items.Any())
-            {
-                btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
-                var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
-                var items = formulasService.GetListWithPrices(tags);
-                _dataSource = new BindingList<Models.Formula>(items);
-                dgw_Products.DataSource = _dataSource;
-                btn_Add.Enabled = true;
-                btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
-            }
+            btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+            var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
+            var items = formulasService.GetListWithPrices(tags);
+            _dataSource = new BindingList<Models.Formula>(items);
+            dgw_Products.DataSource = _dataSource;
+            btn_Add.Enabled = true;
+            btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

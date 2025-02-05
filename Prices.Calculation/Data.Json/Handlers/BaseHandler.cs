@@ -1,5 +1,7 @@
-﻿using System.Text.Json;
+﻿using System.Reflection;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 using Data.Interface.Handlers;
 using Data.Json.Dependency;
 using Library;
@@ -26,11 +28,13 @@ namespace Data.Json.Handlers
             {
                 Repo = new List<T>();
             }
+
             Options = new JsonSerializerOptions
             {
                 DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
                 WriteIndented = true,
-                IgnoreReadOnlyFields = true
+                IgnoreReadOnlyFields = true,
+                TypeInfoResolver = new CustomJsonTypeInfoResolver()
             };
         }
 
@@ -49,6 +53,7 @@ namespace Data.Json.Handlers
         public virtual bool Add(T item)
         {
             item.Id = Guid.NewGuid();
+            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
             Repo.Add(item);
 
             Save();
@@ -58,6 +63,7 @@ namespace Data.Json.Handlers
         public virtual bool Update(T item)
         {
             var index = Repo.FindIndex(p => p.Id == item.Id);
+            item.UpdateDateTime = DateTime.Now;
             Repo[index] = item;
 
             Save();
@@ -77,6 +83,25 @@ namespace Data.Json.Handlers
         {
             var json = Repo.ToJson(Options);
             File.WriteAllText(Path, json);
+        }
+    }
+
+    public class CustomJsonTypeInfoResolver : DefaultJsonTypeInfoResolver
+    {
+        public override JsonTypeInfo? GetTypeInfo(Type type, JsonSerializerOptions options)
+        {
+            var jsonTypeInfo = base.GetTypeInfo(type, options);
+
+            if (jsonTypeInfo?.Kind == JsonTypeInfoKind.Object)
+            {
+                foreach (var property in jsonTypeInfo.Properties)
+                {
+                    if(property.Order == 0)
+                        property.Order = int.MaxValue;
+                }
+            }
+
+            return jsonTypeInfo;
         }
     }
 }

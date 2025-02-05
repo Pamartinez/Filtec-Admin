@@ -475,6 +475,24 @@
   <data name="Price.Width" type="System.Int32, mscorlib">
     <value>101</value>
   </data>
+  <data name="CreateDateTime.HeaderText" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="CreateDateTime.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="CreateDateTime.Width" type="System.Int32, mscorlib">
+    <value>133</value>
+  </data>
+  <data name="UpdateDateTime.HeaderText" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="UpdateDateTime.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="UpdateDateTime.Width" type="System.Int32, mscorlib">
+    <value>141</value>
+  </data>
   <data name="dgw_Products.Location" type="System.Drawing.Point, System.Drawing">
     <value>17, 254</value>
   </data>
@@ -520,6 +538,12 @@
   <data name="&gt;&gt;superValidator1.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.SuperValidator.SuperValidator, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
+  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
+    <value>waitControl1</value>
+  </data>
+  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
   <data name="&gt;&gt;MaterialName.Name" xml:space="preserve">
     <value>MaterialName</value>
   </data>
@@ -544,11 +568,17 @@
   <data name="&gt;&gt;Price.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
-    <value>waitControl1</value>
+  <data name="&gt;&gt;CreateDateTime.Name" xml:space="preserve">
+    <value>CreateDateTime</value>
   </data>
-  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  <data name="&gt;&gt;CreateDateTime.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;UpdateDateTime.Name" xml:space="preserve">
+    <value>UpdateDateTime</value>
+  </data>
+  <data name="&gt;&gt;UpdateDateTime.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MaterialsList</value>

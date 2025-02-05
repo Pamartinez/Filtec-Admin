@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn;
 using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.Materials
@@ -44,17 +45,19 @@ namespace Prices.Calculation.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            CreateDateTime = new DataGridViewDateTimeColumn();
+            UpdateDateTime = new DataGridViewDateTimeColumn();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
-            filter_Tags.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
@@ -78,7 +81,9 @@ namespace Prices.Calculation.Materials
             // 
             // filter_Tags
             // 
+            filter_Tags.AutoCompleteDisplayMember = "Name";
             filter_Tags.AutoCompleteOnly = true;
+            filter_Tags.AutoCompleteValueMember = "Id";
             resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
@@ -191,13 +196,18 @@ namespace Prices.Calculation.Materials
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.TabStop = false;
+            // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
             // 
             // MaterialName
             // 
@@ -227,10 +237,19 @@ namespace Prices.Calculation.Materials
             Price.Name = "Price";
             Price.ReadOnly = true;
             // 
-            // waitControl1
+            // CreateDateTime
             // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            resources.ApplyResources(CreateDateTime, "CreateDateTime");
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            // 
+            // UpdateDateTime
+            // 
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            resources.ApplyResources(UpdateDateTime, "UpdateDateTime");
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
             // 
             // MaterialsList
             // 
@@ -246,7 +265,7 @@ namespace Prices.Calculation.Materials
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
-            filter_Tags.EndInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
@@ -270,5 +289,7 @@ namespace Prices.Calculation.Materials
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
+        private DataGridViewDateTimeColumn CreateDateTime;
+        private DataGridViewDateTimeColumn UpdateDateTime;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Prices.Calculation.Formulas;
 using Prices.Calculation.Materials;
+using Prices.Calculation.SearchTags;
 using Prices.Calculation.Services;
 
 namespace Prices.Calculation
@@ -14,7 +15,6 @@ namespace Prices.Calculation
             InitializeComponent();
         }
 
-
         private void btn_Materials_Click(object sender, EventArgs e)
         {
             ShowForm<MaterialsList>();
@@ -25,17 +25,26 @@ namespace Prices.Calculation
             ShowForm<FormulaList>();
         }
 
+        private void imageButtonMiddleCenter1_Click(object sender, EventArgs e)
+        {
+            ShowForm<SearchTagsList>();
+        }
+
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
             var size = new Size(1809, 1250);
             if (MdiChild.Checked)
             {
+                FormBorderStyle = FormBorderStyle.Sizable;
                 IsMdiContainer = true;
+                MaximizeBox = true;
             }
             else
             {
+                FormBorderStyle = FormBorderStyle.FixedSingle;
+                MaximizeBox = false;
                 IsMdiContainer = false;
-                size = new Size(502, 320);
+                size = new Size(700, 320);
             }
 
             MinimumSize = size;
@@ -48,12 +57,12 @@ namespace Prices.Calculation
 
         private void CenterFormOnScreen()
         {
-            this.StartPosition = FormStartPosition.Manual; // Ensure manual positioning
-            this.Location = new Point(
-                (Screen.PrimaryScreen.WorkingArea.Width - this.Width) / 2,
-                (Screen.PrimaryScreen.WorkingArea.Height - this.Height) / 2
-               
-            ); 
+            StartPosition = FormStartPosition.Manual; // Ensure manual positioning
+            Location = new Point(
+                (Screen.PrimaryScreen.WorkingArea.Width - Width) / 2,
+                (Screen.PrimaryScreen.WorkingArea.Height - Height) / 2
+
+            );
         }
 
         public void ShowForm<T>() where T : BaseForm

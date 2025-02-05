@@ -34,7 +34,7 @@ namespace Prices.Calculation.Materials
             var tags = _materialesService.GetAllTags();
             var source = _searchTagsHandler.GetList(tags);
             filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
-
+            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
             LoadData();
         }
 

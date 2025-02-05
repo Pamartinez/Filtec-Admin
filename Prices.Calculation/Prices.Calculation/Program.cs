@@ -27,7 +27,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<FormulaList>();
+            var form = service.GetRequiredService<MainForm>();
             Application.Run(form);
         }
 

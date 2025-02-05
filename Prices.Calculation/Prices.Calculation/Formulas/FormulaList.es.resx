@@ -176,4 +176,10 @@
   <data name="PrecioUnidad.Width" type="System.Int32, mscorlib">
     <value>204</value>
   </data>
+  <data name="UpdateDateTime.HeaderText" xml:space="preserve">
+    <value>Actualizado</value>
+  </data>
+  <data name="CreateDateTime.HeaderText" xml:space="preserve">
+    <value>Creado</value>
+  </data>
 </root>
