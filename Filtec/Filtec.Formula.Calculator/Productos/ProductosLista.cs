@@ -3,29 +3,43 @@ using System.ComponentModel;
 using Models;
 using Telerik.WinControls.Data;
 using Library;
+using Prices.Calculation;
 using Prices.Calculation.Services;
+using Data.Interface;
 
 namespace Filtec.Formula.Calculator.Productos
 {
-    public partial class ProductosLista : FiltecBaseForm
+    public partial class ProductosLista : BaseForm
     {
         private readonly IProductosService _productosService;
         private readonly IUnitOfTypesService _unitOfTypesService;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         private BindingList<ProductoItem> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
         {
             InitializeComponent();
             _productosService = productosService;
             this._unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
+            _searchTagsHandler = searchTagsHandler;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
             Price.DoWork += PriceOnDoWork;
             Cantidad.DoWork += CantidadOnDoWork;
+        }
+
+        private void ProductosLista_Load(object sender, EventArgs e)
+        {
+            var tags = _productosService.GetAllTags();
+            var source = _searchTagsHandler.GetList(tags);
+            filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
+            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
+
+            LoadData();
         }
 
         private object? CantidadOnDoWork(object arg)
@@ -50,14 +64,6 @@ namespace Filtec.Formula.Calculator.Productos
             if (arg is not ProductoItem item) return null;
 
             return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
-        }
-
-        private void ProductosLista_Load(object sender, EventArgs e)
-        {
-            filter_Tags.AutoCompleteDataSource = new BindingSource(_productosService.GetAllTag(), string.Empty);
-            filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
-
-            LoadData();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -98,7 +104,6 @@ namespace Filtec.Formula.Calculator.Productos
                 var currentRow = dgw_Products.CurrentRow;
                 if (currentRow is { DataBoundItem: ProductoItem item })
                 {
-                    var cells = currentRow.Cells;
                     var id = item.Id;
                     _productosService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;
@@ -120,7 +125,7 @@ namespace Filtec.Formula.Calculator.Productos
         private void LoadData()
         {
             btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
-            var tags = filter_Tags.Items.Select(item => item.Text).ToHashSet();
+            var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _productosService.GetListWithPrices(tags);
             _dataSource = new BindingList<ProductoItem>(products);
             dgw_Products.DataSource = _dataSource;

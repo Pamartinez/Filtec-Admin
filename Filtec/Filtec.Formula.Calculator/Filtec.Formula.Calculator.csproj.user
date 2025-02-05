@@ -4,12 +4,6 @@
     <_LastSelectedProfileId>E:\Mis Proyectos\MoveImageHandler\MoveImageHandler\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Update="FiltecBaseForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="FormPrincipal.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="Productos\Producto.cs">
       <SubType>Form</SubType>
     </Compile>

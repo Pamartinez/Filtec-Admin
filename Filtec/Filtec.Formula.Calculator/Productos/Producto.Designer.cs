@@ -1,6 +1,8 @@
-﻿using CustomControllers.WindowsForm.DataGridView;
+﻿using CustomControllers.WindowsForm;
+using CustomControllers.WindowsForm.DataGridView;
 using CustomControllers.WindowsForm.Buttons;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn;
+using Prices.Calculation.Controller;
 namespace Filtec.Formula.Calculator.Productos
 {
     partial class Producto
@@ -32,14 +34,14 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
             groupBox1 = new GroupBox();
             cb_Units = new ComboBox();
             label8 = new Label();
             cb_Type = new ComboBox();
             label9 = new Label();
-            txt_Price = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_Price = new NumericTextBox();
             label7 = new Label();
             numericUpDown_impuesto = new NumericUpDown();
             label3 = new Label();
@@ -49,7 +51,7 @@ namespace Filtec.Formula.Calculator.Productos
             label4 = new Label();
             label2 = new Label();
             groupBox3 = new GroupBox();
-            txt_ganancia = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_ganancia = new NumericTextBox();
             radioButton_Procentaje = new RadioButton();
             radioButton_Neto = new RadioButton();
             label1 = new Label();
@@ -71,9 +73,10 @@ namespace Filtec.Formula.Calculator.Productos
             btn_ActualizarDescuento = new ImageButtonMiddleLeft();
             btn_AgregarDescuento = new ImageButtonMiddleLeft();
             tabPage3 = new TabPage();
-            tags_list = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
+            tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             errorProvider1 = new ErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).BeginInit();
@@ -84,7 +87,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox4.SuspendLayout();
             tabPage3.SuspendLayout();
-            tags_list.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
@@ -330,7 +333,7 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Close.Size = new Size(261, 77);
             btn_Close.TabIndex = 21;
             btn_Close.TabStop = false;
-            btn_Close.Text = "Cancel";
+            btn_Close.Text = "Cancelar";
             btn_Close.TextColor = Color.White;
             btn_Close.UseVisualStyleBackColor = false;
             btn_Close.Click += btn_Close_Click;
@@ -417,14 +420,14 @@ namespace Filtec.Formula.Calculator.Productos
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AllowUserToOrderColumns = true;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = SystemColors.Control;
+            dataGridViewCellStyle10.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle10.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = DataGridViewTriState.False;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
             dataGridView1.Location = new Point(21, 179);
@@ -569,9 +572,9 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // tags_list
             // 
+            tags_list.AutoCompleteDisplayMember = "Name";
             tags_list.AutoCompleteOnly = false;
-            tags_list.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
-            tags_list.BackColor = SystemColors.ControlLightLight;
+            tags_list.AutoCompleteValueMember = "Id";
             tags_list.Dock = DockStyle.Fill;
             tags_list.Location = new Point(10, 10);
             tags_list.Margin = new Padding(0);
@@ -581,6 +584,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // 
             tags_list.RootElement.ControlBounds = new Rectangle(10, 10, 164, 26);
+            tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
             tags_list.Size = new Size(1497, 988);
             tags_list.TabIndex = 1;
@@ -610,6 +614,7 @@ namespace Filtec.Formula.Calculator.Productos
             Name = "Producto";
             Text = "Producto";
             Load += Producto_Load;
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).EndInit();
@@ -622,7 +627,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox4.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
-            tags_list.EndInit();
+            ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
@@ -630,7 +635,7 @@ namespace Filtec.Formula.Calculator.Productos
         #endregion
 
         private GroupBox groupBox1;
-        private CustomControllers.WindowsForm.NumericTextBox txt_Price;
+        private NumericTextBox txt_Price;
         private Label label7;
         private NumericUpDown numericUpDown_impuesto;
         private Label label3;
@@ -640,13 +645,13 @@ namespace Filtec.Formula.Calculator.Productos
         private Label label4;
         private Label label2;
         private GroupBox groupBox3;
-        private CustomControllers.WindowsForm.NumericTextBox txt_ganancia;
+        private NumericTextBox txt_ganancia;
         private RadioButton radioButton_Procentaje;
         private RadioButton radioButton_Neto;
         private Label label1;
         private NumericUpDown numericUpDown_redondeo;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
+        private ImageButtonMiddleLeft btn_Close;
+        private ImageButtonMiddleLeft btn_Add;
         private Label label6;
         private Label label5;
         private TextBox txt_Name;
@@ -655,10 +660,10 @@ namespace Filtec.Formula.Calculator.Productos
         private CustomDataGridView dataGridView1;
         private GroupBox groupBox4;
         private ImageButtonMiddleLeft btn_BorrarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_ActualizarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
+        private ImageButtonMiddleLeft btn_ActualizarDescuento;
+        private ImageButtonMiddleLeft btn_AgregarDescuento;
         private TabPage tabPage3;
-        private CustomControllers.WindowsForm.CustomRadAutoCompleteBox tags_list;
+        private AutoCompleteBox tags_list;
         private ImageList imageList1;
         private ErrorProvider errorProvider1;
         private ComboBox cb_Units;

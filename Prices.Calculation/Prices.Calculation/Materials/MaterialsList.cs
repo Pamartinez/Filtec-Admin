@@ -90,7 +90,6 @@ namespace Prices.Calculation.Materials
                 var currentRow = dgw_Products.CurrentRow;
                 if (currentRow is { DataBoundItem: MaterialItem item })
                 {
-                    var cells = currentRow.Cells;
                     var id = item.Id;
                     _materialesService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;

@@ -9,7 +9,11 @@
 
   <ItemGroup>
     <PackageReference Update="System.Text.Json" Version="8.0.4" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Prices.Calculation\Prices.Calculation\Prices.Calculation.csproj" />
   </ItemGroup>
 
   <ItemGroup>

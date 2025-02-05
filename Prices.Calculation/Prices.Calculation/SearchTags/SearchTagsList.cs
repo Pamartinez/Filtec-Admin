@@ -63,7 +63,6 @@ namespace Prices.Calculation.SearchTags
                 var currentRow = dgw_SearchTags.CurrentRow;
                 if (currentRow is { DataBoundItem: Models.SearchTag item })
                 {
-                    var cells = currentRow.Cells;
                     var id = item.Id;
                     _searchTagsServices.Remove(id);
                     var rowIndex = dgw_SearchTags.CurrentRow.Index;

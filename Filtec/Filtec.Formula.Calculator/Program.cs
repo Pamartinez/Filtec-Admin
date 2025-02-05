@@ -53,7 +53,7 @@ namespace Filtec.Formula.Calculator
 
             servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
 
-            servicesCollection.AddTransient<FormPrincipal>();
+            //servicesCollection.AddTransient<FormPrincipal>();
 
             servicesCollection.AddTransient<ProductosLista>();
             servicesCollection.AddTransient<Producto>();

@@ -1,30 +1,36 @@
 ﻿using Library;
 using Models;
+using Prices.Calculation;
 using Services.Interface;
 using Prices.Calculation.Helpers;
 using Prices.Calculation.VolumeDiscount;
+using Services;
 using static System.Decimal;
+using Data.Interface;
 
 namespace Filtec.Formula.Calculator.Productos
 {
-    public partial class Producto : FiltecBaseForm
+    public partial class Producto : BaseForm
     {
         private SortableBindingList<DescuentoItem> _dataSourceDescuentoItems;
         private readonly IProductosService _productosService;
+        private readonly ISearchTagsHandler _searchTagsHandler;
         public event EventHandler<ProductoItem> OnInformationChange;
         public ProductoItem? ProductoItem { get; set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
-        public Producto(IProductosService productosService, IUnitOfTypesService unitOfTypesService)
+        public Producto(IProductosService productosService, IUnitOfTypesService unitOfTypesService, ISearchTagsHandler searchTagsHandler)
         {
             _productosService = productosService;
+            _searchTagsHandler = searchTagsHandler;
             InitializeComponent();
             HastaColumn.DoWork += HastaColumnOnDoWork; 
             PriceColumn.DoWork += PriceColumn_DoWork;
             DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             _unitTypes = unitOfTypesService.GetUnitTypes();
+            tags_list.SearchTagsHandler = searchTagsHandler;
         }
 
         private void Producto_Load(object sender, EventArgs e)
@@ -40,7 +46,9 @@ namespace Filtec.Formula.Calculator.Productos
 
                 _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>(new List<DescuentoItem>(producto.Descuentos));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
-                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), producto.Tags);
+
+                var tags = _searchTagsHandler.GetList(ProductoItem.SearchTagsIds);
+                tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
                 if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
                 {
@@ -192,10 +200,7 @@ namespace Filtec.Formula.Calculator.Productos
                     UnitSymbol = cb_Units.SelectedValue.ToString()
                 };
 
-                foreach (var item in tags_list.Items)
-                {
-                    formula.Tags.Add(item.Text);
-                }
+                formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
                 formula.Descuentos = _dataSourceDescuentoItems.ToList();
 
