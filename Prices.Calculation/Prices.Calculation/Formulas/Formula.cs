@@ -15,7 +15,7 @@ namespace Prices.Calculation.Formulas
     public partial class Formula : BaseForm
     {
         private BindingList<Producto> _dataSource;
-        private SortableBindingList<DescuentoItem> _dataSourceDescuentoItems;
+        private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
         private readonly IFormulasService _formulasService;
@@ -57,7 +57,7 @@ namespace Prices.Calculation.Formulas
                 txt_Name.Text = formula.Name;
 
                 _dataSource = new BindingList<Producto>(new List<Producto>(formula.Productos));
-                _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>(new List<DescuentoItem>(formula.Descuentos));
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
                 if (FormulaItem.SearchTagsIds.Any())
@@ -72,15 +72,15 @@ namespace Prices.Calculation.Formulas
                 }
 
 
-                numericUpDown_impuesto.Value = formula.Impuesto.ToType<decimal>();
+                numericUpDown_impuesto.Value = formula.Tax.ToType<decimal>();
                 numericUpDown_redondeo.Value = formula.Round;
-                txt_ganancia.Text = formula.Ganancia.ToString();
-                numericUpDown_unidades.Value = formula.Cantidad;
+                txt_ganancia.Text = formula.Revenue.ToString();
+                numericUpDown_unidades.Value = formula.Amount;
 
                 cb_Type.SelectedValue = formula.UnitOf;
                 cb_Units.SelectedValue = formula.UnitSymbol;
 
-                if (formula.IsGananciaPorcentaje)
+                if (formula.IsProfitPercentage)
                 {
                     radioButton_Procentaje.Checked = true;
                 }
@@ -94,7 +94,7 @@ namespace Prices.Calculation.Formulas
             else
             {
                 _dataSource = new BindingList<Producto>();
-                _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>();
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
             }
 
@@ -173,22 +173,21 @@ namespace Prices.Calculation.Formulas
 
         private void CalculatePrices()
         {
-
             var temp = new Models.Formula
             {
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
-                Ganancia = txt_ganancia.Text.ToType<decimal>(),
-                Impuesto = numericUpDown_impuesto.Value.ToType<int>(),
-                Cantidad = numericUpDown_unidades.Value.ToType<int>(),
-                IsGananciaPorcentaje = radioButton_Procentaje.Checked,
+                Revenue = txt_ganancia.Text.ToType<decimal>(),
+                Tax = numericUpDown_impuesto.Value.ToType<int>(),
+                Amount = numericUpDown_unidades.Value.ToType<int>(),
+                IsProfitPercentage = radioButton_Procentaje.Checked,
                 Productos = _dataSource.ToList()
             };
 
             temp.SetCalculatePrices();
 
-            txt_PriceVenta.Text = temp.PrecioVenta.ToCurrency();
-            txt_PriceBruto.Text = temp.PrecioBruto.ToCurrency();
-            txt_precio_unidad.Text = temp.PrecioPorUnidad.ToCurrency();
+            txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
+            txt_PriceBruto.Text = temp.GrossPrice.ToCurrency();
+            txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
             dataGridView1.Refresh();
         }
 
@@ -205,17 +204,17 @@ namespace Prices.Calculation.Formulas
                     Id = FormulaItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
                     Round = numericUpDown_redondeo.Value.ToType<int>(),
-                    Ganancia = txt_ganancia.GetDecimalValue(),
-                    IsGananciaPorcentaje = radioButton_Procentaje.Checked,
-                    Cantidad = numericUpDown_unidades.Value.ToType<int>(),
-                    Impuesto = numericUpDown_impuesto.Value.ToType<int>(),
+                    Revenue = txt_ganancia.GetDecimalValue(),
+                    IsProfitPercentage = radioButton_Procentaje.Checked,
+                    Amount = numericUpDown_unidades.Value.ToType<int>(),
+                    Tax = numericUpDown_impuesto.Value.ToType<int>(),
                     UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
                 };
 
 
                 formula.Productos = _dataSource.ToList();
-                formula.Descuentos = _dataSourceDescuentoItems.ToList();
+                formula.Discounts = _dataSourceDescuentoItems.ToList();
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
                 if (FormulaItem != null)
@@ -257,43 +256,43 @@ namespace Prices.Calculation.Formulas
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            //var form = new DescuentoPorVolumen.DescuentoPorVolumen();
-            //var last = _dataSourceDescuentoItems.LastOrDefault();
-            //if (last != null)
-            //{
-            //    form.Incrementar(last);
-            //}
-            //form.OnInformationChange += (o, ingredient) =>
-            //{
-            //    _dataSourceDescuentoItems.Add(ingredient);
-            //    _dataSourceDescuentoItems.ApplySort(p => p.Desde);
-            //    btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
-            //};
-            //form.StartPosition = FormStartPosition.CenterParent;
-            //form.ShowDialog(this);
+            var form = new VolumeDiscount.VolumeDiscount();
+            var last = _dataSourceDescuentoItems.LastOrDefault();
+            if (last != null)
+            {
+                form.Incrementar(last);
+            }
+            form.OnInformationChange += (o, ingredient) =>
+            {
+                _dataSourceDescuentoItems.Add(ingredient);
+                _dataSourceDescuentoItems.ApplySort(p => p.From);
+                btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
+            };
+            form.StartPosition = FormStartPosition.CenterParent;
+            form.ShowDialog(this);
         }
 
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
-            //var selectedRow = dataGridView1.CurrentRow;
-            //if (selectedRow != null)
-            //{
-            //    var rowIndex = selectedRow.Index;
+            var selectedRow = dataGridView1.CurrentRow;
+            if (selectedRow != null)
+            {
+                var rowIndex = selectedRow.Index;
 
-            //    var form = new DescuentoPorVolumen.DescuentoPorVolumen();
-            //    var result = _dataSourceDescuentoItems[rowIndex];
-            //    form.Descuento = result;
+                var form = new VolumeDiscount.VolumeDiscount();
+                var result = _dataSourceDescuentoItems[rowIndex];
+                form.Descuento = result;
 
-            //    form.OnInformationChange += (o, descuento) =>
-            //    {
-            //        _dataSourceDescuentoItems[rowIndex] = descuento;
-            //        _dataSourceDescuentoItems.ApplySort(p => p.Desde);
-            //    };
+                form.OnInformationChange += (o, descuento) =>
+                {
+                    _dataSourceDescuentoItems[rowIndex] = descuento;
+                    _dataSourceDescuentoItems.ApplySort(p => p.From);
+                };
 
 
-            //    form.StartPosition = FormStartPosition.CenterParent;
-            //    form.ShowDialog(this);
-            //}
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ShowDialog(this);
+            }
         }
 
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)
@@ -314,10 +313,10 @@ namespace Prices.Calculation.Formulas
 
         private object? PriceColumn_DoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
+            if (arg is not DiscountItem item) return null;
 
             var price = txt_precio_unidad.Text.CurrencyToDecimal();
-            var descuento = item.Descuento;
+            var descuento = item.Discount;
             var value = price * (1 - descuento / 100);
             var result = value.ToRoundUp(numericUpDown_redondeo.Value.ToType<int>());
             return result.ToCurrency();
@@ -325,14 +324,14 @@ namespace Prices.Calculation.Formulas
 
         private object? HastaColumnOnDoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
-            return item.Hasta == null ? "∞" : item.Hasta.ToString();
+            if (arg is not DiscountItem item) return null;
+            return item.To == null ? "∞" : item.To.ToString();
         }
 
         private object? DescuentoColumnOnDoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
-            return item.Descuento + "%";
+            if (arg is not DiscountItem item) return null;
+            return item.Discount + "%";
         }
 
         private object? Unidades_DoWork(object arg)

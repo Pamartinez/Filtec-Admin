@@ -7,23 +7,23 @@ namespace Services
     {
         public static void SetCalculatePrices(this Formula formula)
         {
-            formula.PrecioBruto = formula.Productos.Sum(p => p.Price);
+            formula.GrossPrice = formula.Productos.Sum(p => p.Price);
             SetCalculatePricesMethod(formula);
         }
 
-        public static void SetCalculatePrices(this ProductoItem producto)
+        public static void SetCalculatePrices(this IProduct product)
         {
-            SetCalculatePricesMethod(producto);
+            SetCalculatePricesMethod(product);
         }
         
-        private static void SetCalculatePricesMethod(this IProducto producto)
+        private static void SetCalculatePricesMethod(this IProduct product)
         {
-            var price = producto.PrecioBruto;
-            var isGananciaPorcentaje = producto.IsGananciaPorcentaje;
-            var ganancia = producto.Ganancia;
-            var impuesto = producto.Impuesto;
-            var cantidad = producto.Cantidad;
-            var round = producto.Round;
+            var price = product.GrossPrice;
+            var isGananciaPorcentaje = product.IsProfitPercentage;
+            var ganancia = product.Revenue;
+            var impuesto = product.Tax;
+            var cantidad = product.Amount;
+            var round = product.Round;
             decimal finalPrice = 0;
 
             var priceValue = price;
@@ -46,9 +46,9 @@ namespace Services
             var precioUnidades = finalPrice / cantidad;
 
 
-            producto.PrecioBruto = price.ToRoundUp(round);
-            producto.PrecioVenta = finalPrice.ToRoundUp(round);
-            producto.PrecioPorUnidad = precioUnidades.ToRoundUp(round);
+            product.GrossPrice = price.ToRoundUp(round);
+            product.SalePrice = finalPrice.ToRoundUp(round);
+            product.UnitPrice = precioUnidades.ToRoundUp(round);
         }
     }
 }

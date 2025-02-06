@@ -8,11 +8,14 @@ namespace Prices.Calculation
     public partial class MainForm : Form
     {
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        public MainForm()
+        {
+            InitializeComponent();
+        }
 
-        public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker) : this()
         {
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
-            InitializeComponent();
         }
 
         private void btn_Materials_Click(object sender, EventArgs e)
@@ -30,9 +33,11 @@ namespace Prices.Calculation
             ShowForm<SearchTagsList>();
         }
 
+        public virtual Size SmallSize { get; } = new(700, 320);
+
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
-            var size = new Size(1809, 1250);
+            var size = new Size(2127, 1385);
             if (MdiChild.Checked)
             {
                 FormBorderStyle = FormBorderStyle.Sizable;
@@ -44,7 +49,7 @@ namespace Prices.Calculation
                 FormBorderStyle = FormBorderStyle.FixedSingle;
                 MaximizeBox = false;
                 IsMdiContainer = false;
-                size = new Size(700, 320);
+                size = SmallSize;
             }
 
             MinimumSize = size;

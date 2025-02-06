@@ -39,6 +39,7 @@ namespace Prices.Calculation.Formulas
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             groupBox2 = new GroupBox();
+            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -47,12 +48,13 @@ namespace Prices.Calculation.Formulas
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxColumn();
             Ganancia = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             PrecioBruto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             PrecioVenta = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -125,6 +127,7 @@ namespace Prices.Calculation.Formulas
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(imageButtonMiddleLeft1);
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
@@ -132,6 +135,22 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Name = "groupBox2";
             groupBox2.TabStop = false;
+            // 
+            // imageButtonMiddleLeft1
+            // 
+            imageButtonMiddleLeft1.BackColor = Color.MediumSlateBlue;
+            imageButtonMiddleLeft1.BackgroundColor = Color.MediumSlateBlue;
+            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
+            imageButtonMiddleLeft1.BorderRadius = 10;
+            imageButtonMiddleLeft1.BorderSize = 0;
+            imageButtonMiddleLeft1.FlatAppearance.BorderSize = 0;
+            resources.ApplyResources(imageButtonMiddleLeft1, "imageButtonMiddleLeft1");
+            imageButtonMiddleLeft1.ForeColor = Color.White;
+            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
+            imageButtonMiddleLeft1.TabStop = false;
+            imageButtonMiddleLeft1.TextColor = Color.White;
+            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
+            imageButtonMiddleLeft1.Click += imageButtonMiddleLeft1_Click;
             // 
             // groupBox_search_by_tag
             // 
@@ -203,7 +222,7 @@ namespace Prices.Calculation.Formulas
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioBruto, PrecioVenta, PrecioUnidad, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
@@ -220,7 +239,7 @@ namespace Prices.Calculation.Formulas
             // 
             // Unidades
             // 
-            Unidades.DataPropertyName = "Cantidad";
+            Unidades.DataPropertyName = "Amount";
             resources.ApplyResources(Unidades, "Unidades");
             Unidades.Name = "Unidades";
             Unidades.ReadOnly = true;
@@ -230,6 +249,12 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(Ganancia, "Ganancia");
             Ganancia.Name = "Ganancia";
             Ganancia.ReadOnly = true;
+            // 
+            // PrecioUnidad
+            // 
+            resources.ApplyResources(PrecioUnidad, "PrecioUnidad");
+            PrecioUnidad.Name = "PrecioUnidad";
+            PrecioUnidad.ReadOnly = true;
             // 
             // PrecioBruto
             // 
@@ -242,12 +267,6 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(PrecioVenta, "PrecioVenta");
             PrecioVenta.Name = "PrecioVenta";
             PrecioVenta.ReadOnly = true;
-            // 
-            // PrecioUnidad
-            // 
-            resources.ApplyResources(PrecioUnidad, "PrecioUnidad");
-            PrecioUnidad.Name = "PrecioUnidad";
-            PrecioUnidad.ReadOnly = true;
             // 
             // CreateDateTime
             // 
@@ -267,6 +286,11 @@ namespace Prices.Calculation.Formulas
             // 
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.DefaultExt = "xlsx";
+            resources.ApplyResources(saveFileDialog1, "saveFileDialog1");
             // 
             // FormulaList
             // 
@@ -310,5 +334,7 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioUnidad;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft imageButtonMiddleLeft1;
+        private SaveFileDialog saveFileDialog1;
     }
 }

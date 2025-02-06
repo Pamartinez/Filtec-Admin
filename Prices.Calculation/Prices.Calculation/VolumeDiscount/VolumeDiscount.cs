@@ -6,7 +6,7 @@ namespace Prices.Calculation.VolumeDiscount
 {
     public partial class VolumeDiscount : BaseForm
     {
-        public DescuentoItem? Descuento { get; set; }
+        public DiscountItem? Descuento { get; set; }
         public VolumeDiscount()
         {
             InitializeComponent();
@@ -17,10 +17,10 @@ namespace Prices.Calculation.VolumeDiscount
         {
             if (Descuento != null)
             {
-                txt_desde.Text = Descuento.Desde.ToString();
-                txt_hasta.Text = Descuento.Hasta.ToType<string>();
-                txt_descuento.Text = Descuento.Descuento.ToString();
-                checkBox1.Checked = Descuento.Hasta != null;
+                txt_desde.Text = Descuento.From.ToString();
+                txt_hasta.Text = Descuento.To.ToType<string>();
+                txt_descuento.Text = Descuento.Discount.ToString();
+                checkBox1.Checked = Descuento.To != null;
             }
         }
         private void btn_save_Click(object sender, EventArgs e)
@@ -33,15 +33,15 @@ namespace Prices.Calculation.VolumeDiscount
 
             if (valid)
             {
-                var descuento = new DescuentoItem
+                var descuento = new DiscountItem
                 {
-                    Desde = txt_desde.Value
+                    From = txt_desde.Value
                 };
                 if (checkBox1.Checked)
                 {
-                    descuento.Hasta = txt_hasta.Value;
+                    descuento.To = txt_hasta.Value;
                 }
-                descuento.Descuento = txt_descuento.Value;
+                descuento.Discount = txt_descuento.Value;
 
                 OnInformationChange?.Invoke(this, descuento);
 
@@ -70,20 +70,20 @@ namespace Prices.Calculation.VolumeDiscount
             }
         }
 
-        public void Incrementar(DescuentoItem? descuento)
+        public void Incrementar(DiscountItem? descuento)
         {
-            if (descuento.Hasta != null)
+            if (descuento.To != null)
             {
-                txt_desde.Text = (descuento.Hasta + 1).ToString();
-                txt_hasta.Text = (descuento.Hasta + txt_hastaAutoAumento.Value).ToString();
+                txt_desde.Text = (descuento.To + 1).ToString();
+                txt_hasta.Text = (descuento.To + txt_hastaAutoAumento.Value).ToString();
             }
             else
             {
-                txt_desde.Text = (descuento.Desde + 1).ToString();
-                txt_hasta.Text = (descuento.Desde + txt_hastaAutoAumento.Value).ToString();
+                txt_desde.Text = (descuento.From + 1).ToString();
+                txt_hasta.Text = (descuento.From + txt_hastaAutoAumento.Value).ToString();
             }
 
-            txt_descuento.Text = (descuento.Descuento + txt_descuentoAutoAumento.Value).ToString();
+            txt_descuento.Text = (descuento.Discount + txt_descuentoAutoAumento.Value).ToString();
         }
 
         private void btn_Close_Click(object sender, EventArgs e)
@@ -96,6 +96,6 @@ namespace Prices.Calculation.VolumeDiscount
             txt_hastaAutoAumento.Enabled = txt_hasta.Enabled = checkBox1.Checked;
         }
 
-        public event EventHandler<DescuentoItem> OnInformationChange;
+        public event EventHandler<DiscountItem> OnInformationChange;
     }
 }

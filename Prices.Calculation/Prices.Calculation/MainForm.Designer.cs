@@ -34,13 +34,13 @@
             panel1 = new Panel();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btn_Tags = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Recipe = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Materials = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             tabPage2 = new TabPage();
             groupBox1 = new GroupBox();
             MdiChild = new RadioButton();
             radioButton2 = new RadioButton();
-            imageButtonMiddleCenter1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             panel1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -76,12 +76,29 @@
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(imageButtonMiddleCenter1);
+            tabPage1.Controls.Add(btn_Tags);
             tabPage1.Controls.Add(btn_Recipe);
             tabPage1.Controls.Add(btn_Materials);
             resources.ApplyResources(tabPage1, "tabPage1");
             tabPage1.Name = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // btn_Tags
+            // 
+            btn_Tags.BackColor = Color.MediumSlateBlue;
+            btn_Tags.BackgroundColor = Color.MediumSlateBlue;
+            resources.ApplyResources(btn_Tags, "btn_Tags");
+            btn_Tags.BorderColor = Color.PaleVioletRed;
+            btn_Tags.BorderRadius = 10;
+            btn_Tags.BorderSize = 0;
+            btn_Tags.FlatAppearance.BorderSize = 0;
+            btn_Tags.ForeColor = Color.White;
+            btn_Tags.Image = Properties.Resources.search;
+            btn_Tags.Name = "btn_Tags";
+            btn_Tags.TabStop = false;
+            btn_Tags.TextColor = Color.White;
+            btn_Tags.UseVisualStyleBackColor = false;
+            btn_Tags.Click += imageButtonMiddleCenter1_Click;
             // 
             // btn_Recipe
             // 
@@ -147,23 +164,6 @@
             radioButton2.Name = "radioButton2";
             radioButton2.UseVisualStyleBackColor = true;
             // 
-            // imageButtonMiddleCenter1
-            // 
-            imageButtonMiddleCenter1.BackColor = Color.MediumSlateBlue;
-            imageButtonMiddleCenter1.BackgroundColor = Color.MediumSlateBlue;
-            resources.ApplyResources(imageButtonMiddleCenter1, "imageButtonMiddleCenter1");
-            imageButtonMiddleCenter1.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleCenter1.BorderRadius = 10;
-            imageButtonMiddleCenter1.BorderSize = 0;
-            imageButtonMiddleCenter1.FlatAppearance.BorderSize = 0;
-            imageButtonMiddleCenter1.ForeColor = Color.White;
-            imageButtonMiddleCenter1.Image = Properties.Resources.search;
-            imageButtonMiddleCenter1.Name = "imageButtonMiddleCenter1";
-            imageButtonMiddleCenter1.TabStop = false;
-            imageButtonMiddleCenter1.TextColor = Color.White;
-            imageButtonMiddleCenter1.UseVisualStyleBackColor = false;
-            imageButtonMiddleCenter1.Click += imageButtonMiddleCenter1_Click;
-            // 
             // MainForm
             // 
             resources.ApplyResources(this, "$this");
@@ -185,13 +185,13 @@
         private TabPage tabPage4;
         private Panel panel1;
         private TabControl tabControl1;
-        private TabPage tabPage1;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Materials;
         private TabPage tabPage2;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Recipe;
         private GroupBox groupBox1;
         private RadioButton MdiChild;
         private RadioButton radioButton2;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter imageButtonMiddleCenter1;
+        public TabPage tabPage1;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Recipe;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Tags;
     }
 }

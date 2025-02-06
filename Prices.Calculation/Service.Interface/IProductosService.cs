@@ -3,7 +3,7 @@ using Services.Interface.BaseServices;
 
 namespace Services.Interface;
 
-public interface IProductosService : IBaseServiceWitTags<ProductoItem>
+public interface IProductosService : IBaseServiceWitTags<ProductItem>
 {
-    List<ProductoItem> GetListWithPrices(List<Guid> tags);
+    List<ProductItem> GetListWithPrices(List<Guid> tags);
 }

@@ -3,26 +3,26 @@ using System.Text.Json.Serialization;
 
 namespace Models
 {
-    public class Formula : BaseItemWithTags, IProducto
+    public class Formula : BaseItemWithTags, IProduct
     {
         public int Round { get; set; }
-        public decimal Ganancia { get; set; }
-        public bool IsGananciaPorcentaje { get; set; }
-        public int Cantidad { get; set; }
-        public decimal Impuesto { get; set; }
+        public decimal Revenue { get; set; }
+        public bool IsProfitPercentage { get; set; }
+        public int Amount { get; set; }
+        public decimal Tax { get; set; }
         public string UnitSymbol { get; set; }
         public string UnitOf { get; set; }
 
         [JsonIgnore]
-        public decimal PrecioBruto { get; set; }
+        public decimal GrossPrice { get; set; }
 
         [JsonIgnore]
-        public decimal PrecioVenta { get; set; }
+        public decimal SalePrice { get; set; }
 
         [JsonIgnore]
-        public decimal PrecioPorUnidad { get; set; }
+        public decimal UnitPrice { get; set; }
         public List<Producto> Productos { get; set; } = [];
-        public List<DescuentoItem> Descuentos { get; set; } = [];
+        public List<DiscountItem> Discounts { get; set; } = [];
     }
 
     public class Producto
@@ -42,10 +42,10 @@ namespace Models
         public string UnitOf { get; set; }
     }
 
-    public class DescuentoItem 
+    public class DiscountItem 
     {
-        public decimal Desde { get; set; }
-        public decimal? Hasta { get; set; }
-        public decimal Descuento { get; set; }
+        public decimal From { get; set; }
+        public decimal? To { get; set; }
+        public decimal Discount { get; set; }
     }
 }

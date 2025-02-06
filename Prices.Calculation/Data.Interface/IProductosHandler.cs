@@ -3,6 +3,6 @@ using Models;
 
 namespace Data.Interface;
 
-public interface IProductosHandler : IHandlerWitTags<ProductoItem>
+public interface IProductosHandler : IHandlerWitTags<ProductItem>
 {
 }

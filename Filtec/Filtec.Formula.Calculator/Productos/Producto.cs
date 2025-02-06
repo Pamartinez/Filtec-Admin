@@ -12,11 +12,11 @@ namespace Filtec.Formula.Calculator.Productos
 {
     public partial class Producto : BaseForm
     {
-        private SortableBindingList<DescuentoItem> _dataSourceDescuentoItems;
+        private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IProductosService _productosService;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        public event EventHandler<ProductoItem> OnInformationChange;
-        public ProductoItem? ProductoItem { get; set; }
+        public event EventHandler<ProductItem> OnInformationChange;
+        public ProductItem? ProductoItem { get; set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
@@ -42,9 +42,9 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 var producto = ProductoItem;
                 txt_Name.Text = producto.Name;
-                txt_Price.Text = producto.PrecioBruto.ToString();
+                txt_PriceBruto.Text = producto.GrossPrice.ToString();
 
-                _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>(new List<DescuentoItem>(producto.Descuentos));
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(producto.Discounts));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
                 var tags = _searchTagsHandler.GetList(ProductoItem.SearchTagsIds);
@@ -55,14 +55,14 @@ namespace Filtec.Formula.Calculator.Productos
                     tags_list.Text += tags_list.Delimiter;
                 }
 
-                numericUpDown_impuesto.Value = producto.Impuesto.ToType<decimal>();
+                numericUpDown_impuesto.Value = producto.Tax.ToType<decimal>();
                 numericUpDown_redondeo.Value = producto.Round;
-                txt_ganancia.Text = producto.Ganancia.ToString();
-                numericUpDown_unidades.Value = producto.Cantidad;
+                txt_ganancia.Text = producto.Revenue.ToString();
+                numericUpDown_unidades.Value = producto.Amount;
                 cb_Type.SelectedValue = producto.UnitOf;
                 cb_Units.SelectedValue = producto.UnitSymbol;
 
-                if (producto.IsGananciaPorcentaje)
+                if (producto.IsProfitPercentage)
                 {
                     radioButton_Procentaje.Checked = true;
                 }
@@ -75,7 +75,7 @@ namespace Filtec.Formula.Calculator.Productos
             }
             else
             {
-                _dataSourceDescuentoItems = new SortableBindingList<DescuentoItem>();
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
             }
 
@@ -87,7 +87,7 @@ namespace Filtec.Formula.Calculator.Productos
             txt_ganancia.TextChanged += numericUpDown1_ValueChanged;
             radioButton_Procentaje.CheckedChanged += numericUpDown1_ValueChanged;
             numericUpDown_redondeo.ValueChanged += numericUpDown1_ValueChanged;
-            txt_Price.TextChanged += numericUpDown1_ValueChanged;
+            txt_PriceBruto.TextChanged += numericUpDown1_ValueChanged;
 
         }
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
@@ -97,21 +97,21 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void CalculatePrices()
         {
-            var temp = new Models.ProductoItem
+            var temp = new Models.ProductItem
             {
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
-                Ganancia = txt_ganancia.Text.ToType<decimal>(),
-                Impuesto = numericUpDown_impuesto.Value.ToType<int>(),
-                Cantidad = numericUpDown_unidades.Value.ToType<int>(),
-                IsGananciaPorcentaje = radioButton_Procentaje.Checked,
-                PrecioBruto = txt_Price.Value
+                Revenue = txt_ganancia.Text.ToType<decimal>(),
+                Tax = numericUpDown_impuesto.Value.ToType<int>(),
+                Amount = numericUpDown_unidades.Value.ToType<int>(),
+                IsProfitPercentage = radioButton_Procentaje.Checked,
+                GrossPrice = txt_PriceBruto.Value
             };
 
             temp.SetCalculatePrices();
 
-            txt_PriceVenta.Text = temp.PrecioVenta.ToCurrency();
+            txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
            //txt_PriceBruto.Text = precios.PriceBruto.ToCurrency();
-            txt_precio_unidad.Text = temp.PrecioPorUnidad.ToCurrency();
+            txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
             dataGridView1.Refresh();
         }
 
@@ -126,7 +126,7 @@ namespace Filtec.Formula.Calculator.Productos
             form.OnInformationChange += (o, ingredient) =>
             {
                 _dataSourceDescuentoItems.Add(ingredient);
-                _dataSourceDescuentoItems.ApplySort(p => p.Desde);
+                _dataSourceDescuentoItems.ApplySort(p => p.From);
                 btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
             };
             form.StartPosition = FormStartPosition.CenterParent;
@@ -147,7 +147,7 @@ namespace Filtec.Formula.Calculator.Productos
                 form.OnInformationChange += (o, descuento) =>
                 {
                     _dataSourceDescuentoItems[rowIndex] = descuento;
-                    _dataSourceDescuentoItems.ApplySort(p => p.Desde);
+                    _dataSourceDescuentoItems.ApplySort(p => p.From);
                 };
 
 
@@ -182,27 +182,27 @@ namespace Filtec.Formula.Calculator.Productos
             var valid = true;
             superValidator1.Clear();
             superValidator1.Validate(txt_Name, "El nombre es requerido.", ref valid);
-            superValidator1.Validate(txt_Price,1, "El precio es obligatorio. No puede ser 0", ref valid);
+            superValidator1.Validate(txt_PriceBruto,1, "El precio es obligatorio. No puede ser 0", ref valid);
             if (valid)
             {
 
-                var formula = new ProductoItem
+                var formula = new ProductItem
                 {
                     Id = ProductoItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
                     Round = numericUpDown_redondeo.Value.ToType<int>(),
-                    Ganancia = txt_ganancia.GetDecimalValue(),
-                    IsGananciaPorcentaje = radioButton_Procentaje.Checked,
-                    Cantidad = numericUpDown_unidades.Value.ToType<int>(),
-                    Impuesto = numericUpDown_impuesto.Value.ToType<int>(),
-                    PrecioBruto = txt_Price.GetDecimalValue(),
+                    Revenue = txt_ganancia.GetDecimalValue(),
+                    IsProfitPercentage = radioButton_Procentaje.Checked,
+                    Amount = numericUpDown_unidades.Value.ToType<int>(),
+                    Tax = numericUpDown_impuesto.Value.ToType<int>(),
+                    GrossPrice = txt_PriceBruto.GetDecimalValue(),
                     UnitOf = ((KeyValuePair<string, Dictionary<string, string>>)cb_Type.SelectedItem).Key,
                     UnitSymbol = cb_Units.SelectedValue.ToString()
                 };
 
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
-                formula.Descuentos = _dataSourceDescuentoItems.ToList();
+                formula.Discounts = _dataSourceDescuentoItems.ToList();
 
                 if (ProductoItem != null)
                 {
@@ -222,7 +222,7 @@ namespace Filtec.Formula.Calculator.Productos
                     {
                         btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
                         txt_Name.Text = "";
-                        txt_Price.Text = "";
+                        txt_PriceBruto.Text = "";
                         txt_PriceVenta.Text = "";
                         txt_precio_unidad.Text = "";
                         txt_ganancia.Text = @"10";
@@ -243,10 +243,10 @@ namespace Filtec.Formula.Calculator.Productos
 
         private object? PriceColumn_DoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
+            if (arg is not DiscountItem item) return null;
 
             var price = txt_precio_unidad.Text.CurrencyToDecimal();
-            var descuento = item.Descuento;
+            var descuento = item.From;
             var value = price * (1 - descuento / 100);
             var result = value.ToRoundUp(numericUpDown_redondeo.Value.ToType<int>());
             return result.ToCurrency();
@@ -254,14 +254,14 @@ namespace Filtec.Formula.Calculator.Productos
 
         private object? HastaColumnOnDoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
-            return item.Hasta == null ? "∞" : item.Hasta.ToString();
+            if (arg is not DiscountItem item) return null;
+            return item.To == null ? "∞" : item.To.ToString();
         }
 
         private object? DescuentoColumnOnDoWork(object arg)
         {
-            if (arg is not DescuentoItem item) return null;
-            return item.Descuento + "%";
+            if (arg is not DiscountItem item) return null;
+            return item.Discount + "%";
         }
 
         private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)

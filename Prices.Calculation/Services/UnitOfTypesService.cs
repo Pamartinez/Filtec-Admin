@@ -1,4 +1,5 @@
 ﻿using Converters.Const;
+using Models;
 using Services.Interface;
 namespace Services
 {
@@ -51,6 +52,11 @@ namespace Services
             _typeSymbols.Add(Converters.Const.UnitOf.Units, units);
 
 
+        }
+
+        public string GetUnitOfSymbolDisplayName(IProduct product)
+        {
+            return _typeSymbols.TryGetValue(product.UnitOf, out var unitType) && unitType.TryGetValue(product.UnitSymbol, out var name) ? name : string.Empty;
         }
 
         public string GetUnitOfSymbolDisplayName(string unitOf, string unitOfSymbol)

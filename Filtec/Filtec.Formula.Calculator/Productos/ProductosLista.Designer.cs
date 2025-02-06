@@ -34,7 +34,7 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             groupBox_search_by_tag = new GroupBox();
             splitContainer1 = new SplitContainer();
@@ -70,18 +70,22 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            groupBox2.Location = new Point(10, 11);
+            groupBox2.Location = new Point(13, 13);
+            groupBox2.Margin = new Padding(4, 3, 4, 3);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1732, 221);
+            groupBox2.Padding = new Padding(4, 3, 4, 3);
+            groupBox2.Size = new Size(2046, 253);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             // 
             // groupBox_search_by_tag
             // 
             groupBox_search_by_tag.Controls.Add(splitContainer1);
-            groupBox_search_by_tag.Location = new Point(978, 24);
+            groupBox_search_by_tag.Location = new Point(1156, 27);
+            groupBox_search_by_tag.Margin = new Padding(4, 3, 4, 3);
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
-            groupBox_search_by_tag.Size = new Size(735, 183);
+            groupBox_search_by_tag.Padding = new Padding(4, 3, 4, 3);
+            groupBox_search_by_tag.Size = new Size(869, 208);
             groupBox_search_by_tag.TabIndex = 2;
             groupBox_search_by_tag.TabStop = false;
             groupBox_search_by_tag.Text = "Etiquetas de busqueda";
@@ -89,20 +93,21 @@ namespace Filtec.Formula.Calculator.Productos
             // splitContainer1
             // 
             splitContainer1.Dock = DockStyle.Fill;
-            splitContainer1.Location = new Point(3, 35);
+            splitContainer1.Location = new Point(4, 35);
+            splitContainer1.Margin = new Padding(4, 3, 4, 3);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
             // 
             splitContainer1.Panel1.Controls.Add(filter_Tags);
-            splitContainer1.Panel1.Padding = new Padding(10, 11, 10, 11);
+            splitContainer1.Panel1.Padding = new Padding(9, 11, 9, 11);
             // 
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
-            splitContainer1.Size = new Size(729, 145);
-            splitContainer1.SplitterDistance = 399;
+            splitContainer1.Size = new Size(861, 170);
+            splitContainer1.SplitterDistance = 471;
             splitContainer1.TabIndex = 0;
             splitContainer1.TabStop = false;
             // 
@@ -113,12 +118,12 @@ namespace Filtec.Formula.Calculator.Productos
             filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
             filter_Tags.AutoCompleteValueMember = "Id";
             filter_Tags.Dock = DockStyle.Fill;
-            filter_Tags.Location = new Point(10, 11);
+            filter_Tags.Location = new Point(9, 11);
             filter_Tags.Margin = new Padding(0);
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             filter_Tags.ShowClearButton = true;
-            filter_Tags.Size = new Size(379, 123);
+            filter_Tags.Size = new Size(453, 148);
             filter_Tags.TabIndex = 22;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
@@ -135,11 +140,11 @@ namespace Filtec.Formula.Calculator.Productos
             btn_search.ForeColor = Color.White;
             btn_search.Image = Resources.search_icon;
             btn_search.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_search.Location = new Point(29, 55);
-            btn_search.Margin = new Padding(4);
+            btn_search.Location = new Point(34, 62);
+            btn_search.Margin = new Padding(4, 5, 4, 5);
             btn_search.Name = "btn_search";
             btn_search.Padding = new Padding(12, 0, 0, 0);
-            btn_search.Size = new Size(261, 77);
+            btn_search.Size = new Size(308, 88);
             btn_search.TabIndex = 21;
             btn_search.TabStop = false;
             btn_search.Text = "Buscar";
@@ -150,7 +155,8 @@ namespace Filtec.Formula.Calculator.Productos
             // checkBox1
             // 
             checkBox1.AutoSize = true;
-            checkBox1.Location = new Point(29, 11);
+            checkBox1.Location = new Point(30, 11);
+            checkBox1.Margin = new Padding(4, 3, 4, 3);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(167, 36);
             checkBox1.TabIndex = 0;
@@ -171,11 +177,11 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Resources.delete_icon;
             btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_Remove.Location = new Point(600, 48);
-            btn_Remove.Margin = new Padding(4);
+            btn_Remove.Location = new Point(710, 55);
+            btn_Remove.Margin = new Padding(4, 5, 4, 5);
             btn_Remove.Name = "btn_Remove";
             btn_Remove.Padding = new Padding(12, 0, 0, 0);
-            btn_Remove.Size = new Size(261, 77);
+            btn_Remove.Size = new Size(308, 88);
             btn_Remove.TabIndex = 23;
             btn_Remove.TabStop = false;
             btn_Remove.Text = "Borrar";
@@ -195,11 +201,11 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Edit.ForeColor = Color.White;
             btn_Edit.Image = Resources.edit_icon;
             btn_Edit.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_Edit.Location = new Point(316, 48);
-            btn_Edit.Margin = new Padding(4);
+            btn_Edit.Location = new Point(373, 55);
+            btn_Edit.Margin = new Padding(4, 5, 4, 5);
             btn_Edit.Name = "btn_Edit";
             btn_Edit.Padding = new Padding(12, 0, 0, 0);
-            btn_Edit.Size = new Size(261, 77);
+            btn_Edit.Size = new Size(308, 88);
             btn_Edit.TabIndex = 22;
             btn_Edit.TabStop = false;
             btn_Edit.Text = "Actualizar";
@@ -218,11 +224,11 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Resources.add_icon;
             btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_Add.Location = new Point(26, 48);
-            btn_Add.Margin = new Padding(4);
+            btn_Add.Location = new Point(31, 55);
+            btn_Add.Margin = new Padding(4, 5, 4, 5);
             btn_Add.Name = "btn_Add";
             btn_Add.Padding = new Padding(12, 0, 0, 0);
-            btn_Add.Size = new Size(261, 77);
+            btn_Add.Size = new Size(308, 88);
             btn_Add.TabIndex = 21;
             btn_Add.TabStop = false;
             btn_Add.Text = "Agregar";
@@ -254,24 +260,24 @@ namespace Filtec.Formula.Calculator.Productos
             dgw_Products.AllowUserToDeleteRows = false;
             dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Control;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
-            dgw_Products.Location = new Point(17, 253);
+            dgw_Products.Location = new Point(20, 290);
             dgw_Products.Margin = new Padding(2, 3, 2, 3);
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
             dgw_Products.RowHeadersWidth = 72;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Products.Size = new Size(1725, 581);
+            dgw_Products.Size = new Size(2039, 664);
             dgw_Products.TabIndex = 2;
             dgw_Products.TabStop = false;
             // 
@@ -327,9 +333,10 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1765, 852);
+            ClientSize = new Size(2086, 975);
             Controls.Add(dgw_Products);
             Controls.Add(groupBox2);
+            Location = new Point(978, 24);
             Margin = new Padding(2, 3, 2, 3);
             Name = "ProductosLista";
             Text = "Productos";

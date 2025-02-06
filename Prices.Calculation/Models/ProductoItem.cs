@@ -2,34 +2,35 @@
 
 namespace Models;
 
-public class ProductoItem : BaseItemWithTags, IProducto
+public class ProductItem : BaseItemWithTags, IProduct
 {
-    public List<DescuentoItem> Descuentos { get; set; } = [];
+    public List<DiscountItem> Discounts { get; set; } = [];
     public int Round { get; set; }
-    public decimal Ganancia { get; set; }
-    public bool IsGananciaPorcentaje { get; set; }
-    public int Cantidad { get; set; }
-    public decimal Impuesto { get; set; }
+    public decimal Revenue { get; set; }
+    public bool IsProfitPercentage { get; set; }
+    public int Amount { get; set; }
+    public decimal Tax { get; set; }
     public string UnitSymbol { get; set; }
     public string UnitOf { get; set; }
-    public decimal PrecioBruto { get; set; }
-    public decimal PrecioVenta { get; set; }
-    public decimal PrecioPorUnidad { get; set; }
+    public decimal GrossPrice { get; set; }
+    public decimal SalePrice { get; set; }
+    public decimal UnitPrice { get; set; }
 }
 
 
 
-public interface IProducto
+public interface IProduct
 {
-    List<DescuentoItem> Descuentos { get; set; }
+    List<DiscountItem> Discounts { get; set; }
     int Round { get; set; }
-     decimal Ganancia { get; set; }
-     bool IsGananciaPorcentaje { get; set; }
-     int Cantidad { get; set; }
-     decimal Impuesto { get; set; }
+     decimal Revenue { get; set; }
+     bool IsProfitPercentage { get; set; }
+     int Amount { get; set; }
+     decimal Tax { get; set; }
      string UnitSymbol { get; set; }
      string UnitOf { get; set; }
-     decimal PrecioBruto { get; set; }
-     decimal PrecioVenta { get; set; }
-     decimal PrecioPorUnidad { get; set; }
+     decimal GrossPrice { get; set; }
+     decimal SalePrice { get; set; }
+     decimal UnitPrice { get; set; }
+     string Name { get; set; }
 }

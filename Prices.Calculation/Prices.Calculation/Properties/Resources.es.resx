@@ -162,4 +162,31 @@
   <data name="Error_Discount" xml:space="preserve">
     <value>El descuento es requerido.</value>
   </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="GrossPrice" xml:space="preserve">
+    <value>Precio Buto</value>
+  </data>
+  <data name="SalePrice" xml:space="preserve">
+    <value>Precio de venta</value>
+  </data>
+  <data name="UnitPrice" xml:space="preserve">
+    <value>Precio Unitario</value>
+  </data>
+  <data name="Presentation" xml:space="preserve">
+    <value>Presentación</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Desde</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Hasta</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Descuento</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Precio</value>
+  </data>
 </root>

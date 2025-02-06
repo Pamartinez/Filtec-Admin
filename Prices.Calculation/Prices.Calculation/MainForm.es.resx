@@ -148,4 +148,7 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Formulario principal</value>
   </data>
+  <data name="imageButtonMiddleCenter1.Text" xml:space="preserve">
+    <value>Etiquetas de Busqueda</value>
+  </data>
 </root>

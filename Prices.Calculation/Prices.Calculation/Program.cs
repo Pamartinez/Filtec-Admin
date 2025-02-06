@@ -1,3 +1,4 @@
+using System.Globalization;
 using Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,17 @@ namespace Prices.Calculation
         [STAThread]
         static void Main()
         {
+            var culture = new CultureInfo("es-CR")
+            {
+                NumberFormat =
+                {
+                    CurrencyDecimalSeparator = ".",
+                    CurrencyGroupSeparator = ","
+                }
+            };
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
             ApplicationConfiguration.Initialize();
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
@@ -27,7 +39,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MainForm>();
+            var form = service.GetRequiredService<FormulaList>();
             Application.Run(form);
         }
 

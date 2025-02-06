@@ -16,13 +16,15 @@ namespace Prices.Calculation.Formulas
         private BindingList<Models.Formula> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
+        private IUnitOfTypesService _unitOfTypesServices;
 
-        public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
+        public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices)
         {
             InitializeComponent();
             this.formulasService = formulasService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _searchTagsHandler = searchTagsHandler;
+            _unitOfTypesServices = unitOfTypesServices;
             Ganancia.DoWork += GananciaOnDoWork;
             PrecioBruto.DoWork += PrecioBrutoOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
@@ -41,7 +43,7 @@ namespace Prices.Calculation.Formulas
         private object? GananciaOnDoWork(object arg)
         {
             if (arg is not Models.Formula item) return null;
-            return item.IsGananciaPorcentaje ? $"{item.Ganancia}%" : item.Ganancia.ToCurrency();
+            return item.IsProfitPercentage ? $"{item.Revenue}%" : item.Revenue.ToCurrency();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -125,17 +127,25 @@ namespace Prices.Calculation.Formulas
 
         private object? PrecioUnidadOnDoWork(object arg)
         {
-            return arg is not Models.Formula item ? null : item.PrecioPorUnidad.ToCurrency();
+            return arg is not Models.Formula item ? null : item.UnitPrice.ToCurrency();
         }
 
         private object? PrecioVenta_DoWork(object arg)
         {
-            return arg is not Models.Formula item ? null : item.PrecioVenta.ToCurrency();
+            return arg is not Models.Formula item ? null : item.SalePrice.ToCurrency();
         }
 
         private object? PrecioBrutoOnDoWork(object arg)
         {
-            return arg is not Models.Formula item ? null : item.PrecioBruto.ToCurrency();
+            return arg is not Models.Formula item ? null : item.GrossPrice.ToCurrency();
+        }
+
+        private void imageButtonMiddleLeft1_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                ExportToExcelHelper.ExportProduct(saveFileDialog1.FileName, _dataSource.ToList<IProduct>(), _unitOfTypesServices);
+            }
         }
     }
 }
