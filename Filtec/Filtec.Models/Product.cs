@@ -1,6 +1,7 @@
-﻿using Models.BaseItems;
+﻿using Models;
+using Models.BaseItems;
 
-namespace Models;
+namespace Filtec.Models;
 
 public class Product : BaseItemWithTags, IProduct
 {

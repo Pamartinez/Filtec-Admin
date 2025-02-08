@@ -1,9 +1,10 @@
-﻿using Data.Interface;
-using Models;
+﻿using Filtec.Data.Interface;
+using Filtec.Models;
+using Filtec.Services.Interface;
+using Services;
 using Services.BaseServices;
-using Services.Interface;
 
-namespace Services;
+namespace Filtec.Services;
 
 internal class ProductosService(IProductsHandler handler)
     : BaseServiceWitTags<Product, IProductsHandler>(handler), IProductosService

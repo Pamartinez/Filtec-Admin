@@ -14,6 +14,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Prices.Calculation\Prices.Calculation\Prices.Calculation.csproj" />
+    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
+    <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
+    <ProjectReference Include="..\Filtec.Services\Filtec.Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>

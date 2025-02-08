@@ -1,9 +1,9 @@
-﻿using Data.Interface;
-using Data.Json.Dependency;
+﻿using Data.Json.Dependency;
 using Data.Json.Handlers;
-using Models;
+using Filtec.Data.Interface;
+using Filtec.Models;
 
-namespace Data.Json;
+namespace Filtec.Data.Json;
 
 internal class ProductsHandler(FolderJson confFolderJson)
     : BaseHandlerWithTags<Product>(confFolderJson, "productos.json"), IProductsHandler

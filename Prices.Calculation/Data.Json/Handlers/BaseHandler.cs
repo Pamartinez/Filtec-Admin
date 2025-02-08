@@ -9,7 +9,7 @@ using Models.BaseItems;
 
 namespace Data.Json.Handlers
 {
-    internal abstract class BaseHandler<T> : IHandler<T> where T : BaseItem
+    public abstract class BaseHandler<T> : IHandler<T> where T : BaseItem
     {
         internal List<T> Repo { get; }
         private string Path { get; }

@@ -1,6 +1,6 @@
 ﻿namespace Data.Json.Dependency
 {
-    internal class FolderJson
+    public class FolderJson
     {
         public string Path { get; set; }
     }

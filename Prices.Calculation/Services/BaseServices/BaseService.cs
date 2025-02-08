@@ -4,11 +4,11 @@ using Services.Interface.BaseServices;
 
 namespace Services.BaseServices;
 
-internal class BaseService<T, H>(H handler) : IBaseService<T>
+public class BaseService<T, H>(H handler) : IBaseService<T>
     where T : BaseItem
     where H : IHandler<T>
 {
-    internal readonly H Handler = handler;
+    public readonly H Handler = handler;
 
     public List<T> GetList()
     {

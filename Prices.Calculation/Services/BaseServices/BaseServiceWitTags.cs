@@ -4,7 +4,7 @@ using Services.Interface.BaseServices;
 
 namespace Services.BaseServices
 {
-    internal class BaseServiceWitTags<T, H>(H handler) : BaseService<T, H>(handler), IBaseServiceWitTags<T>
+    public class BaseServiceWitTags<T, H>(H handler) : BaseService<T, H>(handler), IBaseServiceWitTags<T>
         where T : BaseItemWithTags
         where H : IHandlerWitTags<T>
     {

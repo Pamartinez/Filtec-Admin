@@ -1,7 +1,7 @@
-﻿using Models;
+﻿using Filtec.Models;
 using Services.Interface.BaseServices;
 
-namespace Services.Interface;
+namespace Filtec.Services.Interface;
 
 public interface IProductosService : IBaseServiceWitTags<Product>
 {

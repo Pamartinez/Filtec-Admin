@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Prices.Calculation\Data.Json\Data.Json.csproj" />
+    <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj" />
+  </ItemGroup>
+</Project>

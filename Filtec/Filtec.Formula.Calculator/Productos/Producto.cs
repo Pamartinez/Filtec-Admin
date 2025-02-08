@@ -7,6 +7,8 @@ using Prices.Calculation.VolumeDiscount;
 using Services;
 using static System.Decimal;
 using Data.Interface;
+using Filtec.Models;
+using Filtec.Services.Interface;
 
 namespace Filtec.Formula.Calculator.Productos
 {

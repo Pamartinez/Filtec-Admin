@@ -1,7 +1,7 @@
 ﻿using Data.Interface.Handlers;
-using Models;
+using Filtec.Models;
 
-namespace Data.Interface;
+namespace Filtec.Data.Interface;
 
 public interface IProductsHandler : IHandlerWitTags<Product>
 {

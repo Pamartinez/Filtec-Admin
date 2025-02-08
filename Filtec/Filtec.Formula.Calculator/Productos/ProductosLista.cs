@@ -1,11 +1,12 @@
 ﻿using Services.Interface;
 using System.ComponentModel;
-using Models;
 using Telerik.WinControls.Data;
 using Library;
 using Prices.Calculation;
 using Prices.Calculation.Services;
 using Data.Interface;
+using Filtec.Models;
+using Filtec.Services.Interface;
 
 namespace Filtec.Formula.Calculator.Productos
 {

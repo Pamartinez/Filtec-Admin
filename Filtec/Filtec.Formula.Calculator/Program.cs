@@ -1,9 +1,9 @@
-using Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Services.Dependency;
 using System.Globalization;
+using Filtec.Data.Dependency;
 using Filtec.Formula.Calculator.Productos;
+using Filtec.Services.Dependency;
 using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator

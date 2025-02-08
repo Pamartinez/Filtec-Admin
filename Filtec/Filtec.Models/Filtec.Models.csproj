@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Prices.Calculation\Models\Models.csproj" />
+  </ItemGroup>
+
+</Project>

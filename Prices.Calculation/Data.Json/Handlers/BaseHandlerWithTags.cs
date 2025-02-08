@@ -4,7 +4,7 @@ using Models.BaseItems;
 
 namespace Data.Json.Handlers;
 
-internal abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
+public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
 {
     protected BaseHandlerWithTags(FolderJson confFolderJson, string jsonFileName) : base(confFolderJson, jsonFileName)
     {

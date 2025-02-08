@@ -11,7 +11,6 @@ namespace Services.Dependency
             service.AddSingleton<IConverterService, ConverterService>();
             service.AddSingleton<IMaterialesService, MaterialesService>();
             service.AddSingleton<IFormulasService, FormulasService>();
-            service.AddSingleton<IProductosService, ProductosService>();
             service.AddSingleton<ISearchTagsServices, SearchTagsServices>();
         }
     }
