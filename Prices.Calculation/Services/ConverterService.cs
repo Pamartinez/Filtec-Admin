@@ -19,7 +19,7 @@ namespace Services
             };
         }
 
-        public decimal GetPriceOfIngredient(MaterialItem item, string toName, decimal amount)
+        public decimal GetPriceOfIngredient(Material item, string toName, decimal amount)
         {
             var converter = _converters[item.UnitOf];
             var newAmount = converter.ConvertNow(item.UnitSymbol, toName, amount.ToType<double>());

@@ -2,7 +2,7 @@
 
 namespace Models
 {
-    public class MaterialItem : BaseItemWithTags
+    public class Material : BaseItemWithTags
     {
         public string UnitSymbol { get; set; }
         public string UnitOf { get; set; }

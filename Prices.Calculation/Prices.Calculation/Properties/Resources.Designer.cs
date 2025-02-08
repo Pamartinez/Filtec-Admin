@@ -63,6 +63,16 @@ namespace Prices.Calculation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _2912614 {
+            get {
+                object obj = ResourceManager.GetObject("2912614", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap add_icon {
             get {
                 object obj = ResourceManager.GetObject("add_icon", resourceCulture);
@@ -76,6 +86,15 @@ namespace Prices.Calculation.Properties {
         internal static string AddAnotherOne {
             get {
                 return ResourceManager.GetString("AddAnotherOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can not be deleted..
+        /// </summary>
+        internal static string CanNotBeDeleted {
+            get {
+                return ResourceManager.GetString("CanNotBeDeleted", resourceCulture);
             }
         }
         
@@ -298,6 +317,15 @@ namespace Prices.Calculation.Properties {
         internal static string GrossPrice {
             get {
                 return ResourceManager.GetString("GrossPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The material can not be deleted, because is been use..
+        /// </summary>
+        internal static string MaterialCanNotDelete {
+            get {
+                return ResourceManager.GetString("MaterialCanNotDelete", resourceCulture);
             }
         }
         

@@ -5,10 +5,11 @@ using Services.BaseServices;
 
 namespace Services
 {
-    internal class MaterialesService : BaseServiceWitTags<MaterialItem, IMaterials>, IMaterialesService
+    internal class MaterialesService(IMaterials handler) : BaseServiceWitTags<Material, IMaterials>(handler), IMaterialesService
     {
-        public MaterialesService(IMaterials handler) : base(handler)
+        public bool CanByDeleted(Guid id)
         {
+            return Handler.CanByDeleted(id);
         }
     }
 }

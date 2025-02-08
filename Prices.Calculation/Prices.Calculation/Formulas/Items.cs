@@ -9,7 +9,7 @@ namespace Prices.Calculation.Formulas
 {
     public partial class Items : BaseForm
     {
-        public ProductoItem? Ingredient { get; set; }
+        public MaterialItem? Ingredient { get; set; }
 
         private readonly IMaterialesService materialesService;
         private readonly Dictionary<string, string> _unitOfTypeList;
@@ -34,7 +34,7 @@ namespace Prices.Calculation.Formulas
             if (Ingredient != null)
             {
                 groupBox_search_by_tag.Enabled = cb_Ingredients.Enabled = false;
-                cb_Ingredients.SelectedValue = Ingredient.ProductId;
+                cb_Ingredients.SelectedValue = Ingredient.MaterialId;
                 txt_Amount.Text = Ingredient.Amount.ToType<string>();
                 cb_Units.SelectedValue = Ingredient.UnitSymbol;
                 currentPrice = Ingredient.Price;
@@ -84,9 +84,9 @@ namespace Prices.Calculation.Formulas
         {
             var currentRow = cb_Ingredients.SelectedItem;
 
-            if (currentRow != null && currentRow is MaterialItem)
+            if (currentRow != null && currentRow is Material)
             {
-                var cells = currentRow as MaterialItem;
+                var cells = currentRow as Material;
                 var unitsOfTypes = _unitOfTypeList[cells.UnitOf];
                 var value = _typeSymbols[unitsOfTypes];
                 cb_Units.DataSource = new BindingSource(value, null);
@@ -107,7 +107,7 @@ namespace Prices.Calculation.Formulas
             if (!string.IsNullOrEmpty(txt_Amount.Text))
             {
                 var round = numericUpDown_redondeo.Value.ToType<int>();
-                var ingredient = cb_Ingredients.SelectedItem as MaterialItem;
+                var ingredient = cb_Ingredients.SelectedItem as Material;
                 currentPrice= _converterService
                     .GetPriceOfIngredient(ingredient, cb_Units.SelectedValue.ToString(), txt_Amount.GetDecimalValue());
                 txt_Price.Text = currentPrice.ToRoundUp(round).ToCurrency();
@@ -128,12 +128,12 @@ namespace Prices.Calculation.Formulas
 
             if (valid)
             {
-                if (cb_Ingredients.SelectedItem is MaterialItem productItem)
+                if (cb_Ingredients.SelectedItem is Material productItem)
                 {
-                    var ingredient = new ProductoItem
+                    var ingredient = new MaterialItem
                     {
                         Name = productItem.Name,
-                        ProductId = productItem.Id,
+                        MaterialId = productItem.Id,
                         UnitOf = productItem.UnitOf,
                         UnitSymbol = cb_Units.SelectedValue.ToString(),
                         Amount = txt_Amount.GetDecimalValue(),
@@ -174,6 +174,6 @@ namespace Prices.Calculation.Formulas
         }
 
 
-        public event EventHandler<ProductoItem> OnInformationChange;
+        public event EventHandler<MaterialItem> OnInformationChange;
     }
 }

@@ -5,8 +5,8 @@ using Services.Interface;
 
 namespace Services;
 
-internal class ProductosService(IProductosHandler handler)
-    : BaseServiceWitTags<Product, IProductosHandler>(handler), IProductosService
+internal class ProductosService(IProductsHandler handler)
+    : BaseServiceWitTags<Product, IProductsHandler>(handler), IProductosService
 {
     public List<Product> GetListWithPrices(List<Guid> tags)
     {

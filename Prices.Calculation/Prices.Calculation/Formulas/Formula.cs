@@ -13,7 +13,7 @@ namespace Prices.Calculation.Formulas
 {
     public partial class Formula : BaseForm
     {
-        private BindingList<ProductoItem> _dataSource;
+        private BindingList<MaterialItem> _dataSource;
         private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
@@ -55,7 +55,7 @@ namespace Prices.Calculation.Formulas
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
-                _dataSource = new BindingList<ProductoItem>(new List<ProductoItem>(formula.Products));
+                _dataSource = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
@@ -92,7 +92,7 @@ namespace Prices.Calculation.Formulas
             }
             else
             {
-                _dataSource = new BindingList<ProductoItem>();
+                _dataSource = new BindingList<MaterialItem>();
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
             }
@@ -179,7 +179,7 @@ namespace Prices.Calculation.Formulas
                 Tax = numericUpDown_impuesto.Value.ToType<int>(),
                 Amount = numericUpDown_unidades.Value.ToType<int>(),
                 IsProfitPercentage = radioButton_Procentaje.Checked,
-                Products = _dataSource.ToList()
+                Materials = _dataSource.ToList()
             };
 
             temp.SetCalculatePrices();
@@ -212,7 +212,7 @@ namespace Prices.Calculation.Formulas
                 };
 
 
-                formula.Products = _dataSource.ToList();
+                formula.Materials = _dataSource.ToList();
                 formula.Discounts = _dataSourceDescuentoItems.ToList();
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
@@ -336,14 +336,14 @@ namespace Prices.Calculation.Formulas
 
         private object? Unidades_DoWork(object arg)
         {
-            if (arg is not ProductoItem item) return null;
+            if (arg is not MaterialItem item) return null;
 
             return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
         }
 
         private object? PriceOnDoWork(object arg)
         {
-            if (arg is not ProductoItem item) return null;
+            if (arg is not MaterialItem item) return null;
             return item.Price.ToRoundUp(item.Round).ToCurrency();
         }
 

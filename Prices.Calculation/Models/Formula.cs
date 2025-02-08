@@ -16,13 +16,13 @@ namespace Models
         public decimal SalePrice { get; set; }
         public decimal UnitPrice { get; set; }
 
-        public List<ProductoItem> Products { get; set; } = [];
+        public List<MaterialItem> Materials { get; set; } = [];
         public List<DiscountItem> Discounts { get; set; } = [];
     }
 
-    public class ProductoItem
+    public class MaterialItem
     {
-        public Guid ProductId { get; set; }
+        public Guid MaterialId { get; set; }
         public string UnitSymbol { get; set; }
         public decimal Amount { get; set; }
         public int Round { get; set; }

@@ -5,8 +5,13 @@ using Models;
 
 namespace Data.Json
 {
-    internal class MaterialsHandler(FolderJson confFolderJson)
-        : BaseHandlerWithTags<MaterialItem>(confFolderJson, "materiales.json"), IMaterials
+    internal class MaterialsHandler(FolderJson confFolderJson, IFormulasHandler formulasHandler)
+        : BaseHandlerWithTags<Material>(confFolderJson, "materiales.json"), IMaterials
     {
+        public bool CanByDeleted(Guid materialId)
+        {
+            var results = formulasHandler.GetList().Any(p => p.Materials.Any(f => f.MaterialId == materialId));
+            return results;
+        }
     }
 }

@@ -20,7 +20,7 @@ namespace Services
         {
             var recipe = base.Get(id);
             var products = materialesService.GetList();
-            var cache = new ConcurrentDictionary<Guid, MaterialItem>();
+            var cache = new ConcurrentDictionary<Guid, Material>();
             SetMoreInformation(recipe, cache, products);
             return recipe;
         }
@@ -29,7 +29,7 @@ namespace Services
         {
             var items = Handler.GetList(tags);
             var products = materialesService.GetList();
-            var cache = new ConcurrentDictionary<Guid, MaterialItem>();
+            var cache = new ConcurrentDictionary<Guid, Material>();
             foreach (var item in items)
             {
                 SetMoreInformation(item, cache, products);
@@ -38,13 +38,18 @@ namespace Services
             return items.ToList();
         }
 
-        private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, MaterialItem> cache, IEnumerable<MaterialItem> products)
+        public List<Formula> GetByMaterialId(Guid materialId)
         {
-            if (item?.Products != null)
+            return Handler.GetByMaterialId(materialId);
+        }
+
+        private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, Material> cache, IEnumerable<Material> products)
+        {
+            if (item?.Materials != null)
             {
-                foreach (var ingredient in item.Products)
+                foreach (var ingredient in item.Materials)
                 {
-                    var product = cache.GetOrAdd(ingredient.ProductId,
+                    var product = cache.GetOrAdd(ingredient.MaterialId,
                         guid => { return products.FirstOrDefault(p => p.Id == guid); });
                     if (product != null)
                     {

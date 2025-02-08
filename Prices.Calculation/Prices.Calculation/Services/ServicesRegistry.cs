@@ -12,6 +12,7 @@ namespace Prices.Calculation.Services
             service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
             service.AddTransient<MaterialsList>();
             service.AddTransient<Material>();
+            service.AddTransient<UnionList>(); 
 
 
             service.AddTransient<FormulaList>();

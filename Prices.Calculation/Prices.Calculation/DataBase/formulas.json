@@ -9,15 +9,15 @@
     "Amount": 12,
     "UnitSymbol": "KG",
     "UnitOf": "Mass",
-    "Products": [
+    "Materials": [
       {
-        "ProductId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
+        "MaterialId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
         "UnitSymbol": "MILG",
         "Amount": 4234,
         "Round": 2
       },
       {
-        "ProductId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
+        "MaterialId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
         "UnitSymbol": "KG",
         "Amount": 2343
       }
@@ -45,7 +45,7 @@
   },
   {
     "Id": "60654db4-b377-47b1-930b-e08f33ac21fb",
-    "Name": "Formula 1",
+    "Name": "Formula 2",
     "UpdateDateTime": "2025-02-05T10:37:16.1190077-07:00",
     "Round": 2,
     "Revenue": 10,
@@ -53,15 +53,15 @@
     "Amount": 12,
     "UnitSymbol": "KG",
     "UnitOf": "Mass",
-    "Products": [
+    "Materials": [
       {
-        "ProductId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
+        "MaterialId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
         "UnitSymbol": "MILG",
         "Amount": 5234,
         "Round": 2
       },
       {
-        "ProductId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
+        "MaterialId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
         "UnitSymbol": "KG",
         "Amount": 2343
       }
@@ -89,7 +89,7 @@
   },
   {
     "Id": "61654db4-b377-47b1-930b-e08f33ac21fb",
-    "Name": "Formula 1",
+    "Name": "Formula 3",
     "UpdateDateTime": "2025-02-05T10:37:16.1190077-07:00",
     "Round": 1,
     "Revenue": 10,
@@ -97,15 +97,15 @@
     "Amount": 12,
     "UnitSymbol": "KG",
     "UnitOf": "Mass",
-    "Products": [
+    "Materials": [
       {
-        "ProductId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
+        "MaterialId": "5a10f2a3-d578-4104-b3ab-963037cf11f6",
         "UnitSymbol": "MILG",
         "Amount": 5234,
         "Round": 2
       },
       {
-        "ProductId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
+        "MaterialId": "7c78cbc5-c9bf-4b19-bbc8-9953a9d4dd53",
         "UnitSymbol": "KG",
         "Amount": 2343
       }

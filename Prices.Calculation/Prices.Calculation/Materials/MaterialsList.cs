@@ -14,7 +14,7 @@ namespace Prices.Calculation.Materials
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        private BindingList<MaterialItem> _dataSource;
+        private BindingList<Models.Material> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
 
         public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
@@ -26,7 +26,7 @@ namespace Prices.Calculation.Materials
             _searchTagsHandler = searchTagsHandler;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
-            Monto.DoWork +=MontoOnDoWork;
+            Monto.DoWork += MontoOnDoWork;
         }
 
         private void MaterialesLista_Load(object sender, EventArgs e)
@@ -40,14 +40,14 @@ namespace Prices.Calculation.Materials
 
         private object? MontoOnDoWork(object arg)
         {
-            if (arg is not MaterialItem item) return null;
+            if (arg is not Models.Material item) return null;
 
             return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
         }
 
         private object? UnitOfOnDoWork(object arg)
         {
-            if (arg is not MaterialItem item) return null;
+            if (arg is not Models.Material item) return null;
 
             return _unitTypes.GetValueOrDefault(item.UnitOf);
         }
@@ -64,10 +64,24 @@ namespace Prices.Calculation.Materials
             form.ShowDialog(this);
         }
 
+
+
+        private void btn_Union_Click(object sender, EventArgs e)
+        {
+            var currentRow = dgw_Products.CurrentRow;
+            if (currentRow is { DataBoundItem: Models.Material item })
+            {
+                var form = _dependencyInjectionInvoker.GetForm<UnionList>();
+                form.MaterialId = item.Id;
+                form.StartPosition = FormStartPosition.CenterParent;
+                form.ShowDialog(this);
+            }
+        }
+
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: MaterialItem item })
+            if (currentRow is { DataBoundItem: Models.Material item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<Material>();
                 form.MaterialItem = item;
@@ -83,17 +97,26 @@ namespace Prices.Calculation.Materials
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-            if (result == DialogResult.Yes)
+            var currentRow = dgw_Products.CurrentRow;
+            if (currentRow is { DataBoundItem: Models.Material item })
             {
-                var currentRow = dgw_Products.CurrentRow;
-                if (currentRow is { DataBoundItem: MaterialItem item })
+                var id = item.Id;
+                if (_materialesService.CanByDeleted(id))
                 {
-                    var id = item.Id;
-                    _materialesService.Remove(id);
-                    var rowIndex = dgw_Products.CurrentRow.Index;
-                    _dataSource.RemoveAt(rowIndex);
+                    var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+                    if (result == DialogResult.Yes)
+                    {
+
+                        _materialesService.Remove(id);
+                        var rowIndex = dgw_Products.CurrentRow.Index;
+                        _dataSource.RemoveAt(rowIndex);
+                    }
+                }
+                else
+                {
+                    var result = MessageBox.Show(Resources.MaterialCanNotDelete, Resources.CanNotBeDeleted, MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
             }
         }
@@ -110,13 +133,13 @@ namespace Prices.Calculation.Materials
 
         private void LoadData()
         {
-            btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+            btn_Union.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _materialesService.GetList(tags);
-            _dataSource = new BindingList<Models.MaterialItem>(products);
+            _dataSource = new BindingList<Models.Material>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;
-            btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+            btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

@@ -40,6 +40,7 @@ namespace Prices.Calculation.Materials
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             groupBox2 = new GroupBox();
+            btn_Union = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -118,6 +119,7 @@ namespace Prices.Calculation.Materials
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(btn_Union);
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
@@ -125,6 +127,22 @@ namespace Prices.Calculation.Materials
             resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Name = "groupBox2";
             groupBox2.TabStop = false;
+            // 
+            // btn_Union
+            // 
+            btn_Union.BackColor = Color.SeaGreen;
+            btn_Union.BackgroundColor = Color.SeaGreen;
+            btn_Union.BorderColor = Color.PaleVioletRed;
+            btn_Union.BorderRadius = 10;
+            btn_Union.BorderSize = 0;
+            resources.ApplyResources(btn_Union, "btn_Union");
+            btn_Union.ForeColor = Color.White;
+            btn_Union.Image = Resources._2912614;
+            btn_Union.Name = "btn_Union";
+            btn_Union.TabStop = false;
+            btn_Union.TextColor = Color.White;
+            btn_Union.UseVisualStyleBackColor = false;
+            btn_Union.Click += btn_Union_Click;
             // 
             // groupBox_search_by_tag
             // 
@@ -167,8 +185,8 @@ namespace Prices.Calculation.Materials
             // 
             // btn_Add
             // 
-            btn_Add.BackColor = Color.LimeGreen;
-            btn_Add.BackgroundColor = Color.LimeGreen;
+            btn_Add.BackColor = Color.DeepSkyBlue;
+            btn_Add.BackgroundColor = Color.DeepSkyBlue;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
@@ -291,5 +309,6 @@ namespace Prices.Calculation.Materials
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
     }
 }

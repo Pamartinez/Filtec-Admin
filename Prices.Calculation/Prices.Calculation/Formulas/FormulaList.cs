@@ -81,7 +81,7 @@ public partial class FormulaList : BaseForm
         if (result == DialogResult.Yes)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: MaterialItem item })
+            if (currentRow is { DataBoundItem: Models.Formula item })
             {
                 var id = item.Id;
                 formulasService.Remove(id);

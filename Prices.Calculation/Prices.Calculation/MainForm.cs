@@ -20,7 +20,7 @@ namespace Prices.Calculation
 
         private void btn_Materials_Click(object sender, EventArgs e)
         {
-            ShowForm<MaterialsList>();
+            ShowForm<MaterialsList> ();
         }
 
         private void btn_Recipe_Click(object sender, EventArgs e)

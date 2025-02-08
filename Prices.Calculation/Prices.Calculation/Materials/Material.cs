@@ -10,8 +10,8 @@ namespace Prices.Calculation.Materials
     {
         private readonly IMaterialesService _materialesService;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        public event EventHandler<MaterialItem> OnInformationChange;
-        public MaterialItem? MaterialItem { get; internal set; }
+        public event EventHandler<Models.Material> OnInformationChange;
+        public Models.Material? MaterialItem { get; internal set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
@@ -71,7 +71,7 @@ namespace Prices.Calculation.Materials
 
             if (valid)
             {
-                var model = new MaterialItem
+                var model = new Models.Material
                 {
                     Id = MaterialItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
