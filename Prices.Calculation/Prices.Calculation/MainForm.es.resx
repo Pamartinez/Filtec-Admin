@@ -151,4 +151,7 @@
   <data name="imageButtonMiddleCenter1.Text" xml:space="preserve">
     <value>Etiquetas de Busqueda</value>
   </data>
+  <data name="btn_Export.Text" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
 </root>

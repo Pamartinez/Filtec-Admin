@@ -139,7 +139,7 @@
     <value>0, 0, 0, 0</value>
   </data>
   <data name="filter_Tags.Size" type="System.Drawing.Size, System.Drawing">
-    <value>380, 122</value>
+    <value>353, 122</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="filter_Tags.TabIndex" type="System.Int32, mscorlib">
@@ -248,10 +248,10 @@
     <value>1</value>
   </data>
   <data name="splitContainer1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>729, 144</value>
+    <value>680, 144</value>
   </data>
   <data name="splitContainer1.SplitterDistance" type="System.Int32, mscorlib">
-    <value>400</value>
+    <value>373</value>
   </data>
   <data name="splitContainer1.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -268,53 +268,53 @@
   <data name="&gt;&gt;splitContainer1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Enabled" type="System.Boolean, mscorlib">
+  <data name="btn_Export.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="imageButtonMiddleLeft1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btn_Export.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="imageButtonMiddleLeft1.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn_Export.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="imageButtonMiddleLeft1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="btn_Export.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>674, 48</value>
+  <data name="btn_Export.Location" type="System.Drawing.Point, System.Drawing">
+    <value>775, 88</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btn_Export.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btn_Export.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>12, 0, 0, 0</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 77</value>
+  <data name="btn_Export.Size" type="System.Drawing.Size, System.Drawing">
+    <value>240, 77</value>
   </data>
-  <data name="imageButtonMiddleLeft1.TabIndex" type="System.Int32, mscorlib">
+  <data name="btn_Export.TabIndex" type="System.Int32, mscorlib">
     <value>24</value>
   </data>
-  <data name="imageButtonMiddleLeft1.Text" xml:space="preserve">
+  <data name="btn_Export.Text" xml:space="preserve">
     <value>Export</value>
   </data>
-  <data name="&gt;&gt;imageButtonMiddleLeft1.Name" xml:space="preserve">
-    <value>imageButtonMiddleLeft1</value>
+  <data name="&gt;&gt;btn_Export.Name" xml:space="preserve">
+    <value>btn_Export</value>
   </data>
-  <data name="&gt;&gt;imageButtonMiddleLeft1.Type" xml:space="preserve">
+  <data name="&gt;&gt;btn_Export.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;imageButtonMiddleLeft1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btn_Export.Parent" xml:space="preserve">
     <value>groupBox2</value>
   </data>
-  <data name="&gt;&gt;imageButtonMiddleLeft1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn_Export.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="groupBox_search_by_tag.Location" type="System.Drawing.Point, System.Drawing">
-    <value>978, 24</value>
+    <value>1033, 24</value>
   </data>
   <data name="groupBox_search_by_tag.Size" type="System.Drawing.Size, System.Drawing">
-    <value>735, 182</value>
+    <value>686, 182</value>
   </data>
   <data name="groupBox_search_by_tag.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -344,7 +344,7 @@
     <value>MiddleLeft</value>
   </data>
   <data name="btn_Remove.Location" type="System.Drawing.Point, System.Drawing">
-    <value>454, 48</value>
+    <value>520, 88</value>
   </data>
   <data name="btn_Remove.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -353,7 +353,7 @@
     <value>12, 0, 0, 0</value>
   </data>
   <data name="btn_Remove.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 77</value>
+    <value>240, 77</value>
   </data>
   <data name="btn_Remove.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
@@ -383,7 +383,7 @@
     <value>MiddleLeft</value>
   </data>
   <data name="btn_Edit.Location" type="System.Drawing.Point, System.Drawing">
-    <value>234, 48</value>
+    <value>265, 88</value>
   </data>
   <data name="btn_Edit.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -392,7 +392,7 @@
     <value>12, 0, 0, 0</value>
   </data>
   <data name="btn_Edit.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 77</value>
+    <value>240, 77</value>
   </data>
   <data name="btn_Edit.TabIndex" type="System.Int32, mscorlib">
     <value>22</value>
@@ -419,7 +419,7 @@
     <value>MiddleLeft</value>
   </data>
   <data name="btn_Add.Location" type="System.Drawing.Point, System.Drawing">
-    <value>14, 48</value>
+    <value>10, 88</value>
   </data>
   <data name="btn_Add.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -428,7 +428,7 @@
     <value>12, 0, 0, 0</value>
   </data>
   <data name="btn_Add.Size" type="System.Drawing.Size, System.Drawing">
-    <value>198, 77</value>
+    <value>240, 77</value>
   </data>
   <data name="btn_Add.TabIndex" type="System.Int32, mscorlib">
     <value>21</value>

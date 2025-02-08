@@ -7,7 +7,7 @@ namespace Services
     {
         public static void SetCalculatePrices(this Formula formula)
         {
-            formula.GrossPrice = formula.Productos.Sum(p => p.Price);
+            formula.GrossPrice = formula.Products.Sum(p => p.Price);
             SetCalculatePricesMethod(formula);
         }
 

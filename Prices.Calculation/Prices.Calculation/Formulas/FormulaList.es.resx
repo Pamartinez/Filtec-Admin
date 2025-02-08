@@ -182,4 +182,7 @@
   <data name="CreateDateTime.HeaderText" xml:space="preserve">
     <value>Creado</value>
   </data>
+  <data name="btn_Export.Text" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
 </root>

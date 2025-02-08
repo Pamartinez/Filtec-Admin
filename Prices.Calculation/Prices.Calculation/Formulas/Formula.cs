@@ -55,7 +55,7 @@ namespace Prices.Calculation.Formulas
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
-                _dataSource = new BindingList<ProductoItem>(new List<ProductoItem>(formula.Productos));
+                _dataSource = new BindingList<ProductoItem>(new List<ProductoItem>(formula.Products));
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
@@ -179,7 +179,7 @@ namespace Prices.Calculation.Formulas
                 Tax = numericUpDown_impuesto.Value.ToType<int>(),
                 Amount = numericUpDown_unidades.Value.ToType<int>(),
                 IsProfitPercentage = radioButton_Procentaje.Checked,
-                Productos = _dataSource.ToList()
+                Products = _dataSource.ToList()
             };
 
             temp.SetCalculatePrices();
@@ -212,7 +212,7 @@ namespace Prices.Calculation.Formulas
                 };
 
 
-                formula.Productos = _dataSource.ToList();
+                formula.Products = _dataSource.ToList();
                 formula.Discounts = _dataSourceDescuentoItems.ToList();
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 

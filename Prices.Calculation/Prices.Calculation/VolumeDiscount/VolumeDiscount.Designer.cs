@@ -40,6 +40,7 @@
             txt_descuentoAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
             txt_hastaAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
             checkBox1 = new CheckBox();
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -150,6 +151,7 @@
             Controls.Add(label3);
             Name = "VolumeDiscount";
             Load += DescuentoPorVolumen_Load;
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);

@@ -33,12 +33,13 @@ namespace Prices.Calculation.Formulas
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormulaList));
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             groupBox2 = new GroupBox();
+            btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -54,7 +55,6 @@ namespace Prices.Calculation.Formulas
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             saveFileDialog1 = new SaveFileDialog();
-            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -95,7 +95,7 @@ namespace Prices.Calculation.Formulas
             // 
             // 
             // 
-            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 380, 122);
+            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 353, 122);
             filter_Tags.ShowClearButton = true;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
@@ -127,7 +127,7 @@ namespace Prices.Calculation.Formulas
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(imageButtonMiddleLeft1);
+            groupBox2.Controls.Add(btn_Export);
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
@@ -135,6 +135,22 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(groupBox2, "groupBox2");
             groupBox2.Name = "groupBox2";
             groupBox2.TabStop = false;
+            // 
+            // btn_Export
+            // 
+            btn_Export.BackColor = Color.LimeGreen;
+            btn_Export.BackgroundColor = Color.LimeGreen;
+            btn_Export.BorderColor = Color.PaleVioletRed;
+            btn_Export.BorderRadius = 10;
+            btn_Export.BorderSize = 0;
+            resources.ApplyResources(btn_Export, "btn_Export");
+            btn_Export.ForeColor = Color.White;
+            btn_Export.Image = Properties.Resources.excel;
+            btn_Export.Name = "btn_Export";
+            btn_Export.TabStop = false;
+            btn_Export.TextColor = Color.White;
+            btn_Export.UseVisualStyleBackColor = false;
+            btn_Export.Click += btn_Export_Click;
             // 
             // groupBox_search_by_tag
             // 
@@ -197,14 +213,14 @@ namespace Prices.Calculation.Formulas
             dgw_Products.AllowUserToDeleteRows = false;
             dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
@@ -276,20 +292,6 @@ namespace Prices.Calculation.Formulas
             saveFileDialog1.DefaultExt = "xlsx";
             resources.ApplyResources(saveFileDialog1, "saveFileDialog1");
             // 
-            // imageButtonMiddleLeft1
-            // 
-            imageButtonMiddleLeft1.BackColor = Color.LimeGreen;
-            imageButtonMiddleLeft1.BackgroundColor = Color.LimeGreen;
-            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleLeft1.BorderRadius = 10;
-            imageButtonMiddleLeft1.BorderSize = 0;
-            resources.ApplyResources(imageButtonMiddleLeft1, "imageButtonMiddleLeft1");
-            imageButtonMiddleLeft1.ForeColor = Color.White;
-            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
-            imageButtonMiddleLeft1.TabStop = false;
-            imageButtonMiddleLeft1.TextColor = Color.White;
-            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
-            // 
             // FormulaList
             // 
             resources.ApplyResources(this, "$this");
@@ -333,6 +335,6 @@ namespace Prices.Calculation.Formulas
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
         private SaveFileDialog saveFileDialog1;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft imageButtonMiddleLeft1;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
     }
 }

@@ -40,15 +40,18 @@ namespace Services
 
         private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, MaterialItem> cache, IEnumerable<MaterialItem> products)
         {
-            if (item?.Productos != null)
+            if (item?.Products != null)
             {
-                foreach (var ingredient in item.Productos)
+                foreach (var ingredient in item.Products)
                 {
                     var product = cache.GetOrAdd(ingredient.ProductId,
                         guid => { return products.FirstOrDefault(p => p.Id == guid); });
-                    ingredient.Name = product.Name;
-                    ingredient.Price = _converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);
-                    ingredient.UnitOf = product.UnitOf;
+                    if (product != null)
+                    {
+                        ingredient.Name = product.Name;
+                        ingredient.Price = _converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);
+                        ingredient.UnitOf = product.UnitOf;
+                    }
                 }
 
                 item.SetCalculatePrices();

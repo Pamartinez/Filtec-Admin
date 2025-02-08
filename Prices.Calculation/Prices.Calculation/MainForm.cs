@@ -31,6 +31,30 @@ namespace Prices.Calculation
         private void imageButtonMiddleCenter1_Click(object sender, EventArgs e)
         {
             ShowForm<SearchTagsList>();
+        } 
+        
+        private void btn_Exportar_Click(object sender, EventArgs e)
+        {
+            //if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            //{
+            //    var result = ExportToExcelHelper.ExportProduct(new ExportConfiguration
+            //    {
+            //        SavePath = saveFileDialog1.FileName,
+            //        Sheets =
+            //        [
+            //            new()
+            //            {
+            //                Items = _dataSource.ToList<IProduct>(),
+            //                Name = "Sheet1111"
+            //            }
+            //        ]
+            //    }, _unitOfTypesServices);
+
+            //    if (result)
+            //    {
+            //        MessageBox.Show("Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //    }
+            //}
         }
 
         public virtual Size SmallSize { get; } = new(700, 320);
@@ -69,6 +93,8 @@ namespace Prices.Calculation
 
             );
         }
+
+       
 
         public void ShowForm<T>() where T : BaseForm
         {

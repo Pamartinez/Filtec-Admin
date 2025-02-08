@@ -34,6 +34,7 @@
             panel1 = new Panel();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            btn_Exportar = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Tags = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Recipe = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Materials = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
@@ -41,6 +42,7 @@
             groupBox1 = new GroupBox();
             MdiChild = new RadioButton();
             radioButton2 = new RadioButton();
+            saveFileDialog1 = new SaveFileDialog();
             panel1.SuspendLayout();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -76,12 +78,30 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(btn_Exportar);
             tabPage1.Controls.Add(btn_Tags);
             tabPage1.Controls.Add(btn_Recipe);
             tabPage1.Controls.Add(btn_Materials);
             resources.ApplyResources(tabPage1, "tabPage1");
             tabPage1.Name = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // btn_Exportar
+            // 
+            btn_Exportar.BackColor = Color.MediumSlateBlue;
+            btn_Exportar.BackgroundColor = Color.MediumSlateBlue;
+            resources.ApplyResources(btn_Exportar, "btn_Exportar");
+            btn_Exportar.BorderColor = Color.PaleVioletRed;
+            btn_Exportar.BorderRadius = 10;
+            btn_Exportar.BorderSize = 0;
+            btn_Exportar.FlatAppearance.BorderSize = 0;
+            btn_Exportar.ForeColor = Color.White;
+            btn_Exportar.Image = Properties.Resources.excel2;
+            btn_Exportar.Name = "btn_Exportar";
+            btn_Exportar.TabStop = false;
+            btn_Exportar.TextColor = Color.White;
+            btn_Exportar.UseVisualStyleBackColor = false;
+            btn_Exportar.Click += btn_Exportar_Click;
             // 
             // btn_Tags
             // 
@@ -164,6 +184,11 @@
             radioButton2.Name = "radioButton2";
             radioButton2.UseVisualStyleBackColor = true;
             // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.DefaultExt = "xlsx";
+            resources.ApplyResources(saveFileDialog1, "saveFileDialog1");
+            // 
             // MainForm
             // 
             resources.ApplyResources(this, "$this");
@@ -193,5 +218,7 @@
         public TabPage tabPage1;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Recipe;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Tags;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Exportar;
+        private SaveFileDialog saveFileDialog1;
     }
 }

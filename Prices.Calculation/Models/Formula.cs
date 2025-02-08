@@ -16,7 +16,7 @@ namespace Models
         public decimal SalePrice { get; set; }
         public decimal UnitPrice { get; set; }
 
-        public List<ProductoItem> Productos { get; set; } = [];
+        public List<ProductoItem> Products { get; set; } = [];
         public List<DiscountItem> Discounts { get; set; } = [];
     }
 
@@ -39,9 +39,9 @@ namespace Models
 
     public class DiscountItem 
     {
-        public decimal From { get; set; }
-        public decimal? To { get; set; }
-        public decimal Discount { get; set; }
+        public int From { get; set; }
+        public int? To { get; set; }
+        public int Discount { get; set; }
 
         [JsonIgnore]
         public decimal Price { get; set; }

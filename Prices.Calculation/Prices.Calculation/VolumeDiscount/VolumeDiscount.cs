@@ -28,20 +28,20 @@ namespace Prices.Calculation.VolumeDiscount
             var valid = true;
             superValidator1.Clear();
             superValidator1.Validate(txt_desde, 1, Resources.Error_From, ref valid);
-            superValidator1.Validate(txt_hasta, txt_desde.Value.ToType<int>() + 1, string.Format(Resources.Error_To, txt_desde.Value.ToType<int>() + 1), ref valid);
+            superValidator1.Validate(txt_hasta, txt_desde.Value.ToType<int>() + 1, string.Format(Resources.Error_To, txt_desde.GetInt32Value() + 1), ref valid);
             superValidator1.Validate(txt_descuento, 0, Resources.Error_From, ref valid);
 
             if (valid)
             {
                 var descuento = new DiscountItem
                 {
-                    From = txt_desde.Value
+                    From = txt_desde.GetInt32Value()
                 };
                 if (checkBox1.Checked)
                 {
-                    descuento.To = txt_hasta.Value;
+                    descuento.To = txt_hasta.GetInt32Value();
                 }
-                descuento.Discount = txt_descuento.Value;
+                descuento.Discount = txt_descuento.GetInt32Value();
 
                 OnInformationChange?.Invoke(this, descuento);
 
