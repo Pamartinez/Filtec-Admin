@@ -5,8 +5,10 @@ using Library;
 using Prices.Calculation;
 using Prices.Calculation.Services;
 using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
+using Models;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -18,14 +20,16 @@ namespace Filtec.Formula.Calculator.Productos
         private BindingList<Product> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
+        private readonly IUnitOfTypesService _unitOfTypesServices;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices)
         {
             InitializeComponent();
             _productosService = productosService;
             this._unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _searchTagsHandler = searchTagsHandler;
+            _unitOfTypesServices = unitOfTypesServices;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
@@ -109,6 +113,35 @@ namespace Filtec.Formula.Calculator.Productos
                     _productosService.Remove(id);
                     var rowIndex = dgw_Products.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
+                }
+            }
+        }
+
+        private void btn_Export_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                var result = ExportToExcelHelper.ExportProduct(new ExportConfiguration
+                {
+                    SavePath = saveFileDialog1.FileName,
+                    Sheets =
+                    [
+                        new ExportSheet
+                        {
+                            Items = _dataSource.ToList<IProduct>(),
+                            Name = "Productos" +
+                                   ""
+                        }
+                    ]
+                }, _unitOfTypesServices, out var exception);
+
+                if (result)
+                {
+                    MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(Resources.ErrorExcel + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

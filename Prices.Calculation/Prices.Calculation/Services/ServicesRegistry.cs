@@ -19,7 +19,6 @@ namespace Prices.Calculation.Services
             service.AddTransient<Formula>();
             service.AddTransient<Items>();
 
-
             service.AddTransient<SearchTagsList>();
             service.AddTransient<SearchTag>();
 
