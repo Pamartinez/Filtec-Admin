@@ -44,6 +44,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common.UI", "Common.UI", "{
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Converters", "Converters\Converters.csproj", "{7447B9A5-0CD1-4830-BC88-53F37A048B01}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Prices.Calculation.Installer", "Prices.Calculation\Prices.Calculation.Installer\Prices.Calculation.Installer.vdproj", "{C64FB4EA-6066-48BF-9B8F-23F70479A0DB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -117,6 +119,9 @@ Global
 		{7447B9A5-0CD1-4830-BC88-53F37A048B01}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7447B9A5-0CD1-4830-BC88-53F37A048B01}.Test|Any CPU.ActiveCfg = Debug|Any CPU
 		{7447B9A5-0CD1-4830-BC88-53F37A048B01}.Test|Any CPU.Build.0 = Debug|Any CPU
+		{C64FB4EA-6066-48BF-9B8F-23F70479A0DB}.Debug|Any CPU.ActiveCfg = Debug
+		{C64FB4EA-6066-48BF-9B8F-23F70479A0DB}.Release|Any CPU.ActiveCfg = Release
+		{C64FB4EA-6066-48BF-9B8F-23F70479A0DB}.Test|Any CPU.ActiveCfg = Debug
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -133,6 +138,7 @@ Global
 		{8A38EABF-CFB3-4173-9E53-28E79881C35E} = {93A3FFD1-C64C-496C-982A-E1DF4A6772F5}
 		{3DBA13C4-B310-47DE-A565-B7CB4286701F} = {93A3FFD1-C64C-496C-982A-E1DF4A6772F5}
 		{5DB85B94-FAFE-4096-B96D-4BA3584F0FA8} = {3DBA13C4-B310-47DE-A565-B7CB4286701F}
+		{C64FB4EA-6066-48BF-9B8F-23F70479A0DB} = {3DBA13C4-B310-47DE-A565-B7CB4286701F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1BD4CB01-DC09-4C0A-B724-31EEC51C214E}

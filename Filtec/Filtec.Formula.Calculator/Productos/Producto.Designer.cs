@@ -75,7 +75,6 @@ namespace Filtec.Formula.Calculator.Productos
             tabPage3 = new TabPage();
             tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
-            errorProvider1 = new ErrorProvider(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).BeginInit();
@@ -88,7 +87,6 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox4.SuspendLayout();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -461,10 +459,6 @@ namespace Filtec.Formula.Calculator.Productos
             imageList1.Images.SetKeyName(1, "tags_icon.png");
             imageList1.Images.SetKeyName(2, "deal.png");
             // 
-            // errorProvider1
-            // 
-            errorProvider1.ContainerControl = this;
-            // 
             // Producto
             // 
             resources.ApplyResources(this, "$this");
@@ -487,7 +481,6 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox4.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
-            ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);
         }
 
@@ -524,7 +517,6 @@ namespace Filtec.Formula.Calculator.Productos
         private TabPage tabPage3;
         private AutoCompleteBox tags_list;
         private ImageList imageList1;
-        private ErrorProvider errorProvider1;
         private ComboBox cb_Units;
         private Label label8;
         private ComboBox cb_Type;

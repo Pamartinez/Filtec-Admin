@@ -47,8 +47,20 @@ namespace Services
 
 
             product.GrossPrice = price.ToRoundUp(round);
-            product.SalePrice = finalPrice.ToRoundUp(round);
+            product.SalePrice = (finalPrice).ToRoundUp(round);
             product.UnitPrice = precioUnidades.ToRoundUp(round);
+        }
+
+        public static void CalculatePriceDiscount(this DiscountItem discount, IProduct product)
+        {
+            if (discount.Discount == 0)
+                discount.Price = product.UnitPrice.ToRoundUp(product.Round);
+            else
+            {
+                var value = product.UnitPrice * (1 - discount.Discount / 100);
+                discount.Price = value.ToRoundUp(product.Round);
+            }
+
         }
     }
 }

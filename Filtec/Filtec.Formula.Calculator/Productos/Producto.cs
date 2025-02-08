@@ -15,8 +15,8 @@ namespace Filtec.Formula.Calculator.Productos
         private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IProductosService _productosService;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        public event EventHandler<ProductItem> OnInformationChange;
-        public ProductItem? ProductoItem { get; set; }
+        public event EventHandler<Product> OnInformationChange;
+        public Product? ProductoItem { get; set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
@@ -97,7 +97,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void CalculatePrices()
         {
-            var temp = new Models.ProductItem
+            var temp = new Models.Product
             {
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
                 Revenue = txt_ganancia.Text.ToType<decimal>(),
@@ -186,7 +186,7 @@ namespace Filtec.Formula.Calculator.Productos
             if (valid)
             {
 
-                var formula = new ProductItem
+                var formula = new Product
                 {
                     Id = ProductoItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,

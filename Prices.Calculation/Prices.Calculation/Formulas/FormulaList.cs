@@ -16,7 +16,7 @@ namespace Prices.Calculation.Formulas
         private BindingList<Models.Formula> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        private IUnitOfTypesService _unitOfTypesServices;
+        private readonly IUnitOfTypesService _unitOfTypesServices;
 
         public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices)
         {

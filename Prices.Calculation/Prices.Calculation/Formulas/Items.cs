@@ -9,7 +9,7 @@ namespace Prices.Calculation.Formulas
 {
     public partial class Items : BaseForm
     {
-        public Producto? Ingredient { get; set; }
+        public ProductoItem? Ingredient { get; set; }
 
         private readonly IMaterialesService materialesService;
         private readonly Dictionary<string, string> _unitOfTypeList;
@@ -130,7 +130,7 @@ namespace Prices.Calculation.Formulas
             {
                 if (cb_Ingredients.SelectedItem is MaterialItem productItem)
                 {
-                    var ingredient = new Producto
+                    var ingredient = new ProductoItem
                     {
                         Name = productItem.Name,
                         ProductId = productItem.Id,
@@ -174,6 +174,6 @@ namespace Prices.Calculation.Formulas
         }
 
 
-        public event EventHandler<Producto> OnInformationChange;
+        public event EventHandler<ProductoItem> OnInformationChange;
     }
 }

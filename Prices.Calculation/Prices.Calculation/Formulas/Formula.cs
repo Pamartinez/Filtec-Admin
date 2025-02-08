@@ -8,13 +8,12 @@ using Prices.Calculation.Services;
 using Services;
 using Services.Interface;
 using static System.Decimal;
-using Producto = Models.Producto;
 
 namespace Prices.Calculation.Formulas
 {
     public partial class Formula : BaseForm
     {
-        private BindingList<Producto> _dataSource;
+        private BindingList<ProductoItem> _dataSource;
         private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
@@ -39,7 +38,7 @@ namespace Prices.Calculation.Formulas
             HastaColumn.DoWork += HastaColumnOnDoWork;
             PriceColumn.DoWork += PriceColumn_DoWork;
             DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
-            Price.DoWork+=PriceOnDoWork;
+            Price.DoWork += PriceOnDoWork;
             tags_list.SearchTagsHandler = searchTagsHandler;
         }
 
@@ -56,19 +55,19 @@ namespace Prices.Calculation.Formulas
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
-                _dataSource = new BindingList<Producto>(new List<Producto>(formula.Productos));
+                _dataSource = new BindingList<ProductoItem>(new List<ProductoItem>(formula.Productos));
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
 
                 if (FormulaItem.SearchTagsIds.Any())
                 {
-                  var tags =  _searchTagsHandler.GetList(FormulaItem.SearchTagsIds);
-                  tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
+                    var tags = _searchTagsHandler.GetList(FormulaItem.SearchTagsIds);
+                    tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
-                  if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
-                  {
-                      tags_list.Text += tags_list.Delimiter;
-                  }
+                    if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
+                    {
+                        tags_list.Text += tags_list.Delimiter;
+                    }
                 }
 
 
@@ -93,7 +92,7 @@ namespace Prices.Calculation.Formulas
             }
             else
             {
-                _dataSource = new BindingList<Producto>();
+                _dataSource = new BindingList<ProductoItem>();
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
                 dataGridView1.DataSource = _dataSourceDescuentoItems;
             }
@@ -315,11 +314,12 @@ namespace Prices.Calculation.Formulas
         {
             if (arg is not DiscountItem item) return null;
 
-            var price = txt_precio_unidad.Text.CurrencyToDecimal();
-            var descuento = item.Discount;
-            var value = price * (1 - descuento / 100);
-            var result = value.ToRoundUp(numericUpDown_redondeo.Value.ToType<int>());
-            return result.ToCurrency();
+            item.CalculatePriceDiscount(new Models.Formula
+            {
+                UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
+                Round = numericUpDown_redondeo.Value.ToType<int>()
+            });
+            return item.Price.ToCurrency();
         }
 
         private object? HastaColumnOnDoWork(object arg)
@@ -336,14 +336,14 @@ namespace Prices.Calculation.Formulas
 
         private object? Unidades_DoWork(object arg)
         {
-            if (arg is not Producto item) return null;
+            if (arg is not ProductoItem item) return null;
 
-            return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType: null;
+            return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
         }
 
         private object? PriceOnDoWork(object arg)
         {
-            if (arg is not Producto item) return null;
+            if (arg is not ProductoItem item) return null;
             return item.Price.ToRoundUp(item.Round).ToCurrency();
         }
 
@@ -355,6 +355,5 @@ namespace Prices.Calculation.Formulas
                 cb_Units.DataSource = new BindingSource(value, null);
             }
         }
-
     }
 }

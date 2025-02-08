@@ -15,23 +15,6 @@ namespace Services
             this.materialesService = materialesService;
             _converterService = converterService;
         }
-        
-        private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, MaterialItem> cache, IEnumerable<MaterialItem> products)
-        {
-            if (item?.Productos != null)
-            {
-                foreach (var ingredient in item.Productos)
-                {
-                    var product = cache.GetOrAdd(ingredient.ProductId,
-                        guid => { return products.FirstOrDefault(p => p.Id == guid); });
-                    ingredient.Name = product.Name;
-                    ingredient.Price = _converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);
-                    ingredient.UnitOf = product.UnitOf;
-                }
-
-                item.SetCalculatePrices();
-            }
-        }
 
         public override Formula Get(Guid id)
         {
@@ -53,6 +36,23 @@ namespace Services
             }
 
             return items.ToList();
+        }
+
+        private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, MaterialItem> cache, IEnumerable<MaterialItem> products)
+        {
+            if (item?.Productos != null)
+            {
+                foreach (var ingredient in item.Productos)
+                {
+                    var product = cache.GetOrAdd(ingredient.ProductId,
+                        guid => { return products.FirstOrDefault(p => p.Id == guid); });
+                    ingredient.Name = product.Name;
+                    ingredient.Price = _converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);
+                    ingredient.UnitOf = product.UnitOf;
+                }
+
+                item.SetCalculatePrices();
+            }
         }
     }
 }

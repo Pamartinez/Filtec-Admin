@@ -12,20 +12,15 @@ namespace Models
         public decimal Tax { get; set; }
         public string UnitSymbol { get; set; }
         public string UnitOf { get; set; }
-
-        [JsonIgnore]
         public decimal GrossPrice { get; set; }
-
-        [JsonIgnore]
         public decimal SalePrice { get; set; }
-
-        [JsonIgnore]
         public decimal UnitPrice { get; set; }
-        public List<Producto> Productos { get; set; } = [];
+
+        public List<ProductoItem> Productos { get; set; } = [];
         public List<DiscountItem> Discounts { get; set; } = [];
     }
 
-    public class Producto
+    public class ProductoItem
     {
         public Guid ProductId { get; set; }
         public string UnitSymbol { get; set; }
@@ -47,5 +42,8 @@ namespace Models
         public decimal From { get; set; }
         public decimal? To { get; set; }
         public decimal Discount { get; set; }
+
+        [JsonIgnore]
+        public decimal Price { get; set; }
     }
 }
