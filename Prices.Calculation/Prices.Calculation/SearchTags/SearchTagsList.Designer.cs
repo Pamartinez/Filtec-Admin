@@ -28,7 +28,6 @@ namespace Prices.Calculation.SearchTags
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SearchTagsList));
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -103,16 +102,8 @@ namespace Prices.Calculation.SearchTags
             // 
             dgw_SearchTags.AllowUserToAddRows = false;
             dgw_SearchTags.AllowUserToDeleteRows = false;
-            dgw_SearchTags.AllowUserToOrderColumns = true;
             dgw_SearchTags.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dgw_SearchTags.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+          
             dgw_SearchTags.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
             resources.ApplyResources(dgw_SearchTags, "dgw_SearchTags");

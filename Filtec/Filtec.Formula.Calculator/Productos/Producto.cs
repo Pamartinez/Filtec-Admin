@@ -9,6 +9,7 @@ using static System.Decimal;
 using Data.Interface;
 using Filtec.Models;
 using Filtec.Services.Interface;
+using Prices.Calculation.Properties;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -44,10 +45,8 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 var producto = ProductoItem;
                 txt_Name.Text = producto.Name;
+                btn_Add.Text = PublicResources.Update;
                 txt_PriceBruto.Text = producto.GrossPrice.ToString();
-
-                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(producto.Discounts));
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
 
                 var tags = _searchTagsHandler.GetList(ProductoItem.SearchTagsIds);
                 tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
@@ -74,6 +73,9 @@ namespace Filtec.Formula.Calculator.Productos
                 }
 
                 CalculatePrices();
+
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(producto.Discounts));
+                dataGridView1.DataSource = _dataSourceDescuentoItems;
             }
             else
             {
@@ -168,7 +170,7 @@ namespace Filtec.Formula.Calculator.Productos
             }
             else
             {
-                MessageBox.Show(@"Seleccione una fila para eliminar.");
+                MessageBox.Show(PublicResources.SelectRowForDelete);
             }
 
             btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
@@ -183,8 +185,8 @@ namespace Filtec.Formula.Calculator.Productos
         {
             var valid = true;
             superValidator1.Clear();
-            superValidator1.Validate(txt_Name, "El nombre es requerido.", ref valid);
-            superValidator1.Validate(txt_PriceBruto,1, "El precio es obligatorio. No puede ser 0", ref valid);
+            superValidator1.Validate(txt_Name, PublicResources.Error_Name, ref valid);
+            superValidator1.Validate(txt_PriceBruto,1, PublicResources.Error_Price, ref valid);
             if (valid)
             {
 
@@ -210,16 +212,14 @@ namespace Filtec.Formula.Calculator.Productos
                 {
                     _productosService.Update(formula);
                     OnInformationChange?.Invoke(this, formula);
-                    MessageBox.Show(@"El registro fue actualizado exitosamente.", @"Confirmación", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
                     _productosService.Add(formula);
                     OnInformationChange?.Invoke(this, formula);
-                    var result = MessageBox.Show( @"Desea agregar otro?", @"Confirmación", MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Information);
+                    var result = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)
                     {
                         btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
@@ -247,11 +247,12 @@ namespace Filtec.Formula.Calculator.Productos
         {
             if (arg is not DiscountItem item) return null;
 
-            var price = txt_precio_unidad.Text.CurrencyToDecimal();
-            var descuento = item.From;
-            var value = price * (1 - descuento / 100);
-            var result = value.ToRoundUp(numericUpDown_redondeo.Value.ToType<int>());
-            return result.ToCurrency();
+            item.CalculatePriceDiscount(new Product
+            {
+                UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
+                Round = numericUpDown_redondeo.Value.ToType<int>()
+            });
+            return item.Price.ToCurrency();
         }
 
         private object? HastaColumnOnDoWork(object arg)

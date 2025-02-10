@@ -55,9 +55,6 @@ namespace Prices.Calculation.Formulas
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
-                _dataSource = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
-                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
 
                 if (FormulaItem.SearchTagsIds.Any())
                 {
@@ -88,6 +85,10 @@ namespace Prices.Calculation.Formulas
                     radioButton_Neto.Checked = true;
                 }
 
+
+                _dataSource = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
+                dataGridView1.DataSource = _dataSourceDescuentoItems;
                 CalculatePrices();
             }
             else
@@ -154,7 +155,7 @@ namespace Prices.Calculation.Formulas
             }
             else
             {
-                MessageBox.Show(@"Seleccione una fila para eliminar.");
+                MessageBox.Show(Resources.SelectRowForDelete);
             }
 
             btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSource.Any();

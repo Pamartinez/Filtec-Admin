@@ -35,7 +35,6 @@ namespace Filtec.Formula.Calculator.Productos
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
             cb_Units = new ComboBox();
             label8 = new Label();
@@ -322,16 +321,9 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AllowUserToOrderColumns = true;
+
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+    
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
             resources.ApplyResources(dataGridView1, "dataGridView1");
@@ -343,7 +335,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // DesdeColumn
             // 
-            DesdeColumn.DataPropertyName = "Desde";
+            DesdeColumn.DataPropertyName = "From";
             resources.ApplyResources(DesdeColumn, "DesdeColumn");
             DesdeColumn.Name = "DesdeColumn";
             DesdeColumn.ReadOnly = true;

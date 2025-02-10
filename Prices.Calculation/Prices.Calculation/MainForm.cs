@@ -20,7 +20,7 @@ namespace Prices.Calculation
 
         private void btn_Materials_Click(object sender, EventArgs e)
         {
-            ShowForm<MaterialsList> ();
+            ShowForm<MaterialsList>();
         }
 
         private void btn_Recipe_Click(object sender, EventArgs e)
@@ -28,40 +28,16 @@ namespace Prices.Calculation
             ShowForm<FormulaList>();
         }
 
-        private void imageButtonMiddleCenter1_Click(object sender, EventArgs e)
+        private void btn_SearchTags_Click(object sender, EventArgs e)
         {
             ShowForm<SearchTagsList>();
-        } 
-        
-        private void btn_Exportar_Click(object sender, EventArgs e)
-        {
-            //if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-            //{
-            //    var result = ExportToExcelHelper.ExportProduct(new ExportConfiguration
-            //    {
-            //        SavePath = saveFileDialog1.FileName,
-            //        Sheets =
-            //        [
-            //            new()
-            //            {
-            //                Items = _dataSource.ToList<IProduct>(),
-            //                Name = "Sheet1111"
-            //            }
-            //        ]
-            //    }, _unitOfTypesServices);
-
-            //    if (result)
-            //    {
-            //        MessageBox.Show("Success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    }
-            //}
         }
 
         public virtual Size SmallSize { get; } = new(700, 320);
 
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
-            var size = new Size(2127, 1385);
+            var size = new Size(1809, 1250);
             if (MdiChild.Checked)
             {
                 FormBorderStyle = FormBorderStyle.Sizable;
@@ -90,11 +66,13 @@ namespace Prices.Calculation
             Location = new Point(
                 (Screen.PrimaryScreen.WorkingArea.Width - Width) / 2,
                 (Screen.PrimaryScreen.WorkingArea.Height - Height) / 2
-
             );
         }
 
-       
+        public virtual void ButtonEnable(bool enable)
+        {
+            btn_SearchTags.Enabled = btn_Recipe.Enabled = btn_Materials.Enabled = enable;
+        }
 
         public void ShowForm<T>() where T : BaseForm
         {
@@ -102,9 +80,11 @@ namespace Prices.Calculation
             var doc = _dependencyInjectionInvoker.GetForm<T>();
             if (doc != null)
             {
+                ButtonEnable(false);
                 var form = MdiChildren.FirstOrDefault(var => var.Text == doc.Text);
                 if (form != null)
                 {
+                    ButtonEnable(true);
                     Cursor = Cursors.Default;
                     form.Focus();
                     return;
@@ -121,21 +101,24 @@ namespace Prices.Calculation
                         doc.Dock = DockStyle.Fill;
                         doc.Show();
                         doc.Update();
+                        ButtonEnable(true);
                         Cursor = Cursors.Default;
 
                     }
                     else
                     {
+                        ButtonEnable(true);
+                        Cursor = Cursors.Default;
                         doc.ShowDialog();
                         doc.Activate();
                         doc.Focus();
                     }
+                   
                 }
                 catch (Exception ex)
                 {
                 }
             }
-            Cursor = Cursors.Default;
         }
     }
 }

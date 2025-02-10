@@ -1,14 +1,13 @@
-﻿using Services.Interface;
-using System.ComponentModel;
-using Telerik.WinControls.Data;
-using Library;
-using Prices.Calculation;
-using Prices.Calculation.Services;
+﻿using System.ComponentModel;
 using Data.Interface;
-using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
-using Models;
+using Library;
+using Prices.Calculation;
+using Prices.Calculation.Properties;
+using Prices.Calculation.Services;
+using Services.Interface;
+using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -17,19 +16,21 @@ namespace Filtec.Formula.Calculator.Productos
         private readonly IProductosService _productosService;
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly Export.IExportServices _exportServices;
         private BindingList<Product> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
         private readonly IUnitOfTypesService _unitOfTypesServices;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices, Export.IExportServices exportServices)
         {
             InitializeComponent();
             _productosService = productosService;
-            this._unitOfTypesService = unitOfTypesService;
+            _unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _searchTagsHandler = searchTagsHandler;
             _unitOfTypesServices = unitOfTypesServices;
+            _exportServices = exportServices;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
             PrecioVenta.DoWork += PrecioVenta_DoWork;
@@ -43,7 +44,6 @@ namespace Filtec.Formula.Calculator.Productos
             var source = _searchTagsHandler.GetList(tags);
             filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
             filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
-
             LoadData();
         }
 
@@ -68,7 +68,7 @@ namespace Filtec.Formula.Calculator.Productos
         {
             if (arg is not Product item) return null;
 
-            return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
+            return _unitTypes.GetValueOrDefault(item.UnitOf);
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -102,7 +102,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(@"Desea borrar el registro?", @"Confirmación", MessageBoxButtons.YesNo,
+            var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
@@ -119,31 +119,11 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_Export_Click(object sender, EventArgs e)
         {
-            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-            {
-                var result = ExportToExcelHelper.ExportProduct(new ExportConfiguration
-                {
-                    SavePath = saveFileDialog1.FileName,
-                    Sheets =
-                    [
-                        new ExportSheet
-                        {
-                            Items = _dataSource.ToList<IProduct>(),
-                            Name = "Productos" +
-                                   ""
-                        }
-                    ]
-                }, _unitOfTypesServices, out var exception);
-
-                if (result)
-                {
-                    MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    MessageBox.Show(Resources.ErrorExcel + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-            }
+            groupBox2.Enabled = false;
+            Cursor = Cursors.WaitCursor;
+            _exportServices.ExportProduct();
+            Cursor = Cursors.Default;
+            groupBox2.Enabled = true;
         }
 
         private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
@@ -158,13 +138,13 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void LoadData()
         {
-            btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+            btn_Export.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _productosService.GetListWithPrices(tags);
             _dataSource = new BindingList<Product>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;
-            btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+            btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

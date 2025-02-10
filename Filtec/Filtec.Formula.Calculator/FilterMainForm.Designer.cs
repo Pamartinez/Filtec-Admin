@@ -28,16 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            imageButtonMiddleCenter2 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            btn_Products = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             tabPage1.SuspendLayout();
             SuspendLayout();
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(imageButtonMiddleCenter2);
-            tabPage1.Controls.SetChildIndex(btn_Tags, 0);
+            tabPage1.Controls.Add(btn_Export);
+            tabPage1.Controls.Add(btn_Products);
+            tabPage1.Controls.SetChildIndex(btn_SearchTags, 0);
             tabPage1.Controls.SetChildIndex(btn_Recipe, 0);
-            tabPage1.Controls.SetChildIndex(imageButtonMiddleCenter2, 0);
+            tabPage1.Controls.SetChildIndex(btn_Products, 0);
+            tabPage1.Controls.SetChildIndex(btn_Export, 0);
             // 
             // btn_Recipe
             // 
@@ -45,36 +48,62 @@
             btn_Recipe.Image = Properties.Resources.formula;
             btn_Recipe.Text = "Formulas";
             // 
-            // btn_Tags
+            // btn_SearchTags
             // 
-            btn_Tags.FlatAppearance.BorderSize = 0;
-            btn_Tags.Location = new Point(707, 27);
+            btn_SearchTags.FlatAppearance.BorderSize = 0;
+            btn_SearchTags.Location = new Point(707, 27);
             // 
-            // imageButtonMiddleCenter2
+            // btn_Products
             // 
-            imageButtonMiddleCenter2.BackColor = Color.MediumSlateBlue;
-            imageButtonMiddleCenter2.BackgroundColor = Color.MediumSlateBlue;
-            imageButtonMiddleCenter2.BackgroundImageLayout = ImageLayout.Center;
-            imageButtonMiddleCenter2.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleCenter2.BorderRadius = 10;
-            imageButtonMiddleCenter2.BorderSize = 0;
-            imageButtonMiddleCenter2.FlatAppearance.BorderSize = 0;
-            imageButtonMiddleCenter2.FlatStyle = FlatStyle.Flat;
-            imageButtonMiddleCenter2.ForeColor = Color.White;
-            imageButtonMiddleCenter2.Image = Properties.Resources.products;
-            imageButtonMiddleCenter2.ImeMode = ImeMode.NoControl;
-            imageButtonMiddleCenter2.Location = new Point(477, 27);
-            imageButtonMiddleCenter2.Margin = new Padding(4);
-            imageButtonMiddleCenter2.Name = "imageButtonMiddleCenter2";
-            imageButtonMiddleCenter2.Padding = new Padding(11, 0, 0, 0);
-            imageButtonMiddleCenter2.Size = new Size(181, 181);
-            imageButtonMiddleCenter2.TabIndex = 3;
-            imageButtonMiddleCenter2.TabStop = false;
-            imageButtonMiddleCenter2.Text = "Productos";
-            imageButtonMiddleCenter2.TextAlign = ContentAlignment.BottomCenter;
-            imageButtonMiddleCenter2.TextColor = Color.White;
-            imageButtonMiddleCenter2.UseVisualStyleBackColor = false;
-            imageButtonMiddleCenter2.Click += imageButtonMiddleCenter2_Click;
+            btn_Products.BackColor = Color.MediumSlateBlue;
+            btn_Products.BackgroundColor = Color.MediumSlateBlue;
+            btn_Products.BackgroundImageLayout = ImageLayout.Center;
+            btn_Products.BorderColor = Color.PaleVioletRed;
+            btn_Products.BorderRadius = 10;
+            btn_Products.BorderSize = 0;
+            btn_Products.FlatAppearance.BorderSize = 0;
+            btn_Products.FlatStyle = FlatStyle.Flat;
+            btn_Products.ForeColor = Color.White;
+            btn_Products.Image = Properties.Resources.products;
+            btn_Products.ImeMode = ImeMode.NoControl;
+            btn_Products.Location = new Point(477, 27);
+            btn_Products.Margin = new Padding(4);
+            btn_Products.Name = "btn_Products";
+            btn_Products.Padding = new Padding(11, 0, 0, 0);
+            btn_Products.Size = new Size(181, 181);
+            btn_Products.TabIndex = 3;
+            btn_Products.TabStop = false;
+            btn_Products.Text = "Productos";
+            btn_Products.TextAlign = ContentAlignment.BottomCenter;
+            btn_Products.TextColor = Color.White;
+            btn_Products.UseVisualStyleBackColor = false;
+            btn_Products.Click += btn_Products_Click;
+            // 
+            // btn_Export
+            // 
+            btn_Export.BackColor = Color.MediumSlateBlue;
+            btn_Export.BackgroundColor = Color.MediumSlateBlue;
+            btn_Export.BackgroundImageLayout = ImageLayout.Center;
+            btn_Export.BorderColor = Color.PaleVioletRed;
+            btn_Export.BorderRadius = 10;
+            btn_Export.BorderSize = 0;
+            btn_Export.FlatAppearance.BorderSize = 0;
+            btn_Export.FlatStyle = FlatStyle.Flat;
+            btn_Export.ForeColor = Color.White;
+            btn_Export.Image = Properties.Resources.excel2;
+            btn_Export.ImeMode = ImeMode.NoControl;
+            btn_Export.Location = new Point(1574, 27);
+            btn_Export.Margin = new Padding(5);
+            btn_Export.Name = "btn_Export";
+            btn_Export.Padding = new Padding(11, 0, 0, 0);
+            btn_Export.Size = new Size(181, 181);
+            btn_Export.TabIndex = 4;
+            btn_Export.TabStop = false;
+            btn_Export.Text = "Export";
+            btn_Export.TextAlign = ContentAlignment.BottomCenter;
+            btn_Export.TextColor = Color.White;
+            btn_Export.UseVisualStyleBackColor = false;
+            btn_Export.Click += btn_Export_Click;
             // 
             // FilterMainForm
             // 
@@ -89,6 +118,7 @@
 
         #endregion
 
-        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter imageButtonMiddleCenter2;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Products;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Export;
     }
 }

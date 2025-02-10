@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
 using Library;
-using Models;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
+using Prices.Calculation.Services.Export;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
@@ -11,19 +11,21 @@ namespace Prices.Calculation.Formulas;
 
 public partial class FormulaList : BaseForm
 {
-    private readonly IFormulasService formulasService;
+    private readonly IFormulasService _formulasService;
     private BindingList<Models.Formula> _dataSource;
     private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
     private readonly ISearchTagsHandler _searchTagsHandler;
     private readonly IUnitOfTypesService _unitOfTypesServices;
+    private readonly IExportServices _exportServices;
 
-    public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices)
+    public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices, IExportServices exportServices)
     {
         InitializeComponent();
-        this.formulasService = formulasService;
+        _formulasService = formulasService;
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
         _searchTagsHandler = searchTagsHandler;
         _unitOfTypesServices = unitOfTypesServices;
+        _exportServices = exportServices;
         Ganancia.DoWork += GananciaOnDoWork;
         PrecioBruto.DoWork += PrecioBrutoOnDoWork;
         PrecioVenta.DoWork += PrecioVenta_DoWork;
@@ -32,7 +34,7 @@ public partial class FormulaList : BaseForm
 
     private void FormulaLista_Load(object sender, EventArgs e)
     {
-        var tags = formulasService.GetAllTags();
+        var tags = _formulasService.GetAllTags();
         var source = _searchTagsHandler.GetList(tags);
         filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
         filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
@@ -84,7 +86,7 @@ public partial class FormulaList : BaseForm
             if (currentRow is { DataBoundItem: Models.Formula item })
             {
                 var id = item.Id;
-                formulasService.Remove(id);
+                _formulasService.Remove(id);
                 var rowIndex = dgw_Products.CurrentRow.Index;
                 _dataSource.RemoveAt(rowIndex);
             }
@@ -93,30 +95,11 @@ public partial class FormulaList : BaseForm
 
     private void btn_Export_Click(object sender, EventArgs e)
     {
-        if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-        {
-            var result = ExportToExcelHelper.ExportProduct(new ExportConfiguration
-            {
-                SavePath = saveFileDialog1.FileName,
-                Sheets =
-                [
-                    new ExportSheet
-                    {
-                        Items = _dataSource.ToList<IProduct>(),
-                        Name = "Formulas"
-                    }
-                ]
-            }, _unitOfTypesServices,out var exception);
-
-            if (result)
-            {
-                MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                MessageBox.Show(Resources.ErrorExcel + Environment.NewLine+ Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        groupBox2.Enabled = false;
+        Cursor = Cursors.WaitCursor;
+        _exportServices.ExportFormulas();
+        Cursor = Cursors.Default;
+        groupBox2.Enabled = true;
     }
 
     private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
@@ -133,7 +116,7 @@ public partial class FormulaList : BaseForm
     {
         btn_Export.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
         var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
-        var items = formulasService.GetListWithPrices(tags);
+        var items = _formulasService.GetListWithPrices(tags);
         _dataSource = new BindingList<Models.Formula>(items);
         dgw_Products.DataSource = _dataSource;
         btn_Add.Enabled = true;

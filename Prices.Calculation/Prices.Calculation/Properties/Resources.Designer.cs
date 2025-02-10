@@ -267,16 +267,6 @@ namespace Prices.Calculation.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap excel2 {
-            get {
-                object obj = ResourceManager.GetObject("excel2", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap exit_icon {
             get {
                 object obj = ResourceManager.GetObject("exit_icon", resourceCulture);
@@ -412,6 +402,15 @@ namespace Prices.Calculation.Properties {
             get {
                 object obj = ResourceManager.GetObject("search_icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a row to delete..
+        /// </summary>
+        internal static string SelectRowForDelete {
+            get {
+                return ResourceManager.GetString("SelectRowForDelete", resourceCulture);
             }
         }
         

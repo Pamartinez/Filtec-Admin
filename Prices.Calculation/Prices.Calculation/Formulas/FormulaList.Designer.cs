@@ -54,7 +54,6 @@ namespace Prices.Calculation.Formulas
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -211,16 +210,8 @@ namespace Prices.Calculation.Formulas
             // 
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
-            dgw_Products.AllowUserToOrderColumns = true;
             dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+         
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
@@ -287,11 +278,6 @@ namespace Prices.Calculation.Formulas
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
             // 
-            // saveFileDialog1
-            // 
-            saveFileDialog1.DefaultExt = "xlsx";
-            resources.ApplyResources(saveFileDialog1, "saveFileDialog1");
-            // 
             // FormulaList
             // 
             resources.ApplyResources(this, "$this");
@@ -334,7 +320,6 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioUnidad;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
-        private SaveFileDialog saveFileDialog1;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
     }
 }

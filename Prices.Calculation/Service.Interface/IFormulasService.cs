@@ -3,9 +3,9 @@ using Services.Interface.BaseServices;
 
 namespace Services.Interface
 {
-    public interface IFormulasService : IBaseServiceWitTags<Models.Formula>
+    public interface IFormulasService : IBaseServiceWitTags<Formula>
     {
-        List<Models.Formula> GetListWithPrices(List<Guid> tags);
+        List<Formula> GetListWithPrices(List<Guid> tags);
         List<Formula> GetByMaterialId(Guid materialId);
     }
 }

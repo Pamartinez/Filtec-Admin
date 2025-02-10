@@ -1,0 +1,30 @@
+﻿<#@ template language="C#" hostspecific="true" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Text.RegularExpressions" #>
+namespace Prices.Calculation.Properties;
+
+public static  class PublicResources
+{
+<#
+    // Get the full path of Resources.Designer.cs
+    string path = Path.Combine(Path.GetDirectoryName(Host.TemplateFile), "Properties\\Resources.Designer.cs");
+    string input = File.ReadAllText(path);
+
+   string pattern = @"
+(?<!\[global::System\.ComponentModel\.EditorBrowsableAttribute\(global::System\.ComponentModel\.EditorBrowsableState\.Advanced\)\]\s*)  # Negative lookbehind to exclude attributes
+internal\s+static\s+string\s+(\w+)\s*  # Capture the resource name
+\{[\s\S]*?\}  # Match the entire block";
+
+    Regex regex = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace);
+
+    foreach (Match match in regex.Matches(input))
+    {
+         string name = match.Groups[1].Value;
+#>
+    public static string  <#= name #> => Resources.<#= name #>;
+<#
+    }
+#>
+}

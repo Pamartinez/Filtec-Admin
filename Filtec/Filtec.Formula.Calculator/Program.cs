@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
 using Filtec.Data.Dependency;
+using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
 using Prices.Calculation.Services;
@@ -49,7 +50,7 @@ namespace Filtec.Formula.Calculator
 
         private static void RegisterForms(IServiceCollection servicesCollection)
         {
-
+            servicesCollection.AddSingleton<IExportServices, ExportServices>();
             servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
 
             servicesCollection.AddTransient<FilterMainForm>();

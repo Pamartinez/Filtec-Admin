@@ -2,6 +2,7 @@
 using Prices.Calculation.Formulas;
 using Prices.Calculation.Materials;
 using Prices.Calculation.SearchTags;
+using Prices.Calculation.Services.Export;
 
 namespace Prices.Calculation.Services
 {
@@ -10,6 +11,8 @@ namespace Prices.Calculation.Services
         public static void RegistryWindowsCommon(this IServiceCollection service)
         {
             service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
+            service.AddSingleton<IExportServices, ExportServices>();
+            
             service.AddTransient<MaterialsList>();
             service.AddTransient<Material>();
             service.AddTransient<UnionList>(); 

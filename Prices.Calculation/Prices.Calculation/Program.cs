@@ -1,9 +1,10 @@
 using Data.Json.Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Prices.Calculation.Materials;
+using Prices.Calculation.Formulas;
 using Services.Dependency;
 using Prices.Calculation.Services;
+using ClosedXML.Excel;
 
 namespace Prices.Calculation
 {
@@ -15,7 +16,6 @@ namespace Prices.Calculation
         [STAThread]
         static void Main()
         {
-
             ApplicationConfiguration.Initialize();
             var configuration = new ConfigurationBuilder()
                 .AddJsonFile("appsettings.json", true).Build();
@@ -28,7 +28,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MaterialsList>();
+            var form = service.GetRequiredService<FormulaList>();
             Application.Run(form);
         }
 
