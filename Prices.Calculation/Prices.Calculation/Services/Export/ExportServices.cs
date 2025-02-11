@@ -102,10 +102,9 @@ namespace Prices.Calculation.Services.Export
                         worksheet.CreateCell(rowIndex, 1, product.Name);
                         worksheet.CreateCell(rowIndex, 2, _unitOfTypesServices.GetUnitOfSymbolDisplayName(product));
 
-                        product.SetCalculatePrices();
-                        worksheet.CreateCellCurrency(rowIndex, 3, product.UnitPrice, actionCurrency);
-                        worksheet.CreateCellCurrency(rowIndex, 4, product.GrossPrice, actionCurrency);
-                        worksheet.CreateCellCurrency(rowIndex, 5, product.SalePrice, actionCurrency);
+                        worksheet.CreateCellCurrency(rowIndex, 3, product.UnitPrice, product.Round, actionCurrency);
+                        worksheet.CreateCellCurrency(rowIndex, 4, product.GrossPrice, product.Round, actionCurrency);
+                        worksheet.CreateCellCurrency(rowIndex, 5, product.SalePrice, product.Round, actionCurrency);
 
 
                         if (product.Discounts.Any())
@@ -121,12 +120,11 @@ namespace Prices.Calculation.Services.Export
                             {
                                 rowIndex += 1;
                                 worksheet.CreateCell(rowIndex, 2, discount.From);
-                                worksheet.CreateCell(rowIndex, 3, discount.To == null ? "∞" : discount.To.ToString(),
-                                    discount.To == null ? cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right : null);
-                                worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
+                                worksheet.CreateCell(rowIndex, 3, discount.To == null ? "∞" : discount.To.ToString(), discount.To == null ? cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right : null);
+                                worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount, product.Round);
 
                                 discount.CalculatePriceDiscount(product);
-                                worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, actionCurrency);
+                                worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, product.Round, actionCurrency);
                             }
 
                             rowIndex += 1;

@@ -21,26 +21,32 @@ namespace Prices.Calculation.Services.Export
 
         public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, decimal value, Action<IXLCell> action = null)
         {
-            //"$"#,##0
-            //"$"#,##0.0
-            //"$"#,##0.00
+            var decimalPlaces = GetDecimalPlaces(value);
+            worksheet.CreateCellCurrency(row, column, value, decimalPlaces, action);
+        }
 
+        public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, decimal value, int numberOfDecimals, Action<IXLCell> action = null)
+        {
             var currencySymbol = Thread.CurrentThread.CurrentCulture.NumberFormat.CurrencySymbol;
 
             var cell = worksheet.Cell(row, column);
-            var decimalPlaces = GetDecimalPlaces(value);
             cell.Value = value;
-            var format = "#,##" + (decimalPlaces == 0 ? "0" : $"0.{new string('0', decimalPlaces)} ");
+            var format = "#,##" + (numberOfDecimals == 0 ? "0" : $"0.{new string('0', numberOfDecimals)} ");
             cell.Style.NumberFormat.Format = $"\"{currencySymbol}\"{format}"  ;  // Apply percentage format
             action?.Invoke(cell);
         }
 
         public static void CreateCellPercentage(this IXLWorksheet worksheet, int row, int column, decimal value, Action<IXLCell> action = null)
         {
-            var cell = worksheet.Cell(row, column);
             var decimalPlaces = GetDecimalPlaces(value);
+            worksheet.CreateCellPercentage(row, column, value, decimalPlaces, action);
+        }
+
+        public static void CreateCellPercentage(this IXLWorksheet worksheet, int row, int column, decimal value, int numberOfDecimals, Action<IXLCell> action = null)
+        {
+            var cell = worksheet.Cell(row, column);
             cell.Value = value / 100;  // Convert 1% to 0.01
-            cell.Style.NumberFormat.Format = decimalPlaces == 0 ? "0%" : $"0.{new string('0', decimalPlaces)}%";  // Apply percentage format
+            cell.Style.NumberFormat.Format = numberOfDecimals == 0 ? "0%" : $"0.{new string('0', numberOfDecimals)}%";  // Apply percentage format
             action?.Invoke(cell);
         }
 

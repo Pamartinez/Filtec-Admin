@@ -1,10 +1,9 @@
 using Data.Json.Data.Dependency;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Prices.Calculation.Formulas;
 using Services.Dependency;
 using Prices.Calculation.Services;
-using ClosedXML.Excel;
+using System.Diagnostics;
 
 namespace Prices.Calculation
 {
@@ -17,8 +16,16 @@ namespace Prices.Calculation
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            var configuration = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.json", true).Build();
+            var isDevelopMachine = Debugger.IsAttached;
+
+            var configurationBuilder = new ConfigurationBuilder()
+                .AddJsonFile("appsettings.json", true);
+
+            if (isDevelopMachine)
+                configurationBuilder.AddJsonFile("appsettings.local.json");
+
+            var configuration = configurationBuilder.Build();
+
             var servicesCollection = new ServiceCollection();
             servicesCollection.RegistryServices();
             servicesCollection.RegistryHandlers(configuration);
@@ -28,7 +35,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<FormulaList>();
+            var form = service.GetRequiredService<MainForm>();
             Application.Run(form);
         }
 

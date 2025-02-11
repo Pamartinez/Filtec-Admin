@@ -6,6 +6,7 @@ using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
 using Prices.Calculation.Services;
+using System.Diagnostics;
 
 namespace Filtec.Formula.Calculator
 {
@@ -17,34 +18,51 @@ namespace Filtec.Formula.Calculator
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
 
-            var culture = new CultureInfo("es-CR")
+            try
             {
-                NumberFormat =
+                // To customize application configuration such as set high DPI settings or default font,
+                // see https://aka.ms/applicationconfiguration.
+                ApplicationConfiguration.Initialize();
+
+                var culture = new CultureInfo("es-CR")
                 {
-                    CurrencyDecimalSeparator = ".",
-                    CurrencyGroupSeparator = ","
-                }
-            };
-            Thread.CurrentThread.CurrentCulture = culture;
-            Thread.CurrentThread.CurrentUICulture = culture;
+                    NumberFormat =
+                    {
+                        CurrencyDecimalSeparator = ".",
+                        CurrencyGroupSeparator = ","
+                    }
+                };
+                Thread.CurrentThread.CurrentCulture = culture;
+                Thread.CurrentThread.CurrentUICulture = culture;
 
-            var configuration = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.json", true).Build();
-            var servicesCollection = new ServiceCollection();
-            servicesCollection.RegistryServices();
-            servicesCollection.RegistryHandlers(configuration);
-            servicesCollection.RegistryWindowsCommon();
-            RegisterForms(servicesCollection);
+                var isDevelopMachine = Debugger.IsAttached;
 
-            var service = servicesCollection.BuildServiceProvider();
-            servicesCollection.AddSingleton(sp => service);
+                var configurationBuilder = new ConfigurationBuilder()
+                    .AddJsonFile("appsettings.json", true);
 
-            var form = service.GetRequiredService<FilterMainForm>();
-            Application.Run(form);
+                if (isDevelopMachine)
+                    configurationBuilder.AddJsonFile("appsettings.local.json");
+
+                var configuration = configurationBuilder.Build();
+                var servicesCollection = new ServiceCollection();
+                servicesCollection.RegistryServices();
+                servicesCollection.RegistryHandlers(configuration);
+                servicesCollection.RegistryWindowsCommon();
+                RegisterForms(servicesCollection);
+
+                var service = servicesCollection.BuildServiceProvider();
+                servicesCollection.AddSingleton(sp => service);
+
+                var form = service.GetRequiredService<FilterMainForm>();
+                Application.Run(form);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
+
+           
 
         }
 
