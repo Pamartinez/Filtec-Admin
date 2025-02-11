@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Services.Dependency;
 using Prices.Calculation.Services;
 using System.Diagnostics;
+using Prices.Calculation.Formulas;
 
 namespace Prices.Calculation
 {
@@ -35,7 +36,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
 
-            var form = service.GetRequiredService<MainForm>();
+            var form = service.GetRequiredService<FormulaList>();
             Application.Run(form);
         }
 
@@ -50,7 +51,8 @@ namespace Prices.Calculation
     {
         public Icon GetIcon()
         {
-            return null;
+            var icon = new Icon(new MemoryStream(Properties.Resources.recipe));
+            return icon;
         }
     }
 }

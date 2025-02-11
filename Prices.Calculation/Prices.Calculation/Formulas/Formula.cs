@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Data.Common;
 using Data.Interface;
 using Library;
 using Models;
@@ -7,13 +8,14 @@ using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services;
 using Services.Interface;
+using Telerik.Windows.Diagrams.Core;
 using static System.Decimal;
 
 namespace Prices.Calculation.Formulas
 {
     public partial class Formula : BaseForm
     {
-        private BindingList<MaterialItem> _dataSource;
+        private BindingList<MaterialItem> _dataSourceMateriales;
         private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
@@ -36,9 +38,10 @@ namespace Prices.Calculation.Formulas
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             Unidades.DoWork += Unidades_DoWork;
             HastaColumn.DoWork += HastaColumnOnDoWork;
-            PriceColumn.DoWork += PriceColumn_DoWork;
+            //PriceColumn.DoWork += PriceColumn_DoWork;
             DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
             Price.DoWork += PriceOnDoWork;
+
             tags_list.SearchTagsHandler = searchTagsHandler;
         }
 
@@ -86,22 +89,22 @@ namespace Prices.Calculation.Formulas
                 }
 
 
-                _dataSource = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
+                _dataSourceMateriales = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
+                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
                 CalculatePrices();
             }
             else
             {
-                _dataSource = new BindingList<MaterialItem>();
+                _dataSourceMateriales = new BindingList<MaterialItem>();
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
+                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
 
-            _dataSource.ListChanged += DataSourceOnListChanged;
+            _dataSourceMateriales.ListChanged += DataSourceMaterialesOnListChanged;
 
-            dgw_Ingredients.DataSource = _dataSource;
-            btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSource.Any();
+            dgw_Ingredients.DataSource = _dataSourceMateriales;
+            btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSourceMateriales.Any();
             btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
 
             numericUpDown_impuesto.ValueChanged += numericUpDown1_ValueChanged;
@@ -111,7 +114,7 @@ namespace Prices.Calculation.Formulas
             numericUpDown_redondeo.ValueChanged += numericUpDown1_ValueChanged;
         }
 
-        private void DataSourceOnListChanged(object o, ListChangedEventArgs listChangedEventArgs)
+        private void DataSourceMaterialesOnListChanged(object o, ListChangedEventArgs listChangedEventArgs)
         {
             CalculatePrices();
         }
@@ -121,7 +124,7 @@ namespace Prices.Calculation.Formulas
             var form = _dependencyInjectionInvoker.GetForm<Items>();
             form.OnInformationChange += (o, ingredient) =>
             {
-                _dataSource.Add(ingredient);
+                _dataSourceMateriales.Add(ingredient);
                 btn_edit_product.Enabled = btn_delete_product.Enabled = true;
             };
             form.StartPosition = FormStartPosition.CenterParent;
@@ -136,10 +139,10 @@ namespace Prices.Calculation.Formulas
                 var rowIndex = selectedRow.Index;
 
                 var form = _dependencyInjectionInvoker.GetForm<Items>();
-                var result = _dataSource[rowIndex];
+                var result = _dataSourceMateriales[rowIndex];
                 form.Ingredient = result;
 
-                form.OnInformationChange += (o, ingredient) => { _dataSource[rowIndex] = ingredient; };
+                form.OnInformationChange += (o, ingredient) => { _dataSourceMateriales[rowIndex] = ingredient; };
                 form.StartPosition = FormStartPosition.CenterParent;
                 form.ShowDialog(this);
             }
@@ -151,14 +154,14 @@ namespace Prices.Calculation.Formulas
             if (selectedRow != null)
             {
                 var rowIndex = selectedRow.Index;
-                _dataSource.RemoveAt(rowIndex);
+                _dataSourceMateriales.RemoveAt(rowIndex);
             }
             else
             {
                 MessageBox.Show(Resources.SelectRowForDelete);
             }
 
-            btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSource.Any();
+            btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSourceMateriales.Any();
         }
 
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
@@ -180,7 +183,7 @@ namespace Prices.Calculation.Formulas
                 Tax = numericUpDown_impuesto.Value.ToType<int>(),
                 Amount = numericUpDown_unidades.Value.ToType<int>(),
                 IsProfitPercentage = radioButton_Procentaje.Checked,
-                Materials = _dataSource.ToList()
+                Materials = _dataSourceMateriales.ToList()
             };
 
             temp.SetCalculatePrices();
@@ -188,7 +191,15 @@ namespace Prices.Calculation.Formulas
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
             txt_PriceBruto.Text = temp.GrossPrice.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
-            dataGridView1.Refresh();
+            _dataSourceDescuentoItems.ForEach(item =>
+            {
+                item.CalculatePriceDiscount(new Models.Formula
+                {
+                    UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
+                    Round = numericUpDown_redondeo.Value.ToType<int>()
+                });
+            });
+            dgw_Discounts.Refresh();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -213,7 +224,7 @@ namespace Prices.Calculation.Formulas
                 };
 
 
-                formula.Materials = _dataSource.ToList();
+                formula.Materials = _dataSourceMateriales.ToList();
                 formula.Discounts = _dataSourceDescuentoItems.ToList();
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
@@ -242,7 +253,7 @@ namespace Prices.Calculation.Formulas
                         numericUpDown_impuesto.Value = 1;
                         numericUpDown_redondeo.Value = 0;
                         numericUpDown_unidades.Value = 1;
-                        _dataSource.Clear();
+                        _dataSourceMateriales.Clear();
                         _dataSourceDescuentoItems.Clear();
                         tags_list.Clear();
                     }
@@ -274,7 +285,7 @@ namespace Prices.Calculation.Formulas
 
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
-            var selectedRow = dataGridView1.CurrentRow;
+            var selectedRow = dgw_Discounts.CurrentRow;
             if (selectedRow != null)
             {
                 var rowIndex = selectedRow.Index;
@@ -297,7 +308,7 @@ namespace Prices.Calculation.Formulas
 
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)
         {
-            var selectedRow = dataGridView1.CurrentRow;
+            var selectedRow = dgw_Discounts.CurrentRow;
             if (selectedRow != null)
             {
                 var rowIndex = selectedRow.Index;

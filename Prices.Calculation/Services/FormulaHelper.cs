@@ -62,5 +62,10 @@ namespace Services
             }
 
         }
+
+        public static void CalculatePriceDiscount(this List<DiscountItem> discounts, IProduct product)
+        {
+          discounts.ForEach(p=> p.CalculatePriceDiscount(product));
+        }
     }
 }

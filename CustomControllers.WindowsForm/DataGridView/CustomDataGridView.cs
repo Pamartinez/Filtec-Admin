@@ -35,6 +35,7 @@ namespace CustomControllers.WindowsForm.DataGridView
             AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(184, 204, 242);
             DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
             this.DataBindingComplete+=OnDataBindingComplete;
+            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
         }
 
         private void OnDataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)

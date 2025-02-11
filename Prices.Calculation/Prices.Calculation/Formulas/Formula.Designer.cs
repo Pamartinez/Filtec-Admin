@@ -54,11 +54,11 @@ namespace Prices.Calculation.Formulas
             btn_edit_product = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_add_product = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
-            dataGridView1 = new CustomDataGridView();
+            dgw_Discounts = new CustomDataGridView();
             DesdeColumn = new DataGridViewTextBoxColumn();
             HastaColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             DescuentoColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            PriceColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            PriceColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             groupBox4 = new GroupBox();
             btn_BorrarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_ActualizarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -97,7 +97,7 @@ namespace Prices.Calculation.Formulas
             ((System.ComponentModel.ISupportInitialize)dgw_Ingredients).BeginInit();
             groupBox2.SuspendLayout();
             tabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).BeginInit();
             groupBox4.SuspendLayout();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
@@ -249,7 +249,7 @@ namespace Prices.Calculation.Formulas
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(dataGridView1);
+            tabPage2.Controls.Add(dgw_Discounts);
             tabPage2.Controls.Add(groupBox4);
             resources.ApplyResources(tabPage2, "tabPage2");
             tabPage2.Name = "tabPage2";
@@ -257,11 +257,11 @@ namespace Prices.Calculation.Formulas
             // 
             // dataGridView1
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
+            dgw_Discounts.AllowUserToAddRows = false;
+            dgw_Discounts.AllowUserToDeleteRows = false;
             dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dgw_Discounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
             dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -269,9 +269,9 @@ namespace Prices.Calculation.Formulas
             dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
+            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dgw_Discounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Discounts.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle7.BackColor = Color.White;
             dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
@@ -279,16 +279,16 @@ namespace Prices.Calculation.Formulas
             dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle7;
-            dataGridView1.EnableHeadersVisualStyles = false;
-            resources.ApplyResources(dataGridView1, "dataGridView1");
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
+            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle7;
+            dgw_Discounts.EnableHeadersVisualStyles = false;
+            resources.ApplyResources(dgw_Discounts, "dgw_Discounts");
+            dgw_Discounts.MultiSelect = false;
+            dgw_Discounts.Name = "dgw_Discounts";
+            dgw_Discounts.ReadOnly = true;
             dataGridViewCellStyle8.BackColor = Color.FromArgb(220, 230, 241);
-            dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle8;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.TabStop = false;
+            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dgw_Discounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Discounts.TabStop = false;
             // 
             // DesdeColumn
             // 
@@ -314,6 +314,7 @@ namespace Prices.Calculation.Formulas
             // 
             // PriceColumn
             // 
+            PriceColumn.DataPropertyName = "Price";
             resources.ApplyResources(PriceColumn, "PriceColumn");
             PriceColumn.Name = "PriceColumn";
             PriceColumn.ReadOnly = true;
@@ -635,7 +636,7 @@ namespace Prices.Calculation.Formulas
             ((System.ComponentModel.ISupportInitialize)dgw_Ingredients).EndInit();
             groupBox2.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).EndInit();
             groupBox4.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
@@ -665,7 +666,7 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarDescuento;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_ActualizarDescuento;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
-        private CustomDataGridView dataGridView1;
+        private CustomDataGridView dgw_Discounts;
         private GroupBox groupBox1;
         private TextBox txt_PriceBruto;
         private Label label7;
@@ -698,6 +699,6 @@ namespace Prices.Calculation.Formulas
         private DataGridViewTextBoxColumn DesdeColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn HastaColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn DescuentoColumn;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PriceColumn;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PriceColumn;
     }
 }

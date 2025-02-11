@@ -126,8 +126,14 @@
   <data name="AddAnotherOne" xml:space="preserve">
     <value>Do you want to add another one?</value>
   </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
   <data name="Error_Amount" xml:space="preserve">
     <value>The amount is required. It cannot be 0.</value>
+  </data>
+  <data name="SelectRowForDelete" xml:space="preserve">
+    <value>Select a row to delete.</value>
   </data>
   <data name="Error_Units" xml:space="preserve">
     <value>Units are mandatory.</value>
@@ -166,14 +172,14 @@
   <data name="SuccessUpdate" xml:space="preserve">
     <value>The record was updated successfully.</value>
   </data>
+  <data name="recipes" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\recipes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="2912614" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\2912614.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="edit_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\edit_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Error_Material" xml:space="preserve">
-    <value>The material is required.</value>
-  </data>
-  <data name="Error_Name" xml:space="preserve">
-    <value>Name is required.</value>
   </data>
   <data name="Error_To" xml:space="preserve">
     <value>The value is required. It must be greater than {0}.</value>
@@ -181,14 +187,14 @@
   <data name="Error_Ingridients" xml:space="preserve">
     <value>Materials are required.</value>
   </data>
-  <data name="products" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\products.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="save_icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\save_icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="From" xml:space="preserve">
     <value>From</value>
+  </data>
+  <data name="Error_Type" xml:space="preserve">
+    <value>Type is required.</value>
   </data>
   <data name="Error_From" xml:space="preserve">
     <value>The value is required. It must be greater than 0.</value>
@@ -199,11 +205,11 @@
   <data name="DeleteConfirmation" xml:space="preserve">
     <value>Do you want to delete the record?</value>
   </data>
-  <data name="Discount" xml:space="preserve">
-    <value>Discount</value>
+  <data name="Error_Material" xml:space="preserve">
+    <value>The material is required.</value>
   </data>
-  <data name="Error_Type" xml:space="preserve">
-    <value>Type is required.</value>
+  <data name="products" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\products.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ErrorExcel" xml:space="preserve">
     <value>An error occurred trying to create the file.</value>
@@ -235,13 +241,10 @@
   <data name="Confirmation" xml:space="preserve">
     <value>Confirmation</value>
   </data>
-  <data name="recipes" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\recipes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Error_Name" xml:space="preserve">
+    <value>Name is required.</value>
   </data>
-  <data name="2912614" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\2912614.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectRowForDelete" xml:space="preserve">
-    <value>Select a row to delete.</value>
+  <data name="recipe" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\recipe.ico;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

@@ -141,14 +141,8 @@
   <data name="Update" xml:space="preserve">
     <value>Actualizar</value>
   </data>
-  <data name="Discount" xml:space="preserve">
-    <value>Descuento</value>
-  </data>
   <data name="Error_Price" xml:space="preserve">
     <value>El precio es obligatorio. No puede ser 0.</value>
-  </data>
-  <data name="MaterialCanNotDelete" xml:space="preserve">
-    <value>El material no se puede eliminar porque ha sido utilizado.</value>
   </data>
   <data name="Presentation" xml:space="preserve">
     <value>Presentación</value>
@@ -159,14 +153,20 @@
   <data name="Error_Discount" xml:space="preserve">
     <value>El descuento es requerido.</value>
   </data>
+  <data name="SuccessUpdate" xml:space="preserve">
+    <value>El registro fue actualizado exitosamente.</value>
+  </data>
+  <data name="Error_Material" xml:space="preserve">
+    <value>El material es requerido.</value>
+  </data>
+  <data name="Error_Name" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
   <data name="Error_To" xml:space="preserve">
     <value>El valor es requerido. Tiene que ser mayor que {0}.</value>
   </data>
   <data name="Error_Ingridients" xml:space="preserve">
     <value>Los materiales son requeridos.</value>
-  </data>
-  <data name="SuccessUpdate" xml:space="preserve">
-    <value>El registro fue actualizado exitosamente.</value>
   </data>
   <data name="From" xml:space="preserve">
     <value>Desde</value>
@@ -174,11 +174,14 @@
   <data name="Error_From" xml:space="preserve">
     <value>El valor es requerido. Tiene que ser mayor que 0.</value>
   </data>
+  <data name="MaterialCanNotDelete" xml:space="preserve">
+    <value>El material no se puede eliminar porque ha sido utilizado.</value>
+  </data>
   <data name="DeleteConfirmation" xml:space="preserve">
     <value>Desea borrar el registro?</value>
   </data>
-  <data name="Error_Material" xml:space="preserve">
-    <value>El material es requerido.</value>
+  <data name="Discount" xml:space="preserve">
+    <value>Descuento</value>
   </data>
   <data name="Error_Type" xml:space="preserve">
     <value>El tipo es obligatorio.</value>
@@ -186,11 +189,11 @@
   <data name="ErrorExcel" xml:space="preserve">
     <value>Un error a acurrido tratando de crear el archivo.</value>
   </data>
-  <data name="UnitPrice" xml:space="preserve">
-    <value>Precio Unitario</value>
-  </data>
   <data name="CanNotBeDeleted" xml:space="preserve">
     <value>No se puede eliminar.</value>
+  </data>
+  <data name="UnitPrice" xml:space="preserve">
+    <value>Precio Unitario</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nombre</value>
@@ -200,9 +203,6 @@
   </data>
   <data name="Confirmation" xml:space="preserve">
     <value>Confirmación</value>
-  </data>
-  <data name="Error_Name" xml:space="preserve">
-    <value>El nombre es obligatorio.</value>
   </data>
   <data name="SelectRowForDelete" xml:space="preserve">
     <value>Seleccione una fila para eliminar.</value>

@@ -54,7 +54,7 @@ namespace Filtec.Formula.Calculator
                 var service = servicesCollection.BuildServiceProvider();
                 servicesCollection.AddSingleton(sp => service);
 
-                var form = service.GetRequiredService<FilterMainForm>();
+                var form = service.GetRequiredService<FiltecMainForm>();
                 Application.Run(form);
             }
             catch (Exception e)
@@ -71,7 +71,7 @@ namespace Filtec.Formula.Calculator
             servicesCollection.AddSingleton<IExportServices, ExportServices>();
             servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
 
-            servicesCollection.AddTransient<FilterMainForm>();
+            servicesCollection.AddTransient<FiltecMainForm>();
 
             servicesCollection.AddTransient<ProductosLista>();
             servicesCollection.AddTransient<Producto>();

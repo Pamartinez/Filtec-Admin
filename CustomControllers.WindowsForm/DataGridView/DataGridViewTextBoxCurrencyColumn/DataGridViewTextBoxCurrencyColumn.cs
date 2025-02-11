@@ -40,7 +40,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrency
                 decimalPart = parts[1].Length;
             }
 
-            return value.ToString("C" + decimalPart, CultureInfo.CurrentCulture);
+            return value.ToString("C" + decimalPart);
         }
     }
 }

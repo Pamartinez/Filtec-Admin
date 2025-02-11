@@ -5,10 +5,11 @@ using Prices.Calculation.Services;
 
 namespace Filtec.Formula.Calculator
 {
-    public partial class FilterMainForm : MainForm
+    public partial class FiltecMainForm : MainForm
     {
         private readonly IExportServices _exportServices;
-        public FilterMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices) : base(dependencyInjectionInvoker)
+        public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices, IIconSetUp iconSetUp) : 
+            base(dependencyInjectionInvoker, iconSetUp)
         {
             _exportServices = exportServices;
             InitializeComponent();

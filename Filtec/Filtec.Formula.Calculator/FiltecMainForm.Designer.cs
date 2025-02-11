@@ -1,6 +1,6 @@
 ﻿namespace Filtec.Formula.Calculator
 {
-    partial class FilterMainForm
+    partial class FiltecMainForm
     {
         /// <summary>
         /// Required designer variable.
@@ -110,7 +110,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1787, 1194);
-            Name = "FilterMainForm";
+            Name = "FiltecMainForm";
             Text = "MainForm";
             tabPage1.ResumeLayout(false);
             ResumeLayout(false);

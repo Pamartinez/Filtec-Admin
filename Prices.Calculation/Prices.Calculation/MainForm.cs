@@ -8,14 +8,17 @@ namespace Prices.Calculation
     public partial class MainForm : Form
     {
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
+        private readonly IIconSetUp _iconSetUp;
         public MainForm()
         {
             InitializeComponent();
         }
 
-        public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker) : this()
+        public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IIconSetUp iconSetUp) : this()
         {
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
+            _iconSetUp = iconSetUp;
+            this.Icon = _iconSetUp.GetIcon();
         }
 
         private void btn_Materials_Click(object sender, EventArgs e)
