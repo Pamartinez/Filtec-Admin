@@ -2,4 +2,4 @@
 [Oo]bj/
 .vs/
 *.msi
-*.msi
+[Dd]ebug/

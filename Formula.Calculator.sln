@@ -60,6 +60,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Filtec.Services.Interface",
 EndProject
 Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Prices.Calculation.Installer", "Prices.Calculation\Prices.Calculation.Installer\Prices.Calculation.Installer.vdproj", "{E487E296-7C72-4F88-A5DF-FB49FCCECDB9}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Filtec.Formula.Calculator.Installer", "Filtec\Filtec.Formula.Calculator.Installer\Filtec.Formula.Calculator.Installer.vdproj", "{0B52AB52-25D2-4246-9011-E5374BA9026F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -166,6 +168,9 @@ Global
 		{E487E296-7C72-4F88-A5DF-FB49FCCECDB9}.Debug|Any CPU.ActiveCfg = Debug
 		{E487E296-7C72-4F88-A5DF-FB49FCCECDB9}.Release|Any CPU.ActiveCfg = Release
 		{E487E296-7C72-4F88-A5DF-FB49FCCECDB9}.Test|Any CPU.ActiveCfg = Debug
+		{0B52AB52-25D2-4246-9011-E5374BA9026F}.Debug|Any CPU.ActiveCfg = Debug
+		{0B52AB52-25D2-4246-9011-E5374BA9026F}.Release|Any CPU.ActiveCfg = Release
+		{0B52AB52-25D2-4246-9011-E5374BA9026F}.Test|Any CPU.ActiveCfg = Debug
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -191,6 +196,7 @@ Global
 		{1CF98EE3-DB22-477F-B66E-114501E4E654} = {927C62D7-F074-4B77-BE87-1F9BA40EFCAC}
 		{D29CC165-71DD-4F50-978E-CC64A1E7B8CE} = {927C62D7-F074-4B77-BE87-1F9BA40EFCAC}
 		{E487E296-7C72-4F88-A5DF-FB49FCCECDB9} = {3DBA13C4-B310-47DE-A565-B7CB4286701F}
+		{0B52AB52-25D2-4246-9011-E5374BA9026F} = {8A38EABF-CFB3-4173-9E53-28E79881C35E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1BD4CB01-DC09-4C0A-B724-31EEC51C214E}

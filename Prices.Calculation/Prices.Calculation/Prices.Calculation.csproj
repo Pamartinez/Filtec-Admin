@@ -6,7 +6,12 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>recipe.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="recipe.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Update="System.Text.Json" Version="8.0.4" />
