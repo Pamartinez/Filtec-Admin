@@ -285,8 +285,6 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
-            dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-           
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
             dgw_Products.Location = new Point(17, 254);

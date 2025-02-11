@@ -7,11 +7,12 @@ namespace CustomControllers.WindowsForm.DataGridView
     {
         public CustomDataGridView()
         {
+            ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             AutoGenerateColumns = false;
             AllowUserToAddRows = false;
             AllowUserToDeleteRows = false;
             AllowUserToOrderColumns = false;
-            TabStop = false; 
+            TabStop = false;
             MultiSelect = false;
 
 
@@ -19,7 +20,7 @@ namespace CustomControllers.WindowsForm.DataGridView
             var dataGridViewCellStyle = new DataGridViewCellStyle
             {
                 Alignment = DataGridViewContentAlignment.MiddleCenter,
-                Font = new Font("Segoe UI", 12F,FontStyle.Bold),
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 SelectionBackColor = SystemColors.Highlight,
                 SelectionForeColor = SystemColors.HighlightText,
                 WrapMode = DataGridViewTriState.False,
@@ -34,13 +35,17 @@ namespace CustomControllers.WindowsForm.DataGridView
             RowsDefaultCellStyle.BackColor = Color.FromArgb(220, 230, 241);
             AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(184, 204, 242);
             DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            this.DataBindingComplete+=OnDataBindingComplete;
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            this.DataBindingComplete+=OnDataBindingComplete; 
         }
 
         private void OnDataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)
         {
-            this.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            AutoResizeColumns();
+        }
+
+        public void AutoResizeAllColumns()
+        {
+            AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
         }
     }
 }

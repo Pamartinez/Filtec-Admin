@@ -102,8 +102,6 @@ namespace Prices.Calculation.SearchTags
             // 
             dgw_SearchTags.AllowUserToAddRows = false;
             dgw_SearchTags.AllowUserToDeleteRows = false;
-            dgw_SearchTags.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-          
             dgw_SearchTags.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
             resources.ApplyResources(dgw_SearchTags, "dgw_SearchTags");

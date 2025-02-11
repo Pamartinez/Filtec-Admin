@@ -57,7 +57,7 @@ namespace Prices.Calculation.Formulas
             dgw_Discounts = new CustomDataGridView();
             DesdeColumn = new DataGridViewTextBoxColumn();
             HastaColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            DescuentoColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            DescuentoColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn.DataGridViewTextBoxPercentageColumn();
             PriceColumn = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             groupBox4 = new GroupBox();
             btn_BorrarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -132,7 +132,6 @@ namespace Prices.Calculation.Formulas
             dgw_Ingredients.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
             dgw_Ingredients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgw_Ingredients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -261,7 +260,6 @@ namespace Prices.Calculation.Formulas
             dgw_Discounts.AllowUserToDeleteRows = false;
             dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
             dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dgw_Discounts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
             dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
@@ -302,15 +300,13 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(HastaColumn, "HastaColumn");
             HastaColumn.Name = "HastaColumn";
             HastaColumn.ReadOnly = true;
-            HastaColumn.Resizable = DataGridViewTriState.True;
             // 
             // DescuentoColumn
             // 
-            DescuentoColumn.DataPropertyName = "Descuento";
+            DescuentoColumn.DataPropertyName = "Discount";
             resources.ApplyResources(DescuentoColumn, "DescuentoColumn");
             DescuentoColumn.Name = "DescuentoColumn";
             DescuentoColumn.ReadOnly = true;
-            DescuentoColumn.Resizable = DataGridViewTriState.True;
             // 
             // PriceColumn
             // 
@@ -318,7 +314,6 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(PriceColumn, "PriceColumn");
             PriceColumn.Name = "PriceColumn";
             PriceColumn.ReadOnly = true;
-            PriceColumn.Resizable = DataGridViewTriState.True;
             // 
             // groupBox4
             // 
@@ -698,7 +693,7 @@ namespace Prices.Calculation.Formulas
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Price;
         private DataGridViewTextBoxColumn DesdeColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn HastaColumn;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn DescuentoColumn;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn.DataGridViewTextBoxPercentageColumn DescuentoColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PriceColumn;
     }
 }

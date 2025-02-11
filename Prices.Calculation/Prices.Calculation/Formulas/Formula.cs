@@ -33,13 +33,11 @@ namespace Prices.Calculation.Formulas
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _formulasService = formulasService;
             _searchTagsHandler = searchTagsHandler;
-            txt_PriceBruto.PlaceholderText = 0.ToString("C");
+            txt_PriceBruto.PlaceholderText = 0.ToCurrency();
             _unitTypes = unitOfTypesService.GetUnitTypes();
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             Unidades.DoWork += Unidades_DoWork;
             HastaColumn.DoWork += HastaColumnOnDoWork;
-            //PriceColumn.DoWork += PriceColumn_DoWork;
-            DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
             Price.DoWork += PriceOnDoWork;
 
             tags_list.SearchTagsHandler = searchTagsHandler;
@@ -193,13 +191,10 @@ namespace Prices.Calculation.Formulas
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
             _dataSourceDescuentoItems.ForEach(item =>
             {
-                item.CalculatePriceDiscount(new Models.Formula
-                {
-                    UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
-                    Round = numericUpDown_redondeo.Value.ToType<int>()
-                });
+                item.CalculatePriceDiscount(temp);
             });
             dgw_Discounts.Refresh();
+            //dgw_Discounts.AutoResizeAllColumns();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -322,28 +317,10 @@ namespace Prices.Calculation.Formulas
             btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
         }
 
-        private object? PriceColumn_DoWork(object arg)
-        {
-            if (arg is not DiscountItem item) return null;
-
-            item.CalculatePriceDiscount(new Models.Formula
-            {
-                UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
-                Round = numericUpDown_redondeo.Value.ToType<int>()
-            });
-            return item.Price.ToCurrency();
-        }
-
         private object? HastaColumnOnDoWork(object arg)
         {
             if (arg is not DiscountItem item) return null;
             return item.To == null ? "∞" : item.To.ToString();
-        }
-
-        private object? DescuentoColumnOnDoWork(object arg)
-        {
-            if (arg is not DiscountItem item) return null;
-            return item.Discount + "%";
         }
 
         private object? Unidades_DoWork(object arg)

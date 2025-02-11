@@ -10,6 +10,8 @@ using Data.Interface;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Prices.Calculation.Properties;
+using Telerik.Windows.Diagrams.Core;
+using System.Windows.Forms;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -29,8 +31,6 @@ namespace Filtec.Formula.Calculator.Productos
             _searchTagsHandler = searchTagsHandler;
             InitializeComponent();
             HastaColumn.DoWork += HastaColumnOnDoWork; 
-            PriceColumn.DoWork += PriceColumn_DoWork;
-            DescuentoColumn.DoWork += DescuentoColumnOnDoWork;
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             _unitTypes = unitOfTypesService.GetUnitTypes();
             tags_list.SearchTagsHandler = searchTagsHandler;
@@ -75,12 +75,12 @@ namespace Filtec.Formula.Calculator.Productos
                 CalculatePrices();
 
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(producto.Discounts));
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
+                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
             else
             {
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
-                dataGridView1.DataSource = _dataSourceDescuentoItems;
+                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
 
 
@@ -101,7 +101,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void CalculatePrices()
         {
-            var temp = new Models.Product
+            var temp = new Product
             {
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
                 Revenue = txt_ganancia.Text.ToType<decimal>(),
@@ -114,9 +114,12 @@ namespace Filtec.Formula.Calculator.Productos
             temp.SetCalculatePrices();
 
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
-           //txt_PriceBruto.Text = precios.PriceBruto.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
-            dataGridView1.Refresh();
+            _dataSourceDescuentoItems.ForEach(item =>
+            {
+                item.CalculatePriceDiscount(temp);
+            });
+            dgw_Discounts.Refresh();
         }
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
@@ -139,7 +142,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
-            var selectedRow = dataGridView1.CurrentRow;
+            var selectedRow = dgw_Discounts.CurrentRow;
             if (selectedRow != null)
             {
                 var rowIndex = selectedRow.Index;
@@ -162,7 +165,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)
         {
-            var selectedRow = dataGridView1.CurrentRow;
+            var selectedRow = dgw_Discounts.CurrentRow;
             if (selectedRow != null)
             {
                 var rowIndex = selectedRow.Index;
@@ -243,28 +246,10 @@ namespace Filtec.Formula.Calculator.Productos
             }
         }
 
-        private object? PriceColumn_DoWork(object arg)
-        {
-            if (arg is not DiscountItem item) return null;
-
-            item.CalculatePriceDiscount(new Product
-            {
-                UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal(),
-                Round = numericUpDown_redondeo.Value.ToType<int>()
-            });
-            return item.Price.ToCurrency();
-        }
-
         private object? HastaColumnOnDoWork(object arg)
         {
             if (arg is not DiscountItem item) return null;
             return item.To == null ? "∞" : item.To.ToString();
-        }
-
-        private object? DescuentoColumnOnDoWork(object arg)
-        {
-            if (arg is not DiscountItem item) return null;
-            return item.Discount + "%";
         }
 
         private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)

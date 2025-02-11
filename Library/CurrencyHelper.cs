@@ -17,14 +17,10 @@ namespace Library
         }
         public static string ToCurrency(this decimal value)
         {
-            var parts = value.ToString(CultureInfo.InvariantCulture).Split('.');
-            var decimalPart = 0;
-            if (parts.Length > 1)
-            {
-                decimalPart = parts[1].Length;
-            }
+            var decimalPart = GetDecimalPlaces(value);
             return value.ToString("C" + decimalPart);
         }
+
         public static string ToCurrency(this int value)
         {
             return value.ToString("C");
@@ -48,6 +44,18 @@ namespace Library
             int number;
             var ok = int.TryParse(value.ToString(), NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out number);
             return ok ? number : 0;
+        }
+
+        public static string ToPercentage(this decimal value)
+        {
+            return $"{value}%";
+        }
+        private static int GetDecimalPlaces(decimal value)
+        {
+            var valueStr = value.ToString(CultureInfo.InvariantCulture);
+            if (valueStr.Contains("."))
+                return valueStr.Split('.')[1].Length; // Count digits after decimal point
+            return 0; // No decimal places
         }
     }
 }

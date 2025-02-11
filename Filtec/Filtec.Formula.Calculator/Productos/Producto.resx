@@ -808,28 +808,28 @@
   <data name="PriceColumn.Width" type="System.Int32, mscorlib">
     <value>115</value>
   </data>
-  <data name="dataGridView1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="dgw_Discounts.Location" type="System.Drawing.Point, System.Drawing">
     <value>21, 179</value>
   </data>
-  <data name="dataGridView1.RowHeadersWidth" type="System.Int32, mscorlib">
+  <data name="dgw_Discounts.RowHeadersWidth" type="System.Int32, mscorlib">
     <value>72</value>
   </data>
-  <data name="dataGridView1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="dgw_Discounts.Size" type="System.Drawing.Size, System.Drawing">
     <value>1472, 813</value>
   </data>
-  <data name="dataGridView1.TabIndex" type="System.Int32, mscorlib">
+  <data name="dgw_Discounts.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="&gt;&gt;dataGridView1.Name" xml:space="preserve">
-    <value>dataGridView1</value>
+  <data name="&gt;&gt;dgw_Discounts.Name" xml:space="preserve">
+    <value>dgw_Discounts</value>
   </data>
-  <data name="&gt;&gt;dataGridView1.Type" xml:space="preserve">
+  <data name="&gt;&gt;dgw_Discounts.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.CustomDataGridView, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;dataGridView1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;dgw_Discounts.Parent" xml:space="preserve">
     <value>tabPage2</value>
   </data>
-  <data name="&gt;&gt;dataGridView1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;dgw_Discounts.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="btn_BorrarDescuento.Enabled" type="System.Boolean, mscorlib">
@@ -1062,7 +1062,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA6hwAAAJNU0Z0AUkBTAIBAQMB
-        AAGoAQUBqAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
+        AAG4AQUBuAEFASABAAEgAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABgAMAASADAAEBAQABIAYAAUD/
         AP8A/wAZAANGAX0DWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNeAd0D
         XgHtA1oB9QNeAe0DWgHpA1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsDWQG7A1kBuwNZAbsD
         FwEf/wCNAAMpAT4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgM5AV4DOQFeAzkBXgNgAdsB
@@ -1174,7 +1174,7 @@
         IwEzAyMBMwMjATMDIwEzAyMBMwMjATMDIwEzAwkBDEAAAxIBFwNgAeADWwHkA1sB5ANbAeQDXgHiA18B
         2gNfAdoDXwHaA1EBomAAAwsBDgMxAUwCXAFfAcsBQgGQAb4B/wFHAaEB0AH/AUcBoAHPAf8BNwFxAZ0B
         /wEmASwBUwH/A0MBdQMVARwIAAMKAQ0DBAEFAwwBEP8AzQADJgE4A10B6gEdASQBTAH/AR0BJAFMAf8B
-        HQEkAUwB/wF0AXsBgAH+AyEBL/8A/wD/AP8AtAABQgFNAT4HAAE+AwABKAMAAYADAAEgAwABAQEAAQEG
+        HQEkAUwB/wF2AX0BgAH+AyEBL/8A/wD/AP8AtAABQgFNAT4HAAE+AwABKAMAAYADAAEgAwABAQEAAQEG
         AAECFgAD/wEADP8EAAj/AYACAAEDBAAI/wGAAgABAwQAAf4CAAF/Av8B4wL/AfgBHwH/BAAB/QL/Ab8C
         /wHBAv8B+AEfAf8EAAH9Av8BvwL/AYAC/wH4AR8B/wQAAf0C/wG/Av8BAAF/Af8B4AEDAf8EAAH9Av8B
         vwH/Af4BAAE/Af4BAAEBAf8EAAH9Av8BvwH/AfwBAAEfAf4CAAF/BAAB/QL/Ab8B/wH4AQABDwH+AgAB
@@ -1249,13 +1249,13 @@
     <value>DescuentoColumn</value>
   </data>
   <data name="&gt;&gt;DescuentoColumn.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn.DataGridViewTextBoxPercentageColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;PriceColumn.Name" xml:space="preserve">
     <value>PriceColumn</value>
   </data>
   <data name="&gt;&gt;PriceColumn.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;imageList1.Name" xml:space="preserve">
     <value>imageList1</value>

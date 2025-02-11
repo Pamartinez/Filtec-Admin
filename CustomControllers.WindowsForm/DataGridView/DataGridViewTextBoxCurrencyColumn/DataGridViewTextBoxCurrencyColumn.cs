@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel;
-using System.Globalization;
+using Library;
 
 namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn
 {
@@ -22,25 +22,13 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrency
             TypeConverter formattedValueTypeConverter,
             DataGridViewDataErrorContexts context)
         {
-            if (OwningColumn is DataGridViewTextBoxCurrencyColumn customColumn && value != null)
+            if (OwningColumn is DataGridViewTextBoxCurrencyColumn && value != null)
             {
-                value = ToCurrency(Convert.ToDecimal(value));
+                value = Convert.ToDecimal(value).ToCurrency();
             }
 
             return base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter,
                 formattedValueTypeConverter, context);
-        }
-
-        public string ToCurrency(decimal value)
-        {
-            var parts = value.ToString(CultureInfo.InvariantCulture).Split('.');
-            var decimalPart = 0;
-            if (parts.Length > 1)
-            {
-                decimalPart = parts[1].Length;
-            }
-
-            return value.ToString("C" + decimalPart);
         }
     }
 }

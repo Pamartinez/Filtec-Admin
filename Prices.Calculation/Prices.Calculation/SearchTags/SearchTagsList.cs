@@ -23,6 +23,7 @@ namespace Prices.Calculation.SearchTags
             var searchTags = _searchTagsServices.GetList();
             _dataSource = new BindingList<Models.SearchTag>(searchTags);
             dgw_SearchTags.DataSource = _dataSource;
+            btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)

@@ -115,7 +115,7 @@ namespace Prices.Calculation.Materials
                 }
                 else
                 {
-                    var result = MessageBox.Show(Resources.MaterialCanNotDelete, Resources.CanNotBeDeleted, MessageBoxButtons.OK,
+                    MessageBox.Show(Resources.MaterialCanNotDelete, Resources.CanNotBeDeleted, MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 }
             }

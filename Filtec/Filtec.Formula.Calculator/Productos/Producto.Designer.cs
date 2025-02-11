@@ -3,6 +3,9 @@ using CustomControllers.WindowsForm.DataGridView;
 using CustomControllers.WindowsForm.Buttons;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn;
 using Prices.Calculation.Controller;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn;
+using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn;
+
 namespace Filtec.Formula.Calculator.Productos
 {
     partial class Producto
@@ -35,6 +38,10 @@ namespace Filtec.Formula.Calculator.Productos
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             groupBox1 = new GroupBox();
             cb_Units = new ComboBox();
             label8 = new Label();
@@ -62,11 +69,11 @@ namespace Filtec.Formula.Calculator.Productos
             txt_Name = new TextBox();
             tabControl1 = new TabControl();
             tabPage2 = new TabPage();
-            dataGridView1 = new CustomDataGridView();
+            dgw_Discounts = new CustomDataGridView();
             DesdeColumn = new DataGridViewTextBoxColumn();
             HastaColumn = new DataGridViewTextBoxCustomColumn();
-            DescuentoColumn = new DataGridViewTextBoxCustomColumn();
-            PriceColumn = new DataGridViewTextBoxCustomColumn();
+            DescuentoColumn = new DataGridViewTextBoxPercentageColumn();
+            PriceColumn = new DataGridViewTextBoxCurrencyColumn();
             groupBox4 = new GroupBox();
             btn_BorrarDescuento = new ImageButtonMiddleLeft();
             btn_ActualizarDescuento = new ImageButtonMiddleLeft();
@@ -82,7 +89,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).BeginInit();
             tabControl1.SuspendLayout();
             tabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).BeginInit();
             groupBox4.SuspendLayout();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
@@ -311,27 +318,45 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(dataGridView1);
+            tabPage2.Controls.Add(dgw_Discounts);
             tabPage2.Controls.Add(groupBox4);
             resources.ApplyResources(tabPage2, "tabPage2");
             tabPage2.Name = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // dataGridView1
+            // dgw_Discounts
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-    
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
-            resources.ApplyResources(dataGridView1, "dataGridView1");
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.TabStop = false;
+            dgw_Discounts.AllowUserToAddRows = false;
+            dgw_Discounts.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgw_Discounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Discounts.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle3;
+            dgw_Discounts.EnableHeadersVisualStyles = false;
+            resources.ApplyResources(dgw_Discounts, "dgw_Discounts");
+            dgw_Discounts.MultiSelect = false;
+            dgw_Discounts.Name = "dgw_Discounts";
+            dgw_Discounts.ReadOnly = true;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dgw_Discounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Discounts.TabStop = false;
             // 
             // DesdeColumn
             // 
@@ -349,6 +374,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // DescuentoColumn
             // 
+            DescuentoColumn.DataPropertyName = "Discount";
             resources.ApplyResources(DescuentoColumn, "DescuentoColumn");
             DescuentoColumn.Name = "DescuentoColumn";
             DescuentoColumn.ReadOnly = true;
@@ -356,6 +382,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // PriceColumn
             // 
+            PriceColumn.DataPropertyName = "Price";
             resources.ApplyResources(PriceColumn, "PriceColumn");
             PriceColumn.Name = "PriceColumn";
             PriceColumn.ReadOnly = true;
@@ -469,7 +496,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).EndInit();
             groupBox4.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
@@ -501,7 +528,7 @@ namespace Filtec.Formula.Calculator.Productos
         private TextBox txt_Name;
         private TabControl tabControl1;
         private TabPage tabPage2;
-        private CustomDataGridView dataGridView1;
+        private CustomDataGridView dgw_Discounts;
         private GroupBox groupBox4;
         private ImageButtonMiddleLeft btn_BorrarDescuento;
         private ImageButtonMiddleLeft btn_ActualizarDescuento;
@@ -515,7 +542,7 @@ namespace Filtec.Formula.Calculator.Productos
         private Label label9;
         private DataGridViewTextBoxColumn DesdeColumn;
         private DataGridViewTextBoxCustomColumn HastaColumn;
-        private DataGridViewTextBoxCustomColumn DescuentoColumn;
-        private DataGridViewTextBoxCustomColumn PriceColumn;
+        private DataGridViewTextBoxPercentageColumn DescuentoColumn;
+        private DataGridViewTextBoxCurrencyColumn PriceColumn;
     }
 }

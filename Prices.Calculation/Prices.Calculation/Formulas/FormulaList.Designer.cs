@@ -46,11 +46,12 @@ namespace Prices.Calculation.Formulas
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
             MaterialName = new DataGridViewTextBoxColumn();
+            MaterialName.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Unidades = new DataGridViewTextBoxColumn();
             Ganancia = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            PrecioBruto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            PrecioVenta = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
+            PrecioBruto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
+            PrecioVenta = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
@@ -210,8 +211,6 @@ namespace Prices.Calculation.Formulas
             // 
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
-            dgw_Products.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-         
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
             resources.ApplyResources(dgw_Products, "dgw_Products");
@@ -245,18 +244,21 @@ namespace Prices.Calculation.Formulas
             // 
             resources.ApplyResources(PrecioUnidad, "PrecioUnidad");
             PrecioUnidad.Name = "PrecioUnidad";
+            PrecioUnidad.DataPropertyName = "UnitPrice";
             PrecioUnidad.ReadOnly = true;
             // 
             // PrecioBruto
             // 
             resources.ApplyResources(PrecioBruto, "PrecioBruto");
             PrecioBruto.Name = "PrecioBruto";
+            PrecioBruto.DataPropertyName = "GrossPrice";
             PrecioBruto.ReadOnly = true;
             // 
             // PrecioVenta
             // 
             resources.ApplyResources(PrecioVenta, "PrecioVenta");
             PrecioVenta.Name = "PrecioVenta";
+            PrecioVenta.DataPropertyName = "SalePrice";
             PrecioVenta.ReadOnly = true;
             // 
             // CreateDateTime
@@ -315,9 +317,9 @@ namespace Prices.Calculation.Formulas
         private DataGridViewTextBoxColumn MaterialName;
         private DataGridViewTextBoxColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Ganancia;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioBruto;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioVenta;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn PrecioUnidad;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PrecioBruto;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PrecioVenta;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PrecioUnidad;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
