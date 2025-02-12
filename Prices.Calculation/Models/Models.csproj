@@ -1,5 +1,2 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <PackageReference Update="System.Text.Json" Version="8.0.4" />
-  </ItemGroup>
 </Project>
