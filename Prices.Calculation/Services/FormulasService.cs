@@ -60,7 +60,6 @@ namespace Services
                 }
 
                 item.SetCalculatePrices();
-                item.Discounts.CalculatePriceDiscount(item);
             }
         }
     }

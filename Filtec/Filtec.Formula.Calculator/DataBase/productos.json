@@ -1,5 +1,16 @@
 [
   {
+    "Id": "4fb7ae0b-22bf-4780-813a-0c8aac2370f8",
+    "Name": "sdasdasdasdasdasd",
+    "UpdateDateTime": "2025-02-13T19:08:24.2707052-07:00",
+    "Round": 2,
+    "Revenue": 10,
+    "IsProfitPercentage": true,
+    "Amount": 17,
+    "Tax": 1,
+    "UnitSymbol": "L",
+    "UnitOf": "Volume",
+    "GrossPrice": 113,
     "Discounts": [
       {
         "From": 1,
@@ -21,20 +32,6 @@
         "Discount": 4
       }
     ],
-    "Round": 2,
-    "Revenue": 10,
-    "IsProfitPercentage": true,
-    "Amount": 17,
-    "Tax": 1,
-    "UnitSymbol": "L",
-    "UnitOf": "Volume",
-    "GrossPrice": 113,
-    "Id": "4fb7ae0b-22bf-4780-813a-0c8aac2370f8",
-    "Name": "sdasdasdasdasdasd",
-    "Tags": [
-      "Agua",
-      "Harina",
-      "Azucar"
-    ]
+    "SearchTagsIds": []
   }
 ]

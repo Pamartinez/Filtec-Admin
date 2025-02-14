@@ -9,11 +9,13 @@ namespace Services
         {
             formula.GrossPrice = formula.Materials.Sum(p => p.Price);
             SetCalculatePricesMethod(formula);
+            formula.Discounts.CalculatePriceDiscount(formula);
         }
 
         public static void SetCalculatePrices(this IProduct product)
         {
             SetCalculatePricesMethod(product);
+            product.Discounts.CalculatePriceDiscount(product);
         }
         
         private static void SetCalculatePricesMethod(this IProduct product)

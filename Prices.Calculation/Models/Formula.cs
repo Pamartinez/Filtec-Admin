@@ -41,7 +41,7 @@ namespace Models
     {
         public int From { get; set; }
         public int? To { get; set; }
-        public int Discount { get; set; }
+        public decimal Discount { get; set; }
 
         [JsonIgnore]
         public decimal Price { get; set; }

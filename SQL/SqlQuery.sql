@@ -23,10 +23,11 @@ CREATE TABLE Formulas (
 );
 
 
-
 CREATE TABLE SearchTags (
     Id UNIQUEIDENTIFIER PRIMARY KEY,
-    TagName NVARCHAR(255) NOT NULL
+    TagName NVARCHAR(255) NOT NULL,
+    CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
+    UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
 );
 
 
@@ -53,9 +54,37 @@ CREATE TABLE Formula_Discounts (
 CREATE TABLE Formula_SearchTags (
     FormulaId UNIQUEIDENTIFIER NOT NULL,
     SearchTagId UNIQUEIDENTIFIER NOT NULL,
-    PRIMARY KEY (FormulaId, SearchTagId),
-    FOREIGN KEY (FormulaId) REFERENCES Formulas(Id),
-    FOREIGN KEY (SearchTagId) REFERENCES SearchTags(Id)
+    FOREIGN KEY (FormulaId) REFERENCES Formulas(Id)
 );
 
 
+
+CREATE TABLE Products (
+    Id UNIQUEIDENTIFIER PRIMARY KEY,
+    Name NVARCHAR(255) NOT NULL,
+    Round INT NOT NULL,
+    Revenue INT NOT NULL,
+    IsProfitPercentage BIT  NOT NULL,    
+    Amount DECIMAL(18,2) NOT NULL,
+    Tax INT NOT NULL,
+    UnitSymbol VARCHAR(10) NOT NULL,
+    UnitOf VARCHAR(10) NOT NULL,    
+    GrossPrice DECIMAL(18) NOT NULL,
+    CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
+    UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
+);
+
+
+CREATE TABLE Products_Discounts (
+    ProductId UNIQUEIDENTIFIER NOT NULL,
+    FromAmount INT,
+    ToAmount INT,
+    Discount INT,
+    FOREIGN KEY (ProductId) REFERENCES Products(Id)
+);
+
+CREATE TABLE Products_SearchTags (
+    ProductId UNIQUEIDENTIFIER NOT NULL,
+    SearchTagId UNIQUEIDENTIFIER NOT NULL,
+    FOREIGN KEY (ProductId) REFERENCES Products(Id)
+);

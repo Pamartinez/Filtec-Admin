@@ -40,8 +40,7 @@
         "From": 23,
         "Discount": 3
       }
-    ],
-    "SearchTagsIds": []
+    ]
   },
   {
     "Id": "60654db4-b377-47b1-930b-e08f33ac21fb",
@@ -84,8 +83,7 @@
         "From": 23,
         "Discount": 3
       }
-    ],
-    "SearchTagsIds": [ "61654db4-b377-47b1-930b-e08f33ac21fe", "61654db4-b377-47b1-930b-e08f33ac21fw" ]
+    ]
   },
   {
     "Id": "61654db4-b377-47b1-930b-e08f33ac21fb",
@@ -128,7 +126,6 @@
         "From": 23,
         "Discount": 3
       }
-    ],
-    "SearchTagsIds": []
+    ]
   }
 ]

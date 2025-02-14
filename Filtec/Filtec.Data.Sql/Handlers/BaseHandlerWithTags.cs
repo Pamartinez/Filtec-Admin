@@ -21,7 +21,7 @@ public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T
 
     public virtual List<T> GetList(List<Guid> tags)
     {
-        //if (!tags.Any()) return GetList();
+        if (!tags.Any()) return GetList();
 
         //var items = Repo.Where(item => item.SearchTagsIds.Any(tags.Contains)).OrderBy(p => p.Name).ToList();
         //return items;

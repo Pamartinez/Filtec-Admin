@@ -1,4 +1,5 @@
-﻿using Models;
+﻿using System.Text.Json.Serialization;
+using Models;
 using Models.BaseItems;
 
 namespace Filtec.Models;
@@ -13,7 +14,11 @@ public class Product : BaseItemWithTags, IProduct
     public string UnitSymbol { get; set; }
     public string UnitOf { get; set; }
     public decimal GrossPrice { get; set; }
+
+    [JsonIgnore]
     public decimal SalePrice { get; set; }
+
+    [JsonIgnore]
     public decimal UnitPrice { get; set; }
     public List<DiscountItem> Discounts { get; set; } = [];
 }

@@ -67,10 +67,16 @@ namespace Filtec.Data.Sql.Handlers
             return func(connection);
         }
 
+        public virtual async Task<T> GetAsync(Guid id)
+        {
+            var result = await ExecuteAsync(connection => connection.QuerySingleAsync(SqlSelectSingle, new { Id = id }, commandType: SqlSelectSingleCommandType)).ConfigureAwait(false);
+            return result;
+        }
+
         internal async Task<TResult> ExecuteAsync<TResult>(Func<SqlConnection, Task<TResult>> func)
         {
             await using var connection = _applicationDbContext.GetConnection();
-            return await func(connection);
+            return await func(connection).ConfigureAwait(false);
         }
     }
 }

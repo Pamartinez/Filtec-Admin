@@ -10,8 +10,6 @@ using Data.Interface;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Prices.Calculation.Properties;
-using Telerik.Windows.Diagrams.Core;
-using System.Windows.Forms;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -61,7 +59,9 @@ namespace Filtec.Formula.Calculator.Productos
                 txt_ganancia.Text = producto.Revenue.ToString();
                 numericUpDown_unidades.Value = producto.Amount;
                 cb_Type.SelectedValue = producto.UnitOf;
-                cb_Units.SelectedValue = producto.UnitSymbol;
+                cb_Units.SelectedValue = producto.UnitSymbol; 
+                txt_PriceVenta.Text = producto.SalePrice.ToCurrency();
+                txt_precio_unidad.Text = producto.UnitPrice.ToCurrency();
 
                 if (producto.IsProfitPercentage)
                 {
@@ -72,9 +72,7 @@ namespace Filtec.Formula.Calculator.Productos
                     radioButton_Neto.Checked = true;
                 }
 
-                CalculatePrices();
-
-                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(producto.Discounts));
+                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(producto.Discounts);
                 dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
             else
@@ -115,11 +113,6 @@ namespace Filtec.Formula.Calculator.Productos
 
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
-            _dataSourceDescuentoItems.ForEach(item =>
-            {
-                item.CalculatePriceDiscount(temp);
-            });
-            dgw_Discounts.Refresh();
         }
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
@@ -203,7 +196,7 @@ namespace Filtec.Formula.Calculator.Productos
                     Amount = numericUpDown_unidades.Value.ToType<int>(),
                     Tax = numericUpDown_impuesto.Value.ToType<int>(),
                     GrossPrice = txt_PriceBruto.GetDecimalValue(),
-                    UnitOf = ((KeyValuePair<string, Dictionary<string, string>>)cb_Type.SelectedItem).Key,
+                    UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString()
                 };
 

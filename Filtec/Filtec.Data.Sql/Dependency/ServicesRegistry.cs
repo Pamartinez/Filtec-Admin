@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using Data.Interface;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -12,9 +13,9 @@ namespace Filtec.Data.Sql.Dependency
         {
             service.Configure<ConnectionStrings>(configuration.GetSection("ConnectionStrings"));
             service.AddSingleton<IApplicationDbContext, ApplicationDbContext>();
-            //service.AddSingleton<IMaterials, MaterialsHandler>();
+            service.AddSingleton<IMaterials, MaterialsHandler>();
             //service.AddSingleton<IFormulasHandler, FormulasHandler>();
-            //service.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
+            service.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
             //service.AddSingleton<ISearchTagsMaterialsHandler, SearchTagsMaterialsHandler>();
             //service.AddSingleton<ISearchTagsFormulasHandler, SearchTagsFormulasHandler>();
         }
