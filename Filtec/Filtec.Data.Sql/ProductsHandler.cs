@@ -1,4 +1,5 @@
-﻿using Filtec.Data.Interface;
+﻿using System.Data;
+using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
@@ -24,25 +25,7 @@ SET
     UnitOf = @UnitOf
 WHERE Id = @Id;";
 
-    internal override string SqlDelete => @"DECLARE @Result INT;
-BEGIN TRANSACTION;
+    internal override CommandType SqlDeleteCommandType => CommandType.StoredProcedure;
+    internal override string SqlDelete => "pr_Products_Formula";
 
-BEGIN TRY
-    DELETE FROM Formula_SearchTags WHERE FormulaId = @Id;
-    DELETE FROM Formula_Discounts WHERE FormulaId = @Id;
-    DELETE FROM Formula_Materials WHERE FormulaId = @Id;
-    DELETE FROM Formula WHERE Id = @Id;
-
-    COMMIT TRANSACTION; 
-    SET @Result = 1; -- Success
-END TRY
-BEGIN CATCH
-    ROLLBACK TRANSACTION; 
-    SET @Result = 0; -- Failure
-
-    -- Optionally, log the error
-    PRINT ERROR_MESSAGE();
-END CATCH;
-
-SELECT @Result AS Result;";
 }

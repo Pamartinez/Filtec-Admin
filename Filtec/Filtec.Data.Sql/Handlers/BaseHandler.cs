@@ -1,4 +1,5 @@
-﻿using Dapper;
+﻿using System.Data;
+using Dapper;
 using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
 using Microsoft.Data.SqlClient;
@@ -21,15 +22,21 @@ namespace Filtec.Data.Sql.Handlers
         internal abstract string SqlUpdate{ get; }
         internal abstract string SqlDelete { get; }
 
+        internal virtual CommandType SqlSelectAllCommandType => CommandType.Text;
+        internal virtual CommandType SqlSelectSingleCommandType => CommandType.Text;
+        internal virtual CommandType SqlAddCommandType => CommandType.Text;
+        internal virtual CommandType SqlUpdateCommandType => CommandType.Text;
+        internal virtual CommandType SqlDeleteCommandType => CommandType.Text;
+
         public virtual List<T> GetList()
         {
-            var results= Execute(connection => connection.Query<T>(SqlSelectAll).ToList());
+            var results= Execute(connection => connection.Query<T>(SqlSelectAll, commandType:SqlSelectAllCommandType).ToList());
             return results;
         }
 
         public virtual T Get(Guid id)
         {
-            var result = Execute(connection => connection.QuerySingle<T>(SqlSelectSingle, new { Id = id }));
+            var result = Execute(connection => connection.QuerySingle<T>(SqlSelectSingle, new { Id = id }, commandType: SqlSelectSingleCommandType));
             return result;
         }
 
@@ -37,20 +44,20 @@ namespace Filtec.Data.Sql.Handlers
         {
             item.Id = Guid.NewGuid();
             item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-            var result = Execute(connection => connection.Execute(SqlAdd, item)) == 1;
+            var result = Execute(connection => connection.Execute(SqlAdd, item, commandType: SqlAddCommandType)) == 1;
             return result;
         }
 
         public virtual bool Update(T item)
         {
             item.UpdateDateTime = DateTime.Now;
-            var result = Execute(connection => connection.Execute(SqlUpdate, item)) == 1;
+            var result = Execute(connection => connection.Execute(SqlUpdate, item, commandType: SqlUpdateCommandType)) == 1;
             return result;
         }
 
         public virtual bool Remove(Guid id)
         {
-            var result = Execute(connection => connection.Execute(SqlDelete, new { Id = id })) > 0;
+            var result = Execute(connection => connection.Execute(SqlDelete, new { Id = id }, commandType: SqlDeleteCommandType)) > 0;
             return result;
         }
 

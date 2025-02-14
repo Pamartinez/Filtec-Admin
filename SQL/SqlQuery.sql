@@ -59,25 +59,3 @@ CREATE TABLE Formula_SearchTags (
 );
 
 
-DECLARE @Result INT;
-BEGIN TRANSACTION;
-
-BEGIN TRY
-    DELETE FROM Formula_SearchTags WHERE FormulaId = @Id;
-    DELETE FROM Formula_Discounts WHERE FormulaId = @Id;
-    DELETE FROM Formula_Materials WHERE FormulaId = @Id;
-    DELETE FROM Formula WHERE Id = @Id;
-
-    COMMIT TRANSACTION; 
-    SET @Result = 1; -- Success
-END TRY
-BEGIN CATCH
-    ROLLBACK TRANSACTION; 
-    SET @Result = 0; -- Failure
-
-    -- Optionally, log the error
-    PRINT ERROR_MESSAGE();
-END CATCH;
-
-SELECT @Result AS Result;
-
