@@ -1,8 +1,11 @@
 ﻿using System.Data;
+using Dapper;
 using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
+using Microsoft.Data.SqlClient;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Filtec.Data.Sql;
 
@@ -25,7 +28,28 @@ SET
     UnitOf = @UnitOf
 WHERE Id = @Id;";
 
-    internal override CommandType SqlDeleteCommandType => CommandType.StoredProcedure;
     internal override string SqlDelete => "pr_Products_Formula";
 
+    public override bool Add(Product item)
+    {
+        item.Id = Guid.NewGuid();
+        item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
+        var result = Execute(connection=> AddProduct(connection, item));
+        return result;
+    }
+
+    private bool AddProduct(SqlConnection connection, Product item)
+    {
+        using (var transaction = connection.BeginTransaction())
+        {
+            // Dapper
+            var affectedRows1 = connection.Execute(SqlAdd, connection, transaction: transaction);
+
+            // Dapper Transaction
+            var affectedRows2 = transaction.Execute(sql, new { CustomerName = "Mark" });
+            transaction.Commit();
+        }
+
+        return true;
+    }
 }
