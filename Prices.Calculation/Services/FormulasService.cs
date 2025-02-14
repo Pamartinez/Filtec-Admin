@@ -30,11 +30,7 @@ namespace Services
             var items = Handler.GetList(tags);
             var products = materialesService.GetList();
             var cache = new ConcurrentDictionary<Guid, Material>();
-            foreach (var item in items)
-            {
-                SetMoreInformation(item, cache, products);
-            }
-
+            items.ForEach(item => SetMoreInformation(item, cache, products));
             return items.ToList();
         }
 
@@ -49,8 +45,7 @@ namespace Services
             {
                 foreach (var ingredient in item.Materials)
                 {
-                    var product = cache.GetOrAdd(ingredient.MaterialId,
-                        guid => { return products.FirstOrDefault(p => p.Id == guid); });
+                    var product = cache.GetOrAdd(ingredient.MaterialId, guid => { return products.FirstOrDefault(p => p.Id == guid); });
                     if (product != null)
                     {
                         ingredient.Name = product.Name;

@@ -5,6 +5,7 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Library;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Options;
 using Models;
 
 namespace Filtec.Data.Sql;
@@ -39,10 +40,44 @@ WHERE Id = @Id;";
     //    return result;
     //}
 
-    public async Task<Product> GetAsync(Guid id)
+    public override async Task<Product> GetAsync(Guid id)
     {
         var result = await ExecuteAsync(connection => GetAsync(connection,id)).ConfigureAwait(false);
         return result;
+    }
+
+    public override bool Add( Product item)
+    {
+        //connection.Open();
+        item.Id = Guid.NewGuid();
+        //using (var transaction = connection.BeginTransaction())
+        //{
+        //    // Dapper
+        //    var affectedRows1 = connection.Execute(sql, new { CustomerName = "Mark" }, transaction: transaction);
+
+        //    // Dapper Transaction
+        //    var affectedRows2 = transaction.Execute(sql, new { CustomerName = "Mark" });
+        //    transaction.Commit();
+        //}
+    }
+
+    public async Task<List<Product>> GetListAsync(SqlConnection connection)
+    {
+        var products = base.GetList();
+
+        var options = new ParallelOptions { MaxDegreeOfParallelism = 10};
+
+        await Parallel.ForEachAsync(products, options, async (product, cancellationToken) =>
+        {
+            var productDiscountTask = connection.QueryAsync<DiscountItem>("SELECT * FROM Products_Discounts where ProductId = @Id", new { Id = product.Id }).ToListAsync();
+            var productSearchTagsTask = connection.QueryAsync<Guid>("SELECT * FROM Products_SearchTags where ProductId = @Id", new { Id = product.Id }).ToListAsync();
+
+            await Task.WhenAll(productDiscountTask, productSearchTagsTask).ConfigureAwait(false);
+            product.Discounts = await productDiscountTask;
+            product.SearchTagsIds = await productSearchTagsTask;
+        });
+
+        return products;
     }
 
     private async Task<Product> GetAsync(SqlConnection connection, Guid id)

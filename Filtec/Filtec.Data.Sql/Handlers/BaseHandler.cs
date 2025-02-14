@@ -2,7 +2,9 @@
 using Dapper;
 using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
+using Library;
 using Microsoft.Data.SqlClient;
+using Models;
 using Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers
@@ -67,10 +69,38 @@ namespace Filtec.Data.Sql.Handlers
             return func(connection);
         }
 
+        #region Async
+        public virtual async Task<List<T>> GetListAsync()
+        {
+            var results = await ExecuteAsync(connection => connection.QueryAsync<T>(SqlSelectAll, commandType: SqlSelectAllCommandType).ToListAsync()).ConfigureAwait(false);
+            return results;
+        }
+
         public virtual async Task<T> GetAsync(Guid id)
         {
             var result = await ExecuteAsync(connection => connection.QuerySingleAsync(SqlSelectSingle, new { Id = id }, commandType: SqlSelectSingleCommandType)).ConfigureAwait(false);
             return result;
+        }
+
+        public virtual async Task<bool> AddAsync(T item)
+        {
+            item.Id = Guid.NewGuid();
+            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
+            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlAdd, item, commandType: SqlAddCommandType)).ConfigureAwait(false);
+            return result == 1;
+        }
+
+        public virtual async Task<bool> UpdateAsync(T item)
+        {
+            item.UpdateDateTime = DateTime.Now;
+            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlUpdate, item, commandType: SqlUpdateCommandType)).ConfigureAwait(false);
+            return result == 1;
+        }
+
+        public virtual async Task<bool> RemoveAsync(Guid id)
+        {
+            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlDelete, new { Id = id }, commandType: SqlDeleteCommandType)).ConfigureAwait(false);
+            return result > 0;
         }
 
         internal async Task<TResult> ExecuteAsync<TResult>(Func<SqlConnection, Task<TResult>> func)
@@ -78,5 +108,6 @@ namespace Filtec.Data.Sql.Handlers
             await using var connection = _applicationDbContext.GetConnection();
             return await func(connection).ConfigureAwait(false);
         }
+        #endregion
     }
 }

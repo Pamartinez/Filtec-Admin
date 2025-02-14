@@ -13,6 +13,13 @@ internal class ProductosService(IProductsHandler handler)
     {
         var items = Handler.GetList(tags);
         items.ForEach(item => item.SetCalculatePrices());
-        return items.ToList();
+        return items;
+    }
+
+    public override Product Get(Guid id)
+    {
+        var item = Handler.Get(id);
+        item.SetCalculatePrices();
+        return item;
     }
 }
