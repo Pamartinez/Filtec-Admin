@@ -4,20 +4,14 @@ using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
 using Library;
 using Microsoft.Data.SqlClient;
-using Models;
+using Microsoft.Extensions.Logging;
 using Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers
 {
-    public abstract class BaseHandler<T> : IHandler<T> where T : BaseItem
+    public abstract class BaseHandler<T>(IApplicationDbContext applicationDbContext, ILogger logger) : IHandler<T>
+        where T : BaseItem
     {
-        private readonly IApplicationDbContext _applicationDbContext;
-
-        protected BaseHandler(IApplicationDbContext applicationDbContext)
-        {
-            _applicationDbContext = applicationDbContext;
-        }
-
         internal abstract string SqlSelectAll { get; }
         internal abstract string SqlSelectSingle{ get; }
         internal abstract string SqlAdd { get; }
@@ -63,10 +57,19 @@ namespace Filtec.Data.Sql.Handlers
             return result;
         }
 
-        internal TResult Execute<TResult>(Func<SqlConnection, TResult> func)
+        internal TResult Execute<TResult>(Func<SqlConnection, TResult> func) where TResult: new()
         {
-            using var connection = _applicationDbContext.GetConnection();
-            return func(connection);
+            try
+            {
+                using var connection = applicationDbContext.GetConnection();
+                return func(connection);
+            }
+            catch (Exception e)
+            {
+                logger.LogError(e, "DataBase Error");
+            }
+
+            return new TResult();
         }
 
         #region Async
@@ -105,7 +108,7 @@ namespace Filtec.Data.Sql.Handlers
 
         internal async Task<TResult> ExecuteAsync<TResult>(Func<SqlConnection, Task<TResult>> func)
         {
-            await using var connection = _applicationDbContext.GetConnection();
+            await using var connection = applicationDbContext.GetConnection();
             return await func(connection).ConfigureAwait(false);
         }
         #endregion

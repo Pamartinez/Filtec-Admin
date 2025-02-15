@@ -1,12 +1,13 @@
 ﻿using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
+using Microsoft.Extensions.Logging;
 using Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers;
 
 public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
 {
-    protected BaseHandlerWithTags(IApplicationDbContext applicationDbContext) : base(applicationDbContext)
+    protected BaseHandlerWithTags(IApplicationDbContext applicationDbContext, ILogger logger) : base(applicationDbContext)
     {
        
     }

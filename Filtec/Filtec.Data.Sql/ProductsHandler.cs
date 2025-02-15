@@ -18,7 +18,12 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogge
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products";
-    internal override string SqlSelectSingle => "SELECT * FROM Products WHERE Id = @Id";
+
+    internal override string SqlSelectSingle => @"
+SELECT * FROM Products WHERE Id = @Id; 
+SELECT * FROM Products_Discounts where ProductId = @Id;
+SELECT * FROM Products_SearchTags where ProductId = @Id;";
+
     internal override string SqlAdd => @"INSERT INTO Products
            (Id
            ,Name
@@ -46,6 +51,7 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogge
            ,@CreateDateTime
            ,@UpdateDateTime);
 ";
+
     internal override string SqlUpdate => @"UPDATE Products
    SET 
        Name = @Name
@@ -75,9 +81,19 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogge
         return GetListAsync().ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
-    public override async Task<Product> GetAsync(Guid id)
+    public override Product Get(Guid id)
     {
-        var result = await ExecuteAsync(connection => GetAsync(connection,id)).ConfigureAwait(false);
+        var result = Execute(connection =>
+        {
+            using (var multi = connection.QueryMultiple(SqlSelectSingle, new { Id = id }))
+            {
+                var product = multi.ReadFirst<Product>();
+                product.Discounts = multi.Read<DiscountItem>().ToList();
+                product.SearchTagsIds = multi.Read<Guid>().ToList();
+
+                return product;
+            }
+        });
         return result;
     }
 
@@ -175,36 +191,25 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogge
 
     public async Task<List<Product>> GetListAsync(SqlConnection connection)
     {
-        logger.LogInformation("Application has started.");
         var products = base.GetList();
 
         var options = new ParallelOptions { MaxDegreeOfParallelism = 10};
         await Parallel.ForEachAsync(products, options, async (product, cancellationToken) =>
         {
-            var productDiscountTask = connection.QueryAsync<DiscountItem>("SELECT * FROM Products_Discounts where ProductId = @Id", new { Id = product.Id }).ToListAsync();
-            var productSearchTagsTask = connection.QueryAsync<Guid>("SELECT * FROM Products_SearchTags where ProductId = @Id", new { Id = product.Id }).ToListAsync();
-
-            await Task.WhenAll(productDiscountTask, productSearchTagsTask).ConfigureAwait(false);
-            product.Discounts = await productDiscountTask;
-            product.SearchTagsIds = await productSearchTagsTask;
+            string sql = @"
+SELECT * FROM Products_Discounts where ProductId = @Id;
+SELECT * FROM Products_SearchTags where ProductId = @IdD;
+";
+            using (var multi = await connection.QueryMultipleAsync(sql, new { orderID = 1 }))
+            {
+                product.Discounts = multi.Read<DiscountItem>().ToList();
+                product.SearchTagsIds = multi.Read<Guid>().ToList();
+            }
+          
         });
 
         return products;
     }
 
-    private async Task<Product> GetAsync(SqlConnection connection, Guid id)
-    {
-        var productTask = connection.QuerySingleAsync(SqlSelectSingle, new { Id = id });
-        var productDiscountTask = connection.QueryAsync<DiscountItem>("SELECT * FROM Products_Discounts where ProductId = @Id", new { Id = id }).ToListAsync();
-        var productSearchTagsTask = connection.QueryAsync<Guid>("SELECT * FROM Products_SearchTags where ProductId = @Id", new { Id = id }).ToListAsync();
-       
-        await Task.WhenAll(productTask, productDiscountTask, productSearchTagsTask).ConfigureAwait(false);
-
-        var product = await productTask;
-        product.Discounts = await productDiscountTask;
-        product.SearchTagsIds = await productSearchTagsTask;
-
-        return product;
-    }
 
 }
