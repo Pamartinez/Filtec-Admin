@@ -20,16 +20,14 @@ namespace Filtec.Formula.Calculator.Productos
         private BindingList<Product> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
-        private readonly IUnitOfTypesService _unitOfTypesServices;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesServices, Export.IExportServices exportServices)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, Export.IExportServices exportServices)
         {
             InitializeComponent();
             _productosService = productosService;
             _unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _searchTagsHandler = searchTagsHandler;
-            _unitOfTypesServices = unitOfTypesServices;
             _exportServices = exportServices;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;

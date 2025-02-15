@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
-using Filtec.Data.Dependency;
 using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
@@ -34,6 +33,7 @@ namespace Filtec.Formula.Calculator
                         CurrencyGroupSeparator = ","
                     }
                 };
+
                 Thread.CurrentThread.CurrentCulture = culture;
                 Thread.CurrentThread.CurrentUICulture = culture;
 
@@ -57,7 +57,7 @@ namespace Filtec.Formula.Calculator
                 var service = servicesCollection.BuildServiceProvider();
                 servicesCollection.AddSingleton(sp => service);
 
-                var form = service.GetRequiredService<MaterialsList>();
+                var form = service.GetRequiredService<ProductosLista>();
                 Application.Run(form);
             }
             catch (Exception e)
