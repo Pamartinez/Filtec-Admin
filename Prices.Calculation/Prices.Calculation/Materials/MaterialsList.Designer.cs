@@ -34,6 +34,11 @@ namespace Prices.Calculation.Materials
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaterialsList));
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -45,13 +50,13 @@ namespace Prices.Calculation.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
-            MaterialName = new DataGridViewTextBoxColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            Name = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -202,21 +207,49 @@ namespace Prices.Calculation.Materials
             // 
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Products.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Products.DefaultCellStyle = dataGridViewCellStyle4;
+            dgw_Products.EnableHeadersVisualStyles = false;
             resources.ApplyResources(dgw_Products, "dgw_Products");
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.TabStop = false;
             // 
-            // MaterialName
+            // waitControl1
             // 
-            MaterialName.DataPropertyName = "Name";
-            resources.ApplyResources(MaterialName, "MaterialName");
-            MaterialName.Name = "MaterialName";
-            MaterialName.ReadOnly = true;
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
+            // Name
+            // 
+            Name.DataPropertyName = "Name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            Name.DefaultCellStyle = dataGridViewCellStyle3;
+            resources.ApplyResources(Name, "Name");
+            Name.Name = "Name";
+            Name.ReadOnly = true;
             // 
             // Unidades
             // 
@@ -253,11 +286,6 @@ namespace Prices.Calculation.Materials
             UpdateDateTime.Name = "UpdateDateTime";
             UpdateDateTime.ReadOnly = true;
             // 
-            // waitControl1
-            // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
-            // 
             // MaterialsList
             // 
             resources.ApplyResources(this, "$this");
@@ -292,12 +320,12 @@ namespace Prices.Calculation.Materials
         private CheckBox checkBox1;
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
-        private DataGridViewTextBoxColumn MaterialName;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
+        private DataGridViewTextBoxColumn Name;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
     }
 }

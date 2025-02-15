@@ -73,17 +73,23 @@ public partial class FormulaList : BaseForm
 
     private void btn_Remove_Click(object sender, EventArgs e)
     {
-        var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question);
+        var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
         if (result == DialogResult.Yes)
         {
             var currentRow = dgw_Products.CurrentRow;
             if (currentRow is { DataBoundItem: Models.Formula item })
             {
                 var id = item.Id;
-                _formulasService.Remove(id);
-                var rowIndex = dgw_Products.CurrentRow.Index;
-                _dataSource.RemoveAt(rowIndex);
+                var resultDelete = _formulasService.Remove(id);
+                if (resultDelete)
+                {
+                    var rowIndex = dgw_Products.CurrentRow.Index;
+                    _dataSource.RemoveAt(rowIndex);
+                }
+                else
+                {
+                    MessageBox.Show(Resources.ErrorDelete, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

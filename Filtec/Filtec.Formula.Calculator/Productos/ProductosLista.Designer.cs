@@ -34,6 +34,11 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             groupBox2 = new GroupBox();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
@@ -44,16 +49,16 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            CreateDateTime = new DataGridViewDateTimeColumn();
-            UpdateDateTime = new DataGridViewDateTimeColumn();
             dgw_Products = new CustomDataGridView();
-            MaterialName = new DataGridViewTextBoxColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            saveFileDialog1 = new SaveFileDialog();
+            Name = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxCustomColumn();
             Cantidad = new DataGridViewTextBoxCustomColumn();
             Price = new DataGridViewTextBoxCustomColumn();
             PrecioVenta = new DataGridViewTextBoxCustomColumn();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            saveFileDialog1 = new SaveFileDialog();
+            CreateDateTime = new DataGridViewDateTimeColumn();
+            UpdateDateTime = new DataGridViewDateTimeColumn();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
@@ -263,49 +268,64 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
             // 
-            // CreateDateTime
-            // 
-            CreateDateTime.DataPropertyName = "CreateDateTime";
-            CreateDateTime.HeaderText = "Creado";
-            CreateDateTime.MinimumWidth = 8;
-            CreateDateTime.Name = "CreateDateTime";
-            CreateDateTime.ReadOnly = true;
-            CreateDateTime.Width = 126;
-            // 
-            // UpdateDateTime
-            // 
-            UpdateDateTime.DataPropertyName = "UpdateDateTime";
-            UpdateDateTime.HeaderText = "Actualizado";
-            UpdateDateTime.MinimumWidth = 8;
-            UpdateDateTime.Name = "UpdateDateTime";
-            UpdateDateTime.ReadOnly = true;
-            UpdateDateTime.Width = 173;
-            // 
             // dgw_Products
             // 
             dgw_Products.AllowUserToAddRows = false;
             dgw_Products.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Products.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Products.DefaultCellStyle = dataGridViewCellStyle4;
+            dgw_Products.EnableHeadersVisualStyles = false;
             dgw_Products.Location = new Point(17, 254);
             dgw_Products.Margin = new Padding(2, 3, 2, 3);
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
             dgw_Products.RowHeadersWidth = 72;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.Size = new Size(1725, 581);
             dgw_Products.TabIndex = 2;
             dgw_Products.TabStop = false;
             // 
-            // MaterialName
+            // waitControl1
             // 
-            MaterialName.DataPropertyName = "Name";
-            MaterialName.HeaderText = "Nombre";
-            MaterialName.MinimumWidth = 9;
-            MaterialName.Name = "MaterialName";
-            MaterialName.ReadOnly = true;
-            MaterialName.Width = 138;
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.DefaultExt = "xlsx";
+            saveFileDialog1.Filter = "Excel|*.xlsx";
+            // 
+            // Name
+            // 
+            Name.DataPropertyName = "Name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            Name.DefaultCellStyle = dataGridViewCellStyle3;
+            Name.HeaderText = "Nombre";
+            Name.MinimumWidth = 9;
+            Name.Name = "Name";
+            Name.ReadOnly = true;
+            Name.Width = 138;
             // 
             // Unidades
             // 
@@ -341,15 +361,23 @@ namespace Filtec.Formula.Calculator.Productos
             PrecioVenta.ReadOnly = true;
             PrecioVenta.Width = 182;
             // 
-            // waitControl1
+            // CreateDateTime
             // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            CreateDateTime.HeaderText = "Creado";
+            CreateDateTime.MinimumWidth = 8;
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 126;
             // 
-            // saveFileDialog1
+            // UpdateDateTime
             // 
-            saveFileDialog1.DefaultExt = "xlsx";
-            saveFileDialog1.Filter = "Excel|*.xlsx";
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            UpdateDateTime.HeaderText = "Actualizado";
+            UpdateDateTime.MinimumWidth = 8;
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 173;
             // 
             // ProductosLista
             // 
@@ -389,14 +417,14 @@ namespace Filtec.Formula.Calculator.Productos
         private CheckBox checkBox1;
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
-        private DataGridViewTextBoxColumn MaterialName;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
+        private SaveFileDialog saveFileDialog1;
+        private DataGridViewTextBoxColumn Name;
         private DataGridViewTextBoxCustomColumn Unidades;
         private DataGridViewTextBoxCustomColumn Cantidad;
         private DataGridViewTextBoxCustomColumn Price;
         private DataGridViewTextBoxCustomColumn PrecioVenta;
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
-        private SaveFileDialog saveFileDialog1;
     }
 }

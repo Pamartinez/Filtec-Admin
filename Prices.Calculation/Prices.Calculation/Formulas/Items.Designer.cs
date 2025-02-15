@@ -49,11 +49,12 @@
             label5 = new Label();
             numericUpDown_redondeo = new NumericUpDown();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
-            filter_Tags.BeginInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
             groupBox_search_by_tag.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).BeginInit();
@@ -76,7 +77,9 @@
             // 
             // filter_Tags
             // 
+            filter_Tags.AutoCompleteDisplayMember = "Name";
             filter_Tags.AutoCompleteOnly = false;
+            filter_Tags.AutoCompleteValueMember = "Id";
             resources.ApplyResources(filter_Tags, "filter_Tags");
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
@@ -138,10 +141,10 @@
             // cb_Units
             // 
             cb_Units.DisplayMember = "Value";
-            cb_Units.ValueMember = "Key";
             cb_Units.FormattingEnabled = true;
             resources.ApplyResources(cb_Units, "cb_Units");
             cb_Units.Name = "cb_Units";
+            cb_Units.ValueMember = "Key";
             cb_Units.SelectedIndexChanged += cb_Units_SelectedIndexChanged;
             // 
             // label3
@@ -246,12 +249,13 @@
             Controls.Add(groupBox_search_by_tag);
             Name = "Items";
             Load += Items_Load;
+            ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             splitContainer1.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
-            filter_Tags.EndInit();
+            ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
             groupBox_search_by_tag.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

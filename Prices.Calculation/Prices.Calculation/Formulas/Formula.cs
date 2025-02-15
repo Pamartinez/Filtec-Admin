@@ -1,5 +1,4 @@
-﻿using System.ComponentModel;
-using System.Data.Common;
+﻿using System.ComponentModel;using System.Data.Common;
 using Data.Interface;
 using Library;
 using Models;
@@ -90,7 +89,10 @@ namespace Prices.Calculation.Formulas
                 _dataSourceMateriales = new BindingList<MaterialItem>(new List<MaterialItem>(formula.Materials));
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(new List<DiscountItem>(formula.Discounts));
                 dgw_Discounts.DataSource = _dataSourceDescuentoItems;
-                CalculatePrices();
+               
+                txt_PriceVenta.Text = FormulaItem.SalePrice.ToCurrency();
+                txt_PriceBruto.Text = FormulaItem.GrossPrice.ToCurrency();
+                txt_precio_unidad.Text = FormulaItem.UnitPrice.ToCurrency();
             }
             else
             {
@@ -189,12 +191,16 @@ namespace Prices.Calculation.Formulas
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
             txt_PriceBruto.Text = temp.GrossPrice.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
+            UpdateDiscounts(temp);
+        }
+
+        private void UpdateDiscounts(Models.Formula temp)
+        {
             _dataSourceDescuentoItems.ForEach(item =>
             {
                 item.CalculatePriceDiscount(temp);
             });
             dgw_Discounts.Refresh();
-            //dgw_Discounts.AutoResizeAllColumns();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -225,37 +231,54 @@ namespace Prices.Calculation.Formulas
 
                 if (FormulaItem != null)
                 {
-                    _formulasService.Update(formula);
-                    OnInformationChange?.Invoke(this, formula);
-                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Close();
-                }
-                else
-                {
-                    _formulasService.Add(formula);
-                    OnInformationChange?.Invoke(this, formula);
-                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                    if (result == DialogResult.Yes)
+                    var result = _formulasService.Update(formula);
+
+                    if (result)
                     {
-                        btn_edit_product.Enabled = btn_delete_product.Enabled = false;
-                        btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
-                        txt_Name.Text = "";
-                        txt_PriceBruto.Text = "";
-                        txt_PriceVenta.Text = "";
-                        txt_precio_unidad.Text = "";
-                        txt_ganancia.Text = @"10";
-                        radioButton_Procentaje.Checked = true;
-                        numericUpDown_impuesto.Value = 1;
-                        numericUpDown_redondeo.Value = 0;
-                        numericUpDown_unidades.Value = 1;
-                        _dataSourceMateriales.Clear();
-                        _dataSourceDescuentoItems.Clear();
-                        tags_list.Clear();
+                        OnInformationChange?.Invoke(this, formula);
+                        MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Close();
                     }
                     else
                     {
-                        Close();
+                        MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
+                }
+                else
+                {
+                    var result = _formulasService.Add(formula);
+                    if (result)
+                    {
+                        OnInformationChange?.Invoke(this, formula);
+                        var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        if (result2 == DialogResult.Yes)
+                        {
+                            btn_edit_product.Enabled = btn_delete_product.Enabled = false;
+                            btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
+                            txt_Name.Text = "";
+                            txt_PriceBruto.Text = "";
+                            txt_PriceVenta.Text = "";
+                            txt_precio_unidad.Text = "";
+                            txt_ganancia.Text = @"10";
+                            radioButton_Procentaje.Checked = true;
+                            numericUpDown_impuesto.Value = 1;
+                            numericUpDown_redondeo.Value = 0;
+                            numericUpDown_unidades.Value = 1;
+                            _dataSourceMateriales.Clear();
+                            _dataSourceDescuentoItems.Clear();
+                            tags_list.Clear();
+                        }
+                        else
+                        {
+                            Close();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show(Resources.ErrorInsert, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                   
                 }
             }
         }
@@ -272,6 +295,15 @@ namespace Prices.Calculation.Formulas
             {
                 _dataSourceDescuentoItems.Add(ingredient);
                 _dataSourceDescuentoItems.ApplySort(p => p.From);
+
+                var temp = new Models.Formula
+                {
+                    Round = numericUpDown_redondeo.Value.ToType<int>(),
+                    UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
+                };
+
+                UpdateDiscounts(temp);
+
                 btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
             };
             form.StartPosition = FormStartPosition.CenterParent;
@@ -292,9 +324,16 @@ namespace Prices.Calculation.Formulas
                 form.OnInformationChange += (o, descuento) =>
                 {
                     _dataSourceDescuentoItems[rowIndex] = descuento;
-                    _dataSourceDescuentoItems.ApplySort(p => p.From);
-                };
+                    _dataSourceDescuentoItems.ApplySort(p => p.From); 
+                    
+                    var temp = new Models.Formula
+                    {
+                        Round = numericUpDown_redondeo.Value.ToType<int>(),
+                        UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
+                    };
 
+                    UpdateDiscounts(temp);
+                };
 
                 form.StartPosition = FormStartPosition.CenterParent;
                 form.ShowDialog(this);

@@ -18,54 +18,42 @@ namespace Filtec.Formula.Calculator
         [STAThread]
         static void Main()
         {
+            ApplicationConfiguration.Initialize();
 
-            try
+            var culture = new CultureInfo("es-CR")
             {
-                // To customize application configuration such as set high DPI settings or default font,
-                // see https://aka.ms/applicationconfiguration.
-                ApplicationConfiguration.Initialize();
-
-                var culture = new CultureInfo("es-CR")
+                NumberFormat =
                 {
-                    NumberFormat =
-                    {
-                        CurrencyDecimalSeparator = ".",
-                        CurrencyGroupSeparator = ","
-                    }
-                };
+                    CurrencyDecimalSeparator = ".",
+                    CurrencyGroupSeparator = ","
+                }
+            };
 
-                Thread.CurrentThread.CurrentCulture = culture;
-                Thread.CurrentThread.CurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
 
-                var isDevelopMachine = Debugger.IsAttached;
+            var isDevelopMachine = Debugger.IsAttached;
 
-                var configurationBuilder = new ConfigurationBuilder()
-                    .AddJsonFile("appsettings.json", true);
+            var configurationBuilder = new ConfigurationBuilder()
+                .AddJsonFile("appsettings.json", true);
 
-                if (isDevelopMachine)
-                    configurationBuilder.AddJsonFile("appsettings.local.json");
+            if (isDevelopMachine)
+                configurationBuilder.AddJsonFile("appsettings.local.json");
 
-                var configuration = configurationBuilder.Build();
-                var servicesCollection = new ServiceCollection();
-                servicesCollection.RegistryServices();
-                //servicesCollection.RegistryHandlers(configuration);
-                Filtec.Data.Sql.Dependency.ServicesRegistry.RegistryHandlers(servicesCollection, configuration);
+            var configuration = configurationBuilder.Build();
+            var servicesCollection = new ServiceCollection();
+            servicesCollection.RegistryServices();
+            //servicesCollection.RegistryHandlers(configuration);
+            Filtec.Data.Sql.Dependency.ServicesRegistry.RegistryHandlers(servicesCollection, configuration);
 
-                servicesCollection.RegistryWindowsCommon();
-                RegisterForms(servicesCollection);
+            servicesCollection.RegistryWindowsCommon();
+            RegisterForms(servicesCollection);
 
-                var service = servicesCollection.BuildServiceProvider();
-                servicesCollection.AddSingleton(sp => service);
+            var service = servicesCollection.BuildServiceProvider();
+            servicesCollection.AddSingleton(sp => service);
 
-                var form = service.GetRequiredService<ProductosLista>();
-                Application.Run(form);
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show(e.Message);
-            }
-
-           
+            var form = service.GetRequiredService<FiltecMainForm>();
+            Application.Run(form);
 
         }
 

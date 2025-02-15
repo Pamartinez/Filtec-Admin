@@ -2,36 +2,57 @@
 using Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
+using Microsoft.Extensions.Logging;
 using Models;
 
-namespace Filtec.Data.Sql
-{
-    internal class MaterialsHandler(IApplicationDbContext applicationDbContext)
-        : BaseHandlerWithTags<Material>(applicationDbContext), IMaterials
-    {
+namespace Filtec.Data.Sql;
 
-        internal override string SqlSelectAll => "select * from Materials;";
-        internal override string SqlSelectSingle => "select * from Materials where Id = @Id;";
-        internal override string SqlAdd => "insert into Materials (Id, Name, UnitSymbol, UnitOf, Amount, Price, CreateDateTime, UpdateDateTime) values (@Id, @Name, @UnitSymbol, @UnitOf, @Amount, @Price, @CreateDateTime, @UpdateDateTime);";
-        internal override string SqlUpdate => @"update Materials
-set 
+internal class MaterialsHandler(IApplicationDbContext applicationDbContext, ILogger<MaterialsHandler> logger)
+    : BaseHandlerWithTags<Material>(applicationDbContext, logger), IMaterials
+{
+    #region Queries
+    internal override string SqlSelectAll => "SELECT * FROM Materials;";
+    internal override string SqlSelectSingle => "SELECT * FROM Materials WHERE Id = @Id;";
+    internal override string SqlAdd => @"INSERT INTO Materials 
+    (Id, 
+    Name, 
+    UnitSymbol, 
+    UnitOf, 
+    Amount, 
+    Price, 
+    CreateDateTime, 
+    UpdateDateTime) 
+VALUES 
+    (@Id, 
+    @Name, 
+    @UnitSymbol, 
+    @UnitOf, 
+    @Amount,
+    @Price, 
+    @CreateDateTime, 
+    @UpdateDateTime);
+";
+    internal override string SqlUpdate => @"UPDATE Materials
+SET 
     Name = @Name,
     UnitSymbol = @UnitSymbol,
     UnitOf = @UnitOf,
     Amount = @Amount,
     Price = @Price,
-    CreateDateTime = @CreateDateTime,
     UpdateDateTime = @UpdateDateTime
-where Id = @Id;";
+WHERE Id = @Id;";
 
-        internal override string SqlDelete => "delete from Materials where Id = @Id;";
+    internal override string SqlDelete => @"
+DELETE FROM Materials_SearchTags WHERE MaterialId = @Id;
+DELETE FROM Materials WHERE Id = @Id;";
+    internal string CanDelete => "SELECT COUNT(*) FROM Formula_Materials WHERE MaterialId = @Id";
+    internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Materials_SearchTags AS mst  ON st.Id = mst.SearchTagId";
+    internal override string SqlGetAllFilterByTags => "SELECT m.* FROM Materials AS m INNER JOIN Materials_SearchTags AS mst ON m.Id = mst.MaterialId WHERE mst.MaterialId =  in @ids";
+    #endregion
 
-        internal string CanDelete => "select count(*) from Formula_Materials where MaterialId = @Id";
-
-        public bool CanByDeleted(Guid materialId)
-        {
-            var result = Execute(connection => connection.ExecuteScalar<int>(CanDelete, new { Id = materialId }));
-            return result == 0;
-        }
+    public bool CanByDeleted(Guid materialId)
+    {
+        var result = Execute(connection => connection.ExecuteScalar<int>(CanDelete, new { Id = materialId }));
+        return result == 0;
     }
 }

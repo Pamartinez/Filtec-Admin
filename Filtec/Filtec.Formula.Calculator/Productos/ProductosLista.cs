@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
@@ -100,17 +101,23 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
                 var currentRow = dgw_Products.CurrentRow;
                 if (currentRow is { DataBoundItem: Product item })
                 {
                     var id = item.Id;
-                    _productosService.Remove(id);
-                    var rowIndex = dgw_Products.CurrentRow.Index;
-                    _dataSource.RemoveAt(rowIndex);
+                    var resultDelete = _productosService.Remove(id);
+                    if (resultDelete)
+                    {
+                        var rowIndex = dgw_Products.CurrentRow.Index;
+                        _dataSource.RemoveAt(rowIndex);
+                    }
+                    else
+                    {
+                        MessageBox.Show(PublicResources.ErrorDelete, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }

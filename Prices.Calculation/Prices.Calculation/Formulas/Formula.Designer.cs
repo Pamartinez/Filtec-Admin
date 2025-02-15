@@ -33,22 +33,19 @@ namespace Prices.Calculation.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Formula));
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             dgw_Ingredients = new CustomDataGridView();
-            Nombre = new DataGridViewTextBoxColumn();
-            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            Amount = new DataGridViewTextBoxColumn();
-            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             groupBox2 = new GroupBox();
             btn_delete_product = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_edit_product = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -91,6 +88,10 @@ namespace Prices.Calculation.Formulas
             label6 = new Label();
             label5 = new Label();
             txt_Name = new TextBox();
+            Name = new DataGridViewTextBoxColumn();
+            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            Amount = new DataGridViewTextBoxColumn();
+            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -130,64 +131,35 @@ namespace Prices.Calculation.Formulas
             // 
             dgw_Ingredients.AllowUserToAddRows = false;
             dgw_Ingredients.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Ingredients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Ingredients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle11.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle11.ForeColor = Color.White;
+            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
+            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             dgw_Ingredients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Ingredients.Columns.AddRange(new DataGridViewColumn[] { Nombre, Unidades, Amount, Price });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgw_Ingredients.DefaultCellStyle = dataGridViewCellStyle3;
+            dgw_Ingredients.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Amount, Price });
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle13.BackColor = Color.White;
+            dataGridViewCellStyle13.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle13.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle13.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = DataGridViewTriState.False;
+            dgw_Ingredients.DefaultCellStyle = dataGridViewCellStyle13;
             dgw_Ingredients.EnableHeadersVisualStyles = false;
             resources.ApplyResources(dgw_Ingredients, "dgw_Ingredients");
             dgw_Ingredients.MultiSelect = false;
             dgw_Ingredients.Name = "dgw_Ingredients";
             dgw_Ingredients.ReadOnly = true;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Ingredients.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle14.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Ingredients.RowsDefaultCellStyle = dataGridViewCellStyle14;
             dgw_Ingredients.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Ingredients.TabStop = false;
-            // 
-            // Nombre
-            // 
-            Nombre.DataPropertyName = "Name";
-            resources.ApplyResources(Nombre, "Nombre");
-            Nombre.Name = "Nombre";
-            Nombre.ReadOnly = true;
-            // 
-            // Unidades
-            // 
-            resources.ApplyResources(Unidades, "Unidades");
-            Unidades.Name = "Unidades";
-            Unidades.ReadOnly = true;
-            Unidades.Resizable = DataGridViewTriState.True;
-            // 
-            // Amount
-            // 
-            Amount.DataPropertyName = "Amount";
-            resources.ApplyResources(Amount, "Amount");
-            Amount.Name = "Amount";
-            Amount.ReadOnly = true;
-            // 
-            // Price
-            // 
-            Price.DataPropertyName = "Price";
-            resources.ApplyResources(Price, "Price");
-            Price.Name = "Price";
-            Price.ReadOnly = true;
-            Price.Resizable = DataGridViewTriState.True;
             // 
             // groupBox2
             // 
@@ -254,37 +226,37 @@ namespace Prices.Calculation.Formulas
             tabPage2.Name = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // dataGridView1
+            // dgw_Discounts
             // 
             dgw_Discounts.AllowUserToAddRows = false;
             dgw_Discounts.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle6.ForeColor = Color.White;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle15.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle16.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle16.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle16.ForeColor = Color.White;
+            dataGridViewCellStyle16.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
             dgw_Discounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Discounts.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle7.BackColor = Color.White;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle7.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle17.BackColor = Color.White;
+            dataGridViewCellStyle17.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle17.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle17.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle17.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle17;
             dgw_Discounts.EnableHeadersVisualStyles = false;
             resources.ApplyResources(dgw_Discounts, "dgw_Discounts");
             dgw_Discounts.MultiSelect = false;
             dgw_Discounts.Name = "dgw_Discounts";
             dgw_Discounts.ReadOnly = true;
-            dataGridViewCellStyle8.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle18.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle18;
             dgw_Discounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Discounts.TabStop = false;
             // 
@@ -617,6 +589,37 @@ namespace Prices.Calculation.Formulas
             txt_Name.Name = "txt_Name";
             txt_Name.TabStop = false;
             // 
+            // Name
+            // 
+            Name.DataPropertyName = "Name";
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            Name.DefaultCellStyle = dataGridViewCellStyle12;
+            resources.ApplyResources(Name, "Name");
+            Name.Name = "Name";
+            Name.ReadOnly = true;
+            // 
+            // Unidades
+            // 
+            resources.ApplyResources(Unidades, "Unidades");
+            Unidades.Name = "Unidades";
+            Unidades.ReadOnly = true;
+            Unidades.Resizable = DataGridViewTriState.True;
+            // 
+            // Amount
+            // 
+            Amount.DataPropertyName = "Amount";
+            resources.ApplyResources(Amount, "Amount");
+            Amount.Name = "Amount";
+            Amount.ReadOnly = true;
+            // 
+            // Price
+            // 
+            Price.DataPropertyName = "Price";
+            resources.ApplyResources(Price, "Price");
+            Price.Name = "Price";
+            Price.ReadOnly = true;
+            Price.Resizable = DataGridViewTriState.True;
+            // 
             // Formula
             // 
             resources.ApplyResources(this, "$this");
@@ -687,13 +690,13 @@ namespace Prices.Calculation.Formulas
         private Label label8;
         private Label label9;
         private ComboBox cb_Type;
-        private DataGridViewTextBoxColumn Nombre;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
-        private DataGridViewTextBoxColumn Amount;
-        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Price;
         private DataGridViewTextBoxColumn DesdeColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn HastaColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn.DataGridViewTextBoxPercentageColumn DescuentoColumn;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PriceColumn;
+        private DataGridViewTextBoxColumn Name;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
+        private DataGridViewTextBoxColumn Amount;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Price;
     }
 }

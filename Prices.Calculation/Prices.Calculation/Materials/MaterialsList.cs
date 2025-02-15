@@ -103,14 +103,19 @@ namespace Prices.Calculation.Materials
                 var id = item.Id;
                 if (_materialesService.CanByDeleted(id))
                 {
-                    var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Question);
+                    var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (result == DialogResult.Yes)
                     {
-
-                        _materialesService.Remove(id);
-                        var rowIndex = dgw_Products.CurrentRow.Index;
-                        _dataSource.RemoveAt(rowIndex);
+                        var resultDelete = _materialesService.Remove(id);
+                        if(resultDelete)
+                        {
+                            var rowIndex = dgw_Products.CurrentRow.Index;
+                            _dataSource.RemoveAt(rowIndex);
+                        }
+                        else
+                        {
+                            MessageBox.Show(Resources.ErrorDelete, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
                     }
                 }
                 else

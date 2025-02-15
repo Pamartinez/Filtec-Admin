@@ -207,4 +207,16 @@
   <data name="SelectRowForDelete" xml:space="preserve">
     <value>Seleccione una fila para eliminar.</value>
   </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorUpdate" xml:space="preserve">
+    <value>Se produjo un error al tratar de actualizar el registro.</value>
+  </data>
+  <data name="ErrorInsert" xml:space="preserve">
+    <value>Se produjo un error al tratar de agregar el registro.</value>
+  </data>
+  <data name="ErrorDelete" xml:space="preserve">
+    <value>Se produjo un error al tratar de borrar el registro.</value>
+  </data>
 </root>

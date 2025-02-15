@@ -1,6 +1,5 @@
 ﻿using Data.Interface;
 using Library;
-using Models;
 using Prices.Calculation.Properties;
 using Services.Interface;
 
@@ -59,7 +58,7 @@ namespace Prices.Calculation.Materials
             }
         }
 
-        private void btnSalvar_Click(object sender, System.EventArgs e)
+        private void btnSalvar_Click(object sender, EventArgs e)
         {
             var valid = true;
             superValidator1.Clear();
@@ -86,26 +85,40 @@ namespace Prices.Calculation.Materials
 
                 if (MaterialItem != null)
                 {
-                    _materialesService.Update(model);
-                    OnInformationChange?.Invoke(this, model);
-                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Close();
-                }
-                else
-                {
-                    _materialesService.Add(model);
-                    OnInformationChange?.Invoke(this, model);
-                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                    if (result == DialogResult.Yes)
+                    var result = _materialesService.Update(model);
+                    if (result)
                     {
-                        cb_Type.SelectedIndex = 0;
-                        txt_Name.Text = "";
-                        txt_Amount.Text = "";
-                        txt_Price.Text = "";
+                        OnInformationChange?.Invoke(this, model);
+                        MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Close();
                     }
                     else
                     {
-                        Close();
+                        MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                else
+                {
+                    var result = _materialesService.Add(model);
+                    if (result)
+                    {
+                        OnInformationChange?.Invoke(this, model);
+                        var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        if (result2 == DialogResult.Yes)
+                        {
+                            cb_Type.SelectedIndex = 0;
+                            txt_Name.Text = "";
+                            txt_Amount.Text = "";
+                            txt_Price.Text = "";
+                        }
+                        else
+                        {
+                            Close();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show(Resources.ErrorInsert, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

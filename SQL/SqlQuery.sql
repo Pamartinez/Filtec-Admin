@@ -9,6 +9,12 @@
     UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
 );
 
+CREATE TABLE Materials_SearchTags (
+    MaterialId UNIQUEIDENTIFIER NOT NULL,
+    SearchTagId UNIQUEIDENTIFIER NOT NULL,
+    FOREIGN KEY (MaterialId) REFERENCES Materials(Id)
+);
+
 CREATE TABLE Formulas (
     Id UNIQUEIDENTIFIER PRIMARY KEY,
     Name NVARCHAR(255) NOT NULL,
@@ -56,7 +62,6 @@ CREATE TABLE Formula_SearchTags (
     SearchTagId UNIQUEIDENTIFIER NOT NULL,
     FOREIGN KEY (FormulaId) REFERENCES Formulas(Id)
 );
-
 
 
 CREATE TABLE Products (

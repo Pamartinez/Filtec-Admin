@@ -1,33 +1,29 @@
-﻿using Data.Interface.Handlers;
+﻿using Dapper;
+using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
 using Microsoft.Extensions.Logging;
 using Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers;
 
-public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
+public abstract class BaseHandlerWithTags<T>(IApplicationDbContext applicationDbContext, ILogger<BaseHandler<T>> logger) : BaseHandler<T>(applicationDbContext, logger), IHandlerWitTags<T>
+    where T : BaseItemWithTags, new()
 {
-    protected BaseHandlerWithTags(IApplicationDbContext applicationDbContext, ILogger logger) : base(applicationDbContext)
-    {
-       
-    }
+    internal abstract string SqlGetAllTags { get; }
+    internal abstract string SqlGetAllFilterByTags { get; }
 
     public virtual List<Guid> GetAllTags()
     {
-        //var items = GetList();
-        //var tags = items.SelectMany(item => item.SearchTagsIds).Distinct().OrderBy(p => p).ToList();
-        //return tags;
-        return null;
+        var tags = Execute(connection => connection.Query<Guid>(SqlGetAllTags).ToList());
+        return tags;
     }
 
     public virtual List<T> GetList(List<Guid> tags)
     {
         if (!tags.Any()) return GetList();
 
-        //var items = Repo.Where(item => item.SearchTagsIds.Any(tags.Contains)).OrderBy(p => p.Name).ToList();
-        //return items;
-
-        return null;
+        var items = Execute(connection => connection.Query<T>(SqlGetAllFilterByTags, new { ids  = tags }).ToList());
+        return items;
     }
 
 }

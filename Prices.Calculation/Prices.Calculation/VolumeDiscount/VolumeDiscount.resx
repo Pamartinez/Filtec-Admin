@@ -139,7 +139,7 @@
     <value>16, 0, 0, 0</value>
   </data>
   <data name="btn_Close.Size" type="System.Drawing.Size, System.Drawing">
-    <value>257, 97</value>
+    <value>261, 77</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="btn_Close.TabIndex" type="System.Int32, mscorlib">
@@ -176,7 +176,7 @@
     <value>16, 0, 0, 0</value>
   </data>
   <data name="btn_save.Size" type="System.Drawing.Size, System.Drawing">
-    <value>257, 97</value>
+    <value>261, 77</value>
   </data>
   <data name="btn_save.TabIndex" type="System.Int32, mscorlib">
     <value>25</value>

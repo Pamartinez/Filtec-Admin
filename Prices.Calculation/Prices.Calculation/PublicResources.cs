@@ -7,6 +7,7 @@ public static  class PublicResources
     public static string  Confirmation => Resources.Confirmation;
     public static string  DeleteConfirmation => Resources.DeleteConfirmation;
     public static string  Discount => Resources.Discount;
+    public static string  Error => Resources.Error;
     public static string  Error_Amount => Resources.Error_Amount;
     public static string  Error_Discount => Resources.Error_Discount;
     public static string  Error_From => Resources.Error_From;
@@ -17,7 +18,10 @@ public static  class PublicResources
     public static string  Error_To => Resources.Error_To;
     public static string  Error_Type => Resources.Error_Type;
     public static string  Error_Units => Resources.Error_Units;
+    public static string  ErrorDelete => Resources.ErrorDelete;
     public static string  ErrorExcel => Resources.ErrorExcel;
+    public static string  ErrorInsert => Resources.ErrorInsert;
+    public static string  ErrorUpdate => Resources.ErrorUpdate;
     public static string  ExportSuccess => Resources.ExportSuccess;
     public static string  Failed => Resources.Failed;
     public static string  From => Resources.From;

@@ -39,13 +39,6 @@ namespace Library
             return ok ? number : 0;
         }
 
-        public static decimal CurrencyToInterger(this object value)
-        {
-            int number;
-            var ok = int.TryParse(value.ToString(), NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out number);
-            return ok ? number : 0;
-        }
-
         public static string ToPercentage(this decimal value)
         {
             return $"{value}%";

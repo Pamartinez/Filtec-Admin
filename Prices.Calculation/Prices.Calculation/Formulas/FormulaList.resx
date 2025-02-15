@@ -469,13 +469,13 @@
   <data name="&gt;&gt;groupBox2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="MaterialName.HeaderText" xml:space="preserve">
+  <data name="Name.HeaderText" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="MaterialName.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="Name.MinimumWidth" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
-  <data name="MaterialName.Width" type="System.Int32, mscorlib">
+  <data name="Name.Width" type="System.Int32, mscorlib">
     <value>114</value>
   </data>
   <data name="Unidades.HeaderText" xml:space="preserve">
@@ -601,10 +601,16 @@
   <data name="&gt;&gt;superValidator1.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.SuperValidator.SuperValidator, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;MaterialName.Name" xml:space="preserve">
-    <value>MaterialName</value>
+  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
+    <value>waitControl1</value>
   </data>
-  <data name="&gt;&gt;MaterialName.Type" xml:space="preserve">
+  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;Name.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="&gt;&gt;Name.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Unidades.Name" xml:space="preserve">
@@ -623,19 +629,19 @@
     <value>PrecioUnidad</value>
   </data>
   <data name="&gt;&gt;PrecioUnidad.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;PrecioBruto.Name" xml:space="preserve">
     <value>PrecioBruto</value>
   </data>
   <data name="&gt;&gt;PrecioBruto.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;PrecioVenta.Name" xml:space="preserve">
     <value>PrecioVenta</value>
   </data>
   <data name="&gt;&gt;PrecioVenta.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;CreateDateTime.Name" xml:space="preserve">
     <value>CreateDateTime</value>
@@ -648,12 +654,6 @@
   </data>
   <data name="&gt;&gt;UpdateDateTime.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
-    <value>waitControl1</value>
-  </data>
-  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>FormulaList</value>

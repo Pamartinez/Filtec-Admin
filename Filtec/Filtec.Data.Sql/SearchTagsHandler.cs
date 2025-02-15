@@ -1,26 +1,29 @@
-﻿using Data.Interface;
+﻿using Dapper;
+using Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
+using Microsoft.Extensions.Logging;
 using Models;
 
 namespace Filtec.Data.Sql;
 
-internal class SearchTagsHandler(IApplicationDbContext applicationDbContext)
-    : BaseHandler<SearchTag>(applicationDbContext), ISearchTagsHandler
+internal class SearchTagsHandler(IApplicationDbContext applicationDbContext, ILogger<SearchTagsHandler> logger)
+    : BaseHandler<SearchTag>(applicationDbContext, logger), ISearchTagsHandler
 {
     public List<SearchTag> GetList(List<Guid> ids)
     {
-        return new List<SearchTag>();
+        var items = Execute(connection => connection.Query<SearchTag>("SELECT * FROM SearchTags WHERE Id in @ids", new { ids }).ToList());
+        return items;
     }
 
     internal override string SqlSelectAll => "SELECT * FROM SearchTags";
     internal override string SqlSelectSingle => "SELECT * FROM SearchTags WHERE Id= @Id";
-    internal override string SqlAdd => "INSERT INTO SearchTags ([Id],[TagName]) VALUES (@Id, @TagName)";
+    internal override string SqlAdd => "INSERT INTO SearchTags ([Id],[Name]) VALUES (@Id, @Name)";
 
     internal override string SqlUpdate => @"UPDATE SearchTags 
 	SET 
 	   Id = @Id
-      ,TagName = @TagName
+      ,Name = @Name
       ,UpdateDateTime = @UpdateDateTime
  WHERE Id = @Id";
 

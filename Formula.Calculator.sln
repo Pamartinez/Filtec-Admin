@@ -69,11 +69,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SQL", "SQL", "{02EA681E-C7D
 		SQL\SqlQuery.sql = SQL\SqlQuery.sql
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Store Procedures", "Store Procedures", "{AA49B9E8-2424-418D-BF29-6B9483201373}"
-	ProjectSection(SolutionItems) = preProject
-		SQL\Store Procedures\pr_Products_Formula.sql = SQL\Store Procedures\pr_Products_Formula.sql
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -217,7 +212,6 @@ Global
 		{0B52AB52-25D2-4246-9011-E5374BA9026F} = {8A38EABF-CFB3-4173-9E53-28E79881C35E}
 		{9B9E43A1-341A-431B-AA5D-353BCC202353} = {2B93CD94-C5F9-4467-B7C5-1839FB2D4979}
 		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {8A38EABF-CFB3-4173-9E53-28E79881C35E}
-		{AA49B9E8-2424-418D-BF29-6B9483201373} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1BD4CB01-DC09-4C0A-B724-31EEC51C214E}

@@ -156,6 +156,15 @@ namespace Prices.Calculation.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        internal static string Error {
+            get {
+                return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The amount is required. It cannot be 0..
         /// </summary>
         internal static string Error_Amount {
@@ -246,11 +255,38 @@ namespace Prices.Calculation.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An error occurred while trying to delete the record..
+        /// </summary>
+        internal static string ErrorDelete {
+            get {
+                return ResourceManager.GetString("ErrorDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to An error occurred trying to create the file..
         /// </summary>
         internal static string ErrorExcel {
             get {
                 return ResourceManager.GetString("ErrorExcel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An error occurred while trying to insert the record..
+        /// </summary>
+        internal static string ErrorInsert {
+            get {
+                return ResourceManager.GetString("ErrorInsert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An error occurred while trying to update the record..
+        /// </summary>
+        internal static string ErrorUpdate {
+            get {
+                return ResourceManager.GetString("ErrorUpdate", resourceCulture);
             }
         }
         

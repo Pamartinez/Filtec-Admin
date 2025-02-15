@@ -4,9 +4,6 @@ using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
-using Library;
-using log4net.Core;
-using log4net.Repository.Hierarchy;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Models;
@@ -14,7 +11,7 @@ using Models;
 namespace Filtec.Data.Sql;
 
 internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogger<ProductsHandler> logger)
-    : BaseHandlerWithTags<Product>(applicationDbContex), IProductsHandler
+    : BaseHandlerWithTags<Product>(applicationDbContex, logger), IProductsHandler
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products";
@@ -25,31 +22,31 @@ SELECT * FROM Products_Discounts where ProductId = @Id;
 SELECT * FROM Products_SearchTags where ProductId = @Id;";
 
     internal override string SqlAdd => @"INSERT INTO Products
-           (Id
-           ,Name
-           ,Round
-           ,Revenue
-           ,IsProfitPercentage
-           ,Amount
-           ,Tax
-           ,UnitSymbol
-           ,UnitOf
-           ,GrossPrice
-           ,CreateDateTime
-           ,UpdateDateTime)
-     VALUES
-           (@Id
-           ,@Name
-           ,@Round
-           ,@Revenue
-           ,@IsProfitPercentage
-           ,@Amount
-           ,@Tax 
-           ,@UnitSymbol
-           ,@UnitOf
-           ,@GrossPrice
-           ,@CreateDateTime
-           ,@UpdateDateTime);
+    (Id
+    ,Name
+    ,Round
+    ,Revenue
+    ,IsProfitPercentage
+    ,Amount
+    ,Tax
+    ,UnitSymbol
+    ,UnitOf
+    ,GrossPrice
+    ,CreateDateTime
+    ,UpdateDateTime)
+VALUES
+    (@Id
+    ,@Name
+    ,@Round
+    ,@Revenue
+    ,@IsProfitPercentage
+    ,@Amount
+    ,@Tax 
+    ,@UnitSymbol
+    ,@UnitOf
+    ,@GrossPrice
+    ,@CreateDateTime
+    ,@UpdateDateTime);
 ";
 
     internal override string SqlUpdate => @"UPDATE Products
@@ -66,19 +63,45 @@ SELECT * FROM Products_SearchTags where ProductId = @Id;";
       ,UpdateDateTime = @UpdateDateTime
  WHERE Id = @Id";
 
-    internal override string SqlDelete => "DELETE FROM Products WHERE Id=@Id";
+    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Products WHERE Id=@Id;";
+    internal string SqlDeleteDiscountsAndSearchTags => @"
+DELETE FROM Products_Discounts WHERE ProductId = @Id;
+DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
+
+    internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
+    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids";
+
     #endregion
 
-    //public override bool Add(Product item)
-    //{
-    //    item.Id = Guid.NewGuid();
-    //    item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-    //    var result = Execute(connection=> AddProduct(connection, item));
-    //    return result;
-    //}
     public override List<Product> GetList()
     {
-        return GetListAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+        return Execute(connection =>
+        {
+            var products = base.GetList();
+            var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
+            Parallel.ForEach(products, options, (product, cancellationToken) =>
+            {
+                string sql = @"
+SELECT * FROM Products_Discounts where ProductId = @Id;
+SELECT * FROM Products_SearchTags where ProductId = @Id;
+";
+
+                try
+                {
+                    using (var multi = connection.QueryMultiple(sql, new { Id = product.Id }))
+                    {
+                        product.Discounts = multi.Read<DiscountItem>().ToList();
+                        product.SearchTagsIds = multi.Read<Guid>().ToList();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Database error occurred");
+                }
+            });
+
+            return products;
+        });
     }
 
     public override Product Get(Guid id)
@@ -97,51 +120,23 @@ SELECT * FROM Products_SearchTags where ProductId = @Id;";
         return result;
     }
 
-    public override async Task<List<Product>> GetListAsync()
-    {
-        var results = await ExecuteAsync(connection => GetListAsync(connection)).ConfigureAwait(false);
-        return results;
-    }
-
     public override bool Add( Product item)
     {
-        //connection.Open();
-        var result =  Execute(connection =>
+        var result = ExecuteTransaction(transaction =>
         {
             item.Id = Guid.NewGuid();
             item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-            try
+            var affectedRows = transaction.Execute(SqlAdd, item);
+
+            if (affectedRows == 1)
             {
-                using (var transaction = connection.BeginTransaction())
-                {
-                    // Dapper
-                    var affectedRows = transaction.Execute(SqlAdd, item);
-
-                    if (affectedRows == 1)
-                    {
-                        foreach (var discount in item.Discounts)
-                        {
-                            transaction.Execute("INSERT INTO Products_Discounts([ProductId],[From] ,[To] ,[Discount]) VALUES (@ProductId ,@From  ,@To, @Discount)",
-                                new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
-                        }
-
-                        foreach (var searchTagsId in item.SearchTagsIds)
-                        {
-                            transaction.Execute("INSERT INTO Products_Discounts([ProductId],[SearchTagId]) VALUES (@ProductId ,@SearchTagId)", new { ProductId = item.Id, SearchTagId = searchTagsId });
-                        }
-
-                        // Dapper Transaction
-                        transaction.Commit();
-                    }
-
-                }
+                AddRows(item, transaction);
             }
-            catch (Exception e)
+            else
             {
-                return false;
+                transaction.Rollback();
+                throw new Exception($"Add fail for Product: {item.Id}");
             }
-
-            return true;
         });
 
         return result;
@@ -149,67 +144,42 @@ SELECT * FROM Products_SearchTags where ProductId = @Id;";
 
     public override bool Update(Product item)
     {
-        var result = Execute(connection =>
+        var result = ExecuteTransaction(transaction =>
         {
             item.UpdateDateTime = DateTime.Now;
-            try
+            var affectedRows = transaction.Execute(SqlUpdate, item);
+
+            if (affectedRows == 2)
             {
-                using (var transaction = connection.BeginTransaction())
-                {
-                    // Dapper
-                    var affectedRows = transaction.Execute(SqlUpdate, item);
-
-                    if (affectedRows == 1)
-                    {
-                        foreach (var discount in item.Discounts)
-                        {
-                            transaction.Execute("INSERT INTO Products_Discounts([ProductId],[From] ,[To] ,[Discount]) VALUES (@ProductId ,@From  ,@To, @Discount)",
-                                new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
-                        }
-
-                        foreach (var searchTagsId in item.SearchTagsIds)
-                        {
-                            transaction.Execute("INSERT INTO Products_Discounts([ProductId],[SearchTagId]) VALUES (@ProductId ,@SearchTagId)", new { ProductId = item.Id, SearchTagId = searchTagsId });
-                        }
-
-                        // Dapper Transaction
-                        transaction.Commit();
-                    }
-
-                }
+                transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
+                AddRows(item, transaction);
             }
-            catch (Exception e)
+            else
             {
-                return false;
+                transaction.Rollback();
+                throw new Exception($"Update fail for Product: {item.Id}");
             }
-
-            return true;
         });
 
         return result;
     }
 
-    public async Task<List<Product>> GetListAsync(SqlConnection connection)
+    public override bool Remove(Guid id)
     {
-        var products = base.GetList();
-
-        var options = new ParallelOptions { MaxDegreeOfParallelism = 10};
-        await Parallel.ForEachAsync(products, options, async (product, cancellationToken) =>
+        var result = ExecuteTransaction(transaction =>
         {
-            string sql = @"
-SELECT * FROM Products_Discounts where ProductId = @Id;
-SELECT * FROM Products_SearchTags where ProductId = @IdD;
-";
-            using (var multi = await connection.QueryMultipleAsync(sql, new { orderID = 1 }))
-            {
-                product.Discounts = multi.Read<DiscountItem>().ToList();
-                product.SearchTagsIds = multi.Read<Guid>().ToList();
-            }
-          
+            transaction.Execute(SqlDelete, new { Id = id });
         });
 
-        return products;
+        return result;
     }
 
+    private static void AddRows(Product item, SqlTransaction transaction)
+    {
+        var discounts = item.Discounts.Select(discount => new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
+        transaction.Execute("INSERT INTO Products_Discounts(ProductId,From,To,Discount) VALUES (@ProductId ,@From  ,@To, @Discount)", discounts);
 
+        var searchTags = item.SearchTagsIds.Select(searchTagsId => new { ProductId = item.Id, SearchTagId = searchTagsId });
+        transaction.Execute("INSERT INTO Products_SearchTags(ProductId,SearchTagId) VALUES (@ProductId ,@SearchTagId)", searchTags);
+    }
 }

@@ -10,6 +10,8 @@ using Data.Interface;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Prices.Calculation.Properties;
+using Telerik.Windows.Diagrams.Core;
+using Filtec.Formula.Calculator.Properties;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -36,6 +38,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void Producto_Load(object sender, EventArgs e)
         {
+            tags_list.SetAutoCompleteDataSource();
             numericUpDown_unidades.Maximum = MaxValue;
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
@@ -111,8 +114,19 @@ namespace Filtec.Formula.Calculator.Productos
 
             temp.SetCalculatePrices();
 
+            UpdateDiscounts(temp);
+
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
+        }
+
+        private void UpdateDiscounts(Product temp)
+        {
+            _dataSourceDescuentoItems.ForEach(item =>
+            {
+                item.CalculatePriceDiscount(temp);
+            });
+            dgw_Discounts.Refresh();
         }
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
@@ -127,6 +141,14 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 _dataSourceDescuentoItems.Add(ingredient);
                 _dataSourceDescuentoItems.ApplySort(p => p.From);
+
+                var temp = new Product
+                {
+                    Round = numericUpDown_redondeo.Value.ToType<int>(),
+                    UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
+                };
+                UpdateDiscounts(temp);
+
                 btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
             };
             form.StartPosition = FormStartPosition.CenterParent;
@@ -148,8 +170,14 @@ namespace Filtec.Formula.Calculator.Productos
                 {
                     _dataSourceDescuentoItems[rowIndex] = descuento;
                     _dataSourceDescuentoItems.ApplySort(p => p.From);
-                };
 
+                    var temp = new Product
+                    {
+                        Round = numericUpDown_redondeo.Value.ToType<int>(),
+                        UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
+                    };
+                    UpdateDiscounts(temp);
+                };
 
                 form.StartPosition = FormStartPosition.CenterParent;
                 form.ShowDialog(this);
@@ -206,34 +234,48 @@ namespace Filtec.Formula.Calculator.Productos
 
                 if (ProductoItem != null)
                 {
-                    _productosService.Update(formula);
-                    OnInformationChange?.Invoke(this, formula);
-                    MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Close();
-                }
-                else
-                {
-                    _productosService.Add(formula);
-                    OnInformationChange?.Invoke(this, formula);
-                    var result = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                    if (result == DialogResult.Yes)
+                    var result = _productosService.Update(formula);
+                    if (result)
                     {
-                        btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
-                        txt_Name.Text = "";
-                        txt_PriceBruto.Text = "";
-                        txt_PriceVenta.Text = "";
-                        txt_precio_unidad.Text = "";
-                        txt_ganancia.Text = @"10";
-                        radioButton_Procentaje.Checked = true;
-                        numericUpDown_impuesto.Value = 1;
-                        numericUpDown_redondeo.Value = 0;
-                        numericUpDown_unidades.Value = 1;
-                        _dataSourceDescuentoItems.Clear();
-                        tags_list.Clear();
+                        OnInformationChange?.Invoke(this, formula);
+                        MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Close();
                     }
                     else
                     {
-                        Close();
+                        MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                else
+                {
+                    var result = _productosService.Add(formula);
+                    if (result)
+                    {
+                        OnInformationChange?.Invoke(this, formula);
+                        var result2 = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        if (result2 == DialogResult.Yes)
+                        {
+                            btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
+                            txt_Name.Text = "";
+                            txt_PriceBruto.Text = "";
+                            txt_PriceVenta.Text = "";
+                            txt_precio_unidad.Text = "";
+                            txt_ganancia.Text = @"10";
+                            radioButton_Procentaje.Checked = true;
+                            numericUpDown_impuesto.Value = 1;
+                            numericUpDown_redondeo.Value = 0;
+                            numericUpDown_unidades.Value = 1;
+                            _dataSourceDescuentoItems.Clear();
+                            tags_list.Clear();
+                        }
+                        else
+                        {
+                            Close();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
