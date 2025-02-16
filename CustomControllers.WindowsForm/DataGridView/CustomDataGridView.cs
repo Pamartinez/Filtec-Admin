@@ -1,6 +1,4 @@
 ﻿
-using System.Windows.Forms;
-
 namespace CustomControllers.WindowsForm.DataGridView
 {
     public class CustomDataGridView : System.Windows.Forms.DataGridView
@@ -17,6 +15,7 @@ namespace CustomControllers.WindowsForm.DataGridView
 
 
             EnableHeadersVisualStyles = false;
+            
             var dataGridViewCellStyle = new DataGridViewCellStyle
             {
                 Alignment = DataGridViewContentAlignment.MiddleCenter,
@@ -27,6 +26,7 @@ namespace CustomControllers.WindowsForm.DataGridView
                 BackColor = Color.FromArgb(79, 129, 189),
                 ForeColor = Color.White
             };
+
             ColumnHeadersDefaultCellStyle = dataGridViewCellStyle;
 
 
@@ -35,7 +35,7 @@ namespace CustomControllers.WindowsForm.DataGridView
             RowsDefaultCellStyle.BackColor = Color.FromArgb(220, 230, 241);
             AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(184, 204, 242);
             DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            this.DataBindingComplete+=OnDataBindingComplete; 
+            DataBindingComplete+=OnDataBindingComplete; 
         }
 
         private void OnDataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)

@@ -1,6 +1,6 @@
-﻿using Models.BaseItems;
+﻿using Prices.Calculation.Models.BaseItems;
 
-namespace Models;
+namespace Prices.Calculation.Models;
 
 public class SearchTag : BaseItem
 {

@@ -1,8 +1,8 @@
-﻿using Models.BaseItems;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Text.Json.Serialization;
+using Prices.Calculation.Models.BaseItems;
 
-namespace Models;
+namespace Prices.Calculation.Models;
 
 public class SearchTageRelationShip: BaseItem
 {

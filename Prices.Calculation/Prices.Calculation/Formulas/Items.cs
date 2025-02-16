@@ -1,6 +1,6 @@
 ﻿using Data.Interface;
 using Library;
-using Models;
+using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Services.Interface;
 using Telerik.WinControls.Data;

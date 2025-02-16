@@ -1,4 +1,4 @@
-﻿namespace Models.BaseItems;
+﻿namespace Prices.Calculation.Models.BaseItems;
 
 public class BaseItemWithTags : BaseItem
 {

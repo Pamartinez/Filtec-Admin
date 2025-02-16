@@ -2,7 +2,7 @@
 using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
 using Microsoft.Extensions.Logging;
-using Models.BaseItems;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers;
 

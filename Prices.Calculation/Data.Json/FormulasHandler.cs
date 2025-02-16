@@ -1,7 +1,7 @@
 ﻿using Data.Interface;
 using Data.Json.Dependency;
 using Data.Json.Handlers;
-using Models;
+using Prices.Calculation.Models;
 
 namespace Data.Json
 {

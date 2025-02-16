@@ -4,7 +4,7 @@ using System.Text.Json.Serialization.Metadata;
 using Data.Interface.Handlers;
 using Data.Json.Dependency;
 using Library;
-using Models.BaseItems;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Data.Json.Handlers
 {

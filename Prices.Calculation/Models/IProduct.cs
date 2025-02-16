@@ -1,4 +1,4 @@
-﻿namespace Models;
+﻿namespace Prices.Calculation.Models;
 
 public interface IProduct
 {

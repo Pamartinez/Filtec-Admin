@@ -6,7 +6,7 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Models;
+using Prices.Calculation.Models;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Filtec.Data.Sql;

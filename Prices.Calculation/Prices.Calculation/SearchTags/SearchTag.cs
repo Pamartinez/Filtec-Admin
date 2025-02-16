@@ -1,5 +1,4 @@
-﻿using Models;
-using Prices.Calculation.Properties;
+﻿using Prices.Calculation.Properties;
 using Services.Interface;
 using System.Diagnostics;
 

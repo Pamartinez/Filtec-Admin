@@ -1,5 +1,5 @@
 ﻿using ClosedXML.Excel;
-using Models;
+using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Services.Interface;
 

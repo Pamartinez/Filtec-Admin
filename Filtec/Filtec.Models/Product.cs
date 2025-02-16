@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
-using Models;
-using Models.BaseItems;
+using Prices.Calculation.Models;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Filtec.Models;
 

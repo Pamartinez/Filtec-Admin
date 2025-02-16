@@ -1,4 +1,4 @@
-﻿using Models;
+﻿using Prices.Calculation.Models;
 
 namespace Services.Interface
 {

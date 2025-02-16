@@ -1,5 +1,5 @@
 ﻿using Library;
-using Models;
+using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 
 namespace Prices.Calculation.VolumeDiscount

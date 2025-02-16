@@ -3,7 +3,7 @@ using Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
 using Microsoft.Extensions.Logging;
-using Models;
+using Prices.Calculation.Models;
 
 namespace Filtec.Data.Sql;
 

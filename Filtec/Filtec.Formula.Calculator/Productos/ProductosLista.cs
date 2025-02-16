@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
-using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;

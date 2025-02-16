@@ -37,6 +37,7 @@
             // 
             tabPage1.Controls.Add(btn_Export);
             tabPage1.Controls.Add(btn_Products);
+            tabPage1.Controls.SetChildIndex(btn_Materials, 0);
             tabPage1.Controls.SetChildIndex(btn_SearchTags, 0);
             tabPage1.Controls.SetChildIndex(btn_Recipe, 0);
             tabPage1.Controls.SetChildIndex(btn_Products, 0);
@@ -52,6 +53,11 @@
             // 
             btn_SearchTags.FlatAppearance.BorderSize = 0;
             btn_SearchTags.Location = new Point(707, 27);
+            // 
+            // btn_Materials
+            // 
+            btn_Materials.FlatAppearance.BorderSize = 0;
+            btn_Materials.Click += btn_Materials_Click;
             // 
             // btn_Products
             // 

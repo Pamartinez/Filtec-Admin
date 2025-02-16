@@ -185,7 +185,6 @@
         private TabPage tabPage4;
         private Panel panel1;
         private TabControl tabControl1;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Materials;
         private TabPage tabPage2;
         private GroupBox groupBox1;
         private RadioButton MdiChild;
@@ -193,5 +192,6 @@
         public TabPage tabPage1;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Recipe;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_SearchTags;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Materials;
     }
 }

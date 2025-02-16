@@ -1,7 +1,7 @@
 ﻿using Data.Interface;
 using Services.Interface;
-using Models;
 using System.Collections.Concurrent;
+using Prices.Calculation.Models;
 using Services.BaseServices;
 
 namespace Services

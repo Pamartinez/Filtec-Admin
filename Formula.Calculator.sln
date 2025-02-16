@@ -12,7 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		NuGet.Config = NuGet.Config
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Models", "Prices.Calculation\Models\Models.csproj", "{2CE028B3-8397-4D58-8998-0BB0F682057F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Prices.Calculation.Models", "Prices.Calculation\Models\Prices.Calculation.Models.csproj", "{2CE028B3-8397-4D58-8998-0BB0F682057F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Data.Interface", "Prices.Calculation\Data.Interface\Data.Interface.csproj", "{88C185C9-A6C4-46A0-89BD-56E1C758088E}"
 EndProject

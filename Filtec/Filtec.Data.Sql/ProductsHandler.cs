@@ -6,13 +6,12 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Models;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using Prices.Calculation.Models;
 
 namespace Filtec.Data.Sql;
 
-internal class ProductsHandler(IApplicationDbContext applicationDbContex, ILogger<ProductsHandler> logger)
-    : BaseHandlerWithTags<Product>(applicationDbContex, logger), IProductsHandler
+internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogger<ProductsHandler> logger)
+    : BaseHandlerWithTags<Product>(applicationDbContext, logger), IProductsHandler
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products";

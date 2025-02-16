@@ -1,5 +1,5 @@
-﻿using Models.BaseItems;
-using System.ComponentModel;
+﻿using System.ComponentModel;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Data.Interface.Handlers
 {

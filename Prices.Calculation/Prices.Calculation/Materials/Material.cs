@@ -10,7 +10,7 @@ namespace Prices.Calculation.Materials
         private readonly IMaterialesService _materialesService;
         private readonly ISearchTagsHandler _searchTagsHandler;
         public event EventHandler<Models.Material> OnInformationChange;
-        public Models.Material? MaterialItem { get; internal set; }
+        public Models.Material? MaterialItem { get; set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 

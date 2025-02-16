@@ -1,5 +1,5 @@
 ﻿using Data.Interface;
-using Models;
+using Prices.Calculation.Models;
 using Services.BaseServices;
 using Services.Interface;
 

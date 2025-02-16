@@ -1,6 +1,6 @@
 ﻿using Data.Interface.Handlers;
 using Data.Json.Dependency;
-using Models.BaseItems;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Data.Json.Handlers;
 

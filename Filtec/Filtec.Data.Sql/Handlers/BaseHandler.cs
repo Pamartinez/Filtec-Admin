@@ -4,7 +4,7 @@ using Filtec.Data.Sql.Dependency;
 using Library;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Models.BaseItems;
+using Prices.Calculation.Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers
 {

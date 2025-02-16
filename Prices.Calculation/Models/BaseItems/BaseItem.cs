@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
-namespace Models.BaseItems
+namespace Prices.Calculation.Models.BaseItems
 {
     public class BaseItem
     {

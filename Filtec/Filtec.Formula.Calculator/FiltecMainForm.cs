@@ -1,4 +1,5 @@
 ﻿using Filtec.Formula.Calculator.Export;
+using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Productos;
 using Prices.Calculation;
 using Prices.Calculation.Services;
@@ -8,7 +9,7 @@ namespace Filtec.Formula.Calculator
     public partial class FiltecMainForm : MainForm
     {
         private readonly IExportServices _exportServices;
-        public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices, IIconSetUp iconSetUp) : 
+        public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices, IIconSetUp iconSetUp) :
             base(dependencyInjectionInvoker, iconSetUp)
         {
             _exportServices = exportServices;
@@ -22,6 +23,11 @@ namespace Filtec.Formula.Calculator
             ShowForm<ProductosLista>();
         }
 
+        private void btn_Materials_Click(object sender, EventArgs e)
+        {
+            ShowForm<FiltecMaterialsList>();
+        }
+
         private void btn_Export_Click(object sender, EventArgs e)
         {
             Cursor = Cursors.WaitCursor;
@@ -31,11 +37,10 @@ namespace Filtec.Formula.Calculator
             ButtonEnable(true);
         }
 
-
         public override void ButtonEnable(bool enable)
         {
             base.ButtonEnable(enable);
-            btn_Products.Enabled =  btn_Export.Enabled = enable;
+            btn_Products.Enabled = btn_Export.Enabled = enable;
         }
     }
 }

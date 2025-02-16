@@ -1,5 +1,5 @@
 ﻿using Data.Interface.Handlers;
-using Models.BaseItems;
+using Prices.Calculation.Models.BaseItems;
 using Services.Interface.BaseServices;
 
 namespace Services.BaseServices

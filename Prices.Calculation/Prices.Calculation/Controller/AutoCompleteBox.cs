@@ -1,6 +1,6 @@
 ﻿using CustomControllers.WindowsForm;
 using Data.Interface;
-using Models;
+using Prices.Calculation.Models;
 
 namespace Prices.Calculation.Controller;
 

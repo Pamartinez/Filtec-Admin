@@ -1,5 +1,4 @@
 ﻿using Library;
-using Models;
 using Prices.Calculation;
 using Services.Interface;
 using Prices.Calculation.Helpers;
@@ -9,9 +8,9 @@ using static System.Decimal;
 using Data.Interface;
 using Filtec.Models;
 using Filtec.Services.Interface;
+using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Telerik.Windows.Diagrams.Core;
-using Filtec.Formula.Calculator.Properties;
 
 namespace Filtec.Formula.Calculator.Productos
 {

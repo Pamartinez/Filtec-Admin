@@ -1,5 +1,5 @@
 ﻿using Data.Interface.Handlers;
-using Models;
+using Prices.Calculation.Models;
 
 namespace Data.Interface
 {

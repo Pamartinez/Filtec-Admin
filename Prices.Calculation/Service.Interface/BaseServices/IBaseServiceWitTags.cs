@@ -1,4 +1,4 @@
-﻿using Models.BaseItems;
+﻿using Prices.Calculation.Models.BaseItems;
 
 namespace Services.Interface.BaseServices;
 
