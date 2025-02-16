@@ -8,13 +8,13 @@ using Prices.Calculation.Models.BaseItems;
 
 namespace Data.Json.Handlers
 {
-    public abstract class BaseHandler<T> : IHandler<T> where T : BaseItem
+    public abstract class Handler<T> : IHandler<T> where T : BaseItem
     {
         internal List<T> Repo { get; }
         private string Path { get; }
         private JsonSerializerOptions Options { get; }
 
-        protected BaseHandler(FolderJson confFolderJson, string jsonFileName)
+        protected Handler(FolderJson confFolderJson, string jsonFileName)
         {
             Path = System.IO.Path.Combine(confFolderJson.Path, jsonFileName);
 

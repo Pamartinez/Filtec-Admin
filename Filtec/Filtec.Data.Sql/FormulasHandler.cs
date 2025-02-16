@@ -3,16 +3,14 @@ using Dapper;
 using Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
-using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Prices.Calculation.Models;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Filtec.Data.Sql;
 
 internal class FormulasHandler(IApplicationDbContext applicationDbContex, ILogger<FormulasHandler> logger)
-    : BaseHandlerWithTags<Formula>(applicationDbContex, logger), IFormulasHandler
+    : HandlerWithTags<Formula>(applicationDbContex, logger), IFormulasHandler
 {
     #region Queries
 

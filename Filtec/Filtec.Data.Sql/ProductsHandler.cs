@@ -11,7 +11,7 @@ using Prices.Calculation.Models;
 namespace Filtec.Data.Sql;
 
 internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogger<ProductsHandler> logger)
-    : BaseHandlerWithTags<Product>(applicationDbContext, logger), IProductsHandler
+    : HandlerWithTags<Product>(applicationDbContext, logger), IProductsHandler
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products";

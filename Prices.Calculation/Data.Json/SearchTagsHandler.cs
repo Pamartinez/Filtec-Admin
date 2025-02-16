@@ -6,7 +6,7 @@ using Prices.Calculation.Models;
 namespace Data.Json;
 
 internal class SearchTagsHandler(FolderJson confFolderJson)
-    : BaseHandler<SearchTag>(confFolderJson, "searchtags.json"), ISearchTagsHandler
+    : Handler<SearchTag>(confFolderJson, "searchtags.json"), ISearchTagsHandler
 {
     public List<SearchTag> GetList(List<Guid> ids)
     {

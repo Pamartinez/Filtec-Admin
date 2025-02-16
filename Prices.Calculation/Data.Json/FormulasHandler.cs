@@ -6,7 +6,7 @@ using Prices.Calculation.Models;
 namespace Data.Json
 {
     internal class FormulasHandler(FolderJson confFolderJson)
-        : BaseHandlerWithTags<Formula>( confFolderJson, "formulas.json"), IFormulasHandler
+        : HandlerWitTags<Formula>( confFolderJson, "formulas.json"), IFormulasHandler
     {
         public List<Formula> GetByMaterialId(Guid materialId)
         {

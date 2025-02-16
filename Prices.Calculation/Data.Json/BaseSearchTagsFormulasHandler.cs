@@ -18,7 +18,7 @@ internal class SearchTagsFormulasHandler(FolderJson confFolderJson)
 }
 
 internal class BaseSearchTagsFormulasHandler(FolderJson confFolderJson, string jsonFileName)
-    : BaseHandler<SearchTageRelationShip>(confFolderJson, jsonFileName), IBaseSearchTagsFormulasHandler
+    : Handler<SearchTageRelationShip>(confFolderJson, jsonFileName), IBaseSearchTagsFormulasHandler
 {
     
     public bool Add(Guid id, List<Guid> searchTagIds)

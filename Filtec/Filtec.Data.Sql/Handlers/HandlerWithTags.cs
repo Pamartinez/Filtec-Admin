@@ -1,20 +1,20 @@
-﻿using Data.Interface.Handlers;
-using Data.Json.Dependency;
+﻿using Dapper;
+using Data.Interface.Handlers;
+using Filtec.Data.Sql.Dependency;
+using Microsoft.Extensions.Logging;
 using Prices.Calculation.Models.BaseItems;
 
-namespace Data.Json.Handlers;
+namespace Filtec.Data.Sql.Handlers;
 
-public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T> where T : BaseItemWithTags
+public abstract class HandlerWithTags<T>(IApplicationDbContext applicationDbContext, ILogger<Handler<T>> logger) : Handler<T>(applicationDbContext, logger), IHandlerWitTags<T>
+    where T : BaseItemWithTags, new()
 {
-    protected BaseHandlerWithTags(FolderJson confFolderJson, string jsonFileName) : base(confFolderJson, jsonFileName)
-    {
-       
-    }
+    internal abstract string SqlGetAllTags { get; }
+    internal abstract string SqlGetAllFilterByTags { get; }
 
     public virtual List<Guid> GetAllTags()
     {
-        var items = GetList();
-        var tags = items.SelectMany(item => item.SearchTagsIds).Distinct().OrderBy(p => p).ToList();
+        var tags = Execute(connection => connection.Query<Guid>(SqlGetAllTags).ToList());
         return tags;
     }
 
@@ -22,9 +22,8 @@ public abstract class BaseHandlerWithTags<T> : BaseHandler<T>, IHandlerWitTags<T
     {
         if (!tags.Any()) return GetList();
 
-        var items = Repo.Where(item => item.SearchTagsIds.Any(tags.Contains)).OrderBy(p => p.Name).ToList();
+        var items = Execute(connection => connection.Query<T>(SqlGetAllFilterByTags, new { ids  = tags }).ToList());
         return items;
-
     }
 
 }

@@ -8,10 +8,10 @@ using Prices.Calculation.Models.BaseItems;
 
 namespace Filtec.Data.Sql.Handlers
 {
-    public abstract class BaseHandler<T>(IApplicationDbContext applicationDbContext, ILogger<BaseHandler<T>> logger) : IHandler<T>
+    public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILogger<Handler<T>> logger) : IHandler<T>
         where T : BaseItem, new()
     {
-        public ILogger<BaseHandler<T>> Logger { get; } = logger;
+        public ILogger<Handler<T>> Logger { get; } = logger;
 
         internal abstract string SqlSelectAll { get; }
         internal abstract string SqlSelectSingle{ get; }

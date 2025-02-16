@@ -8,7 +8,7 @@ using Prices.Calculation.Models;
 namespace Filtec.Data.Sql;
 
 internal class SearchTagsHandler(IApplicationDbContext applicationDbContext, ILogger<SearchTagsHandler> logger)
-    : BaseHandler<SearchTag>(applicationDbContext, logger), ISearchTagsHandler
+    : Handler<SearchTag>(applicationDbContext, logger), ISearchTagsHandler
 {
     public List<SearchTag> GetList(List<Guid> ids)
     {
