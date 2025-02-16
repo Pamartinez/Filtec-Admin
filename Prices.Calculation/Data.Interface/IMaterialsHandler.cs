@@ -3,7 +3,7 @@ using Prices.Calculation.Models;
 
 namespace Data.Interface
 {
-    public interface IMaterials: IHandlerWitTags<Material>
+    public interface IMaterialsHandler: IHandlerWitTags<Material>
     {
         bool CanByDeleted(Guid materialId);
     }

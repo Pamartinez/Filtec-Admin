@@ -6,7 +6,7 @@ using Prices.Calculation.Models;
 namespace Data.Json
 {
     internal class MaterialsHandler(FolderJson confFolderJson, IFormulasHandler formulasHandler)
-        : BaseHandlerWithTags<Material>(confFolderJson, "materiales.json"), IMaterials
+        : BaseHandlerWithTags<Material>(confFolderJson, "materiales.json"), IMaterialsHandler
     {
         public bool CanByDeleted(Guid materialId)
         {

@@ -8,7 +8,7 @@ using Prices.Calculation.Models;
 namespace Filtec.Data.Sql;
 
 internal class MaterialsHandler(IApplicationDbContext applicationDbContext, ILogger<MaterialsHandler> logger)
-    : BaseHandlerWithTags<Material>(applicationDbContext, logger), IMaterials
+    : BaseHandlerWithTags<Material>(applicationDbContext, logger), IMaterialsHandler
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Materials;";

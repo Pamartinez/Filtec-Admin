@@ -23,7 +23,7 @@ namespace Filtec.Data.Sql.Dependency
             services.Configure<ConnectionStrings>(configuration.GetSection("ConnectionStrings"));
             services.AddSingleton<IApplicationDbContext, ApplicationDbContext>();
             services.AddSingleton<IProductsHandler, ProductsHandler>();
-            services.AddSingleton<IMaterials, MaterialsHandler>();
+            services.AddSingleton<IMaterialsHandler, MaterialsHandler>();
             services.AddSingleton<IFormulasHandler, FormulasHandler>();
             services.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
         }

@@ -18,7 +18,7 @@ namespace Data.Json.Data.Dependency
             }
             
             service.AddSingleton(new FolderJson { Path = folder.FullName });
-            service.AddSingleton<IMaterials, MaterialsHandler>();
+            service.AddSingleton<IMaterialsHandler, MaterialsHandler>();
             service.AddSingleton<IFormulasHandler, FormulasHandler>();
             service.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
             //service.AddSingleton<ISearchTagsMaterialsHandler, SearchTagsMaterialsHandler>();
