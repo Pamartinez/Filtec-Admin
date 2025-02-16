@@ -50,15 +50,15 @@ namespace Filtec.Formula.Calculator.Productos
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            saveFileDialog1 = new SaveFileDialog();
-            Name = new DataGridViewTextBoxColumn();
+            ProductName = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxCustomColumn();
             Cantidad = new DataGridViewTextBoxCustomColumn();
             Price = new DataGridViewTextBoxCustomColumn();
             PrecioVenta = new DataGridViewTextBoxCustomColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
@@ -283,7 +283,7 @@ namespace Filtec.Formula.Calculator.Productos
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { ProductName, Unidades, Cantidad, Price, PrecioVenta, CreateDateTime, UpdateDateTime });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
@@ -306,26 +306,16 @@ namespace Filtec.Formula.Calculator.Productos
             dgw_Products.TabIndex = 2;
             dgw_Products.TabStop = false;
             // 
-            // waitControl1
+            // ProductName
             // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
-            // 
-            // saveFileDialog1
-            // 
-            saveFileDialog1.DefaultExt = "xlsx";
-            saveFileDialog1.Filter = "Excel|*.xlsx";
-            // 
-            // Name
-            // 
-            Name.DataPropertyName = "Name";
+            ProductName.DataPropertyName = "Name";
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            Name.DefaultCellStyle = dataGridViewCellStyle3;
-            Name.HeaderText = "Nombre";
-            Name.MinimumWidth = 9;
-            Name.Name = "Name";
-            Name.ReadOnly = true;
-            Name.Width = 138;
+            ProductName.DefaultCellStyle = dataGridViewCellStyle3;
+            ProductName.HeaderText = "Nombre";
+            ProductName.MinimumWidth = 9;
+            ProductName.Name = "ProductName";
+            ProductName.ReadOnly = true;
+            ProductName.Width = 138;
             // 
             // Unidades
             // 
@@ -379,6 +369,16 @@ namespace Filtec.Formula.Calculator.Productos
             UpdateDateTime.ReadOnly = true;
             UpdateDateTime.Width = 173;
             // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.DefaultExt = "xlsx";
+            saveFileDialog1.Filter = "Excel|*.xlsx";
+            // 
             // ProductosLista
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -419,7 +419,7 @@ namespace Filtec.Formula.Calculator.Productos
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
         private SaveFileDialog saveFileDialog1;
-        private DataGridViewTextBoxColumn Name;
+        private DataGridViewTextBoxColumn ProductName;
         private DataGridViewTextBoxCustomColumn Unidades;
         private DataGridViewTextBoxCustomColumn Cantidad;
         private DataGridViewTextBoxCustomColumn Price;

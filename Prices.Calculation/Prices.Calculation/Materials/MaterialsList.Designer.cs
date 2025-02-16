@@ -50,13 +50,13 @@ namespace Prices.Calculation.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            Name = new DataGridViewTextBoxColumn();
+            MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -218,7 +218,7 @@ namespace Prices.Calculation.Materials
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
@@ -237,19 +237,14 @@ namespace Prices.Calculation.Materials
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.TabStop = false;
             // 
-            // waitControl1
+            // MaterialName
             // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
-            // 
-            // Name
-            // 
-            Name.DataPropertyName = "Name";
+            MaterialName.DataPropertyName = "Name";
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            Name.DefaultCellStyle = dataGridViewCellStyle3;
-            resources.ApplyResources(Name, "Name");
-            Name.Name = "Name";
-            Name.ReadOnly = true;
+            MaterialName.DefaultCellStyle = dataGridViewCellStyle3;
+            resources.ApplyResources(MaterialName, "MaterialName");
+            MaterialName.Name = "MaterialName";
+            MaterialName.ReadOnly = true;
             // 
             // Unidades
             // 
@@ -286,6 +281,11 @@ namespace Prices.Calculation.Materials
             UpdateDateTime.Name = "UpdateDateTime";
             UpdateDateTime.ReadOnly = true;
             // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
             // MaterialsList
             // 
             resources.ApplyResources(this, "$this");
@@ -321,7 +321,7 @@ namespace Prices.Calculation.Materials
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
-        private DataGridViewTextBoxColumn Name;
+        private DataGridViewTextBoxColumn MaterialName;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;

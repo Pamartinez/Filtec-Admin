@@ -10,15 +10,10 @@ namespace Filtec.Formula.Calculator.Export
         void ExportProduct();
     }
 
-    internal class ExportServices : Prices.Calculation.Services.Export.ExportServices, IExportServices
+    internal class ExportServices(IUnitOfTypesService unitOfTypesServices, IFormulasService formulasService, IProductosService productosService)
+        : Prices.Calculation.Services.Export.ExportServices(unitOfTypesServices, formulasService), IExportServices
     {
-        private readonly IProductosService _productosService;
-        private readonly IFormulasService _formulasService;
-        public ExportServices(IUnitOfTypesService unitOfTypesServices, IFormulasService formulasService, IProductosService productosService) : base(unitOfTypesServices, formulasService)
-        {
-            _formulasService = formulasService;
-            _productosService = productosService;
-        }
+        private readonly IFormulasService _formulasService = formulasService;
 
         public void ExportAll()
         {
@@ -34,7 +29,7 @@ namespace Filtec.Formula.Calculator.Export
                     },
                     new()
                     {
-                        Items = _productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                        Items = productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
                         Name = "Productos"
                     }
                 };
@@ -51,7 +46,7 @@ namespace Filtec.Formula.Calculator.Export
                 {
                     new()
                     {
-                        Items = _productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                        Items = productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
                         Name = "Productos"
                     }
                 };

@@ -56,7 +56,7 @@ namespace Filtec.Data.Sql.Handlers
         {
             try
             {
-                using var connection = applicationDbContext.GetConnection();
+                using var connection = GetConnection();
                 return func(connection);
             }
             catch (Exception ex)
@@ -71,7 +71,7 @@ namespace Filtec.Data.Sql.Handlers
         {
             try
             {
-                using var connection = applicationDbContext.GetConnection();
+                using var connection = GetConnection();
                 connection.Open();
                 using var transaction = connection.BeginTransaction();
 
@@ -86,6 +86,11 @@ namespace Filtec.Data.Sql.Handlers
             }
 
             return false;
+        }
+
+        internal SqlConnection GetConnection()
+        {
+            return applicationDbContext.GetConnection();
         }
 
         #region Async

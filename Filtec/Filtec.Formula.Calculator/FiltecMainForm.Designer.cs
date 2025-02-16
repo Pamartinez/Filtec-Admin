@@ -105,11 +105,11 @@
             btn_Export.UseVisualStyleBackColor = false;
             btn_Export.Click += btn_Export_Click;
             // 
-            // FilterMainForm
+            // FiltecMainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1787, 1194);
+            ClientSize = new Size(1798, 1214);
             Name = "FiltecMainForm";
             Text = "MainForm";
             tabPage1.ResumeLayout(false);

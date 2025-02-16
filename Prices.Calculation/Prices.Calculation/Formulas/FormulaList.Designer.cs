@@ -50,7 +50,7 @@ namespace Prices.Calculation.Formulas
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            Name = new DataGridViewTextBoxColumn();
+            FormulaName = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxColumn();
             Ganancia = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             PrecioUnidad = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
@@ -225,7 +225,7 @@ namespace Prices.Calculation.Formulas
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { Name, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { FormulaName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
@@ -249,14 +249,14 @@ namespace Prices.Calculation.Formulas
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
             // 
-            // Name
+            // FormulaName
             // 
-            Name.DataPropertyName = "Name";
+            FormulaName.DataPropertyName = "Name";
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            Name.DefaultCellStyle = dataGridViewCellStyle3;
-            resources.ApplyResources(Name, "Name");
-            Name.Name = "Name";
-            Name.ReadOnly = true;
+            FormulaName.DefaultCellStyle = dataGridViewCellStyle3;
+            resources.ApplyResources(FormulaName, "FormulaName");
+            FormulaName.Name = "FormulaName";
+            FormulaName.ReadOnly = true;
             // 
             // Unidades
             // 
@@ -341,7 +341,7 @@ namespace Prices.Calculation.Formulas
         private CustomDataGridView dgw_Products;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
-        private DataGridViewTextBoxColumn Name;
+        private DataGridViewTextBoxColumn FormulaName;
         private DataGridViewTextBoxColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Ganancia;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn PrecioUnidad;

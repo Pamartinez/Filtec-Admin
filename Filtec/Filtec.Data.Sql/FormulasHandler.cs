@@ -7,6 +7,7 @@ using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Filtec.Data.Sql;
 
@@ -67,35 +68,32 @@ DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
 
     public override List<Formula> GetList()
     {
-        return Execute(connection =>
+        var products = base.GetList();
+        var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
+        Parallel.ForEach(products, options, (product, cancellationToken) =>
         {
-            var products = base.GetList();
-            var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
-            Parallel.ForEach(products, options, (product, cancellationToken) =>
-            {
-                string sql = @"
+            string sql = @"
 SELECT * FROM Formula_Materials where FormulaId = @Id;
 SELECT * FROM Formula_Discounts where FormulaId = @Id;
 SELECT * FROM Formula_SearchTags where FormulaId = @Id;
 ";
-
-                try
+            try
+            {
+                var connection = GetConnection();
+                using (var multi = connection.QueryMultiple(sql, new { Id = product.Id }))
                 {
-                    using (var multi = connection.QueryMultiple(sql, new { Id = product.Id }))
-                    {
-                        product.Materials = multi.Read<MaterialItem>().ToList();
-                        product.Discounts = multi.Read<DiscountItem>().ToList();
-                        product.SearchTagsIds = multi.Read<Guid>().ToList();
-                    }
+                    product.Materials = multi.Read<MaterialItem>().ToList();
+                    product.Discounts = multi.Read<DiscountItem>().ToList();
+                    product.SearchTagsIds = multi.Read<Guid>().ToList();
                 }
-                catch (Exception ex)
-                {
-                    Logger.LogError(ex, "Database error occurred");
-                }
-            });
-
-            return products;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Database error occurred");
+            }
         });
+
+        return products;
     }
 
     public override Formula Get(Guid id)

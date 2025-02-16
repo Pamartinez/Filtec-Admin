@@ -469,13 +469,13 @@
   <data name="&gt;&gt;groupBox2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="Name.HeaderText" xml:space="preserve">
+  <data name="FormulaName.HeaderText" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="Name.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="FormulaName.MinimumWidth" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
-  <data name="Name.Width" type="System.Int32, mscorlib">
+  <data name="FormulaName.Width" type="System.Int32, mscorlib">
     <value>114</value>
   </data>
   <data name="Unidades.HeaderText" xml:space="preserve">
@@ -607,10 +607,10 @@
   <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;Name.Name" xml:space="preserve">
-    <value>Name</value>
+  <data name="&gt;&gt;FormulaName.Name" xml:space="preserve">
+    <value>FormulaName</value>
   </data>
-  <data name="&gt;&gt;Name.Type" xml:space="preserve">
+  <data name="&gt;&gt;FormulaName.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;Unidades.Name" xml:space="preserve">

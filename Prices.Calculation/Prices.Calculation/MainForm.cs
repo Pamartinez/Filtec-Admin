@@ -40,7 +40,7 @@ namespace Prices.Calculation
 
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
-            var size = new Size(1809, 1250);
+            var size = new Size(1820, 1270);
             if (MdiChild.Checked)
             {
                 FormBorderStyle = FormBorderStyle.Sizable;
