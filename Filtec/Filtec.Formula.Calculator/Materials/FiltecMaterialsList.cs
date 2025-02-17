@@ -40,14 +40,14 @@ namespace Filtec.Formula.Calculator.Materials
 
         private object? MontoOnDoWork(object arg)
         {
-            if (arg is not Models.Material item) return null;
+            if (arg is not Models.MaterialWithSuppliers item) return null;
 
             return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
         }
 
         private object? UnitOfOnDoWork(object arg)
         {
-            if (arg is not Models.Material item) return null;
+            if (arg is not Models.MaterialWithSuppliers item) return null;
 
             return _unitTypes.GetValueOrDefault(item.UnitOf);
         }
@@ -69,7 +69,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Union_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.Material item })
+            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<UnionList>();
                 form.MaterialId = item.Id;
@@ -81,7 +81,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.Material item })
+            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<Material>();
                 form.MaterialItem = item;
@@ -98,7 +98,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Remove_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.Material item })
+            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
             {
                 var id = item.Id;
                 if (_materialesService.CanByDeleted(id))

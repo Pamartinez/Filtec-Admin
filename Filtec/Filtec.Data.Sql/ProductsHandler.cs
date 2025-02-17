@@ -16,10 +16,12 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogg
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products";
 
-    internal override string SqlSelectSingle => @"
-SELECT * FROM Products WHERE Id = @Id; 
+    internal override string SqlSelectSingle => $"SELECT * FROM Products WHERE Id = @Id;{SelectSubTables}";
+
+    private string SelectSubTables = @"
 SELECT * FROM Products_Discounts where ProductId = @Id;
-SELECT * FROM Products_SearchTags where ProductId = @Id;";
+SELECT * FROM Products_SearchTags where ProductId = @Id;
+";
 
     internal override string SqlAdd => @"INSERT INTO Products
     (Id
@@ -79,15 +81,10 @@ DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
         var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
         Parallel.ForEach(products, options, (product, cancellationToken) =>
         {
-            string sql = @"
-SELECT * FROM Products_Discounts where ProductId = @Id;
-SELECT * FROM Products_SearchTags where ProductId = @Id;
-";
-
             try
             {
                 var connection = GetConnection();
-                using (var multi = connection.QueryMultiple(sql, new { Id = product.Id }))
+                using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
                 {
                     product.Discounts = multi.Read<DiscountItem>().ToList();
                     product.SearchTagsIds = multi.Read<Guid>().ToList();

@@ -10,6 +10,7 @@ namespace Filtec.Services.Dependency
         {
             BaseServicesRegistry.RegistryServices(service);
             service.AddSingleton<IProductosService, ProductosService>();
+            service.AddSingleton<IMaterialsWithSuppliersServices, MaterialsWithSuppliersServices>();
         }
     }
 }

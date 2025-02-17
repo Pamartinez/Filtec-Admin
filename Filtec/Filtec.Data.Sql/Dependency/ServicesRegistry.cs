@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using Filtec.Data.Interface;
-using log4net;
 
 // ReSharper disable once CheckNamespace
 namespace Filtec.Data.Sql.Dependency
@@ -23,7 +22,7 @@ namespace Filtec.Data.Sql.Dependency
             services.Configure<ConnectionStrings>(configuration.GetSection("ConnectionStrings"));
             services.AddSingleton<IApplicationDbContext, ApplicationDbContext>();
             services.AddSingleton<IProductsHandler, ProductsHandler>();
-            services.AddSingleton<IMaterialsHandler, MaterialsHandler>();
+            services.AddSingleton<IMaterialsWithSuppliersHandler, MaterialsWithSuppliersHandler>();
             services.AddSingleton<IFormulasHandler, FormulasHandler>();
             services.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
         }
