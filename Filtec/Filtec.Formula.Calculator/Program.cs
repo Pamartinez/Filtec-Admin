@@ -8,7 +8,6 @@ using Prices.Calculation.Services;
 using System.Diagnostics;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
-using Prices.Calculation.Materials;
 
 namespace Filtec.Formula.Calculator
 {
@@ -51,7 +50,7 @@ namespace Filtec.Formula.Calculator
             RegisterForms(servicesCollection);
 
             var service = servicesCollection.BuildServiceProvider();
-            servicesCollection.AddSingleton(sp => service);
+            servicesCollection.AddSingleton(_ => service);
 
             var form = service.GetRequiredService<FiltecMainForm>();
             Application.Run(form);
@@ -62,11 +61,13 @@ namespace Filtec.Formula.Calculator
         {
             servicesCollection.AddSingleton<IExportServices, ExportServices>();
             servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
-            servicesCollection.AddTransient<FiltecMaterialsList>();
             servicesCollection.AddTransient<FiltecMainForm>();
 
             servicesCollection.AddTransient<ProductosLista>();
             servicesCollection.AddTransient<Producto>();
+
+            servicesCollection.AddTransient<FiltecMaterialsList>();
+            servicesCollection.AddTransient<FiltecMaterial>();
         }
     }
 

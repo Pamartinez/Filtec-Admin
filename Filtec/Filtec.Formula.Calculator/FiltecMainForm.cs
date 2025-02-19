@@ -27,6 +27,10 @@ namespace Filtec.Formula.Calculator
         {
             ShowForm<FiltecMaterialsList>();
         }
+        private void btn_Suppliers_Click(object sender, EventArgs e)
+        {
+
+        } 
 
         private void btn_Export_Click(object sender, EventArgs e)
         {
@@ -40,7 +44,7 @@ namespace Filtec.Formula.Calculator
         public override void ButtonEnable(bool enable)
         {
             base.ButtonEnable(enable);
-            btn_Products.Enabled = btn_Export.Enabled = enable;
+            btn_Suppliers.Enabled = btn_Products.Enabled = btn_Export.Enabled = enable;
         }
     }
 }

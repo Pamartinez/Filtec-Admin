@@ -1,4 +1,5 @@
 ﻿using Prices.Calculation.Models.BaseItems;
+using System.Text.Json.Serialization;
 
 namespace Prices.Calculation.Models
 {
@@ -9,5 +10,10 @@ namespace Prices.Calculation.Models
         public decimal Amount { get; set; }
         public decimal Price { get; set; }
         public decimal PriceByUnit => Price / Amount;
+
+        [JsonIgnore]
+        public int SupplierCount { get; set; }
+
+        public List<Guid> Suppliers { get; set; }
     }
 }

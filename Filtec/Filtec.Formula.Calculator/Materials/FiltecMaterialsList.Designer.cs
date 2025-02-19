@@ -1,4 +1,6 @@
-﻿namespace Filtec.Formula.Calculator.Materials
+﻿using CustomControllers.WindowsForm;
+
+namespace Filtec.Formula.Calculator.Materials
 {
     partial class FiltecMaterialsList
     {
@@ -28,27 +30,31 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             dgw_Products = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
-            MaterialName = new DataGridViewTextBoxColumn();
-            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
-            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
-            CreateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
-            UpdateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
             groupBox2 = new GroupBox();
             btn_Union = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
             splitContainer1 = new SplitContainer();
-            filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
+            filter_Tags = new CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            waitControl1 = new WaitControl(components);
+            MaterialName = new DataGridViewTextBoxColumn();
+            Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            Price = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
+            SupplierCount = new DataGridViewTextBoxColumn();
+            CreateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
+            UpdateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
             groupBox2.SuspendLayout();
@@ -75,90 +81,30 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgw_Products.DefaultCellStyle = dataGridViewCellStyle3;
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, SupplierCount, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Products.DefaultCellStyle = dataGridViewCellStyle4;
             dgw_Products.EnableHeadersVisualStyles = false;
             dgw_Products.Location = new Point(17, 254);
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
             dgw_Products.RowHeadersWidth = 62;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.Size = new Size(1725, 581);
             dgw_Products.TabIndex = 4;
             dgw_Products.TabStop = false;
             // 
-            // MaterialName
-            // 
-            MaterialName.DataPropertyName = "Name";
-            MaterialName.HeaderText = "Nombre";
-            MaterialName.MinimumWidth = 8;
-            MaterialName.Name = "MaterialName";
-            MaterialName.ReadOnly = true;
-            MaterialName.Width = 150;
-            // 
-            // Unidades
-            // 
-            Unidades.DataPropertyName = "UnitSymbol";
-            Unidades.HeaderText = "Unidades";
-            Unidades.MinimumWidth = 8;
-            Unidades.Name = "Unidades";
-            Unidades.ReadOnly = true;
-            Unidades.Width = 150;
-            // 
-            // Monto
-            // 
-            Monto.DataPropertyName = "Amount";
-            Monto.HeaderText = "Monto";
-            Monto.MinimumWidth = 8;
-            Monto.Name = "Monto";
-            Monto.ReadOnly = true;
-            Monto.Width = 150;
-            // 
-            // Price
-            // 
-            Price.DataPropertyName = "Price";
-            Price.HeaderText = "Precio";
-            Price.MinimumWidth = 8;
-            Price.Name = "Price";
-            Price.ReadOnly = true;
-            Price.Width = 150;
-            // 
-            // CreateDateTime
-            // 
-            CreateDateTime.DataPropertyName = "CreateDateTime";
-            CreateDateTime.HeaderText = "Creado";
-            CreateDateTime.MinimumWidth = 8;
-            CreateDateTime.Name = "CreateDateTime";
-            CreateDateTime.ReadOnly = true;
-            CreateDateTime.Width = 150;
-            // 
-            // UpdateDateTime
-            // 
-            UpdateDateTime.DataPropertyName = "UpdateDateTime";
-            UpdateDateTime.HeaderText = "Actualizado";
-            UpdateDateTime.MinimumWidth = 8;
-            UpdateDateTime.Name = "UpdateDateTime";
-            UpdateDateTime.ReadOnly = true;
-            UpdateDateTime.Width = 173;
-            // 
             // groupBox2
             // 
-
-
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
             groupBox2.Controls.Add(btn_Union);
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
@@ -193,6 +139,7 @@
             btn_Union.Text = "Union";
             btn_Union.TextColor = Color.White;
             btn_Union.UseVisualStyleBackColor = false;
+            btn_Union.Click += btn_Union_Click;
             // 
             // groupBox_search_by_tag
             // 
@@ -263,6 +210,7 @@
             btn_search.Text = "Buscar";
             btn_search.TextColor = Color.White;
             btn_search.UseVisualStyleBackColor = false;
+            btn_search.Click += btn_search_Click;
             // 
             // checkBox1
             // 
@@ -275,6 +223,7 @@
             checkBox1.TabStop = false;
             checkBox1.Text = "Búsqueda automática";
             checkBox1.UseVisualStyleBackColor = true;
+            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
             // 
             // btn_Remove
             // 
@@ -299,6 +248,7 @@
             btn_Remove.Text = "Borrar";
             btn_Remove.TextColor = Color.White;
             btn_Remove.UseVisualStyleBackColor = false;
+            btn_Remove.Click += btn_Remove_Click;
             // 
             // btn_Edit
             // 
@@ -323,6 +273,7 @@
             btn_Edit.Text = "Actualizar";
             btn_Edit.TextColor = Color.White;
             btn_Edit.UseVisualStyleBackColor = false;
+            btn_Edit.Click += btn_Edit_Click;
             // 
             // btn_Add
             // 
@@ -346,23 +297,80 @@
             btn_Add.Text = "Agregar";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
+            btn_Add.Click += btn_Add_Click;
+            // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
+            // 
+            // MaterialName
+            // 
+            MaterialName.DataPropertyName = "Name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            MaterialName.DefaultCellStyle = dataGridViewCellStyle3;
+            MaterialName.HeaderText = "Nombre";
+            MaterialName.MinimumWidth = 8;
+            MaterialName.Name = "MaterialName";
+            MaterialName.ReadOnly = true;
+            MaterialName.Width = 150;
+            // 
+            // Unidades
+            // 
+            Unidades.DataPropertyName = "UnitSymbol";
+            Unidades.HeaderText = "Unidades";
+            Unidades.MinimumWidth = 8;
+            Unidades.Name = "Unidades";
+            Unidades.ReadOnly = true;
+            Unidades.Width = 150;
+            // 
+            // Monto
+            // 
+            Monto.DataPropertyName = "Amount";
+            Monto.HeaderText = "Monto";
+            Monto.MinimumWidth = 8;
+            Monto.Name = "Monto";
+            Monto.ReadOnly = true;
+            Monto.Width = 150;
+            // 
+            // Price
+            // 
+            Price.DataPropertyName = "Price";
+            Price.HeaderText = "Precio";
+            Price.MinimumWidth = 8;
+            Price.Name = "Price";
+            Price.ReadOnly = true;
+            Price.Width = 150;
+            // 
+            // SupplierCount
+            // 
+            SupplierCount.DataPropertyName = "SupplierCount";
+            SupplierCount.HeaderText = "Suppliers";
+            SupplierCount.MinimumWidth = 8;
+            SupplierCount.Name = "SupplierCount";
+            SupplierCount.ReadOnly = true;
+            SupplierCount.Width = 150;
+            // 
+            // CreateDateTime
+            // 
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            CreateDateTime.HeaderText = "Creado";
+            CreateDateTime.MinimumWidth = 8;
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 150;
+            // 
+            // UpdateDateTime
+            // 
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            UpdateDateTime.HeaderText = "Actualizado";
+            UpdateDateTime.MinimumWidth = 8;
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 173;
             // 
             // FiltecMaterialsList
             // 
-
-
-
-            btn_search.Click += btn_search_Click;
-            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
-            btn_Union.Click += btn_Union_Click;
-            btn_Remove.Click += btn_Remove_Click;
-            btn_Edit.Click += btn_Edit_Click;
-            btn_Add.Click += btn_Add_Click;
-            Load += MaterialesLista_Load;
-
-
-
-
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
@@ -370,6 +378,7 @@
             Controls.Add(groupBox2);
             Name = "FiltecMaterialsList";
             Text = "FiltecMaterialsList";
+            Load += MaterialesLista_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
             groupBox2.ResumeLayout(false);
@@ -385,7 +394,6 @@
 
         #endregion
 
-        private CustomControllers.WindowsForm.WaitControl waitControl1;
         private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Products;
         private GroupBox groupBox2;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
@@ -397,10 +405,12 @@
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
+        private WaitControl waitControl1;
         private DataGridViewTextBoxColumn MaterialName;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn Price;
+        private DataGridViewTextBoxColumn SupplierCount;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn CreateDateTime;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn UpdateDateTime;
     }

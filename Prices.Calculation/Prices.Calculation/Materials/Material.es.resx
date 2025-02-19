@@ -117,87 +117,24 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="DevComponents.DotNetBar2" name="DevComponents.DotNetBar2, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04" />
-  <data name="btn_Add.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btn_Add.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btn_Add.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn_Add.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="btn_Add.Text" xml:space="preserve">
     <value>Salvar</value>
-  </data>
-  <data name="btn_Close.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="btn_Close.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btn_Close.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="btn_Close.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
   </data>
   <data name="btn_Close.Text" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="tabPage1.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="tabPage1.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tabPage1.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="tabPage1.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="tabPage1.Text" xml:space="preserve">
     <value>Información</value>
   </data>
-  <data name="tabPage2.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="tabPage2.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tabPage2.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="tabPage2.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="tabPage2.Text" xml:space="preserve">
     <value>Etiquetas de Busqueda</value>
-  </data>
-  <data name="tabControl1.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="tabControl1.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tabControl1.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="tabControl1.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
   </data>
   <data name="imageList1.ImageStream" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAyBYAAAJNU0Z0AUkBTAIBAQIB
-        AAEMAQIBDAECATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
+        AAGYAQIBmAECATABAAEwAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAcADAAEwAwABAQEAAQgG
         AAEkGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEAAfABygGmAQABMwUAATMB
         AAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEAAYABfAH/AQACUAH/AQAB
         kwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFmAwABmQMAAcwCAAEzAwAC
@@ -296,160 +233,19 @@
         /wHAAgAB/wH4AQABBwL/DAAD/wHAAgAG/wwAA/8BwAIABv8MAAP/AcACAAb/DAAD/wHwAQABAQb/DAAL
 </value>
   </data>
-  <data name="label5.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="label5.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label5.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="label5.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="label5.Text" xml:space="preserve">
     <value>Precio:</value>
   </data>
-  <data name="txt_Amount.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="txt_Amount.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="txt_Amount.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="txt_Amount.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label4.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="label4.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label4.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="label4.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="label4.Text" xml:space="preserve">
-    <value>Monto:</value>
-  </data>
-  <data name="cb_Units.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="cb_Units.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="cb_Units.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="cb_Units.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label3.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="label3.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label3.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="label3.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
+    <value>Cantidad:</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
     <value>Medida:</value>
   </data>
-  <data name="cb_Type.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="cb_Type.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="cb_Type.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="cb_Type.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label2.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="label2.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label2.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="label2.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="label2.Text" xml:space="preserve">
     <value>Tipo:</value>
   </data>
-  <data name="txt_Name.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="txt_Name.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="txt_Name.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="txt_Name.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="label6.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="label6.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label6.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="label6.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
   <data name="label6.Text" xml:space="preserve">
-    <value>Nombre</value>
-  </data>
-  <data name="tags_list.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="tags_list.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tags_list.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="tags_list.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="txt_Price.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="txt_Price.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="txt_Price.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
-    <value>MiddleRight</value>
-  </data>
-  <data name="txt_Price.IconPadding" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="txt_Price.TabIndex" type="System.Int32, mscorlib">
-    <value>17</value>
-  </data>
-  <data name="$this.HighlightColor" type="DevComponents.DotNetBar.Validator.eHighlightColor, DevComponents.DotNetBar2">
-    <value>None</value>
-  </data>
-  <data name="$this.HighlightOnFocus" type="System.Boolean, mscorlib">
-    <value>False</value>
+    <value>Nombre:</value>
   </data>
 </root>

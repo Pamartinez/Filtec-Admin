@@ -5,6 +5,7 @@ using Services.Dependency;
 using Prices.Calculation.Services;
 using System.Diagnostics;
 using Prices.Calculation.Formulas;
+using System.Globalization;
 
 namespace Prices.Calculation
 {
@@ -16,6 +17,17 @@ namespace Prices.Calculation
         [STAThread]
         static void Main()
         {
+            var culture = new CultureInfo("es-CR")
+            {
+                NumberFormat =
+                {
+                    CurrencyDecimalSeparator = ".",
+                    CurrencyGroupSeparator = ","
+                }
+            };
+
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
             ApplicationConfiguration.Initialize();
             var isDevelopMachine = Debugger.IsAttached;
 
@@ -36,7 +48,7 @@ namespace Prices.Calculation
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(sp => service);
             
-            var form = service.GetRequiredService<FormulaList>();
+            var form = service.GetRequiredService<MainForm>();
             Application.Run(form);
         }
 

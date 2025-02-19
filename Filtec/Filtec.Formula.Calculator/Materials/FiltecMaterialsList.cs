@@ -1,7 +1,11 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
+using Filtec.Data;
+using Filtec.Data.Interface;
+using Filtec.Models;
+using Filtec.Services.Interface;
 using Prices.Calculation;
-using Prices.Calculation.Materials;
+using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services.Interface;
@@ -11,14 +15,14 @@ namespace Filtec.Formula.Calculator.Materials
 {
     public partial class FiltecMaterialsList: BaseForm
     {
-        private readonly IMaterialesService _materialesService;
+        private readonly IMaterialsWithSuppliersServices _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        private BindingList<Prices.Calculation.Models.Material> _dataSource;
+        private BindingList<Material> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public FiltecMaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
+        public FiltecMaterialsList(IMaterialsWithSuppliersServices materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
         {
             InitializeComponent();
             _materialesService = materialesService;
@@ -40,21 +44,21 @@ namespace Filtec.Formula.Calculator.Materials
 
         private object? MontoOnDoWork(object arg)
         {
-            if (arg is not Models.MaterialWithSuppliers item) return null;
+            if (arg is not Material item) return null;
 
             return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
         }
 
         private object? UnitOfOnDoWork(object arg)
         {
-            if (arg is not Models.MaterialWithSuppliers item) return null;
+            if (arg is not Material item) return null;
 
             return _unitTypes.GetValueOrDefault(item.UnitOf);
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
         {
-            var form = _dependencyInjectionInvoker.GetForm<Material>();
+            var form = _dependencyInjectionInvoker.GetForm<FiltecMaterial>();
             form.OnInformationChange += (o, item) =>
             {
                 _dataSource.Add(item);
@@ -69,7 +73,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Union_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
+            if (currentRow is { DataBoundItem: Material item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<UnionList>();
                 form.MaterialId = item.Id;
@@ -81,9 +85,9 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Edit_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
+            if (currentRow is { DataBoundItem: Material item })
             {
-                var form = _dependencyInjectionInvoker.GetForm<Material>();
+                var form = _dependencyInjectionInvoker.GetForm<FiltecMaterial>();
                 form.MaterialItem = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
@@ -98,7 +102,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void btn_Remove_Click(object sender, EventArgs e)
         {
             var currentRow = dgw_Products.CurrentRow;
-            if (currentRow is { DataBoundItem: Models.MaterialWithSuppliers item })
+            if (currentRow is { DataBoundItem: Material item })
             {
                 var id = item.Id;
                 if (_materialesService.CanByDeleted(id))
@@ -141,7 +145,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Union.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _materialesService.GetList(tags);
-            _dataSource = new BindingList<Prices.Calculation.Models.Material>(products);
+            _dataSource = new BindingList<Material>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;
             btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();

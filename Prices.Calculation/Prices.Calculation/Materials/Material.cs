@@ -77,11 +77,10 @@ namespace Prices.Calculation.Materials
                     UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
                     Amount = txt_Amount.GetDecimalValue(),
-                    Price = txt_Price.Text.CurrencyToDecimal()
+                    Price = txt_Price.Text.CurrencyToDecimal(),
+                    SearchTagsIds = tags_list.GetAllTagsIds()
                 };
 
-
-                model.SearchTagsIds = tags_list.GetAllTagsIds();
 
                 if (MaterialItem != null)
                 {

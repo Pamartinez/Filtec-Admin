@@ -1,9 +1,9 @@
-﻿using Filtec.Models;
+﻿using Prices.Calculation.Models;
 using Services.Interface.BaseServices;
 
 namespace Filtec.Services.Interface;
 
-public interface IMaterialsWithSuppliersServices : IBaseServiceWitTags<MaterialWithSuppliers>
+public interface IMaterialsWithSuppliersServices : IBaseServiceWitTags<Material>
 {
     bool CanByDeleted(Guid materialId);
 }

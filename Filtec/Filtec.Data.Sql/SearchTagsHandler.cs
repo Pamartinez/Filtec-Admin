@@ -16,9 +16,9 @@ internal class SearchTagsHandler(IApplicationDbContext applicationDbContext, ILo
         return items;
     }
 
-    internal override string SqlSelectAll => "SELECT * FROM SearchTags";
+    internal override string SqlSelectAll => "SELECT * FROM SearchTags ORDER BY Name";
     internal override string SqlSelectSingle => "SELECT * FROM SearchTags WHERE Id= @Id";
-    internal override string SqlAdd => "INSERT INTO SearchTags ([Id],[Name]) VALUES (@Id, @Name)";
+    internal override string SqlAdd => "INSERT INTO SearchTags (Id,Name) VALUES (@Id, @Name)";
 
     internal override string SqlUpdate => @"UPDATE SearchTags 
 	SET 

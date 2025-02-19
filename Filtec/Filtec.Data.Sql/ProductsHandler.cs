@@ -14,7 +14,7 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogg
     : HandlerWithTags<Product>(applicationDbContext, logger), IProductsHandler
 {
     #region Queries
-    internal override string SqlSelectAll => "SELECT * FROM Products";
+    internal override string SqlSelectAll => "SELECT * FROM Products ORDER BY Name";
 
     internal override string SqlSelectSingle => $"SELECT * FROM Products WHERE Id = @Id;{SelectSubTables}";
 
@@ -71,7 +71,7 @@ DELETE FROM Products_Discounts WHERE ProductId = @Id;
 DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
 
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids";
+    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
 
     #endregion
 

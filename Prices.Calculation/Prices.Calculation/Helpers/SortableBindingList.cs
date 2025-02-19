@@ -25,7 +25,7 @@ public class SortableBindingList<T> : BindingList<T>
     // Use a Func<T, TKey> as a key selector
     public void ApplySort<TKey>(Func<T, TKey> keySelector, ListSortDirection direction = ListSortDirection.Ascending)
     {
-        if (this.Items is List<T> items)
+        if (Items is List<T> items)
         {
             if (direction == ListSortDirection.Ascending)
             {

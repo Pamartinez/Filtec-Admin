@@ -601,12 +601,6 @@
   <data name="&gt;&gt;superValidator1.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.SuperValidator.SuperValidator, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
-    <value>waitControl1</value>
-  </data>
-  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
-  </data>
   <data name="&gt;&gt;FormulaName.Name" xml:space="preserve">
     <value>FormulaName</value>
   </data>
@@ -654,6 +648,12 @@
   </data>
   <data name="&gt;&gt;UpdateDateTime.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;waitControl1.Name" xml:space="preserve">
+    <value>waitControl1</value>
+  </data>
+  <data name="&gt;&gt;waitControl1.Type" xml:space="preserve">
+    <value>CustomControllers.WindowsForm.WaitControl, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>FormulaList</value>

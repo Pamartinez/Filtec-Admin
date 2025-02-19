@@ -37,10 +37,11 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
             groupBox1 = new GroupBox();
             cb_Units = new ComboBox();
             label8 = new Label();
@@ -410,11 +411,11 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             tabPage2.Controls.Add(dgw_Discounts);
             tabPage2.Controls.Add(groupBox4);
-            tabPage2.ImageKey = "deal.png";
-            tabPage2.Location = new Point(4, 41);
+            tabPage2.ImageKey = "deals.png";
+            tabPage2.Location = new Point(4, 55);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1517, 1008);
+            tabPage2.Size = new Size(1517, 994);
             tabPage2.TabIndex = 2;
             tabPage2.Text = "Descuento por volumen";
             tabPage2.UseVisualStyleBackColor = true;
@@ -423,36 +424,36 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             dgw_Discounts.AllowUserToAddRows = false;
             dgw_Discounts.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle6.ForeColor = Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             dgw_Discounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Discounts.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle7.BackColor = Color.White;
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle7.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle7;
             dgw_Discounts.EnableHeadersVisualStyles = false;
             dgw_Discounts.Location = new Point(21, 179);
             dgw_Discounts.MultiSelect = false;
             dgw_Discounts.Name = "dgw_Discounts";
             dgw_Discounts.ReadOnly = true;
             dgw_Discounts.RowHeadersWidth = 72;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle8;
             dgw_Discounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Discounts.Size = new Size(1472, 813);
+            dgw_Discounts.Size = new Size(1472, 797);
             dgw_Discounts.TabIndex = 3;
             dgw_Discounts.TabStop = false;
             // 
@@ -501,7 +502,7 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox4.Controls.Add(btn_AgregarDescuento);
             groupBox4.Location = new Point(21, 7);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(910, 153);
+            groupBox4.Size = new Size(910, 137);
             groupBox4.TabIndex = 2;
             groupBox4.TabStop = false;
             // 
@@ -555,8 +556,8 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // btn_AgregarDescuento
             // 
-            btn_AgregarDescuento.BackColor = Color.LimeGreen;
-            btn_AgregarDescuento.BackgroundColor = Color.LimeGreen;
+            btn_AgregarDescuento.BackColor = Color.DeepSkyBlue;
+            btn_AgregarDescuento.BackgroundColor = Color.DeepSkyBlue;
             btn_AgregarDescuento.BorderColor = Color.PaleVioletRed;
             btn_AgregarDescuento.BorderRadius = 10;
             btn_AgregarDescuento.BorderSize = 0;
@@ -579,11 +580,11 @@ namespace Filtec.Formula.Calculator.Productos
             // tabPage3
             // 
             tabPage3.Controls.Add(tags_list);
-            tabPage3.ImageKey = "tags_icon.png";
-            tabPage3.Location = new Point(4, 41);
+            tabPage3.ImageKey = "search.png";
+            tabPage3.Location = new Point(4, 55);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(10);
-            tabPage3.Size = new Size(1517, 1008);
+            tabPage3.Size = new Size(1517, 994);
             tabPage3.TabIndex = 1;
             tabPage3.Text = "Etiquetas de busqueda";
             tabPage3.UseVisualStyleBackColor = true;
@@ -604,7 +605,7 @@ namespace Filtec.Formula.Calculator.Productos
             tags_list.RootElement.ControlBounds = new Rectangle(10, 10, 164, 26);
             tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
-            tags_list.Size = new Size(1497, 988);
+            tags_list.Size = new Size(1497, 974);
             tags_list.TabIndex = 1;
             tags_list.TabStop = false;
             tags_list.ThemeName = "Fluent";
@@ -612,8 +613,10 @@ namespace Filtec.Formula.Calculator.Productos
             // imageList1
             // 
             imageList1.ColorDepth = ColorDepth.Depth32Bit;
-            imageList1.ImageSize = new Size(16, 16);
+            imageList1.ImageStream = (ImageListStreamer)resources.GetObject("imageList1.ImageStream");
             imageList1.TransparentColor = Color.Transparent;
+            imageList1.Images.SetKeyName(0, "search.png");
+            imageList1.Images.SetKeyName(1, "deals.png");
             // 
             // Producto
             // 
@@ -675,7 +678,6 @@ namespace Filtec.Formula.Calculator.Productos
         private ImageButtonMiddleLeft btn_AgregarDescuento;
         private TabPage tabPage3;
         private AutoCompleteBox tags_list;
-        private ImageList imageList1;
         private ComboBox cb_Units;
         private Label label8;
         private ComboBox cb_Type;
@@ -684,5 +686,6 @@ namespace Filtec.Formula.Calculator.Productos
         private DataGridViewTextBoxCustomColumn HastaColumn;
         private DataGridViewTextBoxPercentageColumn DescuentoColumn;
         private DataGridViewTextBoxCurrencyColumn PriceColumn;
+        private ImageList imageList1;
     }
 }

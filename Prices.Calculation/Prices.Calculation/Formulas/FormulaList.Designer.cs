@@ -49,7 +49,6 @@ namespace Prices.Calculation.Formulas
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             dgw_Products = new CustomDataGridView();
-            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             FormulaName = new DataGridViewTextBoxColumn();
             Unidades = new DataGridViewTextBoxColumn();
             Ganancia = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
@@ -58,6 +57,7 @@ namespace Prices.Calculation.Formulas
             PrecioVenta = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn.DataGridViewTextBoxCurrencyColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
+            waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -244,11 +244,6 @@ namespace Prices.Calculation.Formulas
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.TabStop = false;
             // 
-            // waitControl1
-            // 
-            waitControl1.SelectControl = dgw_Products;
-            waitControl1.Visible = false;
-            // 
             // FormulaName
             // 
             FormulaName.DataPropertyName = "Name";
@@ -305,6 +300,11 @@ namespace Prices.Calculation.Formulas
             resources.ApplyResources(UpdateDateTime, "UpdateDateTime");
             UpdateDateTime.Name = "UpdateDateTime";
             UpdateDateTime.ReadOnly = true;
+            // 
+            // waitControl1
+            // 
+            waitControl1.SelectControl = dgw_Products;
+            waitControl1.Visible = false;
             // 
             // FormulaList
             // 

@@ -1,18 +1,18 @@
-﻿using Data.Json.Dependency;
+﻿using Data.Interface;
+using Data.Json.Dependency;
 using Data.Json.Handlers;
-using Filtec.Data.Interface;
-using Filtec.Models;
+using Prices.Calculation.Models;
 
 namespace Filtec.Data.Json
 {
     internal class MaterialsWithSuppliersHandler(FolderJson confFolderJson)
-        : HandlerWitTags<MaterialWithSuppliers>(confFolderJson, "materialesWithSuppliers.json"), IMaterialsWithSuppliersHandler
+        : HandlerWitTags<Material>(confFolderJson, "materialesWithSuppliers.json"), IMaterialsHandler
     {
         public bool CanByDeleted(Guid materialId)
         {
             //var results = formulasHandler.GetList().Any(p => p.Suppliers.Any(f => f.MaterialId == materialId));
             //return results;
-            return null;
+            return false;
         }
     }
 }

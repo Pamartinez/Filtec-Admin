@@ -14,7 +14,7 @@ internal class FormulasHandler(IApplicationDbContext applicationDbContex, ILogge
 {
     #region Queries
 
-    internal override string SqlSelectAll => "SELECT * FROM Formulas";
+    internal override string SqlSelectAll => "SELECT * FROM Formulas ORDER BY Name";
     internal override string SqlSelectSingle => $"SELECT * FROM Formulas WHERE Id = @Id;{SelectSubTables}";
     private string SelectSubTables = @"
 SELECT * FROM Formula_Materials where FormulaId = @Id;
@@ -64,7 +64,7 @@ DELETE FROM Formula_Materials WHERE ProductId = @Id;
 DELETE FROM Formula_Discounts WHERE ProductId = @Id;
 DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids";
+    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids ORDER BY p.Name";
 
     public override List<Formula> GetList()
     {
