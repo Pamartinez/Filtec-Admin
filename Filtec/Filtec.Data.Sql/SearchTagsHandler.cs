@@ -27,5 +27,11 @@ internal class SearchTagsHandler(IApplicationDbContext applicationDbContext, ILo
       ,UpdateDateTime = @UpdateDateTime
  WHERE Id = @Id";
 
-    internal override string SqlDelete => "DELETE FROM SearchTags WHERE Id= @Id";
+    internal override string SqlDelete => @"
+DELETE FROM Suppliers_SearchTags WHERE SearchTagId= @Id;
+DELETE FROM Materials_SearchTags WHERE SearchTagId= @Id;
+DELETE FROM Formula_SearchTags WHERE SearchTagId= @Id;
+DELETE FROM Products_SearchTags WHERE SearchTagId= @Id;
+DELETE FROM SearchTags WHERE Id= @Id;
+";
 }
