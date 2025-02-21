@@ -5,6 +5,8 @@ GO
 CREATE TABLE Materials (
     Id UNIQUEIDENTIFIER PRIMARY KEY,
     Name NVARCHAR(255) NOT NULL,
+    LogicalIdNumber int IDENTITY(1,1) NOT NULL,
+	LogicalId  AS ('FT'+CONVERT([nvarchar](10),[LogicalIdNumber])) PERSISTED,
     UnitSymbol VARCHAR(10) NOT NULL,
     UnitOf VARCHAR(10) NOT NULL,
     Amount DECIMAL(18) NOT NULL,

@@ -14,6 +14,8 @@ namespace Prices.Calculation.Models
         [JsonIgnore]
         public int SupplierCount { get; set; }
 
+        [JsonIgnore] 
+        public string LogicalId { get; set; }
         public List<Guid> Suppliers { get; set; }
     }
 }
