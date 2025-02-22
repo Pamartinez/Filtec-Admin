@@ -63,9 +63,9 @@ namespace CustomControllers.WindowsForm.Properties {
         /// <summary>
         ///   Looks up a localized string similar to MM/dd/yyyy hh:mm tt.
         /// </summary>
-        internal static string DateFormart {
+        internal static string DateFormat {
             get {
-                return ResourceManager.GetString("DateFormart", resourceCulture);
+                return ResourceManager.GetString("DateFormat", resourceCulture);
             }
         }
         

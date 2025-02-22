@@ -9,7 +9,7 @@ public static class CommonUtils
     {
         try
         {
-            return value != null ? value.GetValue<T>() : default;
+            return value is not null ? value.GetValue<T>() : default;
         }
         catch (Exception)
         {

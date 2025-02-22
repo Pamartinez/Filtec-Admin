@@ -34,7 +34,7 @@ namespace CustomControllers.WindowsForm
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }
@@ -72,7 +72,7 @@ namespace CustomControllers.WindowsForm
             set
             {
                 _visible = value;
-                if (_selectControl != null)
+                if (_selectControl is not null)
                 {
                     if (value)
                         MakeVisible();

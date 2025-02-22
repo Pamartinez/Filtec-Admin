@@ -177,11 +177,11 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             get
             {
                 CurrencyManager cm = this.dataManager;
-                if (cm == null && this.DataSource != null && this.DataGridView != null && 
-                    this.DataGridView.BindingContext != null && !(this.DataSource == Convert.DBNull))
+                if (cm == null && this.DataSource is not null && this.DataGridView is not null && 
+                    this.DataGridView.BindingContext is not null && !(this.DataSource == Convert.DBNull))
                 {
                     ISupportInitializeNotification dsInit = this.DataSource as ISupportInitializeNotification;
-                    if (dsInit != null && !dsInit.IsInitialized)
+                    if (dsInit is not null && !dsInit.IsInitialized)
                     {
                         // The datasource is not ready yet. Attaching to its Initialized event to be notified
                         // when it's finally ready
@@ -223,7 +223,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     this.DataManager = null;
 
                     ISupportInitializeNotification dsInit = this.DataSource as ISupportInitializeNotification;
-                    if (dsInit != null && this.dataSourceInitializedHookedUp)
+                    if (dsInit is not null && this.dataSourceInitializedHookedUp)
                     {
                         // If we previously hooked the datasource's ISupportInitializeNotification
                         // Initialized event, then unhook it now (we don't always hook this event,
@@ -241,7 +241,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     }
                     catch
                     {
-                        Debug.Assert(this.DisplayMember != null && this.DisplayMember.Length > 0);
+                        Debug.Assert(this.DisplayMember is not null && this.DisplayMember.Length > 0);
                         InitializeDisplayMemberPropertyDescriptor(null);
                     }
 
@@ -251,7 +251,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     }
                     catch
                     {
-                        Debug.Assert(this.ValueMember != null && this.ValueMember.Length > 0);
+                        Debug.Assert(this.ValueMember is not null && this.ValueMember.Length > 0);
                         InitializeValueMemberPropertyDescriptor(null);
                     }
 
@@ -314,7 +314,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                 }
                 this.maxDisplayedItems = value;
 
-                if (this.DataGridView != null && !this.DataGridView.IsDisposed && !this.DataGridView.Disposing)
+                if (this.DataGridView is not null && !this.DataGridView.IsDisposed && !this.DataGridView.Disposing)
                 {
                     if (this.RowIndex == -1)
                     {
@@ -357,7 +357,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         {
             get
             {
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewAdvancedBorderStyle dataGridViewAdvancedBorderStylePlaceholder = new DataGridViewAdvancedBorderStyle(), dgvabsEffective;
                     dgvabsEffective = AdjustCellBorderStyle(this.DataGridView.AdvancedCellBorderStyle,
@@ -397,7 +397,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         private DataGridViewElementStates CellStateFromColumnRowStates(DataGridViewElementStates rowState)
         {
-            Debug.Assert(this.DataGridView != null);
+            Debug.Assert(this.DataGridView is not null);
             Debug.Assert(this.ColumnIndex >= 0);
             DataGridViewElementStates orFlags = DataGridViewElementStates.ReadOnly | DataGridViewElementStates.Resizable | DataGridViewElementStates.Selected;
             DataGridViewElementStates andFlags = DataGridViewElementStates.Displayed | DataGridViewElementStates.Frozen | DataGridViewElementStates.Visible;
@@ -413,7 +413,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         public override object Clone()
         {
             DataGridViewRadioButtonCell dataGridViewCell = base.Clone() as DataGridViewRadioButtonCell;
-            if (dataGridViewCell != null)
+            if (dataGridViewCell is not null)
             {
                 dataGridViewCell.MaxDisplayedItems = this.MaxDisplayedItems;
             }
@@ -516,7 +516,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                             {
                                 bool itemReadOnly = (cellState & DataGridViewElementStates.ReadOnly) != 0;
                                 bool itemSelected = false;
-                                if (formattedValue != null)
+                                if (formattedValue is not null)
                                 {
                                     object displayValue = GetItemDisplayValue(this.Items[itemIndex]);
                                     if (formattedValue.Equals(displayValue))
@@ -583,7 +583,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             }
             finally
             {
-                if (backgroundBrush != null)
+                if (backgroundBrush is not null)
                 {
                     backgroundBrush.Dispose();
                 }
@@ -624,7 +624,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
 
             ISupportInitializeNotification dsInit = this.DataSource as ISupportInitializeNotification;
             // Unhook the Initialized event.
-            if (dsInit != null)
+            if (dsInit is not null)
             {
                 dsInit.Initialized -= new EventHandler(DataSource_Initialized);
             }
@@ -660,7 +660,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             bool singleHorizontalBorderAdded = !this.DataGridView.ColumnHeadersVisible && this.DataGridView.AdvancedCellBorderStyle.All == DataGridViewAdvancedCellBorderStyle.Single;
             DataGridViewAdvancedBorderStyle dataGridViewAdvancedBorderStylePlaceholder = new DataGridViewAdvancedBorderStyle();
 
-            Debug.Assert(rowIndex > -1 && this.OwningColumn != null);
+            Debug.Assert(rowIndex > -1 && this.OwningColumn is not null);
 
             DataGridViewAdvancedBorderStyle dgvabsEffective = AdjustCellBorderStyle(this.DataGridView.AdvancedCellBorderStyle,
                 dataGridViewAdvancedBorderStylePlaceholder,
@@ -733,15 +733,15 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         private object GetItemDisplayValue(object item)
         {
-            Debug.Assert(item != null);
+            Debug.Assert(item is not null);
             bool displayValueSet = false;
             object displayValue = null;
-            if (this.displayMemberProperty != null)
+            if (this.displayMemberProperty is not null)
             {
                 displayValue = this.displayMemberProperty.GetValue(item);
                 displayValueSet = true;
             }
-            else if (this.valueMemberProperty != null)
+            else if (this.valueMemberProperty is not null)
             {
                 displayValue = this.valueMemberProperty.GetValue(item);
                 displayValueSet = true;
@@ -749,7 +749,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             else if (!string.IsNullOrEmpty(this.DisplayMember))
             {
                 PropertyDescriptor propDesc = TypeDescriptor.GetProperties(item).Find(this.DisplayMember, true /*caseInsensitive*/);
-                if (propDesc != null)
+                if (propDesc is not null)
                 {
                     displayValue = propDesc.GetValue(item);
                     displayValueSet = true;
@@ -758,7 +758,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             else if (!string.IsNullOrEmpty(this.ValueMember))
             {
                 PropertyDescriptor propDesc = TypeDescriptor.GetProperties(item).Find(this.ValueMember, true /*caseInsensitive*/);
-                if (propDesc != null)
+                if (propDesc is not null)
                 {
                     displayValue = propDesc.GetValue(item);
                     displayValueSet = true;
@@ -779,12 +779,12 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         {
             bool valueSet = false;
             object value = null;
-            if (this.valueMemberProperty != null)
+            if (this.valueMemberProperty is not null)
             {
                 value = this.valueMemberProperty.GetValue(item);
                 valueSet = true;
             }
-            else if (this.displayMemberProperty != null)
+            else if (this.displayMemberProperty is not null)
             {
                 value = this.displayMemberProperty.GetValue(item);
                 valueSet = true;
@@ -792,7 +792,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             else if (!string.IsNullOrEmpty(this.ValueMember))
             {
                 PropertyDescriptor propDesc = TypeDescriptor.GetProperties(item).Find(this.ValueMember, true /*caseInsensitive*/);
-                if (propDesc != null)
+                if (propDesc is not null)
                 {
                     value = propDesc.GetValue(item);
                     valueSet = true;
@@ -801,7 +801,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             if (!valueSet && !string.IsNullOrEmpty(this.DisplayMember))
             {
                 PropertyDescriptor propDesc = TypeDescriptor.GetProperties(item).Find(this.DisplayMember, true /*caseInsensitive*/);
-                if (propDesc != null)
+                if (propDesc is not null)
                 {
                     value = propDesc.GetValue(item);
                     valueSet = true;
@@ -1001,7 +1001,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     foreach (object item in this.Items)
                     {
                         string formattedValue = GetFormattedValue(GetItemValue(item), rowIndex, ref cellStyle, null, null, DataGridViewDataErrorContexts.Formatting | DataGridViewDataErrorContexts.PreferredSize) as string;
-                        if (formattedValue != null)
+                        if (formattedValue is not null)
                         {
                             preferredItemWidth = DataGridViewCell.MeasureTextSize(graphics, formattedValue, cellStyle.Font, flags).Width;
                         }
@@ -1083,7 +1083,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         private void InitializeDisplayMemberPropertyDescriptor(string displayMember)
         {
-            if (this.DataManager != null)
+            if (this.DataManager is not null)
             {
                 if (String.IsNullOrEmpty(displayMember))
                 {
@@ -1114,7 +1114,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         private void InitializeValueMemberPropertyDescriptor(string valueMember)
         {
-            if (this.DataManager != null)
+            if (this.DataManager is not null)
             {
                 if (String.IsNullOrEmpty(valueMember))
                 {
@@ -1283,7 +1283,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         private void NotifyDataGridViewOfValueChange()
         {
             this.valueChanged = true;
-            Debug.Assert(this.DataGridView != null);
+            Debug.Assert(this.DataGridView is not null);
             this.DataGridView.NotifyCurrentCellDirty(true);
         }
 
@@ -1314,7 +1314,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         protected override void OnDataGridViewChanged()
         {
-            if (this.DataGridView != null)
+            if (this.DataGridView is not null)
             {
                 // Will throw an error if DataGridView is set and a member is invalid
                 InitializeDisplayMemberPropertyDescriptor(this.DisplayMember);

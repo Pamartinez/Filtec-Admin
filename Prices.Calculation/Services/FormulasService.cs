@@ -41,12 +41,12 @@ namespace Services
 
         private void SetMoreInformation(Formula item, ConcurrentDictionary<Guid, Material> cache, IEnumerable<Material> products)
         {
-            if (item?.Materials != null)
+            if (item?.Materials is not null)
             {
                 foreach (var ingredient in item.Materials)
                 {
                     var product = cache.GetOrAdd(ingredient.MaterialId, guid => { return products.FirstOrDefault(p => p.Id == guid); });
-                    if (product != null)
+                    if (product is not null)
                     {
                         ingredient.Name = product.Name;
                         ingredient.Price = _converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);

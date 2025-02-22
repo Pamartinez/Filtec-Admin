@@ -23,7 +23,7 @@ internal class ColorWithAlpha : Component
 
     public void Invalidate()
     {
-        if ((Parent != null))
+        if ((Parent is not null))
         {
             Parent.Invalidate();
         }

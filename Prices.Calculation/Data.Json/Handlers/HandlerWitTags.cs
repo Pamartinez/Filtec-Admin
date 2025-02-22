@@ -40,7 +40,7 @@ public abstract class HandlerWitTags<T> : Handler<T>, IHandlerWitTags<T> where T
 //    public override T Get(Guid id)
 //    {
 //        var item= base.Get(id);
-//        if(item != null)
+//        if(item is not null)
 //        {
 //            item.SearchTagsIds = _baseSearchTagsFormulasHandler.GetAllById(item.Id);
 //        }

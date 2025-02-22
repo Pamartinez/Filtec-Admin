@@ -22,7 +22,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrency
             TypeConverter formattedValueTypeConverter,
             DataGridViewDataErrorContexts context)
         {
-            if (OwningColumn is DataGridViewTextBoxCurrencyColumn && value != null)
+            if (OwningColumn is DataGridViewTextBoxCurrencyColumn && value is not null)
             {
                 value = Convert.ToDecimal(value).ToCurrency();
             }

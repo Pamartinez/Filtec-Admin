@@ -21,7 +21,7 @@ namespace Prices.Calculation
             this.Icon = _iconSetUp.GetIcon();
         }
 
-        private void btn_Materials_Click(object sender, EventArgs e)
+        public virtual void btn_Materials_Click(object sender, EventArgs e)
         {
             ShowForm<MaterialsList>();
         }
@@ -81,11 +81,11 @@ namespace Prices.Calculation
         {
             Cursor = Cursors.WaitCursor;
             var doc = _dependencyInjectionInvoker.GetForm<T>();
-            if (doc != null)
+            if (doc is not null)
             {
                 ButtonEnable(false);
                 var form = MdiChildren.FirstOrDefault(var => var.Text == doc.Text);
-                if (form != null)
+                if (form is not null)
                 {
                     ButtonEnable(true);
                     Cursor = Cursors.Default;

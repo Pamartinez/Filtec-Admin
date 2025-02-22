@@ -171,7 +171,6 @@ DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
 
     private static void AddRows(Formula item, SqlTransaction transaction)
     {
-
         var materials = item.Materials.Select(m => new { FormulaId = item.Id, m.MaterialId, m.UnitOf, m.UnitSymbol, m.Amount, m.Round });
         transaction.Execute("INSERT INTO Formula_Materials (MaterialId,FormulaId,UnitSymbol,Amount,Round) VALUES (@MaterialId, @FormulaId, @UnitSymbol, @Amount, @Round)", materials);
 

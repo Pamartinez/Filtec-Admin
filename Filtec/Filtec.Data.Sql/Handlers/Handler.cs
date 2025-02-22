@@ -34,14 +34,14 @@ namespace Filtec.Data.Sql.Handlers
         public virtual bool Add(T item)
         {
             item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
+            item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
             var result = Execute(connection => connection.Execute(SqlAdd, item)) == 1;
             return result;
         }
 
         public virtual bool Update(T item)
         {
-            item.UpdateDateTime = DateTime.Now;
+            item.UpdateDateTime = DateTime.UtcNow;
             var result = Execute(connection => connection.Execute(SqlUpdate, item)) == 1;
             return result;
         }
@@ -69,11 +69,12 @@ namespace Filtec.Data.Sql.Handlers
 
         internal bool ExecuteTransaction(Action<SqlTransaction> func)
         {
+            using var connection = GetConnection();
+            connection.Open();
+            using var transaction = connection.BeginTransaction();
             try
             {
-                using var connection = GetConnection();
-                connection.Open();
-                using var transaction = connection.BeginTransaction();
+              
 
                 func(transaction);
                 transaction.Commit();
@@ -82,6 +83,7 @@ namespace Filtec.Data.Sql.Handlers
             }
             catch (Exception ex)
             {
+                transaction.Rollback();
                 Logger.LogError(ex, "Database error occurred");
             }
 

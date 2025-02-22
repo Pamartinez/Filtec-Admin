@@ -1,4 +1,6 @@
-﻿namespace Filtec.Formula.Calculator.Materials
+﻿using CustomControllers.WindowsForm.TextBoxs;
+
+namespace Filtec.Formula.Calculator.Materials
 {
     partial class FiltecMaterial
     {
@@ -13,7 +15,7 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }
@@ -29,23 +31,26 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FiltecMaterial));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             dgw_Suppliers = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
+            SuppliersName = new DataGridViewTextBoxColumn();
             groupBox4 = new GroupBox();
+            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_BorrarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_AgregarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
             tags_list = new Prices.Calculation.Controller.AutoCompleteBox();
             imageList1 = new ImageList(components);
             label5 = new Label();
-            txt_Price = new CustomControllers.WindowsForm.NumericTextBox();
-            txt_Amount = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_Price = new NumericTextBox();
+            txt_Amount = new NumericTextBox();
             label4 = new Label();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             cb_Units = new ComboBox();
@@ -56,8 +61,6 @@
             txt_Name = new TextBox();
             label6 = new Label();
             panel1 = new Panel();
-            SuppliersName = new DataGridViewTextBoxColumn();
-            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -96,39 +99,49 @@
             // 
             dgw_Suppliers.AllowUserToAddRows = false;
             dgw_Suppliers.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle13.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle14.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle14.ForeColor = Color.White;
-            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle21.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle22.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle22.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle22.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle22.ForeColor = Color.White;
+            dataGridViewCellStyle22.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle22.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle22.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
             dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName });
-            SuppliersName.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle15.BackColor = Color.White;
-            dataGridViewCellStyle15.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle15.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle24.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle24.BackColor = Color.White;
+            dataGridViewCellStyle24.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle24.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle24.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle24.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle24.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle24;
             dgw_Suppliers.EnableHeadersVisualStyles = false;
             dgw_Suppliers.Location = new Point(15, 181);
             dgw_Suppliers.MultiSelect = false;
             dgw_Suppliers.Name = "dgw_Suppliers";
             dgw_Suppliers.ReadOnly = true;
             dgw_Suppliers.RowHeadersWidth = 72;
-            dataGridViewCellStyle16.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle25.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle25;
             dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Suppliers.Size = new Size(1472, 603);
             dgw_Suppliers.TabIndex = 5;
             dgw_Suppliers.TabStop = false;
+            // 
+            // SuppliersName
+            // 
+            SuppliersName.DataPropertyName = "Name";
+            dataGridViewCellStyle23.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle23;
+            SuppliersName.HeaderText = "Name";
+            SuppliersName.MinimumWidth = 9;
+            SuppliersName.Name = "SuppliersName";
+            SuppliersName.ReadOnly = true;
+            SuppliersName.Width = 117;
             // 
             // groupBox4
             // 
@@ -140,6 +153,28 @@
             groupBox4.Size = new Size(922, 153);
             groupBox4.TabIndex = 4;
             groupBox4.TabStop = false;
+            // 
+            // imageButtonMiddleLeft1
+            // 
+            imageButtonMiddleLeft1.BackColor = Color.OliveDrab;
+            imageButtonMiddleLeft1.BackgroundColor = Color.OliveDrab;
+            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
+            imageButtonMiddleLeft1.BorderRadius = 10;
+            imageButtonMiddleLeft1.BorderSize = 0;
+            imageButtonMiddleLeft1.FlatStyle = FlatStyle.Flat;
+            imageButtonMiddleLeft1.ForeColor = Color.White;
+            imageButtonMiddleLeft1.Image = Properties.Resources.info;
+            imageButtonMiddleLeft1.ImageAlign = ContentAlignment.MiddleLeft;
+            imageButtonMiddleLeft1.Location = new Point(617, 48);
+            imageButtonMiddleLeft1.Margin = new Padding(4);
+            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
+            imageButtonMiddleLeft1.Padding = new Padding(12, 0, 0, 0);
+            imageButtonMiddleLeft1.Size = new Size(261, 77);
+            imageButtonMiddleLeft1.TabIndex = 24;
+            imageButtonMiddleLeft1.TabStop = false;
+            imageButtonMiddleLeft1.Text = "Detalles";
+            imageButtonMiddleLeft1.TextColor = Color.White;
+            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
             // 
             // btn_BorrarDescuento
             // 
@@ -395,37 +430,6 @@
             panel1.Size = new Size(848, 280);
             panel1.TabIndex = 16;
             // 
-            // SuppliersName
-            // 
-            SuppliersName.DataPropertyName = "Name";
-            SuppliersName.HeaderText = "Name";
-            SuppliersName.MinimumWidth = 9;
-            SuppliersName.Name = "SuppliersName";
-            SuppliersName.ReadOnly = true;
-            SuppliersName.Width = 117;
-            // 
-            // imageButtonMiddleLeft1
-            // 
-            imageButtonMiddleLeft1.BackColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BackgroundColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleLeft1.BorderRadius = 10;
-            imageButtonMiddleLeft1.BorderSize = 0;
-            imageButtonMiddleLeft1.FlatStyle = FlatStyle.Flat;
-            imageButtonMiddleLeft1.ForeColor = Color.White;
-            imageButtonMiddleLeft1.Image = Properties.Resources.info;
-            imageButtonMiddleLeft1.ImageAlign = ContentAlignment.MiddleLeft;
-            imageButtonMiddleLeft1.Location = new Point(617, 48);
-            imageButtonMiddleLeft1.Margin = new Padding(4);
-            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
-            imageButtonMiddleLeft1.Padding = new Padding(12, 0, 0, 0);
-            imageButtonMiddleLeft1.Size = new Size(261, 77);
-            imageButtonMiddleLeft1.TabIndex = 24;
-            imageButtonMiddleLeft1.TabStop = false;
-            imageButtonMiddleLeft1.Text = "Agregar";
-            imageButtonMiddleLeft1.TextColor = Color.White;
-            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
-            // 
             // FiltecMaterial
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -454,8 +458,8 @@
         private TabControl tabControl1;
         private TabPage tabPage1;
         private Label label5;
-        private CustomControllers.WindowsForm.NumericTextBox txt_Price;
-        private CustomControllers.WindowsForm.NumericTextBox txt_Amount;
+        private NumericTextBox txt_Price;
+        private NumericTextBox txt_Amount;
         private Label label4;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
         private ComboBox cb_Units;

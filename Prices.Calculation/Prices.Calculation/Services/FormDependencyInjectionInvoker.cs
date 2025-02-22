@@ -13,7 +13,7 @@ namespace Prices.Calculation.Services
         {
             var form = serviceProvider.GetRequiredService<T>();
             var icon = iconSetUp.GetIcon();
-            if (icon != null)
+            if (icon is not null)
             {
                 form.Icon = icon;
             }

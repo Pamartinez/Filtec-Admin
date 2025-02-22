@@ -23,10 +23,11 @@ namespace Filtec.Formula.Calculator
             ShowForm<ProductosLista>();
         }
 
-        private void btn_Materials_Click(object sender, EventArgs e)
+        public override void btn_Materials_Click(object sender, EventArgs e)
         {
             ShowForm<FiltecMaterialsList>();
         }
+
         private void btn_Suppliers_Click(object sender, EventArgs e)
         {
 

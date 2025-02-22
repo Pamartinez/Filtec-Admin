@@ -8,6 +8,7 @@ using Prices.Calculation.Services;
 using System.Diagnostics;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
+using Filtec.Formula.Calculator.Suppliers;
 
 namespace Filtec.Formula.Calculator
 {
@@ -52,7 +53,7 @@ namespace Filtec.Formula.Calculator
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(_ => service);
 
-            var form = service.GetRequiredService<FiltecMainForm>();
+            var form = service.GetRequiredService<Supplier>();
             Application.Run(form);
 
         }
@@ -68,6 +69,9 @@ namespace Filtec.Formula.Calculator
 
             servicesCollection.AddTransient<FiltecMaterialsList>();
             servicesCollection.AddTransient<FiltecMaterial>();
+
+            servicesCollection.AddTransient<SuppliersList>();
+            servicesCollection.AddTransient<Supplier>();
         }
     }
 

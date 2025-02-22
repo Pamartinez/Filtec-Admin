@@ -1,4 +1,6 @@
-﻿namespace Prices.Calculation.VolumeDiscount
+﻿using CustomControllers.WindowsForm.TextBoxs;
+
+namespace Prices.Calculation.VolumeDiscount
 {
     partial class VolumeDiscount
     {
@@ -13,7 +15,7 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }
@@ -32,13 +34,13 @@
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_save = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             label1 = new Label();
-            txt_desde = new CustomControllers.WindowsForm.NumericTextBox();
-            txt_hasta = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_desde = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
+            txt_hasta = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
             label3 = new Label();
-            txt_descuento = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_descuento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
             groupBox1 = new GroupBox();
-            txt_descuentoAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
-            txt_hastaAutoAumento = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_descuentoAutoAumento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
+            txt_hastaAutoAumento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
             checkBox1 = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
@@ -163,13 +165,13 @@
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_save;
         private Label label1;
-        private CustomControllers.WindowsForm.NumericTextBox txt_desde;
-        private CustomControllers.WindowsForm.NumericTextBox txt_hasta;
+        private NumericTextBox txt_desde;
+        private NumericTextBox txt_hasta;
         private Label label3;
-        private CustomControllers.WindowsForm.NumericTextBox txt_descuento;
+        private NumericTextBox txt_descuento;
         private GroupBox groupBox1;
-        private CustomControllers.WindowsForm.NumericTextBox txt_descuentoAutoAumento;
-        private CustomControllers.WindowsForm.NumericTextBox txt_hastaAutoAumento;
+        private NumericTextBox txt_descuentoAutoAumento;
+        private NumericTextBox txt_hastaAutoAumento;
         private CheckBox checkBox1;
     }
 }

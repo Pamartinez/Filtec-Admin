@@ -31,7 +31,7 @@ namespace Prices.Calculation.Formulas
         {
             txt_Price.PlaceholderText = 0.ToCurrency();
             LoadData();
-            if (Ingredient != null)
+            if (Ingredient is not null)
             {
                 groupBox_search_by_tag.Enabled = cb_Ingredients.Enabled = false;
                 cb_Ingredients.SelectedValue = Ingredient.MaterialId;
@@ -84,7 +84,7 @@ namespace Prices.Calculation.Formulas
         {
             var currentRow = cb_Ingredients.SelectedItem;
 
-            if (currentRow != null && currentRow is Material)
+            if (currentRow is not null && currentRow is Material)
             {
                 var cells = currentRow as Material;
                 var unitsOfTypes = _unitOfTypeList[cells.UnitOf];
@@ -144,7 +144,7 @@ namespace Prices.Calculation.Formulas
                     OnInformationChange?.Invoke(this, ingredient);
 
 
-                    if (Ingredient != null)
+                    if (Ingredient is not null)
                     {
                         MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         Close();

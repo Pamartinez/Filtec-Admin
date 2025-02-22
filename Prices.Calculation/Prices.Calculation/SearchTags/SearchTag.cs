@@ -18,7 +18,7 @@ namespace Prices.Calculation.SearchTags
 
         private void SearchTag_Load(object sender, EventArgs e)
         {
-            if (SearchTagItem != null)
+            if (SearchTagItem is not null)
             {
                 txt_Name.Text = SearchTagItem.Name;
                 btn_Add.Text = Resources.Update;
@@ -39,7 +39,7 @@ namespace Prices.Calculation.SearchTags
                     Name = txt_Name.Text,
                 };
 
-                if (SearchTagItem != null)
+                if (SearchTagItem is not null)
                 {
                     _searchTagsServices.Update(model);
                     OnInformationChange?.Invoke(this, model);

@@ -144,7 +144,7 @@ DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
             item.UpdateDateTime = DateTime.Now;
             var affectedRows = transaction.Execute(SqlUpdate, item);
 
-            if (affectedRows == 2)
+            if (affectedRows == 1)
             {
                 transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
                 AddRows(item, transaction);

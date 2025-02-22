@@ -1,4 +1,6 @@
-﻿namespace CustomControllers.WindowsForm.SuperValidator
+﻿using CustomControllers.WindowsForm.TextBoxs;
+
+namespace CustomControllers.WindowsForm.SuperValidator
 {
     public partial class SuperValidator
     {
@@ -16,7 +18,6 @@
         {
             ShowError(dgv, message, () => dgv.Rows.Count == 0, ref enter);
         }
-
 
         public void Validate(TextBox txtbox, string message, ref bool enter)
         {

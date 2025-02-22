@@ -17,7 +17,7 @@ public class DataGridViewCalendarColumn : DataGridViewColumn
         set
         {
             // Ensure that the cell used for the template is a CalendarCell.
-            if (value != null &&
+            if (value is not null &&
                 !value.GetType().IsAssignableFrom(typeof(CalendarCell)))
             {
                 throw new InvalidCastException("Must be a CalendarCell");

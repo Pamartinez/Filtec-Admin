@@ -356,7 +356,7 @@ namespace UnitOf {
             this.kv = keyValue;
             this.fv = this.kv;
             this.mtd = multiplyToKeyThenDivide;
-            if (units != null){
+            if (units is not null){
                 this.u = units;
             }
             if (!this.u.ContainsKey(this.kn)) { //if collection of units is passed in it is not necessary to include it with the collection of units as it is added/updated here.

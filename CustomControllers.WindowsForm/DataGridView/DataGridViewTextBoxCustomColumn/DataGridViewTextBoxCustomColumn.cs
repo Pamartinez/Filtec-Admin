@@ -31,7 +31,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomCo
             {
                 var dataBoundItem = DataGridView?.Rows[rowIndex].DataBoundItem;
                 value = customColumn.OnDoWork(dataBoundItem);
-                if (value != null)
+                if (value is not null)
                 {
                     return base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter,
                         formattedValueTypeConverter, context);

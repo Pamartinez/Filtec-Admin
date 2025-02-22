@@ -5,7 +5,6 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn
 {
     public class DataGridViewDateTimeColumn : DataGridViewTextBoxColumn
     {
-
         public DataGridViewDateTimeColumn()
         {
             CellTemplate = new DataGridViewDateTimeColumnCell(); 
@@ -25,7 +24,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn
 
             if (value is DateTime dateTimeValue && dateTimeValue != DateTime.MinValue)
             {
-                var formattedDate = dateTimeValue.ToString(Resources.DateFormart);
+                var formattedDate = dateTimeValue.ToLocalTime().ToString(Resources.DateFormat);
                 return base.GetFormattedValue(formattedDate, rowIndex, ref cellStyle, valueTypeConverter,
                     formattedValueTypeConverter, context);
             }

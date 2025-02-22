@@ -52,7 +52,7 @@ namespace Data.Json.Handlers
         public virtual bool Add(T item)
         {
             item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
+            item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
             Repo.Add(item);
 
             Save();
@@ -62,7 +62,7 @@ namespace Data.Json.Handlers
         public virtual bool Update(T item)
         {
             var index = Repo.FindIndex(p => p.Id == item.Id);
-            item.UpdateDateTime = DateTime.Now;
+            item.UpdateDateTime = DateTime.UtcNow;
             Repo[index] = item;
 
             Save();

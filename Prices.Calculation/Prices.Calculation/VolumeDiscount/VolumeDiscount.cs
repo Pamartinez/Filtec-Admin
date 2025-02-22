@@ -15,12 +15,12 @@ namespace Prices.Calculation.VolumeDiscount
 
         private void DescuentoPorVolumen_Load(object sender, EventArgs e)
         {
-            if (Descuento != null)
+            if (Descuento is not null)
             {
                 txt_desde.Text = Descuento.From.ToString();
                 txt_hasta.Text = Descuento.To.ToType<string>();
                 txt_descuento.Text = Descuento.Discount.ToString();
-                checkBox1.Checked = Descuento.To != null;
+                checkBox1.Checked = Descuento.To is not null;
             }
         }
         private void btn_save_Click(object sender, EventArgs e)
@@ -50,7 +50,7 @@ namespace Prices.Calculation.VolumeDiscount
                     Close();
                 }
 
-                if (Descuento != null)
+                if (Descuento is not null)
                 {
                     MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
@@ -72,7 +72,7 @@ namespace Prices.Calculation.VolumeDiscount
 
         public void Incrementar(DiscountItem? descuento)
         {
-            if (descuento.To != null)
+            if (descuento.To is not null)
             {
                 txt_desde.Text = (descuento.To + 1).ToString();
                 txt_hasta.Text = (descuento.To + txt_hastaAutoAumento.Value).ToString();

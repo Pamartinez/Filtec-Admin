@@ -15,6 +15,7 @@ namespace Filtec.Data.Dependency
             BaseServicesRegistry.RegistryHandlers(service, configuration);
             service.AddSingleton<IMaterialsHandler, MaterialsWithSuppliersHandler>();
             service.AddSingleton<IProductsHandler, ProductsHandler>();
+            service.AddSingleton<ISuppliersHandler, SuppliersHandler>();
         }
     }
 }

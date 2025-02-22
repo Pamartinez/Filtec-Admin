@@ -39,7 +39,7 @@ public abstract class HandlerWithTags<T>(IApplicationDbContext applicationDbCont
 //    public override T Get(Guid id)
 //    {
 //        var item= base.Get(id);
-//        if(item != null)
+//        if(item is not null)
 //        {
 //            item.SearchTagsIds = _baseSearchTagsFormulasHandler.GetAllById(item.Id);
 //        }

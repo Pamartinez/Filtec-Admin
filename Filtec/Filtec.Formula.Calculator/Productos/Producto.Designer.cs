@@ -1,10 +1,10 @@
-﻿using CustomControllers.WindowsForm;
-using CustomControllers.WindowsForm.DataGridView;
+﻿using CustomControllers.WindowsForm.DataGridView;
 using CustomControllers.WindowsForm.Buttons;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn;
 using Prices.Calculation.Controller;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn;
+using CustomControllers.WindowsForm.TextBoxs;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -21,7 +21,7 @@ namespace Filtec.Formula.Calculator.Productos
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }

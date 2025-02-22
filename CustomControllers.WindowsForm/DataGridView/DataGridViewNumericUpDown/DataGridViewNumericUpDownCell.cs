@@ -126,7 +126,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
         public String ValorNumericUpDown()
         {
             NumericUpDown numericUpDown = this.EditingNumericUpDown as NumericUpDown;
-            if (numericUpDown != null)
+            if (numericUpDown is not null)
             {
                 return numericUpDown.Value.ToString();
             }
@@ -241,7 +241,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
             get
             {
                 Type valueType = base.ValueType;
-                if (valueType != null)
+                if (valueType is not null)
                 {
                     return valueType;
                 }
@@ -255,7 +255,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
         public override object Clone()
         {
             DataGridViewNumericUpDownCell dataGridViewCell = base.Clone() as DataGridViewNumericUpDownCell;
-            if (dataGridViewCell != null)
+            if (dataGridViewCell is not null)
             {
                 dataGridViewCell.DecimalPlaces = this.DecimalPlaces;
                 dataGridViewCell.Increment = this.Increment;
@@ -298,7 +298,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
             }
 
             NumericUpDown numericUpDown = dataGridView.EditingControl as NumericUpDown;
-            if (numericUpDown != null)
+            if (numericUpDown is not null)
             {
                 // Editing controls get recycled. Indeed, when a DataGridViewNumericUpDownCell cell gets edited
                 // after another DataGridViewNumericUpDownCell cell, the same editing control gets reused for 
@@ -379,7 +379,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
             // By default, the base implementation converts the Decimal 1234.5 into the string "1234.5"
             object formattedValue = base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter, formattedValueTypeConverter, context);
             string formattedNumber = formattedValue as string;
-            if (!string.IsNullOrEmpty(formattedNumber) && value != null)
+            if (!string.IsNullOrEmpty(formattedNumber) && value is not null)
             {
                 Decimal unformattedDecimal = System.Convert.ToDecimal(value);
                 Decimal formattedDecimal = System.Convert.ToDecimal(formattedNumber);
@@ -424,7 +424,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
         {
             base.InitializeEditingControl(rowIndex, initialFormattedValue, dataGridViewCellStyle);
             NumericUpDown numericUpDown = this.DataGridView.EditingControl as NumericUpDown;
-            if (numericUpDown != null)
+            if (numericUpDown is not null)
             {
                 numericUpDown.BorderStyle = BorderStyle.None;
                 numericUpDown.DecimalPlaces = this.DecimalPlaces;
@@ -477,7 +477,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
         /// </summary>
         private void OnCommonChange()
         {
-            if (this.DataGridView != null && !this.DataGridView.IsDisposed && !this.DataGridView.Disposing)
+            if (this.DataGridView is not null && !this.DataGridView.IsDisposed && !this.DataGridView.Disposing)
             {
                 if (this.RowIndex == -1)
                 {
@@ -510,7 +510,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                 return false;
             }
             DataGridViewNumericUpDownEditingControl numericUpDownEditingControl = this.DataGridView.EditingControl as DataGridViewNumericUpDownEditingControl;
-            return numericUpDownEditingControl != null && rowIndex == ((IDataGridViewEditingControl)numericUpDownEditingControl).EditingControlRowIndex;
+            return numericUpDownEditingControl is not null && rowIndex == ((IDataGridViewEditingControl)numericUpDownEditingControl).EditingControlRowIndex;
         }
 
         /// <summary>
@@ -535,7 +535,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
 
             Point ptCurrentCell = this.DataGridView.CurrentCellAddress;
             bool cellCurrent = ptCurrentCell.X == this.ColumnIndex && ptCurrentCell.Y == rowIndex;
-            bool cellEdited = cellCurrent && this.DataGridView.EditingControl != null;
+            bool cellEdited = cellCurrent && this.DataGridView.EditingControl is not null;
 
             // If the cell is in editing mode, there is nothing else to paint
             if (!cellEdited)
@@ -704,7 +704,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                 this.minimum = this.maximum;
             }
             object cellValue = GetValue(rowIndex);
-            if (cellValue != null)
+            if (cellValue is not null)
             {
                 Decimal currentValue = System.Convert.ToDecimal(cellValue);
                 Decimal constrainedValue = Constrain(currentValue);
@@ -733,7 +733,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                 this.maximum = value;
             }
             object cellValue = GetValue(rowIndex);
-            if (cellValue != null)
+            if (cellValue is not null)
             {
                 Decimal currentValue = System.Convert.ToDecimal(cellValue);
                 Decimal constrainedValue = Constrain(currentValue);

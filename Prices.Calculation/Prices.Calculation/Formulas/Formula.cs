@@ -49,7 +49,7 @@ namespace Prices.Calculation.Formulas
 
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
-            if (FormulaItem != null)
+            if (FormulaItem is not null)
             {
                 btn_Add.Text = Resources.Update;
                 var formula = FormulaItem;
@@ -134,7 +134,7 @@ namespace Prices.Calculation.Formulas
         private void BtnEditProductClick(object sender, EventArgs e)
         {
             var selectedRow = dgw_Ingredients.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
 
@@ -151,7 +151,7 @@ namespace Prices.Calculation.Formulas
         private void btn_delete_product_Click(object sender, EventArgs e)
         {
             var selectedRow = dgw_Ingredients.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
                 _dataSourceMateriales.RemoveAt(rowIndex);
@@ -229,7 +229,7 @@ namespace Prices.Calculation.Formulas
                 formula.Discounts = _dataSourceDescuentoItems.ToList();
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
-                if (FormulaItem != null)
+                if (FormulaItem is not null)
                 {
                     var result = _formulasService.Update(formula);
 
@@ -287,7 +287,7 @@ namespace Prices.Calculation.Formulas
         {
             var form = new VolumeDiscount.VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
-            if (last != null)
+            if (last is not null)
             {
                 form.Incrementar(last);
             }
@@ -313,7 +313,7 @@ namespace Prices.Calculation.Formulas
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
             var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
 
@@ -343,7 +343,7 @@ namespace Prices.Calculation.Formulas
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)
         {
             var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
                 _dataSourceDescuentoItems.RemoveAt(rowIndex);
@@ -377,7 +377,7 @@ namespace Prices.Calculation.Formulas
 
         private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cb_Type.SelectedItem != null)
+            if (cb_Type.SelectedItem is not null)
             {
                 var value = _typeSymbols[cb_Type.SelectedValue.ToString()];
                 cb_Units.DataSource = new BindingSource(value, null);

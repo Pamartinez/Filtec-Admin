@@ -32,7 +32,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
             set
             {
                 DataGridViewNumericUpDownCell dataGridViewNumericUpDownCell = value as DataGridViewNumericUpDownCell;
-                if (value != null && dataGridViewNumericUpDownCell == null)
+                if (value is not null && dataGridViewNumericUpDownCell == null)
                 {
                     throw new InvalidCastException("Value provided for CellTemplate must be of type DataGridViewNumericUpDownElements.DataGridViewNumericUpDownCell or derive from it.");
                 }
@@ -66,7 +66,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                 }
                 // Update the template cell so that subsequent cloned cells use the new value.
                 this.NumericUpDownCellTemplate.DecimalPlaces = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     // Update all the existing DataGridViewNumericUpDownCell cells in the column accordingly.
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
@@ -77,7 +77,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                         // This could have severe performance repercussions.
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewNumericUpDownCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewNumericUpDownCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             // Call the internal SetDecimalPlaces method instead of the property to avoid invalidation 
                             // of each cell. The whole column is invalidated later in a single operation for better performance.
@@ -114,7 +114,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.NumericUpDownCellTemplate.Increment = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -122,7 +122,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewNumericUpDownCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewNumericUpDownCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.SetIncrement(rowIndex, value);
                         }
@@ -162,7 +162,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.NumericUpDownCellTemplate.Maximum = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -170,7 +170,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewNumericUpDownCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewNumericUpDownCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.SetMaximum(rowIndex, value);
                         }
@@ -214,7 +214,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.NumericUpDownCellTemplate.Minimum = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -222,7 +222,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewNumericUpDownCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewNumericUpDownCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.SetMinimum(rowIndex, value);
                         }
@@ -266,7 +266,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.NumericUpDownCellTemplate.ThousandsSeparator = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -274,7 +274,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewNumericUpDownCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewNumericUpDownCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.SetThousandsSeparator(rowIndex, value);
                         }

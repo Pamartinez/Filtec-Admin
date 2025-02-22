@@ -35,7 +35,7 @@ public partial class FiltecMaterial : BaseForm
     {
         cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
-        if (MaterialItem != null)
+        if (MaterialItem is not null)
         {
             var product = MaterialItem;
             txt_Name.Text = product.Name;
@@ -61,7 +61,7 @@ public partial class FiltecMaterial : BaseForm
 
     private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (cb_Type.SelectedItem != null)
+        if (cb_Type.SelectedItem is not null)
         {
             var value = _typeSymbols[cb_Type.SelectedValue.ToString()];
             cb_Units.DataSource = new BindingSource(value, null);
@@ -88,11 +88,12 @@ public partial class FiltecMaterial : BaseForm
                 UnitSymbol = cb_Units.SelectedValue.ToString(),
                 Amount = txt_Amount.GetDecimalValue(),
                 Price = txt_Price.Text.CurrencyToDecimal(),
-                SearchTagsIds = tags_list.GetAllTagsIds()
+                SearchTagsIds = tags_list.GetAllTagsIds(),
+                Suppliers = new List<Guid>()
             };
 
 
-            if (MaterialItem != null)
+            if (MaterialItem is not null)
             {
                 var result = _materialsWithSuppliersServices.Update(model);
                 if (result)

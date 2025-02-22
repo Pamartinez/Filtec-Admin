@@ -20,7 +20,7 @@ LEFT JOIN (
     FROM Suppliers
     GROUP BY Id
 ) s ON m.Id = s.Id
-ORDER BY m.Name;";
+ORDER BY m.LogicalIdNumber;";
 
     internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;{SelectSubTables}";
     private string SelectSubTables= @"
@@ -74,7 +74,7 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
     public override List<Material> GetList()
     {
         var products = base.GetList();
-        var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
+        var options = new ParallelOptions { MaxDegreeOfParallelism = 1 };
         Parallel.ForEach(products, options, (product, cancellationToken) =>
         {
             try
@@ -116,12 +116,14 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
         var result = ExecuteTransaction(transaction =>
         {
             item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
+            item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
+            item.Name = item.CreateDateTime.ToString();
             var affectedRows = transaction.Execute(SqlAdd, item);
 
             if (affectedRows == 1)
             {
-                AddRows(item, transaction);
+                item.LogicalId = transaction.QuerySingle<string>("SELECT LogicalId FROM Materials WHERE Id = @Id;", new { Id = item.Id });
+                //AddRows(item, transaction);
             }
             else
             {
@@ -140,7 +142,7 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
             item.UpdateDateTime = DateTime.Now;
             var affectedRows = transaction.Execute(SqlUpdate, item);
 
-            if (affectedRows == 2)
+            if (affectedRows == 1)
             {
                 transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
                 AddRows(item, transaction);

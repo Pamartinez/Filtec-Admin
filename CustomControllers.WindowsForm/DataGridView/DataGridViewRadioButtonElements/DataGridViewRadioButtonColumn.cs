@@ -33,7 +33,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
             set
             {
                 DataGridViewRadioButtonCell dataGridViewRadioButtonCell = value as DataGridViewRadioButtonCell;
-                if (value != null && dataGridViewRadioButtonCell == null)
+                if (value is not null && dataGridViewRadioButtonCell == null)
                 {
                     throw new InvalidCastException("Value provided for CellTemplate must be of type DataGridViewRadioButtonElements.DataGridViewRadioButtonCell or derive from it.");
                 }
@@ -68,7 +68,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.RadioButtonCellTemplate.DataSource = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -76,7 +76,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewRadioButtonCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewRadioButtonCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.DataSource = value;
                         }
@@ -116,7 +116,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.RadioButtonCellTemplate.DisplayMember = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -124,7 +124,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewRadioButtonCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewRadioButtonCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.DisplayMember = value;
                         }
@@ -180,7 +180,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                 if (this.MaxDisplayedItems != value)
                 {
                     this.RadioButtonCellTemplate.MaxDisplayedItems = value;
-                    if (this.DataGridView != null)
+                    if (this.DataGridView is not null)
                     {
                         DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                         int rowCount = dataGridViewRows.Count;
@@ -188,7 +188,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                         {
                             DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                             DataGridViewRadioButtonCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewRadioButtonCell;
-                            if (dataGridViewCell != null)
+                            if (dataGridViewCell is not null)
                             {
                                 dataGridViewCell.MaxDisplayedItemsInternal = value;
                             }
@@ -239,7 +239,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     throw new InvalidOperationException("Operation cannot be completed because this DataGridViewColumn does not have a CellTemplate.");
                 }
                 this.RadioButtonCellTemplate.ValueMember = value;
-                if (this.DataGridView != null)
+                if (this.DataGridView is not null)
                 {
                     DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                     int rowCount = dataGridViewRows.Count;
@@ -247,7 +247,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                     {
                         DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                         DataGridViewRadioButtonCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewRadioButtonCell;
-                        if (dataGridViewCell != null)
+                        if (dataGridViewCell is not null)
                         {
                             dataGridViewCell.ValueMember = value;
                         }
@@ -265,7 +265,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
         /// </summary>
         public void NotifyItemsCollectionChanged()
         {
-            if (this.DataGridView != null)
+            if (this.DataGridView is not null)
             {
                 DataGridViewRowCollection dataGridViewRows = this.DataGridView.Rows;
                 int rowCount = dataGridViewRows.Count;
@@ -276,7 +276,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElem
                 {
                     DataGridViewRow dataGridViewRow = dataGridViewRows.SharedRow(rowIndex);
                     DataGridViewRadioButtonCell dataGridViewCell = dataGridViewRow.Cells[this.Index] as DataGridViewRadioButtonCell;
-                    if (dataGridViewCell != null)
+                    if (dataGridViewCell is not null)
                     {
                         dataGridViewCell.Items.Clear();
                         dataGridViewCell.Items.AddRange(items);

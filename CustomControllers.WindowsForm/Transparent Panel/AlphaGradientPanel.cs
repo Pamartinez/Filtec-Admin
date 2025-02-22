@@ -349,7 +349,7 @@ internal class AlphaGradientPanel : Panel
 
         if (!AnimateImage)
         {
-            if ((Image != null))
+            if ((Image is not null))
             {
                 var btBitmap = Image;
 

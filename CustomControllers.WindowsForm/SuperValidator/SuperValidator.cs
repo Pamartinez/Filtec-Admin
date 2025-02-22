@@ -29,7 +29,7 @@ public partial class SuperValidator : Component, ISupportInitialize
 
     private void InitializeComponents()
     {
-        if (container != null)
+        if (container is not null)
         {
             // Initialize ErrorProvider if not set
             if (errorProvider == null)

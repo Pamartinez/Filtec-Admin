@@ -29,7 +29,7 @@ namespace Prices.Calculation.Materials
         {
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
-            if (MaterialItem != null)
+            if (MaterialItem is not null)
             {
                 var product = MaterialItem;
                 txt_Name.Text = product.Name;
@@ -51,7 +51,7 @@ namespace Prices.Calculation.Materials
 
         private void cb_Type_SelectedIndexChanged(object sender, System.EventArgs e)
         {
-            if (cb_Type.SelectedItem != null)
+            if (cb_Type.SelectedItem is not null)
             {
                 var value = _typeSymbols[cb_Type.SelectedValue.ToString()];
                 cb_Units.DataSource = new BindingSource(value, null);
@@ -82,7 +82,7 @@ namespace Prices.Calculation.Materials
                 };
 
 
-                if (MaterialItem != null)
+                if (MaterialItem is not null)
                 {
                     var result = _materialesService.Update(model);
                     if (result)

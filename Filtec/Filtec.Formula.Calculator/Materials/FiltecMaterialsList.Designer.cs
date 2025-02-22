@@ -15,7 +15,7 @@ namespace Filtec.Formula.Calculator.Materials
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }
@@ -33,9 +33,11 @@ namespace Filtec.Formula.Calculator.Materials
             components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             dgw_Products = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
             groupBox2 = new GroupBox();
             btn_Union = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -48,6 +50,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             waitControl1 = new WaitControl(components);
+            LogicalId = new DataGridViewTextBoxColumn();
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
             Monto = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
@@ -81,23 +84,23 @@ namespace Filtec.Formula.Calculator.Materials
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { MaterialName, Unidades, Monto, Price, SupplierCount, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgw_Products.DefaultCellStyle = dataGridViewCellStyle4;
+            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { LogicalId, MaterialName, Unidades, Monto, Price, SupplierCount, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgw_Products.DefaultCellStyle = dataGridViewCellStyle6;
             dgw_Products.EnableHeadersVisualStyles = false;
             dgw_Products.Location = new Point(17, 254);
             dgw_Products.MultiSelect = false;
             dgw_Products.Name = "dgw_Products";
             dgw_Products.ReadOnly = true;
             dgw_Products.RowHeadersWidth = 62;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Products.Size = new Size(1725, 581);
             dgw_Products.TabIndex = 4;
@@ -304,11 +307,22 @@ namespace Filtec.Formula.Calculator.Materials
             waitControl1.SelectControl = dgw_Products;
             waitControl1.Visible = false;
             // 
+            // LogicalId
+            // 
+            LogicalId.DataPropertyName = "LogicalId";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            LogicalId.DefaultCellStyle = dataGridViewCellStyle3;
+            LogicalId.HeaderText = "Codigo";
+            LogicalId.MinimumWidth = 8;
+            LogicalId.Name = "LogicalId";
+            LogicalId.ReadOnly = true;
+            LogicalId.Width = 150;
+            // 
             // MaterialName
             // 
             MaterialName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            MaterialName.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            MaterialName.DefaultCellStyle = dataGridViewCellStyle4;
             MaterialName.HeaderText = "Nombre";
             MaterialName.MinimumWidth = 8;
             MaterialName.Name = "MaterialName";
@@ -318,6 +332,8 @@ namespace Filtec.Formula.Calculator.Materials
             // Unidades
             // 
             Unidades.DataPropertyName = "UnitSymbol";
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            Unidades.DefaultCellStyle = dataGridViewCellStyle5;
             Unidades.HeaderText = "Unidades";
             Unidades.MinimumWidth = 8;
             Unidades.Name = "Unidades";
@@ -345,7 +361,7 @@ namespace Filtec.Formula.Calculator.Materials
             // SupplierCount
             // 
             SupplierCount.DataPropertyName = "SupplierCount";
-            SupplierCount.HeaderText = "Suppliers";
+            SupplierCount.HeaderText = "Proveedoras";
             SupplierCount.MinimumWidth = 8;
             SupplierCount.Name = "SupplierCount";
             SupplierCount.ReadOnly = true;
@@ -377,7 +393,7 @@ namespace Filtec.Formula.Calculator.Materials
             Controls.Add(dgw_Products);
             Controls.Add(groupBox2);
             Name = "FiltecMaterialsList";
-            Text = "FiltecMaterialsList";
+            Text = "Materiales";
             Load += MaterialesLista_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
@@ -406,6 +422,7 @@ namespace Filtec.Formula.Calculator.Materials
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private WaitControl waitControl1;
+        private DataGridViewTextBoxColumn LogicalId;
         private DataGridViewTextBoxColumn MaterialName;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Unidades;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Monto;

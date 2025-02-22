@@ -1,4 +1,6 @@
-﻿namespace Prices.Calculation.Formulas
+﻿using CustomControllers.WindowsForm.TextBoxs;
+
+namespace Prices.Calculation.Formulas
 {
     partial class Items
     {
@@ -13,7 +15,7 @@
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing && (components is not null))
             {
                 components.Dispose();
             }
@@ -40,7 +42,7 @@
             label2 = new Label();
             cb_Units = new ComboBox();
             label3 = new Label();
-            txt_Amount = new CustomControllers.WindowsForm.NumericTextBox();
+            txt_Amount = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
             txt_Price = new TextBox();
             label4 = new Label();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -275,7 +277,7 @@
         private Label label2;
         private ComboBox cb_Units;
         private Label label3;
-        private CustomControllers.WindowsForm.NumericTextBox txt_Amount;
+        private NumericTextBox txt_Amount;
         private TextBox txt_Price;
         private Label label4;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;

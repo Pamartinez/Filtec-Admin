@@ -1,7 +1,6 @@
-﻿
-namespace CustomControllers.WindowsForm;
+﻿namespace CustomControllers.WindowsForm.TextBoxs;
 
-[System.Drawing.ToolboxBitmap("NumericTextBox.ico")]
+[ToolboxBitmap("NumericTextBox.ico")]
 public class NumericTextBox : TextBox
 {
     public int DecimalPlaces { get; set; }

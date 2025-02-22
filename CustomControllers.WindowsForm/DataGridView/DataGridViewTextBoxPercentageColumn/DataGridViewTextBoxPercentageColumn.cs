@@ -21,7 +21,7 @@ namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercenta
             DataGridViewDataErrorContexts context)
         {
 
-            if (OwningColumn is DataGridViewTextBoxPercentageColumn && value != null)
+            if (OwningColumn is DataGridViewTextBoxPercentageColumn && value is not null)
             {
                 value = Convert.ToDecimal(value).ToPercentage();
             }

@@ -4,6 +4,9 @@
     <Compile Update="Buttons\ImageButtonMiddleLeft.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="CustomNumericUpDown\CustomNumericUpDown.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="CustomRadAutoCompleteBox.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -22,7 +25,7 @@
     <Compile Update="Buttons\RJButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="NumericTextBox.cs">
+    <Compile Update="TextBoxs\NumericTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Update="SuperValidator\SuperValidator.cs">

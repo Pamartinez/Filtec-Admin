@@ -19,7 +19,7 @@ internal class ColorWithAlphaCollectionEditor : CollectionEditor
 
     public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
     {
-        if ((_cfForm != null) && _cfForm.Visible)
+        if ((_cfForm is not null) && _cfForm.Visible)
         {
             return new ColorWithAlphaCollectionEditor(CollectionType);
         }

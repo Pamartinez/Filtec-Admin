@@ -41,7 +41,7 @@ namespace Filtec.Formula.Calculator.Productos
             numericUpDown_unidades.Maximum = MaxValue;
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
-            if (ProductoItem != null)
+            if (ProductoItem is not null)
             {
                 var producto = ProductoItem;
                 txt_Name.Text = producto.Name;
@@ -132,7 +132,7 @@ namespace Filtec.Formula.Calculator.Productos
         {
             var form = new VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
-            if (last != null)
+            if (last is not null)
             {
                 form.Incrementar(last);
             }
@@ -157,7 +157,7 @@ namespace Filtec.Formula.Calculator.Productos
         private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
         {
             var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
 
@@ -186,7 +186,7 @@ namespace Filtec.Formula.Calculator.Productos
         private void btn_BorrarDescuento_Click(object sender, EventArgs e)
         {
             var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow != null)
+            if (selectedRow is not null)
             {
                 var rowIndex = selectedRow.Index;
                 _dataSourceDescuentoItems.RemoveAt(rowIndex);
@@ -231,7 +231,7 @@ namespace Filtec.Formula.Calculator.Productos
 
                 formula.Discounts = _dataSourceDescuentoItems.ToList();
 
-                if (ProductoItem != null)
+                if (ProductoItem is not null)
                 {
                     var result = _productosService.Update(formula);
                     if (result)
@@ -288,7 +288,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cb_Type.SelectedItem != null)
+            if (cb_Type.SelectedItem is not null)
             {
                 var value = _typeSymbols[cb_Type.SelectedValue.ToString()];
                 cb_Units.DataSource = new BindingSource(value, null);
