@@ -29,11 +29,10 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Supplier));
             panel1 = new Panel();
             comboBox_Hasta = new ComboBox();
@@ -56,9 +55,13 @@
             tabPage1 = new TabPage();
             dgw_Suppliers = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
             SuppliersName = new DataGridViewTextBoxColumn();
+            Email = new DataGridViewTextBoxColumn();
+            Phone = new DataGridViewTextBoxColumn();
+            CreateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
+            UpdateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
             groupBox4 = new GroupBox();
-            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_BorrarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_ActualizarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_AgregarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
             tags_list = new Prices.Calculation.Controller.AutoCompleteBox();
@@ -298,47 +301,39 @@
             // 
             tabPage1.Controls.Add(dgw_Suppliers);
             tabPage1.Controls.Add(groupBox4);
-            tabPage1.ImageKey = "Suppliers_48x48.png";
+            tabPage1.ImageKey = "communicate.png";
             tabPage1.Location = new Point(4, 55);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
             tabPage1.Size = new Size(1503, 802);
             tabPage1.TabIndex = 0;
-            tabPage1.Text = "Proveedores";
+            tabPage1.Text = "Contactos";
             tabPage1.UseVisualStyleBackColor = true;
             // 
             // dgw_Suppliers
             // 
             dgw_Suppliers.AllowUserToAddRows = false;
             dgw_Suppliers.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle7.ForeColor = Color.White;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName });
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle9;
+            dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName, Email, Phone, CreateDateTime, UpdateDateTime });
             dgw_Suppliers.EnableHeadersVisualStyles = false;
             dgw_Suppliers.Location = new Point(15, 181);
             dgw_Suppliers.MultiSelect = false;
             dgw_Suppliers.Name = "dgw_Suppliers";
             dgw_Suppliers.ReadOnly = true;
             dgw_Suppliers.RowHeadersWidth = 72;
-            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Suppliers.Size = new Size(1472, 603);
             dgw_Suppliers.TabIndex = 5;
@@ -347,46 +342,60 @@
             // SuppliersName
             // 
             SuppliersName.DataPropertyName = "Name";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            SuppliersName.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle3;
             SuppliersName.HeaderText = "Name";
             SuppliersName.MinimumWidth = 9;
             SuppliersName.Name = "SuppliersName";
             SuppliersName.ReadOnly = true;
             SuppliersName.Width = 117;
             // 
+            // Email
+            // 
+            Email.DataPropertyName = "Email";
+            Email.HeaderText = "Correo";
+            Email.MinimumWidth = 8;
+            Email.Name = "Email";
+            Email.ReadOnly = true;
+            Email.Width = 150;
+            // 
+            // Phone
+            // 
+            Phone.DataPropertyName = "Phone";
+            Phone.HeaderText = "Telefono";
+            Phone.MinimumWidth = 8;
+            Phone.Name = "Phone";
+            Phone.ReadOnly = true;
+            Phone.Width = 150;
+            // 
+            // CreateDateTime
+            // 
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            CreateDateTime.HeaderText = "Creado";
+            CreateDateTime.MinimumWidth = 8;
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 126;
+            // 
+            // UpdateDateTime
+            // 
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            UpdateDateTime.HeaderText = "Actualizado";
+            UpdateDateTime.MinimumWidth = 8;
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 173;
+            // 
             // groupBox4
             // 
-            groupBox4.Controls.Add(imageButtonMiddleLeft1);
             groupBox4.Controls.Add(btn_BorrarDescuento);
+            groupBox4.Controls.Add(btn_ActualizarDescuento);
             groupBox4.Controls.Add(btn_AgregarDescuento);
             groupBox4.Location = new Point(15, 9);
             groupBox4.Name = "groupBox4";
             groupBox4.Size = new Size(922, 153);
             groupBox4.TabIndex = 4;
             groupBox4.TabStop = false;
-            // 
-            // imageButtonMiddleLeft1
-            // 
-            imageButtonMiddleLeft1.BackColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BackgroundColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleLeft1.BorderRadius = 10;
-            imageButtonMiddleLeft1.BorderSize = 0;
-            imageButtonMiddleLeft1.FlatStyle = FlatStyle.Flat;
-            imageButtonMiddleLeft1.ForeColor = Color.White;
-            imageButtonMiddleLeft1.Image = Properties.Resources.info;
-            imageButtonMiddleLeft1.ImageAlign = ContentAlignment.MiddleLeft;
-            imageButtonMiddleLeft1.Location = new Point(617, 48);
-            imageButtonMiddleLeft1.Margin = new Padding(4);
-            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
-            imageButtonMiddleLeft1.Padding = new Padding(12, 0, 0, 0);
-            imageButtonMiddleLeft1.Size = new Size(261, 77);
-            imageButtonMiddleLeft1.TabIndex = 24;
-            imageButtonMiddleLeft1.TabStop = false;
-            imageButtonMiddleLeft1.Text = "Detalles";
-            imageButtonMiddleLeft1.TextColor = Color.White;
-            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
             // 
             // btn_BorrarDescuento
             // 
@@ -400,16 +409,39 @@
             btn_BorrarDescuento.ForeColor = Color.White;
             btn_BorrarDescuento.Image = Properties.Resources.delete_icon;
             btn_BorrarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_BorrarDescuento.Location = new Point(326, 48);
+            btn_BorrarDescuento.Location = new Point(606, 48);
             btn_BorrarDescuento.Margin = new Padding(4);
             btn_BorrarDescuento.Name = "btn_BorrarDescuento";
             btn_BorrarDescuento.Padding = new Padding(12, 0, 0, 0);
             btn_BorrarDescuento.Size = new Size(261, 77);
-            btn_BorrarDescuento.TabIndex = 23;
+            btn_BorrarDescuento.TabIndex = 26;
             btn_BorrarDescuento.TabStop = false;
             btn_BorrarDescuento.Text = "Borrar";
             btn_BorrarDescuento.TextColor = Color.White;
             btn_BorrarDescuento.UseVisualStyleBackColor = false;
+            // 
+            // btn_ActualizarDescuento
+            // 
+            btn_ActualizarDescuento.BackColor = Color.Orange;
+            btn_ActualizarDescuento.BackgroundColor = Color.Orange;
+            btn_ActualizarDescuento.BorderColor = Color.PaleVioletRed;
+            btn_ActualizarDescuento.BorderRadius = 10;
+            btn_ActualizarDescuento.BorderSize = 0;
+            btn_ActualizarDescuento.Enabled = false;
+            btn_ActualizarDescuento.FlatStyle = FlatStyle.Flat;
+            btn_ActualizarDescuento.ForeColor = Color.White;
+            btn_ActualizarDescuento.Image = Properties.Resources.edit_icon;
+            btn_ActualizarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_ActualizarDescuento.Location = new Point(316, 48);
+            btn_ActualizarDescuento.Margin = new Padding(4);
+            btn_ActualizarDescuento.Name = "btn_ActualizarDescuento";
+            btn_ActualizarDescuento.Padding = new Padding(12, 0, 0, 0);
+            btn_ActualizarDescuento.Size = new Size(261, 77);
+            btn_ActualizarDescuento.TabIndex = 25;
+            btn_ActualizarDescuento.TabStop = false;
+            btn_ActualizarDescuento.Text = "Actualizar";
+            btn_ActualizarDescuento.TextColor = Color.White;
+            btn_ActualizarDescuento.UseVisualStyleBackColor = false;
             // 
             // btn_AgregarDescuento
             // 
@@ -427,7 +459,7 @@
             btn_AgregarDescuento.Name = "btn_AgregarDescuento";
             btn_AgregarDescuento.Padding = new Padding(12, 0, 0, 0);
             btn_AgregarDescuento.Size = new Size(261, 77);
-            btn_AgregarDescuento.TabIndex = 21;
+            btn_AgregarDescuento.TabIndex = 24;
             btn_AgregarDescuento.TabStop = false;
             btn_AgregarDescuento.Text = "Agregar";
             btn_AgregarDescuento.TextColor = Color.White;
@@ -468,7 +500,7 @@
             imageList1.ImageStream = (ImageListStreamer)resources.GetObject("imageList1.ImageStream");
             imageList1.TransparentColor = Color.Transparent;
             imageList1.Images.SetKeyName(0, "search.png");
-            imageList1.Images.SetKeyName(1, "Suppliers_48x48.png");
+            imageList1.Images.SetKeyName(1, "communicate.png");
             // 
             // Supplier
             // 
@@ -500,6 +532,8 @@
 
         #endregion
 
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn CreateDateTime;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn UpdateDateTime;
         private Panel panel1;
         private Label label6;
         private TextBox txt_Name;
@@ -511,11 +545,7 @@
         private TabControl tabControl1;
         private TabPage tabPage1;
         private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Suppliers;
-        private DataGridViewTextBoxColumn SuppliersName;
         private GroupBox groupBox4;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft imageButtonMiddleLeft1;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
         private TabPage tabPage2;
         private Prices.Calculation.Controller.AutoCompleteBox tags_list;
         private ImageList imageList1;
@@ -528,5 +558,11 @@
         private CustomControllers.WindowsForm.CustomNumericUpDown.CustomNumericUpDown customNumericUpDown_Hasta;
         private NumericUpDown numericUpDown_Hasta;
         private Label label3;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarDescuento;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_ActualizarDescuento;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
+        private DataGridViewTextBoxColumn SuppliersName;
+        private DataGridViewTextBoxColumn Email;
+        private DataGridViewTextBoxColumn Phone;
     }
 }

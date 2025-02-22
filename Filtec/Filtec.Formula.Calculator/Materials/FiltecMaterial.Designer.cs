@@ -31,11 +31,11 @@ namespace Filtec.Formula.Calculator.Materials
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FiltecMaterial));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
@@ -99,34 +99,34 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             dgw_Suppliers.AllowUserToAddRows = false;
             dgw_Suppliers.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle21.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle21;
-            dataGridViewCellStyle22.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle22.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle22.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle22.ForeColor = Color.White;
-            dataGridViewCellStyle22.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle22.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle22.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName });
-            dataGridViewCellStyle24.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle24.BackColor = Color.White;
-            dataGridViewCellStyle24.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle24.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle24.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle24.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle24.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle9;
             dgw_Suppliers.EnableHeadersVisualStyles = false;
             dgw_Suppliers.Location = new Point(15, 181);
             dgw_Suppliers.MultiSelect = false;
             dgw_Suppliers.Name = "dgw_Suppliers";
             dgw_Suppliers.ReadOnly = true;
             dgw_Suppliers.RowHeadersWidth = 72;
-            dataGridViewCellStyle25.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle25;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Suppliers.Size = new Size(1472, 603);
             dgw_Suppliers.TabIndex = 5;
@@ -135,8 +135,8 @@ namespace Filtec.Formula.Calculator.Materials
             // SuppliersName
             // 
             SuppliersName.DataPropertyName = "Name";
-            dataGridViewCellStyle23.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            SuppliersName.DefaultCellStyle = dataGridViewCellStyle23;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle8;
             SuppliersName.HeaderText = "Name";
             SuppliersName.MinimumWidth = 9;
             SuppliersName.Name = "SuppliersName";
@@ -165,7 +165,7 @@ namespace Filtec.Formula.Calculator.Materials
             imageButtonMiddleLeft1.ForeColor = Color.White;
             imageButtonMiddleLeft1.Image = Properties.Resources.info;
             imageButtonMiddleLeft1.ImageAlign = ContentAlignment.MiddleLeft;
-            imageButtonMiddleLeft1.Location = new Point(617, 48);
+            imageButtonMiddleLeft1.Location = new Point(606, 48);
             imageButtonMiddleLeft1.Margin = new Padding(4);
             imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
             imageButtonMiddleLeft1.Padding = new Padding(12, 0, 0, 0);
@@ -188,7 +188,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_BorrarDescuento.ForeColor = Color.White;
             btn_BorrarDescuento.Image = Properties.Resources.delete_icon;
             btn_BorrarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_BorrarDescuento.Location = new Point(326, 48);
+            btn_BorrarDescuento.Location = new Point(316, 48);
             btn_BorrarDescuento.Margin = new Padding(4);
             btn_BorrarDescuento.Name = "btn_BorrarDescuento";
             btn_BorrarDescuento.Padding = new Padding(12, 0, 0, 0);

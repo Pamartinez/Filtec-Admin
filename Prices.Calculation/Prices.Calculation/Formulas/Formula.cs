@@ -88,7 +88,6 @@ namespace Prices.Calculation.Formulas
 
                 _dataSourceMateriales = new BindingList<MaterialItem>(formula.Materials);
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(formula.Discounts);
-                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
                
                 txt_PriceVenta.Text = FormulaItem.SalePrice.ToCurrency();
                 txt_PriceBruto.Text = FormulaItem.GrossPrice.ToCurrency();
@@ -98,9 +97,9 @@ namespace Prices.Calculation.Formulas
             {
                 _dataSourceMateriales = new BindingList<MaterialItem>();
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
-                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
 
+            dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             _dataSourceMateriales.ListChanged += DataSourceMaterialesOnListChanged;
 
             dgw_Ingredients.DataSource = _dataSourceMateriales;

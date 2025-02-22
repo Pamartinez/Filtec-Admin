@@ -75,15 +75,14 @@ namespace Filtec.Formula.Calculator.Productos
                 }
 
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(producto.Discounts);
-                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
             else
             {
                 _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
-                dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             }
 
 
+            dgw_Discounts.DataSource = _dataSourceDescuentoItems;
             btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
 
             numericUpDown_impuesto.ValueChanged += numericUpDown1_ValueChanged;

@@ -1,10 +1,8 @@
 ﻿using Data.Interface;
-using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
 using Prices.Calculation.Helpers;
-using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 
 namespace Filtec.Formula.Calculator.Suppliers
@@ -15,7 +13,7 @@ namespace Filtec.Formula.Calculator.Suppliers
         private readonly ISearchTagsHandler _searchTagsHandler;
         public event EventHandler<Models.Supplier> OnInformationChange;
         public Models.Supplier? Item { get; set; }
-        private SortableBindingList<Models.Supplier> _dataSourceSuppliers;
+        private SortableBindingList<Models.SupplierContact> _dataSourceSuppliers;
 
         public Supplier(ISuppliersServices suppliersServices, ISearchTagsHandler searchTagsHandler)
         {
@@ -44,10 +42,11 @@ namespace Filtec.Formula.Calculator.Suppliers
                 {
                     tags_list.Text += tags_list.Delimiter;
                 }
+                _dataSourceSuppliers = new SortableBindingList<Models.SupplierContact>(Item.SupplierContact);
             }
             else
             {
-                _dataSourceSuppliers = new SortableBindingList<Models.Supplier>();
+                _dataSourceSuppliers = new SortableBindingList<Models.SupplierContact>();
             }
         }
 
@@ -65,9 +64,11 @@ namespace Filtec.Formula.Calculator.Suppliers
                     Name = txt_Name.Text,
                     Description = txt_Description.Text,
                     StartWorkingHours = GetTimeSpan(numericUpDown_Desde, customNumericUpDown_Desde, comboBox_Desde),
-                    EndWorkingHours = GetTimeSpan(numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta)
+                    EndWorkingHours = GetTimeSpan(numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta),
+                    SupplierContact = _dataSourceSuppliers.ToList(),
+                    SearchTagsIds = tags_list.GetAllTagsIds()
                 };
-
+                
                 if (Item is not null)
                 {
                     var result = _suppliersServices.Update(model);
