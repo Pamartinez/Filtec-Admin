@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            dgw_Suppliers = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            dgw_Items = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
             ProductName = new DataGridViewTextBoxColumn();
             Contatctos = new DataGridViewTextBoxColumn();
             StartWorkingHours = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn();
@@ -52,8 +52,9 @@
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            splitContainer2 = new SplitContainer();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgw_Suppliers).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -61,51 +62,56 @@
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
+            splitContainer2.Panel1.SuspendLayout();
+            splitContainer2.Panel2.SuspendLayout();
+            splitContainer2.SuspendLayout();
             SuspendLayout();
             // 
-            // dgw_Suppliers
+            // dgw_Items
             // 
-            dgw_Suppliers.AllowUserToAddRows = false;
-            dgw_Suppliers.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { ProductName, Contatctos, StartWorkingHours, EndWorkingHours, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle4;
-            dgw_Suppliers.EnableHeadersVisualStyles = false;
-            dgw_Suppliers.Location = new Point(17, 254);
-            dgw_Suppliers.Margin = new Padding(2, 3, 2, 3);
-            dgw_Suppliers.MultiSelect = false;
-            dgw_Suppliers.Name = "dgw_Suppliers";
-            dgw_Suppliers.ReadOnly = true;
-            dgw_Suppliers.RowHeadersWidth = 72;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle5;
-            dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Suppliers.Size = new Size(1725, 581);
-            dgw_Suppliers.TabIndex = 4;
-            dgw_Suppliers.TabStop = false;
+            dgw_Items.AllowUserToAddRows = false;
+            dgw_Items.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ProductName, Contatctos, StartWorkingHours, EndWorkingHours, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle9;
+            dgw_Items.Dock = DockStyle.Fill;
+            dgw_Items.EnableHeadersVisualStyles = false;
+            dgw_Items.Location = new Point(20, 0);
+            dgw_Items.Margin = new Padding(2, 3, 2, 3);
+            dgw_Items.MultiSelect = false;
+            dgw_Items.Name = "dgw_Items";
+            dgw_Items.ReadOnly = true;
+            dgw_Items.RowHeadersWidth = 72;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Items.Size = new Size(1729, 598);
+            dgw_Items.TabIndex = 4;
+            dgw_Items.TabStop = false;
             // 
             // ProductName
             // 
             ProductName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            ProductName.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ProductName.DefaultCellStyle = dataGridViewCellStyle8;
             ProductName.HeaderText = "Nombre";
             ProductName.MinimumWidth = 9;
             ProductName.Name = "ProductName";
@@ -356,22 +362,42 @@
             // 
             // waitControl1
             // 
-            waitControl1.SelectControl = dgw_Suppliers;
+            waitControl1.SelectControl = dgw_Items;
             waitControl1.Visible = false;
+            // 
+            // splitContainer2
+            // 
+            splitContainer2.Dock = DockStyle.Fill;
+            splitContainer2.FixedPanel = FixedPanel.Panel1;
+            splitContainer2.IsSplitterFixed = true;
+            splitContainer2.Location = new Point(0, 0);
+            splitContainer2.Name = "splitContainer2";
+            splitContainer2.Orientation = Orientation.Horizontal;
+            // 
+            // splitContainer2.Panel1
+            // 
+            splitContainer2.Panel1.Controls.Add(groupBox2);
+            // 
+            // splitContainer2.Panel2
+            // 
+            splitContainer2.Panel2.Controls.Add(dgw_Items);
+            splitContainer2.Panel2.Padding = new Padding(20, 0, 20, 20);
+            splitContainer2.Size = new Size(1769, 862);
+            splitContainer2.SplitterDistance = 240;
+            splitContainer2.TabIndex = 5;
             // 
             // SuppliersList
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
-            Controls.Add(dgw_Suppliers);
-            Controls.Add(groupBox2);
+            Controls.Add(splitContainer2);
             Margin = new Padding(5);
             Name = "SuppliersList";
             Text = "Proveedores";
             Load += SuppliersList_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgw_Suppliers).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
@@ -380,12 +406,16 @@
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
+            splitContainer2.Panel1.ResumeLayout(false);
+            splitContainer2.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
+            splitContainer2.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Suppliers;
+        private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Items;
         private GroupBox groupBox2;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Export;
         private GroupBox groupBox_search_by_tag;
@@ -403,5 +433,6 @@
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn CreateDateTime;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn UpdateDateTime;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
+        private SplitContainer splitContainer2;
     }
 }

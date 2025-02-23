@@ -83,14 +83,14 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Products.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Product item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<Producto>();
                 form.ProductoItem = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
-                    var rowIndex = dgw_Products.CurrentRow.Index;
+                    var rowIndex = dgw_Items.CurrentRow.Index;
                     _dataSource[rowIndex] = ingredient;
                 };
                 form.StartPosition = FormStartPosition.CenterParent;
@@ -103,14 +103,14 @@ namespace Filtec.Formula.Calculator.Productos
             var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                var currentRow = dgw_Products.CurrentRow;
+                var currentRow = dgw_Items.CurrentRow;
                 if (currentRow is { DataBoundItem: Product item })
                 {
                     var id = item.Id;
                     var resultDelete = _productosService.Remove(id);
                     if (resultDelete)
                     {
-                        var rowIndex = dgw_Products.CurrentRow.Index;
+                        var rowIndex = dgw_Items.CurrentRow.Index;
                         _dataSource.RemoveAt(rowIndex); 
                         btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
                     }
@@ -163,7 +163,7 @@ namespace Filtec.Formula.Calculator.Productos
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _productosService.GetListWithPrices(tags);
             _dataSource = new BindingList<Product>(products);
-            dgw_Products.DataSource = _dataSource;
+            dgw_Items.DataSource = _dataSource;
             btn_Add.Enabled = true;
             btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }

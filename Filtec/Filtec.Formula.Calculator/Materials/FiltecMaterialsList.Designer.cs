@@ -31,14 +31,14 @@ namespace Filtec.Formula.Calculator.Materials
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle27 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle28 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle26 = new DataGridViewCellStyle();
-            dgw_Products = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle20 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle19 = new DataGridViewCellStyle();
+            dgw_Items = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
             LogicalId = new DataGridViewTextBoxColumn();
             MaterialName = new DataGridViewTextBoxColumn();
             Unidades = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
@@ -59,8 +59,9 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             waitControl1 = new WaitControl(components);
+            splitContainer2 = new SplitContainer();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgw_Products).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             groupBox2.SuspendLayout();
             groupBox_search_by_tag.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -68,50 +69,55 @@ namespace Filtec.Formula.Calculator.Materials
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
+            splitContainer2.Panel1.SuspendLayout();
+            splitContainer2.Panel2.SuspendLayout();
+            splitContainer2.SuspendLayout();
             SuspendLayout();
             // 
-            // dgw_Products
+            // dgw_Items
             // 
-            dgw_Products.AllowUserToAddRows = false;
-            dgw_Products.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle22.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Products.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle22;
-            dataGridViewCellStyle23.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle23.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle23.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle23.ForeColor = Color.White;
-            dataGridViewCellStyle23.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle23.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle23.WrapMode = DataGridViewTriState.False;
-            dgw_Products.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle23;
-            dgw_Products.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Products.Columns.AddRange(new DataGridViewColumn[] { LogicalId, MaterialName, Unidades, Monto, Price, SupplierCount, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle27.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle27.BackColor = Color.White;
-            dataGridViewCellStyle27.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle27.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle27.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle27.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle27.WrapMode = DataGridViewTriState.False;
-            dgw_Products.DefaultCellStyle = dataGridViewCellStyle27;
-            dgw_Products.EnableHeadersVisualStyles = false;
-            dgw_Products.Location = new Point(17, 254);
-            dgw_Products.MultiSelect = false;
-            dgw_Products.Name = "dgw_Products";
-            dgw_Products.ReadOnly = true;
-            dgw_Products.RowHeadersWidth = 62;
-            dataGridViewCellStyle28.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Products.RowsDefaultCellStyle = dataGridViewCellStyle28;
-            dgw_Products.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Products.Size = new Size(1725, 581);
-            dgw_Products.TabIndex = 4;
-            dgw_Products.TabStop = false;
+            dgw_Items.AllowUserToAddRows = false;
+            dgw_Items.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle15.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle16.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle16.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle16.ForeColor = Color.White;
+            dataGridViewCellStyle16.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { LogicalId, MaterialName, Unidades, Monto, Price, SupplierCount, CreateDateTime, UpdateDateTime });
+            dataGridViewCellStyle20.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle20.BackColor = Color.White;
+            dataGridViewCellStyle20.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle20.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle20.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle20.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle20.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle20;
+            dgw_Items.Dock = DockStyle.Fill;
+            dgw_Items.EnableHeadersVisualStyles = false;
+            dgw_Items.Location = new Point(20, 0);
+            dgw_Items.MultiSelect = false;
+            dgw_Items.Name = "dgw_Items";
+            dgw_Items.ReadOnly = true;
+            dgw_Items.RowHeadersWidth = 62;
+            dataGridViewCellStyle21.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle21;
+            dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Items.Size = new Size(1729, 598);
+            dgw_Items.TabIndex = 4;
+            dgw_Items.TabStop = false;
             // 
             // LogicalId
             // 
             LogicalId.DataPropertyName = "LogicalId";
-            dataGridViewCellStyle24.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            LogicalId.DefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            LogicalId.DefaultCellStyle = dataGridViewCellStyle17;
             LogicalId.HeaderText = "Codigo";
             LogicalId.MinimumWidth = 8;
             LogicalId.Name = "LogicalId";
@@ -121,8 +127,8 @@ namespace Filtec.Formula.Calculator.Materials
             // MaterialName
             // 
             MaterialName.DataPropertyName = "Name";
-            dataGridViewCellStyle25.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            MaterialName.DefaultCellStyle = dataGridViewCellStyle25;
+            dataGridViewCellStyle18.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            MaterialName.DefaultCellStyle = dataGridViewCellStyle18;
             MaterialName.HeaderText = "Nombre";
             MaterialName.MinimumWidth = 8;
             MaterialName.Name = "MaterialName";
@@ -132,8 +138,8 @@ namespace Filtec.Formula.Calculator.Materials
             // Unidades
             // 
             Unidades.DataPropertyName = "UnitSymbol";
-            dataGridViewCellStyle26.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            Unidades.DefaultCellStyle = dataGridViewCellStyle26;
+            dataGridViewCellStyle19.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            Unidades.DefaultCellStyle = dataGridViewCellStyle19;
             Unidades.HeaderText = "Unidades";
             Unidades.MinimumWidth = 8;
             Unidades.Name = "Unidades";
@@ -409,21 +415,41 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             // waitControl1
             // 
-            waitControl1.SelectControl = dgw_Products;
+            waitControl1.SelectControl = dgw_Items;
             waitControl1.Visible = false;
+            // 
+            // splitContainer2
+            // 
+            splitContainer2.Dock = DockStyle.Fill;
+            splitContainer2.FixedPanel = FixedPanel.Panel1;
+            splitContainer2.IsSplitterFixed = true;
+            splitContainer2.Location = new Point(0, 0);
+            splitContainer2.Name = "splitContainer2";
+            splitContainer2.Orientation = Orientation.Horizontal;
+            // 
+            // splitContainer2.Panel1
+            // 
+            splitContainer2.Panel1.Controls.Add(groupBox2);
+            // 
+            // splitContainer2.Panel2
+            // 
+            splitContainer2.Panel2.Controls.Add(dgw_Items);
+            splitContainer2.Panel2.Padding = new Padding(20, 0, 20, 20);
+            splitContainer2.Size = new Size(1769, 862);
+            splitContainer2.SplitterDistance = 240;
+            splitContainer2.TabIndex = 5;
             // 
             // FiltecMaterialsList
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
-            Controls.Add(dgw_Products);
-            Controls.Add(groupBox2);
+            Controls.Add(splitContainer2);
             Name = "FiltecMaterialsList";
             Text = "Materiales";
             Load += MaterialesLista_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgw_Products).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox_search_by_tag.ResumeLayout(false);
             splitContainer1.Panel1.ResumeLayout(false);
@@ -432,12 +458,16 @@ namespace Filtec.Formula.Calculator.Materials
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
+            splitContainer2.Panel1.ResumeLayout(false);
+            splitContainer2.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
+            splitContainer2.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
-        private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Products;
+        private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Items;
         private GroupBox groupBox2;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Union;
         private GroupBox groupBox_search_by_tag;
@@ -458,5 +488,6 @@ namespace Filtec.Formula.Calculator.Materials
         private DataGridViewTextBoxColumn SupplierCount;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn CreateDateTime;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn UpdateDateTime;
+        private SplitContainer splitContainer2;
     }
 }

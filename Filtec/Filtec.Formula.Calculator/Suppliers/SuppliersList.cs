@@ -48,14 +48,14 @@ namespace Filtec.Formula.Calculator.Suppliers
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Suppliers.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Models.Supplier item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<Supplier>();
                 form.Item = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
-                    var rowIndex = dgw_Suppliers.CurrentRow.Index;
+                    var rowIndex = dgw_Items.CurrentRow.Index;
                     _dataSource[rowIndex] = ingredient;
                 };
                 form.StartPosition = FormStartPosition.CenterParent;
@@ -68,14 +68,14 @@ namespace Filtec.Formula.Calculator.Suppliers
             var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                var currentRow = dgw_Suppliers.CurrentRow;
+                var currentRow = dgw_Items.CurrentRow;
                 if (currentRow is { DataBoundItem: Models.Supplier item })
                 {
                     var id = item.Id;
                     var resultDelete = _suppliersServices.Remove(id);
                     if (resultDelete)
                     {
-                        var rowIndex = dgw_Suppliers.CurrentRow.Index;
+                        var rowIndex = dgw_Items.CurrentRow.Index;
                         _dataSource.RemoveAt(rowIndex); 
                         btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
                     }
@@ -128,7 +128,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _suppliersServices.GetList(tags);
             _dataSource = new BindingList<Models.Supplier>(products);
-            dgw_Suppliers.DataSource = _dataSource;
+            dgw_Items.DataSource = _dataSource;
             btn_Add.Enabled = true;
             btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }

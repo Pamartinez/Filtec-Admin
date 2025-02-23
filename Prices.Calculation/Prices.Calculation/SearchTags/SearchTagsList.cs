@@ -22,7 +22,7 @@ namespace Prices.Calculation.SearchTags
         {
             var searchTags = _searchTagsServices.GetList();
             _dataSource = new BindingList<Models.SearchTag>(searchTags);
-            dgw_SearchTags.DataSource = _dataSource;
+            dgw_Items.DataSource = _dataSource;
             btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
@@ -40,14 +40,14 @@ namespace Prices.Calculation.SearchTags
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_SearchTags.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Models.SearchTag item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<SearchTag>();
                 form.SearchTagItem = item;
                 form.OnInformationChange += (o, model) =>
                 {
-                    var rowIndex = dgw_SearchTags.CurrentRow.Index;
+                    var rowIndex = dgw_Items.CurrentRow.Index;
                     _dataSource[rowIndex] = model;
                 };
                 form.StartPosition = FormStartPosition.CenterParent;
@@ -61,12 +61,12 @@ namespace Prices.Calculation.SearchTags
                 MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                var currentRow = dgw_SearchTags.CurrentRow;
+                var currentRow = dgw_Items.CurrentRow;
                 if (currentRow is { DataBoundItem: Models.SearchTag item })
                 {
                     var id = item.Id;
                     _searchTagsServices.Remove(id);
-                    var rowIndex = dgw_SearchTags.CurrentRow.Index;
+                    var rowIndex = dgw_Items.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
                 }
             }

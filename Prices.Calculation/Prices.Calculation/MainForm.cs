@@ -36,8 +36,6 @@ namespace Prices.Calculation
             ShowForm<SearchTagsList>();
         }
 
-        public virtual Size SmallSize { get; } = new(700, 320);
-
         private void MdiChild_CheckedChanged(object sender, EventArgs e)
         {
             var size = new Size(1820, 1270);
@@ -52,7 +50,7 @@ namespace Prices.Calculation
                 FormBorderStyle = FormBorderStyle.FixedSingle;
                 MaximizeBox = false;
                 IsMdiContainer = false;
-                size = SmallSize;
+                size  = new(700, 320);
             }
 
             MinimumSize = size;
@@ -110,6 +108,7 @@ namespace Prices.Calculation
                     }
                     else
                     {
+                        doc.MaximizeBox = true;
                         ButtonEnable(true);
                         Cursor = Cursors.Default;
                         doc.ShowDialog();

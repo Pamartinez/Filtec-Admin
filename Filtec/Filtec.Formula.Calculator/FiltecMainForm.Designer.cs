@@ -31,36 +31,23 @@
             btn_Products = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Suppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
-            tabPage1.SuspendLayout();
+            panel2 = new Panel();
+            tabControl2 = new TabControl();
+            tabPage3 = new TabPage();
+            btn_SearchTags = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            btn_Formulas = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            imageButtonMiddleCenter3 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            tabPage4 = new TabPage();
+            groupBox2 = new GroupBox();
+            MdiChild = new RadioButton();
+            radioButton3 = new RadioButton();
+            tabPage1 = new TabPage();
+            panel2.SuspendLayout();
+            tabControl2.SuspendLayout();
+            tabPage3.SuspendLayout();
+            tabPage4.SuspendLayout();
+            groupBox2.SuspendLayout();
             SuspendLayout();
-            // 
-            // tabPage1
-            // 
-            tabPage1.Controls.Add(btn_Suppliers);
-            tabPage1.Controls.Add(btn_Export);
-            tabPage1.Controls.Add(btn_Products);
-            tabPage1.Controls.SetChildIndex(btn_Materials, 0);
-            tabPage1.Controls.SetChildIndex(btn_SearchTags, 0);
-            tabPage1.Controls.SetChildIndex(btn_Recipe, 0);
-            tabPage1.Controls.SetChildIndex(btn_Products, 0);
-            tabPage1.Controls.SetChildIndex(btn_Export, 0);
-            tabPage1.Controls.SetChildIndex(btn_Suppliers, 0);
-            // 
-            // btn_Recipe
-            // 
-            btn_Recipe.FlatAppearance.BorderSize = 0;
-            btn_Recipe.Image = Properties.Resources.formula;
-            btn_Recipe.Location = new Point(477, 28);
-            btn_Recipe.Text = "Formulas";
-            // 
-            // btn_SearchTags
-            // 
-            btn_SearchTags.FlatAppearance.BorderSize = 0;
-            btn_SearchTags.Location = new Point(937, 27);
-            // 
-            // btn_Materials
-            // 
-            btn_Materials.FlatAppearance.BorderSize = 0;
             // 
             // btn_Products
             // 
@@ -108,7 +95,7 @@
             btn_Export.Size = new Size(181, 181);
             btn_Export.TabIndex = 4;
             btn_Export.TabStop = false;
-            btn_Export.Text = "Export";
+            btn_Export.Text = "Exportar";
             btn_Export.TextAlign = ContentAlignment.BottomCenter;
             btn_Export.TextColor = Color.White;
             btn_Export.UseVisualStyleBackColor = false;
@@ -140,14 +127,196 @@
             btn_Suppliers.UseVisualStyleBackColor = false;
             btn_Suppliers.Click += btn_Suppliers_Click;
             // 
+            // panel2
+            // 
+            panel2.Controls.Add(tabControl2);
+            panel2.Dock = DockStyle.Top;
+            panel2.Location = new Point(0, 0);
+            panel2.Margin = new Padding(2);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(1798, 279);
+            panel2.TabIndex = 2;
+            // 
+            // tabControl2
+            // 
+            tabControl2.Controls.Add(tabPage3);
+            tabControl2.Controls.Add(tabPage4);
+            tabControl2.Dock = DockStyle.Fill;
+            tabControl2.Location = new Point(0, 0);
+            tabControl2.Margin = new Padding(2);
+            tabControl2.Name = "tabControl2";
+            tabControl2.SelectedIndex = 0;
+            tabControl2.Size = new Size(1798, 279);
+            tabControl2.TabIndex = 0;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(btn_SearchTags);
+            tabPage3.Controls.Add(btn_Formulas);
+            tabPage3.Controls.Add(imageButtonMiddleCenter3);
+            tabPage3.Controls.Add(btn_Suppliers);
+            tabPage3.Controls.Add(btn_Products);
+            tabPage3.Controls.Add(btn_Export);
+            tabPage3.Location = new Point(4, 34);
+            tabPage3.Margin = new Padding(2);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(2);
+            tabPage3.Size = new Size(1790, 241);
+            tabPage3.TabIndex = 0;
+            tabPage3.Text = "Formularios";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // btn_SearchTags
+            // 
+            btn_SearchTags.BackColor = Color.MediumSlateBlue;
+            btn_SearchTags.BackgroundColor = Color.MediumSlateBlue;
+            btn_SearchTags.BackgroundImageLayout = ImageLayout.Center;
+            btn_SearchTags.BorderColor = Color.PaleVioletRed;
+            btn_SearchTags.BorderRadius = 10;
+            btn_SearchTags.BorderSize = 0;
+            btn_SearchTags.FlatAppearance.BorderSize = 0;
+            btn_SearchTags.FlatStyle = FlatStyle.Flat;
+            btn_SearchTags.ForeColor = Color.White;
+            btn_SearchTags.Image = Properties.Resources.search;
+            btn_SearchTags.ImeMode = ImeMode.NoControl;
+            btn_SearchTags.Location = new Point(937, 27);
+            btn_SearchTags.Margin = new Padding(5);
+            btn_SearchTags.Name = "btn_SearchTags";
+            btn_SearchTags.Padding = new Padding(11, 0, 0, 0);
+            btn_SearchTags.Size = new Size(181, 181);
+            btn_SearchTags.TabIndex = 7;
+            btn_SearchTags.TabStop = false;
+            btn_SearchTags.Text = "Search Tags";
+            btn_SearchTags.TextAlign = ContentAlignment.BottomCenter;
+            btn_SearchTags.TextColor = Color.White;
+            btn_SearchTags.UseVisualStyleBackColor = false;
+            btn_SearchTags.Click += btn_SearchTags_Click;
+            // 
+            // btn_Formulas
+            // 
+            btn_Formulas.BackColor = Color.MediumSlateBlue;
+            btn_Formulas.BackgroundColor = Color.MediumSlateBlue;
+            btn_Formulas.BackgroundImageLayout = ImageLayout.Center;
+            btn_Formulas.BorderColor = Color.PaleVioletRed;
+            btn_Formulas.BorderRadius = 10;
+            btn_Formulas.BorderSize = 0;
+            btn_Formulas.FlatAppearance.BorderSize = 0;
+            btn_Formulas.FlatStyle = FlatStyle.Flat;
+            btn_Formulas.ForeColor = Color.White;
+            btn_Formulas.Image = Properties.Resources.formula;
+            btn_Formulas.ImeMode = ImeMode.NoControl;
+            btn_Formulas.Location = new Point(477, 28);
+            btn_Formulas.Margin = new Padding(5);
+            btn_Formulas.Name = "btn_Formulas";
+            btn_Formulas.Padding = new Padding(11, 0, 0, 0);
+            btn_Formulas.Size = new Size(181, 181);
+            btn_Formulas.TabIndex = 6;
+            btn_Formulas.TabStop = false;
+            btn_Formulas.Text = "Formulas";
+            btn_Formulas.TextAlign = ContentAlignment.BottomCenter;
+            btn_Formulas.TextColor = Color.White;
+            btn_Formulas.UseVisualStyleBackColor = false;
+            btn_Formulas.Click += btn_Formulas_Click;
+            // 
+            // imageButtonMiddleCenter3
+            // 
+            imageButtonMiddleCenter3.BackColor = Color.MediumSlateBlue;
+            imageButtonMiddleCenter3.BackgroundColor = Color.MediumSlateBlue;
+            imageButtonMiddleCenter3.BackgroundImageLayout = ImageLayout.Center;
+            imageButtonMiddleCenter3.BorderColor = Color.PaleVioletRed;
+            imageButtonMiddleCenter3.BorderRadius = 10;
+            imageButtonMiddleCenter3.BorderSize = 0;
+            imageButtonMiddleCenter3.FlatAppearance.BorderSize = 0;
+            imageButtonMiddleCenter3.FlatStyle = FlatStyle.Flat;
+            imageButtonMiddleCenter3.ForeColor = Color.White;
+            imageButtonMiddleCenter3.Image = Properties.Resources.products1;
+            imageButtonMiddleCenter3.ImeMode = ImeMode.NoControl;
+            imageButtonMiddleCenter3.Location = new Point(18, 28);
+            imageButtonMiddleCenter3.Margin = new Padding(5);
+            imageButtonMiddleCenter3.Name = "imageButtonMiddleCenter3";
+            imageButtonMiddleCenter3.Padding = new Padding(11, 0, 0, 0);
+            imageButtonMiddleCenter3.Size = new Size(181, 181);
+            imageButtonMiddleCenter3.TabIndex = 0;
+            imageButtonMiddleCenter3.TabStop = false;
+            imageButtonMiddleCenter3.Text = "Materiales";
+            imageButtonMiddleCenter3.TextAlign = ContentAlignment.BottomCenter;
+            imageButtonMiddleCenter3.TextColor = Color.White;
+            imageButtonMiddleCenter3.UseVisualStyleBackColor = false;
+            imageButtonMiddleCenter3.Click += btn_Materials_Click;
+            // 
+            // tabPage4
+            // 
+            tabPage4.Controls.Add(groupBox2);
+            tabPage4.Location = new Point(4, 34);
+            tabPage4.Margin = new Padding(2);
+            tabPage4.Name = "tabPage4";
+            tabPage4.Padding = new Padding(2);
+            tabPage4.Size = new Size(1790, 241);
+            tabPage4.TabIndex = 1;
+            tabPage4.Text = "Configuración";
+            tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(MdiChild);
+            groupBox2.Controls.Add(radioButton3);
+            groupBox2.Location = new Point(28, 25);
+            groupBox2.Margin = new Padding(2);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Padding = new Padding(2);
+            groupBox2.Size = new Size(232, 182);
+            groupBox2.TabIndex = 1;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Ventanas";
+            // 
+            // MdiChild
+            // 
+            MdiChild.AutoSize = true;
+            MdiChild.Checked = true;
+            MdiChild.ImeMode = ImeMode.NoControl;
+            MdiChild.Location = new Point(29, 41);
+            MdiChild.Margin = new Padding(2);
+            MdiChild.Name = "MdiChild";
+            MdiChild.Size = new Size(118, 29);
+            MdiChild.TabIndex = 0;
+            MdiChild.TabStop = true;
+            MdiChild.Text = "Insertadas";
+            MdiChild.UseVisualStyleBackColor = true;
+            // 
+            // radioButton3
+            // 
+            radioButton3.AutoSize = true;
+            radioButton3.ImeMode = ImeMode.NoControl;
+            radioButton3.Location = new Point(29, 88);
+            radioButton3.Margin = new Padding(2);
+            radioButton3.Name = "radioButton3";
+            radioButton3.Size = new Size(139, 29);
+            radioButton3.TabIndex = 0;
+            radioButton3.Text = "Desplegadas";
+            radioButton3.UseVisualStyleBackColor = true;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Location = new Point(0, 0);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Size = new Size(200, 100);
+            tabPage1.TabIndex = 0;
+            // 
             // FiltecMainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1798, 1214);
+            Controls.Add(panel2);
+            IsMdiContainer = true;
             Name = "FiltecMainForm";
-            Text = "MainForm";
-            tabPage1.ResumeLayout(false);
+            Text = "Formulario principal";
+            panel2.ResumeLayout(false);
+            tabControl2.ResumeLayout(false);
+            tabPage3.ResumeLayout(false);
+            tabPage4.ResumeLayout(false);
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -156,5 +325,16 @@
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Products;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Export;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Suppliers;
+        private Panel panel2;
+        private TabControl tabControl2;
+        public TabPage tabPage1;
+        public TabPage tabPage3;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter imageButtonMiddleCenter3;
+        private TabPage tabPage4;
+        private GroupBox groupBox2;
+        private RadioButton MdiChild;
+        private RadioButton radioButton3;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_SearchTags;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Formulas;
     }
 }

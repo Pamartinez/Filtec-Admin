@@ -70,7 +70,7 @@ namespace Filtec.Formula.Calculator.Materials
 
         private void btn_Union_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Products.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Material item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<UnionList>();
@@ -82,14 +82,14 @@ namespace Filtec.Formula.Calculator.Materials
 
         private void btn_Edit_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Products.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Material item })
             {
                 var form = _dependencyInjectionInvoker.GetForm<FiltecMaterial>();
                 form.MaterialItem = item;
                 form.OnInformationChange += (o, ingredient) =>
                 {
-                    var rowIndex = dgw_Products.CurrentRow.Index;
+                    var rowIndex = dgw_Items.CurrentRow.Index;
                     _dataSource[rowIndex] = ingredient;
                 };
                 form.StartPosition = FormStartPosition.CenterParent;
@@ -99,7 +99,7 @@ namespace Filtec.Formula.Calculator.Materials
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var currentRow = dgw_Products.CurrentRow;
+            var currentRow = dgw_Items.CurrentRow;
             if (currentRow is { DataBoundItem: Material item })
             {
                 var id = item.Id;
@@ -111,7 +111,7 @@ namespace Filtec.Formula.Calculator.Materials
                         var resultDelete = _materialesService.Remove(id);
                         if (resultDelete)
                         {
-                            var rowIndex = dgw_Products.CurrentRow.Index;
+                            var rowIndex = dgw_Items.CurrentRow.Index;
                             _dataSource.RemoveAt(rowIndex);
                             btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
                         }
@@ -162,7 +162,7 @@ namespace Filtec.Formula.Calculator.Materials
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _materialesService.GetList(tags);
             _dataSource = new BindingList<Material>(products);
-            dgw_Products.DataSource = _dataSource;
+            dgw_Items.DataSource = _dataSource;
             btn_Add.Enabled = true;
             btn_Export.Enabled = btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }

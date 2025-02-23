@@ -28,18 +28,42 @@ namespace Prices.Calculation.SearchTags
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SearchTagsList));
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            splitContainer2 = new SplitContainer();
             groupBox2 = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            dgw_SearchTags = new CustomDataGridView();
+            dgw_Items = new CustomDataGridView();
             ColumnName = new DataGridViewTextBoxColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
+            splitContainer2.Panel1.SuspendLayout();
+            splitContainer2.Panel2.SuspendLayout();
+            splitContainer2.SuspendLayout();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgw_SearchTags).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             SuspendLayout();
+            // 
+            // splitContainer2
+            // 
+            resources.ApplyResources(splitContainer2, "splitContainer2");
+            splitContainer2.FixedPanel = FixedPanel.Panel1;
+            splitContainer2.Name = "splitContainer2";
+            // 
+            // splitContainer2.Panel1
+            // 
+            splitContainer2.Panel1.Controls.Add(groupBox2);
+            // 
+            // splitContainer2.Panel2
+            // 
+            splitContainer2.Panel2.Controls.Add(dgw_Items);
+            resources.ApplyResources(splitContainer2.Panel2, "splitContainer2.Panel2");
             // 
             // groupBox2
             // 
@@ -98,18 +122,39 @@ namespace Prices.Calculation.SearchTags
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
             // 
-            // dgw_SearchTags
+            // dgw_Items
             // 
-            dgw_SearchTags.AllowUserToAddRows = false;
-            dgw_SearchTags.AllowUserToDeleteRows = false;
-            dgw_SearchTags.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_SearchTags.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
-            resources.ApplyResources(dgw_SearchTags, "dgw_SearchTags");
-            dgw_SearchTags.MultiSelect = false;
-            dgw_SearchTags.Name = "dgw_SearchTags";
-            dgw_SearchTags.ReadOnly = true;
-            dgw_SearchTags.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_SearchTags.TabStop = false;
+            dgw_Items.AllowUserToAddRows = false;
+            dgw_Items.AllowUserToDeleteRows = false;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle6.ForeColor = Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle7.BackColor = Color.White;
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle7.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle7;
+            resources.ApplyResources(dgw_Items, "dgw_Items");
+            dgw_Items.EnableHeadersVisualStyles = false;
+            dgw_Items.MultiSelect = false;
+            dgw_Items.Name = "dgw_Items";
+            dgw_Items.ReadOnly = true;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Items.TabStop = false;
             // 
             // ColumnName
             // 
@@ -127,20 +172,23 @@ namespace Prices.Calculation.SearchTags
             // 
             // waitControl1
             // 
-            waitControl1.SelectControl = dgw_SearchTags;
+            waitControl1.SelectControl = dgw_Items;
             waitControl1.Visible = false;
             // 
             // SearchTagsList
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(dgw_SearchTags);
-            Controls.Add(groupBox2);
+            Controls.Add(splitContainer2);
             Name = "SearchTagsList";
             Load += SearchTagsList_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
+            splitContainer2.Panel1.ResumeLayout(false);
+            splitContainer2.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
+            splitContainer2.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgw_SearchTags).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).EndInit();
             ResumeLayout(false);
         }
 
@@ -148,9 +196,10 @@ namespace Prices.Calculation.SearchTags
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
-        private CustomDataGridView dgw_SearchTags;
+        private CustomDataGridView dgw_Items;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private DataGridViewTextBoxColumn ColumnName;
         private DataGridViewDateTimeColumn CreateDateTime;
+        private SplitContainer splitContainer2;
     }
 }
