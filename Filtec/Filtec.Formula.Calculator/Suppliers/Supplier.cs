@@ -2,7 +2,6 @@
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
-using Prices.Calculation.Helpers;
 using Prices.Calculation.Properties;
 
 namespace Filtec.Formula.Calculator.Suppliers

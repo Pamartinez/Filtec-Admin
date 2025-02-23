@@ -28,7 +28,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Materials\UnionList.cs">
+    <Compile Update="Formulas\Formula.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulas\FormulaList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulas\Items.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Properties\Resources.Designer.cs">
@@ -36,18 +42,15 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Update="SearchTags\SearchTag.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="SearchTags\SearchTagsList.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="VolumeDiscount\VolumeDiscount.cs">
-      <SubType>Form</SubType>
-    </Compile>
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="Formulas\Formula.es.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Formulas\FormulaList.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

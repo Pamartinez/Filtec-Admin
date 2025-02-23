@@ -3,7 +3,6 @@ using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
-using Prices.Calculation.Helpers;
 using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;

@@ -40,9 +40,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Update="Formulas\Formula.es.resx">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Update="Formulas\FormulaList.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

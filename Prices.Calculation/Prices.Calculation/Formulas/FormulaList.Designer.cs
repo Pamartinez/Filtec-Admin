@@ -32,16 +32,16 @@ namespace Prices.Calculation.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormulaList));
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
+            splitContainer2 = new SplitContainer();
             groupBox2 = new GroupBox();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
@@ -58,36 +58,39 @@ namespace Prices.Calculation.Formulas
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
-            splitContainer2 = new SplitContainer();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)filter_Tags).BeginInit();
-            groupBox2.SuspendLayout();
-            groupBox_search_by_tag.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
             splitContainer2.Panel1.SuspendLayout();
             splitContainer2.Panel2.SuspendLayout();
             splitContainer2.SuspendLayout();
+            groupBox2.SuspendLayout();
+            groupBox_search_by_tag.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             SuspendLayout();
             // 
             // splitContainer1
             // 
-            resources.ApplyResources(splitContainer1, "splitContainer1");
+            splitContainer1.Dock = DockStyle.Fill;
+            splitContainer1.Location = new Point(3, 35);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
             // 
             splitContainer1.Panel1.Controls.Add(filter_Tags);
-            resources.ApplyResources(splitContainer1.Panel1, "splitContainer1.Panel1");
+            splitContainer1.Panel1.Padding = new Padding(10, 11, 10, 11);
             // 
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
+            splitContainer1.Size = new Size(680, 144);
+            splitContainer1.SplitterDistance = 373;
+            splitContainer1.TabIndex = 0;
             splitContainer1.TabStop = false;
             // 
             // filter_Tags
@@ -97,7 +100,9 @@ namespace Prices.Calculation.Formulas
             filter_Tags.AutoCompleteSuggestMode = Telerik.WinControls.UI.SuggestMode.StartWiths;
             filter_Tags.AutoCompleteValueMember = "Id";
             filter_Tags.BackColor = SystemColors.ControlLightLight;
-            resources.ApplyResources(filter_Tags, "filter_Tags");
+            filter_Tags.Dock = DockStyle.Fill;
+            filter_Tags.Location = new Point(10, 11);
+            filter_Tags.Margin = new Padding(0);
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             // 
@@ -105,6 +110,8 @@ namespace Prices.Calculation.Formulas
             // 
             filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 353, 122);
             filter_Tags.ShowClearButton = true;
+            filter_Tags.Size = new Size(353, 122);
+            filter_Tags.TabIndex = 22;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
             // 
@@ -116,22 +123,54 @@ namespace Prices.Calculation.Formulas
             btn_search.BorderRadius = 10;
             btn_search.BorderSize = 0;
             btn_search.Cursor = Cursors.Hand;
-            resources.ApplyResources(btn_search, "btn_search");
+            btn_search.FlatStyle = FlatStyle.Flat;
             btn_search.ForeColor = Color.White;
             btn_search.Image = Properties.Resources.search_icon;
+            btn_search.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_search.Location = new Point(29, 54);
+            btn_search.Margin = new Padding(4);
             btn_search.Name = "btn_search";
+            btn_search.Padding = new Padding(12, 0, 0, 0);
+            btn_search.Size = new Size(261, 77);
+            btn_search.TabIndex = 21;
             btn_search.TabStop = false;
+            btn_search.Text = "Search";
             btn_search.TextColor = Color.White;
             btn_search.UseVisualStyleBackColor = false;
             btn_search.Click += btn_search_Click;
             // 
             // checkBox1
             // 
-            resources.ApplyResources(checkBox1, "checkBox1");
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new Point(29, 11);
             checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(169, 36);
+            checkBox1.TabIndex = 0;
             checkBox1.TabStop = false;
+            checkBox1.Text = "Auto Search";
             checkBox1.UseVisualStyleBackColor = true;
             checkBox1.CheckedChanged += checkBox1_CheckedChanged;
+            // 
+            // splitContainer2
+            // 
+            splitContainer2.Dock = DockStyle.Fill;
+            splitContainer2.FixedPanel = FixedPanel.Panel1;
+            splitContainer2.IsSplitterFixed = true;
+            splitContainer2.Location = new Point(0, 0);
+            splitContainer2.Name = "splitContainer2";
+            splitContainer2.Orientation = Orientation.Horizontal;
+            // 
+            // splitContainer2.Panel1
+            // 
+            splitContainer2.Panel1.Controls.Add(groupBox2);
+            // 
+            // splitContainer2.Panel2
+            // 
+            splitContainer2.Panel2.Controls.Add(dgw_Items);
+            splitContainer2.Panel2.Padding = new Padding(20, 0, 20, 20);
+            splitContainer2.Size = new Size(1769, 862);
+            splitContainer2.SplitterDistance = 240;
+            splitContainer2.TabIndex = 3;
             // 
             // groupBox2
             // 
@@ -140,8 +179,10 @@ namespace Prices.Calculation.Formulas
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            resources.ApplyResources(groupBox2, "groupBox2");
+            groupBox2.Location = new Point(11, 11);
             groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(1731, 221);
+            groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             // 
             // btn_Export
@@ -151,11 +192,20 @@ namespace Prices.Calculation.Formulas
             btn_Export.BorderColor = Color.PaleVioletRed;
             btn_Export.BorderRadius = 10;
             btn_Export.BorderSize = 0;
-            resources.ApplyResources(btn_Export, "btn_Export");
+            btn_Export.Enabled = false;
+            btn_Export.FlatStyle = FlatStyle.Flat;
             btn_Export.ForeColor = Color.White;
             btn_Export.Image = Properties.Resources.excel;
+            btn_Export.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Export.ImeMode = ImeMode.NoControl;
+            btn_Export.Location = new Point(775, 88);
+            btn_Export.Margin = new Padding(4);
             btn_Export.Name = "btn_Export";
+            btn_Export.Padding = new Padding(12, 0, 0, 0);
+            btn_Export.Size = new Size(240, 77);
+            btn_Export.TabIndex = 24;
             btn_Export.TabStop = false;
+            btn_Export.Text = "Export";
             btn_Export.TextColor = Color.White;
             btn_Export.UseVisualStyleBackColor = false;
             btn_Export.Click += btn_Export_Click;
@@ -163,9 +213,12 @@ namespace Prices.Calculation.Formulas
             // groupBox_search_by_tag
             // 
             groupBox_search_by_tag.Controls.Add(splitContainer1);
-            resources.ApplyResources(groupBox_search_by_tag, "groupBox_search_by_tag");
+            groupBox_search_by_tag.Location = new Point(1033, 24);
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
+            groupBox_search_by_tag.Size = new Size(686, 182);
+            groupBox_search_by_tag.TabIndex = 2;
             groupBox_search_by_tag.TabStop = false;
+            groupBox_search_by_tag.Text = "Search Tags";
             // 
             // btn_Remove
             // 
@@ -174,11 +227,19 @@ namespace Prices.Calculation.Formulas
             btn_Remove.BorderColor = Color.PaleVioletRed;
             btn_Remove.BorderRadius = 10;
             btn_Remove.BorderSize = 0;
-            resources.ApplyResources(btn_Remove, "btn_Remove");
+            btn_Remove.Enabled = false;
+            btn_Remove.FlatStyle = FlatStyle.Flat;
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Properties.Resources.delete_icon;
+            btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Remove.Location = new Point(520, 88);
+            btn_Remove.Margin = new Padding(4);
             btn_Remove.Name = "btn_Remove";
+            btn_Remove.Padding = new Padding(12, 0, 0, 0);
+            btn_Remove.Size = new Size(240, 77);
+            btn_Remove.TabIndex = 23;
             btn_Remove.TabStop = false;
+            btn_Remove.Text = "Delete";
             btn_Remove.TextColor = Color.White;
             btn_Remove.UseVisualStyleBackColor = false;
             btn_Remove.Click += btn_Remove_Click;
@@ -190,11 +251,19 @@ namespace Prices.Calculation.Formulas
             btn_Edit.BorderColor = Color.PaleVioletRed;
             btn_Edit.BorderRadius = 10;
             btn_Edit.BorderSize = 0;
-            resources.ApplyResources(btn_Edit, "btn_Edit");
+            btn_Edit.Enabled = false;
+            btn_Edit.FlatStyle = FlatStyle.Flat;
             btn_Edit.ForeColor = Color.White;
             btn_Edit.Image = Properties.Resources.edit_icon;
+            btn_Edit.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Edit.Location = new Point(265, 88);
+            btn_Edit.Margin = new Padding(4);
             btn_Edit.Name = "btn_Edit";
+            btn_Edit.Padding = new Padding(12, 0, 0, 0);
+            btn_Edit.Size = new Size(240, 77);
+            btn_Edit.TabIndex = 22;
             btn_Edit.TabStop = false;
+            btn_Edit.Text = "Update";
             btn_Edit.TextColor = Color.White;
             btn_Edit.UseVisualStyleBackColor = false;
             btn_Edit.Click += btn_Edit_Click;
@@ -206,11 +275,18 @@ namespace Prices.Calculation.Formulas
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
-            resources.ApplyResources(btn_Add, "btn_Add");
+            btn_Add.FlatStyle = FlatStyle.Flat;
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Properties.Resources.add_icon;
+            btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Add.Location = new Point(10, 88);
+            btn_Add.Margin = new Padding(4);
             btn_Add.Name = "btn_Add";
+            btn_Add.Padding = new Padding(12, 0, 0, 0);
+            btn_Add.Size = new Size(240, 77);
+            btn_Add.TabIndex = 21;
             btn_Add.TabStop = false;
+            btn_Add.Text = "Add";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
@@ -219,119 +295,127 @@ namespace Prices.Calculation.Formulas
             // 
             dgw_Items.AllowUserToAddRows = false;
             dgw_Items.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle7.ForeColor = Color.White;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Items.Columns.AddRange(new DataGridViewColumn[] { FormulaName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            dgw_Items.DefaultCellStyle = dataGridViewCellStyle9;
-            resources.ApplyResources(dgw_Items, "dgw_Items");
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle4;
+            dgw_Items.Dock = DockStyle.Fill;
             dgw_Items.EnableHeadersVisualStyles = false;
+            dgw_Items.Location = new Point(20, 0);
             dgw_Items.MultiSelect = false;
             dgw_Items.Name = "dgw_Items";
             dgw_Items.ReadOnly = true;
-            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dgw_Items.RowHeadersWidth = 72;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Items.Size = new Size(1729, 598);
+            dgw_Items.TabIndex = 2;
             dgw_Items.TabStop = false;
             // 
             // FormulaName
             // 
             FormulaName.DataPropertyName = "Name";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            FormulaName.DefaultCellStyle = dataGridViewCellStyle8;
-            resources.ApplyResources(FormulaName, "FormulaName");
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            FormulaName.DefaultCellStyle = dataGridViewCellStyle3;
+            FormulaName.HeaderText = "Name";
+            FormulaName.MinimumWidth = 9;
             FormulaName.Name = "FormulaName";
             FormulaName.ReadOnly = true;
+            FormulaName.Width = 114;
             // 
             // Unidades
             // 
             Unidades.DataPropertyName = "Amount";
-            resources.ApplyResources(Unidades, "Unidades");
+            Unidades.HeaderText = "Amount";
+            Unidades.MinimumWidth = 9;
             Unidades.Name = "Unidades";
             Unidades.ReadOnly = true;
+            Unidades.Width = 136;
             // 
             // Ganancia
             // 
-            resources.ApplyResources(Ganancia, "Ganancia");
+            Ganancia.HeaderText = "Revenue";
+            Ganancia.MinimumWidth = 9;
             Ganancia.Name = "Ganancia";
             Ganancia.ReadOnly = true;
+            Ganancia.Width = 142;
             // 
             // PrecioUnidad
             // 
             PrecioUnidad.DataPropertyName = "UnitPrice";
-            resources.ApplyResources(PrecioUnidad, "PrecioUnidad");
+            PrecioUnidad.HeaderText = "Unit Price";
+            PrecioUnidad.MinimumWidth = 9;
             PrecioUnidad.Name = "PrecioUnidad";
             PrecioUnidad.ReadOnly = true;
+            PrecioUnidad.Width = 152;
             // 
             // PrecioBruto
             // 
             PrecioBruto.DataPropertyName = "GrossPrice";
-            resources.ApplyResources(PrecioBruto, "PrecioBruto");
+            PrecioBruto.HeaderText = "Gross Price";
+            PrecioBruto.MinimumWidth = 9;
             PrecioBruto.Name = "PrecioBruto";
             PrecioBruto.ReadOnly = true;
+            PrecioBruto.Width = 166;
             // 
             // PrecioVenta
             // 
             PrecioVenta.DataPropertyName = "SalePrice";
-            resources.ApplyResources(PrecioVenta, "PrecioVenta");
+            PrecioVenta.HeaderText = "Sale Price";
+            PrecioVenta.MinimumWidth = 9;
             PrecioVenta.Name = "PrecioVenta";
             PrecioVenta.ReadOnly = true;
+            PrecioVenta.Width = 152;
             // 
             // CreateDateTime
             // 
             CreateDateTime.DataPropertyName = "CreateDateTime";
-            resources.ApplyResources(CreateDateTime, "CreateDateTime");
+            CreateDateTime.HeaderText = "Created";
+            CreateDateTime.MinimumWidth = 8;
             CreateDateTime.Name = "CreateDateTime";
             CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 133;
             // 
             // UpdateDateTime
             // 
             UpdateDateTime.DataPropertyName = "UpdateDateTime";
-            resources.ApplyResources(UpdateDateTime, "UpdateDateTime");
+            UpdateDateTime.HeaderText = "Updated";
+            UpdateDateTime.MinimumWidth = 8;
             UpdateDateTime.Name = "UpdateDateTime";
             UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 141;
             // 
             // waitControl1
             // 
             waitControl1.SelectControl = dgw_Items;
             waitControl1.Visible = false;
             // 
-            // splitContainer2
-            // 
-            resources.ApplyResources(splitContainer2, "splitContainer2");
-            splitContainer2.FixedPanel = FixedPanel.Panel1;
-            splitContainer2.Name = "splitContainer2";
-            // 
-            // splitContainer2.Panel1
-            // 
-            splitContainer2.Panel1.Controls.Add(groupBox2);
-            // 
-            // splitContainer2.Panel2
-            // 
-            splitContainer2.Panel2.Controls.Add(dgw_Items);
-            resources.ApplyResources(splitContainer2.Panel2, "splitContainer2.Panel2");
-            // 
             // FormulaList
             // 
-            resources.ApplyResources(this, "$this");
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1769, 862);
             Controls.Add(splitContainer2);
+            Margin = new Padding(5);
             Name = "FormulaList";
+            Text = "Formulas";
             Load += FormulaLista_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             splitContainer1.Panel1.ResumeLayout(false);
@@ -340,13 +424,13 @@ namespace Prices.Calculation.Formulas
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
             splitContainer1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)filter_Tags).EndInit();
-            groupBox2.ResumeLayout(false);
-            groupBox_search_by_tag.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgw_Items).EndInit();
             splitContainer2.Panel1.ResumeLayout(false);
             splitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer2).EndInit();
             splitContainer2.ResumeLayout(false);
+            groupBox2.ResumeLayout(false);
+            groupBox_search_by_tag.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgw_Items).EndInit();
             ResumeLayout(false);
         }
 
