@@ -7,6 +7,15 @@
     <Compile Update="FiltecMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Formulas\Formula.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulas\FormulaList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Formulas\Items.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Materials\FiltecMaterial.cs">
       <SubType>Form</SubType>
     </Compile>

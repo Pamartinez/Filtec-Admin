@@ -1,0 +1,339 @@
+﻿using ClosedXML.Excel;
+using Filtec.Formula.Calculator.Properties;
+using Filtec.Models;
+using Filtec.Services.Interface;
+using Library;
+using Prices.Calculation.Models;
+using Prices.Calculation.Models.BaseItems;
+using Services.Interface;
+
+namespace Filtec.Formula.Calculator.Services;
+
+public interface IExportServices
+{
+    void ExportAll();
+    void ExportProduct();
+    void ExportSupplier();
+    void ExportMaterials();
+    void ExportFormulas();
+}
+
+
+internal class ExportServices(
+    IUnitOfTypesService unitOfTypesServices,
+    IFormulasService formulasService,
+    IProductosService productosService,
+    ISuppliersServices suppliersServices,
+    IMaterialsWithSuppliersServices materialsWithSuppliersServices): ExportBase, IExportServices
+{
+    protected enum ExcelType
+    {
+        Formulas = 1,
+        Products = 2,
+        Materials = 3,
+        MaterialsSupplier = 4,
+        Supplier = 5
+    }
+    protected class ExportSheet<T> 
+    {
+        public string Name { get; set; }
+        public List<T> Items { get; set; } = new();
+
+    }
+
+    private readonly SaveFileDialog saveFileDialog = new()
+    {
+        DefaultExt = "xlsx",
+        Filter = "Excel|*.xlsx"
+    };
+
+    public void ExportAll()
+    {
+        var all = (ExcelType[])Enum.GetValues(typeof(ExcelType));
+        CreateExcel(all);
+    }
+
+    public void ExportProduct()
+    {
+        CreateExcel(ExcelType.Products);
+    }
+  
+    public void ExportFormulas()
+    {
+        CreateExcel(ExcelType.Formulas);
+    }
+
+    public void ExportSupplier()
+    {
+        CreateExcel(ExcelType.Supplier);
+    }
+
+    public void ExportMaterials()
+    {
+        CreateExcel(ExcelType.Materials, ExcelType.MaterialsSupplier);
+    }
+
+
+    private void CreateExcel(params ExcelType[] types)
+    {
+        var uniqueTypes = new HashSet<ExcelType>(types); // Remove duplicates automatically
+        var order = uniqueTypes.Order();
+        SaveDialog((savePath) =>
+        {
+            Export(savePath, workbook =>
+            {
+                foreach (var type in order)
+                {
+                    switch (type)
+                    {
+                        case ExcelType.Formulas:
+                        {
+                            var configuration = new ExportSheet<IProduct>
+                            {
+                                Items = formulasService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                                Name = "Formulas"
+                            };
+                            CreateWorkSheetForProducts(configuration, workbook);
+                            break;
+                        }
+                        case ExcelType.Products:
+                        {
+                            var configuration = new ExportSheet<IProduct>
+                            {
+                                Items = productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                                Name = "Productos"
+                            };
+                            CreateWorkSheetForProducts(configuration, workbook);
+                            break;
+                        }
+                        case ExcelType.Materials:
+                        {
+                            var configuration = new ExportSheet<Material>
+                            {
+                                Items = materialsWithSuppliersServices.GetList(),
+                                Name = "Materiales"
+                            };
+
+                            CreateWorkSheetForMaterials(configuration, workbook);
+                            break;
+                        }
+                        case ExcelType.MaterialsSupplier:
+                        {
+                            var configuration = new ExportSheet<MaterialSupplier>
+                            {
+                                Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
+                                Name = "Materiales Proveedores"
+                            };
+                            CreateWorkSheetForMaterialSupplier(configuration, workbook);
+                            break;
+                        }
+                        case ExcelType.Supplier:
+                        {
+                            var configuration = new ExportSheet<Supplier>
+                            {
+                                Items = suppliersServices.GetList(),
+                                Name = "Proveedores"
+                            };
+                            CreateWorkSheetForSuppliers(configuration, workbook);
+                            break;
+                        }
+                    }
+                }
+            });
+        });
+    }
+    #region IProducts
+    protected void CreateWorkSheetForProducts(ExportSheet<IProduct> configuration, XLWorkbook workbook)
+    {
+        var worksheet = workbook.Worksheets.Add(configuration.Name);
+        var rowIndex = 1;
+        worksheet.CreateCell(rowIndex, 1, Resources.Name, ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Presentation, ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, Resources.UnitPrice, ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, Resources.GrossPrice, ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in configuration.Items)
+        {
+            rowIndex += 1;
+            var rowStart = rowIndex;
+
+            worksheet.CreateCell(rowIndex, 1, row.Name);
+            worksheet.CreateCell(rowIndex, 2, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+
+            worksheet.CreateCellCurrency(rowIndex, 3, row.UnitPrice, row.Round, ActionCurrency);
+            worksheet.CreateCellCurrency(rowIndex, 4, row.GrossPrice, row.Round, ActionCurrency);
+            worksheet.CreateCellCurrency(rowIndex, 5, row.SalePrice, row.Round, ActionCurrency);
+
+
+            if (row.Discounts.Any())
+            {
+                rowIndex += 2;
+
+                worksheet.CreateCell(rowIndex, 2, Resources.From, ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 3, Resources.To, ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 4, Resources.Discount, ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 5, Resources.Price, ActionHeaderSecondHeader);
+
+                foreach (var discount in row.Discounts)
+                {
+                    rowIndex += 1;
+                    worksheet.CreateCell(rowIndex, 2, discount.From);
+                    if (discount.To == null)
+                    {
+                        worksheet.CreateCell(rowIndex, 3, "∞", cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right);
+                    }
+                    else
+                    {
+                        worksheet.CreateCell(rowIndex, 3, discount.To.Value);
+                    }
+
+                    worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
+                    worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, row.Round, ActionCurrency);
+                }
+
+                rowIndex += 1;
+                worksheet.CreateCell(rowIndex, 1, " ");
+                // Grouping the rows under "Vegetables" and collapsing them
+                var start = rowIndex - row.Discounts.Count - 2;
+                worksheet.Rows(start, rowIndex).Group();
+                worksheet.Rows(start, rowIndex).Collapse();
+            }
+
+            var rowFinal = rowIndex; // Final row after all discount rows
+
+            // Apply a single border around the entire product block (product + discounts)
+            var range = worksheet.Range(rowStart, 1, rowFinal, 5);
+            range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
+        }
+
+        AddStyleToSheet(worksheet);
+    }
+    #endregion
+
+    #region Suppliers
+    private void CreateWorkSheetForSuppliers(ExportSheet<Supplier> exportConfiguration, XLWorkbook workbook)
+    {
+        var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
+        var rowIndex = 1;
+
+        worksheet.CreateCell(rowIndex, 1, "Nombre   ", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Desde   ", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Hasta   ", ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, "Descripcion", ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in exportConfiguration.Items)
+        {
+            rowIndex += 1;
+            var rowStart = rowIndex;
+            worksheet.CreateCell(rowIndex, 1, row.Name);
+            worksheet.CreateCell(rowIndex, 2, row.StartWorkingHours.FormatTimeSpan());
+            worksheet.CreateCell(rowIndex, 3, row.EndWorkingHours.FormatTimeSpan());
+            worksheet.CreateCell(rowIndex, 4, row.Description);
+
+            if (row.SupplierContact.Any())
+            {
+                rowIndex += 2;
+
+                worksheet.CreateCell(rowIndex, 2, "Nombre", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 3, "Email", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 4, "Telefono", ActionHeaderSecondHeader);
+
+                foreach (var supplierContact in row.SupplierContact)
+                {
+                    rowIndex += 1;
+                    worksheet.CreateCell(rowIndex, 2, supplierContact.Name);
+                    worksheet.CreateCell(rowIndex, 3, supplierContact.Email);
+                    worksheet.CreateCell(rowIndex, 4, supplierContact.Phone);
+               
+                }
+
+                rowIndex += 1;
+                worksheet.CreateCell(rowIndex, 1, " ");
+                // Grouping the rows under "Vegetables" and collapsing them
+                var start = rowIndex - row.SupplierContact.Count - 2;
+                worksheet.Rows(start, rowIndex).Group();
+                worksheet.Rows(start, rowIndex).Collapse();
+            }
+
+            var rowFinal = rowIndex; // Final row after all discount rows
+
+            // Apply a single border around the entire product block (product + discounts)
+            var range = worksheet.Range(rowStart, 1, rowFinal, 4);
+            range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
+        }
+
+        AddStyleToSheet(worksheet);
+    }
+    #endregion
+
+    #region Materials
+    private void CreateWorkSheetForMaterials(ExportSheet<Material> exportConfiguration, XLWorkbook workbook)
+    {
+        var unitTypes = unitOfTypesServices.GetUnitTypes();
+
+        var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
+        var rowIndex = 1;
+
+        worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, Resources.Presentation, ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, "Cantidad", ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+        worksheet.CreateCell(rowIndex, 6, "Proveedores", ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in exportConfiguration.Items)
+        {
+            rowIndex += 1;
+            var rowStart = rowIndex;
+            worksheet.CreateCell(rowIndex, 1, row.LogicalId);
+            worksheet.CreateCell(rowIndex, 2, row.Name);
+            worksheet.CreateCell(rowIndex, 3, unitTypes.GetValueOrDefault(row.UnitOf));
+            worksheet.CreateCell(rowIndex, 4, $"{row.Amount} {unitOfTypesServices.GetUnitOfSymbolDisplayName(row.UnitOf, row.UnitSymbol)}");
+            worksheet.CreateCellCurrency(rowIndex, 5, row.Price, ActionCurrency);
+            worksheet.CreateCell(rowIndex, 6, row.SupplierCount);
+        }
+
+        AddStyleToSheet(worksheet);
+    }
+
+    private void CreateWorkSheetForMaterialSupplier(ExportSheet<MaterialSupplier> exportConfiguration, XLWorkbook workbook)
+    {
+        var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
+        var rowIndex = 1;
+
+        worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in exportConfiguration.Items)
+        {
+            rowIndex += 1;
+            var rowStart = rowIndex;
+            worksheet.CreateCell(rowIndex, 1, row.LogicalId);
+            worksheet.CreateCell(rowIndex, 2, row.Name);
+        }
+
+        AddStyleToSheet(worksheet);
+    }
+    #endregion
+
+    public void SaveDialog(Action<string> action)
+    {
+        if (saveFileDialog.ShowDialog() == DialogResult.OK)
+        {
+            try
+            {
+                action.Invoke(saveFileDialog.FileName);
+                MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(Resources.ErrorExcel + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

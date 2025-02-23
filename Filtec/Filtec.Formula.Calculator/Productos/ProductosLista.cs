@@ -16,12 +16,12 @@ namespace Filtec.Formula.Calculator.Productos
         private readonly IProductosService _productosService;
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        private readonly Export.IExportServices _exportServices;
+        private readonly IExportServices _exportServices;
         private BindingList<Product> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, Export.IExportServices exportServices)
+        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IExportServices exportServices)
         {
             InitializeComponent();
             _productosService = productosService;

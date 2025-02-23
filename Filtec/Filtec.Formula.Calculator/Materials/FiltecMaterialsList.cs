@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
-using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Services.Interface;
@@ -15,7 +14,7 @@ namespace Filtec.Formula.Calculator.Materials
     {
         private readonly IMaterialsWithSuppliersServices _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
-        private readonly Export.IExportServices _exportServices;
+        private readonly IExportServices _exportServices;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
         private BindingList<Material> _dataSource;

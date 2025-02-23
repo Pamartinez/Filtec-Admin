@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
-using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Services.Interface;
@@ -13,7 +12,7 @@ namespace Filtec.Formula.Calculator.Suppliers
     {
         private readonly ISuppliersServices _suppliersServices;
         private readonly ISearchTagsHandler _searchTagsHandler;
-        private readonly Export.IExportServices _exportServices;
+        private readonly IExportServices _exportServices;
         private BindingList<Models.Supplier> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         public SuppliersList(ISuppliersServices suppliersServices, ISearchTagsHandler searchTagsHandler, IExportServices exportServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)

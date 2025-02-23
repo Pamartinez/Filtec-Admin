@@ -1,13 +1,13 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
-using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
 using System.Diagnostics;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Suppliers;
+using Filtec.Formula.Calculator.Services;
 
 namespace Filtec.Formula.Calculator
 {
@@ -55,20 +55,21 @@ namespace Filtec.Formula.Calculator
 
         }
 
-        private static void RegisterForms(IServiceCollection servicesCollection)
+        private static void RegisterForms(IServiceCollection service)
         {
-            servicesCollection.AddSingleton<IExportServices, ExportServices>();
-            servicesCollection.AddTransient<FiltecMainForm>();
+            service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
+            service.AddSingleton<IExportServices, ExportServices>();
+            service.AddTransient<FiltecMainForm>();
 
-            servicesCollection.AddTransient<ProductosLista>();
-            servicesCollection.AddTransient<Producto>();
+            service.AddTransient<ProductosLista>();
+            service.AddTransient<Producto>();
 
-            servicesCollection.AddTransient<FiltecMaterialsList>();
-            servicesCollection.AddTransient<FiltecMaterial>();
-            servicesCollection.AddTransient<ManageSuppliers>();
-            
-            servicesCollection.AddTransient<SuppliersList>();
-            servicesCollection.AddTransient<Supplier>();
+            service.AddTransient<FiltecMaterialsList>();
+            service.AddTransient<FiltecMaterial>();
+            service.AddTransient<ManageSuppliers>();
+
+            service.AddTransient<SuppliersList>();
+            service.AddTransient<Supplier>();
         }
     }
 }

@@ -5,7 +5,6 @@ using Services.Dependency;
 using Prices.Calculation.Services;
 using System.Diagnostics;
 using Prices.Calculation.Formulas;
-using System.Globalization;
 using Prices.Calculation.Materials;
 using Prices.Calculation.SearchTags;
 using Prices.Calculation.Services.Export;
