@@ -12,8 +12,10 @@ namespace Filtec.Formula.Calculator
     public partial class FiltecMainForm : Form
     {
         private readonly IExportServices _exportServices;
+        private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices, IIconSetUp iconSetUp) 
         {
+            _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _exportServices = exportServices;
             InitializeComponent();
         }
@@ -131,12 +133,9 @@ namespace Filtec.Formula.Calculator
             }
         }
 
-
         public void ButtonEnable(bool enable)
         {
-            btn_SearchTags.Enabled = btn_Recipe.Enabled = btn_Materials.Enabled = btn_Suppliers.Enabled = btn_Products.Enabled = btn_Export.Enabled = enable;
+            btn_SearchTags.Enabled = btn_Formulas.Enabled = btn_Materials.Enabled = btn_Suppliers.Enabled = btn_Products.Enabled = btn_Export.Enabled = enable;
         }
-
-
     }
 }

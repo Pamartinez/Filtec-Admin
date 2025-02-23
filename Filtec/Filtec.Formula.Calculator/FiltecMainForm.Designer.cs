@@ -36,7 +36,7 @@
             tabPage3 = new TabPage();
             btn_SearchTags = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Formulas = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
-            imageButtonMiddleCenter3 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
+            btn_Materials = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             tabPage4 = new TabPage();
             groupBox2 = new GroupBox();
             MdiChild = new RadioButton();
@@ -153,7 +153,7 @@
             // 
             tabPage3.Controls.Add(btn_SearchTags);
             tabPage3.Controls.Add(btn_Formulas);
-            tabPage3.Controls.Add(imageButtonMiddleCenter3);
+            tabPage3.Controls.Add(btn_Materials);
             tabPage3.Controls.Add(btn_Suppliers);
             tabPage3.Controls.Add(btn_Products);
             tabPage3.Controls.Add(btn_Export);
@@ -218,31 +218,31 @@
             btn_Formulas.UseVisualStyleBackColor = false;
             btn_Formulas.Click += btn_Formulas_Click;
             // 
-            // imageButtonMiddleCenter3
+            // btn_Materials
             // 
-            imageButtonMiddleCenter3.BackColor = Color.MediumSlateBlue;
-            imageButtonMiddleCenter3.BackgroundColor = Color.MediumSlateBlue;
-            imageButtonMiddleCenter3.BackgroundImageLayout = ImageLayout.Center;
-            imageButtonMiddleCenter3.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleCenter3.BorderRadius = 10;
-            imageButtonMiddleCenter3.BorderSize = 0;
-            imageButtonMiddleCenter3.FlatAppearance.BorderSize = 0;
-            imageButtonMiddleCenter3.FlatStyle = FlatStyle.Flat;
-            imageButtonMiddleCenter3.ForeColor = Color.White;
-            imageButtonMiddleCenter3.Image = Properties.Resources.products1;
-            imageButtonMiddleCenter3.ImeMode = ImeMode.NoControl;
-            imageButtonMiddleCenter3.Location = new Point(18, 28);
-            imageButtonMiddleCenter3.Margin = new Padding(5);
-            imageButtonMiddleCenter3.Name = "imageButtonMiddleCenter3";
-            imageButtonMiddleCenter3.Padding = new Padding(11, 0, 0, 0);
-            imageButtonMiddleCenter3.Size = new Size(181, 181);
-            imageButtonMiddleCenter3.TabIndex = 0;
-            imageButtonMiddleCenter3.TabStop = false;
-            imageButtonMiddleCenter3.Text = "Materiales";
-            imageButtonMiddleCenter3.TextAlign = ContentAlignment.BottomCenter;
-            imageButtonMiddleCenter3.TextColor = Color.White;
-            imageButtonMiddleCenter3.UseVisualStyleBackColor = false;
-            imageButtonMiddleCenter3.Click += btn_Materials_Click;
+            btn_Materials.BackColor = Color.MediumSlateBlue;
+            btn_Materials.BackgroundColor = Color.MediumSlateBlue;
+            btn_Materials.BackgroundImageLayout = ImageLayout.Center;
+            btn_Materials.BorderColor = Color.PaleVioletRed;
+            btn_Materials.BorderRadius = 10;
+            btn_Materials.BorderSize = 0;
+            btn_Materials.FlatAppearance.BorderSize = 0;
+            btn_Materials.FlatStyle = FlatStyle.Flat;
+            btn_Materials.ForeColor = Color.White;
+            btn_Materials.Image = Properties.Resources.products1;
+            btn_Materials.ImeMode = ImeMode.NoControl;
+            btn_Materials.Location = new Point(18, 28);
+            btn_Materials.Margin = new Padding(5);
+            btn_Materials.Name = "btn_Materials";
+            btn_Materials.Padding = new Padding(11, 0, 0, 0);
+            btn_Materials.Size = new Size(181, 181);
+            btn_Materials.TabIndex = 0;
+            btn_Materials.TabStop = false;
+            btn_Materials.Text = "Materiales";
+            btn_Materials.TextAlign = ContentAlignment.BottomCenter;
+            btn_Materials.TextColor = Color.White;
+            btn_Materials.UseVisualStyleBackColor = false;
+            btn_Materials.Click += btn_Materials_Click;
             // 
             // tabPage4
             // 
@@ -282,6 +282,7 @@
             MdiChild.TabStop = true;
             MdiChild.Text = "Insertadas";
             MdiChild.UseVisualStyleBackColor = true;
+            MdiChild.CheckedChanged += MdiChild_CheckedChanged;
             // 
             // radioButton3
             // 
@@ -329,7 +330,7 @@
         private TabControl tabControl2;
         public TabPage tabPage1;
         public TabPage tabPage3;
-        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter imageButtonMiddleCenter3;
+        public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Materials;
         private TabPage tabPage4;
         private GroupBox groupBox2;
         private RadioButton MdiChild;
