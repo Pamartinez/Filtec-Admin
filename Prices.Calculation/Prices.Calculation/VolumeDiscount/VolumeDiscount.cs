@@ -7,6 +7,8 @@ namespace Prices.Calculation.VolumeDiscount
     public partial class VolumeDiscount : BaseForm
     {
         public DiscountItem? Descuento { get; set; }
+
+        public event EventHandler<DiscountItem> OnInformationChange;
         public VolumeDiscount()
         {
             InitializeComponent();
@@ -21,6 +23,9 @@ namespace Prices.Calculation.VolumeDiscount
                 txt_hasta.Text = Descuento.To.ToType<string>();
                 txt_descuento.Text = Descuento.Discount.ToString();
                 checkBox1.Checked = Descuento.To is not null;
+                btn_Add.Text = Resources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Resources.edit_icon;
             }
         }
         private void btn_save_Click(object sender, EventArgs e)
@@ -95,7 +100,5 @@ namespace Prices.Calculation.VolumeDiscount
         {
             txt_hastaAutoAumento.Enabled = txt_hasta.Enabled = checkBox1.Checked;
         }
-
-        public event EventHandler<DiscountItem> OnInformationChange;
     }
 }

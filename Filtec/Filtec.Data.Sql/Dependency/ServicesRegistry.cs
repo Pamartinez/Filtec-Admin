@@ -19,33 +19,42 @@ namespace Filtec.Data.Sql.Dependency
                 logging.AddLog4Net("Log4Net/log4net.config"); // Add log4net
             });
 
-            services.Configure<ConnectionStrings>(configuration.GetSection("ConnectionStrings"));
+            services.Configure<SqlConfiguration>(configuration.GetSection("SqlConfiguration"));
             services.AddSingleton<IApplicationDbContext, ApplicationDbContext>();
             services.AddSingleton<IProductsHandler, ProductsHandler>();
             services.AddSingleton<IMaterialsHandler, MaterialsWithSuppliersHandler>();
             services.AddSingleton<IFormulasHandler, FormulasHandler>();
             services.AddSingleton<ISearchTagsHandler, SearchTagsHandler>();
+            services.AddSingleton<ISuppliersHandler, SuppliersHandler>();
         }
     }
 
-    internal class ApplicationDbContext(IOptions<ConnectionStrings> options) : IApplicationDbContext
+    internal class ApplicationDbContext(IOptions<SqlConfiguration> options) : IApplicationDbContext
     {
-        private readonly ConnectionStrings _options = options.Value;
+        private readonly SqlConfiguration _options = options.Value;
+        public int MaxDegreeOfParallelism => _options.MaxDegreeOfParallelism;
 
         public SqlConnection GetConnection()
         {
-            var connection = new SqlConnection(_options.DefaultConnection);
+            var connection = new SqlConnection(_options.ConnectionStrings.DefaultConnection);
             return connection;
         }
     }
 
     public interface IApplicationDbContext
     {
+        int MaxDegreeOfParallelism { get; }
         SqlConnection GetConnection();
     }
 
-    internal class ConnectionStrings
+    internal class SqlConfiguration
     {
-        public string DefaultConnection { get; set; }
+        public int MaxDegreeOfParallelism { get; set; } = 5;
+        public ConnectionStringsData ConnectionStrings { get; set; }
+
+        internal class ConnectionStringsData
+        {
+            public string DefaultConnection { get; set; }
+        }
     }
 }

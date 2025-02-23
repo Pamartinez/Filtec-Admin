@@ -12,4 +12,9 @@ internal class MaterialsWithSuppliersServices(IMaterialsHandler handler)
     {
         return Handler.CanByDeleted(materialId);
     }
+
+    public List<MaterialSupplier> GetMaterialsSuppliers()
+    {
+        return Handler.GetMaterialsSuppliers();
+    }
 }

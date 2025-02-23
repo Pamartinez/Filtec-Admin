@@ -13,5 +13,10 @@ namespace Data.Json
             var results = formulasHandler.GetList().Any(p => p.Materials.Any(f => f.MaterialId == materialId));
             return results;
         }
+
+        public List<MaterialSupplier> GetMaterialsSuppliers()
+        {
+            return new List<MaterialSupplier>();
+        }
     }
 }

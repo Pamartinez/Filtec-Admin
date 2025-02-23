@@ -1,6 +1,7 @@
 ﻿using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Productos;
+using Filtec.Formula.Calculator.Suppliers;
 using Prices.Calculation;
 using Prices.Calculation.Services;
 
@@ -30,7 +31,7 @@ namespace Filtec.Formula.Calculator
 
         private void btn_Suppliers_Click(object sender, EventArgs e)
         {
-
+            ShowForm<SuppliersList>();
         } 
 
         private void btn_Export_Click(object sender, EventArgs e)

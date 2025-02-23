@@ -22,6 +22,8 @@ namespace Prices.Calculation.SearchTags
             {
                 txt_Name.Text = SearchTagItem.Name;
                 btn_Add.Text = Resources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Resources.edit_icon;
             }
         }
 
@@ -37,6 +39,7 @@ namespace Prices.Calculation.SearchTags
                 {
                     Id = SearchTagItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
+                    CreateDateTime = SearchTagItem?.CreateDateTime ?? DateTime.UtcNow
                 };
 
                 if (SearchTagItem is not null)

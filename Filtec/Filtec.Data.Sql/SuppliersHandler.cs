@@ -12,17 +12,12 @@ namespace Filtec.Data.Sql
     internal class SuppliersHandler(IApplicationDbContext applicationDbContext, ILogger<SuppliersHandler> logger)
         : HandlerWithTags<Supplier>(applicationDbContext, logger), ISuppliersHandler
     {
-        internal override string SqlSelectAll => @"SELECT s.*, ISNULL(sc.ContactsCount, 0) AS ContactsCount FROM Suppliers s
-LEFT JOIN (
-    SELECT SupplierId, COUNT(1) AS ContactsCount
-    FROM Suppliers_Contact
-    GROUP BY SupplierId
-) sc ON s.Id = sc.SupplierId
-ORDER BY Name;";
+        #region Queries
+        internal override string SqlSelectAll => @"SELECT * FROM Suppliers ORDER BY Name;";
         internal override string SqlSelectSingle => $"SELECT * FROM Suppliers WHERE Id = @Id;{SelectSubTables}";
-        private string SelectSubTables = @"
-SELECT * FROM Suppliers_Contact where Id = @Id;
-SELECT * FROM Suppliers_SearchTags where SupplierId = @Id;";
+        internal string SelectSubTables = @"
+SELECT * FROM Suppliers_Contact where SupplierId = @Id;
+SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
 
         internal override string SqlAdd => @"INSERT INTO Suppliers
            (Id
@@ -48,35 +43,29 @@ SELECT * FROM Suppliers_SearchTags where SupplierId = @Id;";
       ,Description=@Description
       ,UpdateDateTime=@UpdateDateTime
  WHERE Id =@Id";
-        internal override string SqlDelete => $"DELETE FROM Suppliers WHERE Id= @Id{SqlDeleteDiscountsAndSearchTags}";
-        internal string SqlDeleteDiscountsAndSearchTags => @"
-DELETE FROM Materials_SearchTags WHERE SupplierId = @Id;
-DELETE FROM Materials_Suppliers WHERE SupplierId = @Id;";
-        internal override string SqlGetAllTags { get; }
-        internal override string SqlGetAllFilterByTags { get; }
+        internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}DELETE FROM Suppliers WHERE Id= @Id;";
+        internal override string SqlDeleteDiscountsAndSearchTags => @"
+DELETE FROM Suppliers_SearchTags WHERE SupplierId = @Id;
+DELETE FROM Suppliers_Contact WHERE SupplierId = @Id;
+";
+        internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Suppliers_SearchTags AS pst ON st.Id = pst.SearchTagId";
+        internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Suppliers_SearchTags AS pst INNER JOIN Suppliers AS p ON pst.SupplierId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
+        #endregion
 
         public override List<Supplier> GetList()
         {
-            var products = base.GetList();
-            var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
-            Parallel.ForEach(products, options, (product, cancellationToken) =>
+            var items = base.GetList();
+
+            ParallelRequest(items, (connection, product) =>
             {
-                try
+                using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
                 {
-                    var connection = GetConnection();
-                    using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
-                    {
-                        product.SupplierContact = multi.Read<SupplierContact>().ToList();
-                        product.SearchTagsIds = multi.Read<Guid>().ToList();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.LogError(ex, "Database error occurred");
+                    product.SupplierContact = multi.Read<SupplierContact>().ToList();
+                    product.SearchTagsIds = multi.Read<Guid>().ToList();
                 }
             });
 
-            return products;
+            return items;
         }
 
         public override Supplier Get(Guid id)
@@ -95,77 +84,46 @@ DELETE FROM Materials_Suppliers WHERE SupplierId = @Id;";
             return result;
         }
 
-        public override bool Add(Supplier item)
+        public override List<Supplier> GetList(List<Guid> tags)
         {
-            var result = ExecuteTransaction(transaction =>
-            {
-                item.Id = Guid.NewGuid();
-                item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-                var affectedRows = transaction.Execute(SqlAdd, item);
+            if (!tags.Any()) return GetList();
 
-                if (affectedRows == 1)
+            var items = Execute(connection => connection.Query<Supplier>(SqlGetAllFilterByTags, new { ids = tags }).ToList());
+            ParallelRequest(items, (connection, product) =>
+            {
+                using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
                 {
-                    AddRows(item, transaction);
-                }
-                else
-                {
-                    transaction.Rollback();
-                    throw new Exception($"Add fail for Supplier: {item.Id}");
+                    product.SupplierContact = multi.Read<SupplierContact>().ToList();
+                    product.SearchTagsIds = multi.Read<Guid>().ToList();
                 }
             });
 
-            return result;
+            return items;
         }
 
-        public override bool Update(Supplier item)
+        public override void AddRows(Supplier item, SqlTransaction transaction)
         {
-            var result = ExecuteTransaction(transaction =>
-            {
-                item.UpdateDateTime = DateTime.Now;
-                var affectedRows = transaction.Execute(SqlUpdate, item);
-
-                if (affectedRows == 1)
-                {
-                    transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
-                    AddRows(item, transaction);
-                }
-                else
-                {
-                    transaction.Rollback();
-                    throw new Exception($"Update fail for Supplier: {item.Id}");
-                }
-            });
-
-            return result;
-        }
-
-        public override bool Remove(Guid id)
-        {
-            var result = ExecuteTransaction(transaction =>
-            {
-                transaction.Execute(SqlDelete, new { Id = id });
-            });
-
-            return result;
-        }
-
-        private static void AddRows(Supplier item, SqlTransaction transaction)
-        {
+            var date = DateTime.UtcNow;
             var discounts = item.SupplierContact.Select(c => new
             {
-                Id = c.IsUpdate ? c.Id : Guid.NewGuid(),
                 SupplierId = item.Id,
                 c.Name,
                 c.Email,
                 c.Phone,
-                CreateDateTime = c.IsUpdate ? c.CreateDateTime : DateTime.UtcNow,
-                UpdateDateTime = DateTime.UtcNow
+                CreateDateTime = c.IsUpdate ? c.CreateDateTime : date,
+                UpdateDateTime = date
             });
 
-            transaction.Execute("INSERT INTO Suppliers_Contact(Id,SupplierId,Name,Email,Phone,CreateDateTime,UpdateDateTime) VALUES (@Id,@SupplierId,@Name,@Email,@Phone,@CreateDateTime,@UpdateDateTime)", discounts);
+            transaction.Execute("INSERT INTO Suppliers_Contact(SupplierId,Name,Email,Phone,CreateDateTime,UpdateDateTime) VALUES (@SupplierId,@Name,@Email,@Phone,@CreateDateTime,@UpdateDateTime)", discounts);
 
             var searchTags = item.SearchTagsIds.Select(searchTagsId => new { SupplierId = item.Id, SearchTagId = searchTagsId });
-            transaction.Execute("INSERT INTO Materials_SearchTags(SupplierId,SearchTagId) VALUES (@SupplierId ,@SearchTagId)", searchTags);
+            transaction.Execute("INSERT INTO Suppliers_SearchTags(SupplierId,SearchTagId) VALUES (@SupplierId ,@SearchTagId)", searchTags);
+        }
+
+        public List<Supplier> GeList(List<Guid> ids)
+        {
+            var results = Execute(connection => connection.Query<Supplier>("SELECT * FROM Suppliers WHERE Id in @Ids Order by Name;", new { Ids = ids }).ToList());
+            return results;
         }
     }
 }

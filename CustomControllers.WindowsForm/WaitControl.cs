@@ -53,6 +53,7 @@ namespace CustomControllers.WindowsForm
         private void MakeVisible()
         {
             _selectControl.Controls.Add(_panel);
+           // _selectControl.Refresh();
             _panel.BringToFront();
         }
 

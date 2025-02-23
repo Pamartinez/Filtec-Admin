@@ -19,7 +19,7 @@ internal class FormulasHandler(IApplicationDbContext applicationDbContex, ILogge
     private string SelectSubTables = @"
 SELECT * FROM Formula_Materials where FormulaId = @Id;
 SELECT * FROM Formula_Discounts where FormulaId = @Id;
-SELECT * FROM Formula_SearchTags where FormulaId = @Id
+SELECT SearchTagId FROM Formula_SearchTags where FormulaId = @Id
 ";
     internal override string SqlAdd => @"INSERT INTO Formulas 
 	(Id, 
@@ -59,7 +59,7 @@ SET
     UpdateDateTime=@UpdateDateTime
 WHERE Id = @Id;";
     internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Formulas WHERE Id=@Id;";
-    internal string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDeleteDiscountsAndSearchTags => @"
 DELETE FROM Formula_Materials WHERE ProductId = @Id;
 DELETE FROM Formula_Discounts WHERE ProductId = @Id;
 DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
@@ -68,27 +68,17 @@ DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
 
     public override List<Formula> GetList()
     {
-        var products = base.GetList();
-        var options = new ParallelOptions { MaxDegreeOfParallelism = 10 };
-        Parallel.ForEach(products, options, (product, cancellationToken) =>
+        var items = base.GetList();
+        ParallelRequest(items, (connection, item) =>
         {
-            try
+            using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = item.Id }))
             {
-                var connection = GetConnection();
-                using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
-                {
-                    product.Materials = multi.Read<MaterialItem>().ToList();
-                    product.Discounts = multi.Read<DiscountItem>().ToList();
-                    product.SearchTagsIds = multi.Read<Guid>().ToList();
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Database error occurred");
+                item.Materials = multi.Read<MaterialItem>().ToList();
+                item.Discounts = multi.Read<DiscountItem>().ToList();
+                item.SearchTagsIds = multi.Read<Guid>().ToList();
             }
         });
-
-        return products;
+        return items;
     }
 
     public override Formula Get(Guid id)
@@ -107,61 +97,6 @@ DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
         return result;
     }
 
-    public override bool Add(Formula item)
-    {
-        var result = ExecuteTransaction(transaction =>
-        {
-            item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-            var affectedRows = transaction.Execute(SqlAdd, item);
-
-            if (affectedRows == 1)
-            {
-                AddRows(item, transaction);
-            }
-            else
-            {
-                transaction.Rollback();
-                throw new Exception($"Add fail for Formula: {item.Id}");
-            }
-        });
-
-        return result;
-    }
-
-    public override bool Update(Formula item)
-    {
-        var result = ExecuteTransaction(transaction =>
-        {
-            item.UpdateDateTime = DateTime.Now;
-            var affectedRows = transaction.Execute(SqlUpdate, item);
-
-            if (affectedRows == 2)
-            {
-                transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
-                AddRows(item, transaction);
-            }
-            else
-            {
-                transaction.Rollback();
-                throw new Exception($"Update fail for Formula: {item.Id}");
-            }
-        });
-
-        return result;
-    }
-
-    public override bool Remove(Guid id)
-    {
-        var result = ExecuteTransaction(transaction =>
-        {
-            transaction.Execute(SqlDelete, new { Id = id });
-        });
-
-        return result;
-    }
-
-
     public List<Formula> GetByMaterialId(Guid materialId)
     {
         var sql = "SELECT f.* FROM Formula_Materials AS fm INNER JOIN  Formulas AS f ON fm.FormulaId = f.Id WHERE fm.MaterialId = @Id;";
@@ -169,7 +104,7 @@ DELETE FROM Formula_SearchTags WHERE ProductId = @Id;";
         return results;
     }
 
-    private static void AddRows(Formula item, SqlTransaction transaction)
+   public override void AddRows(Formula item, SqlTransaction transaction)
     {
         var materials = item.Materials.Select(m => new { FormulaId = item.Id, m.MaterialId, m.UnitOf, m.UnitSymbol, m.Amount, m.Round });
         transaction.Execute("INSERT INTO Formula_Materials (MaterialId,FormulaId,UnitSymbol,Amount,Round) VALUES (@MaterialId, @FormulaId, @UnitSymbol, @Amount, @Round)", materials);

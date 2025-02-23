@@ -12,7 +12,7 @@ namespace Prices.Calculation.Services.Export
 
     public class ExportServices : IExportServices
     {
-        public class ExportSheet<T>
+        protected class ExportSheet<T>
         {
             public string Name { get; set; }
             public List<T> Items { get; set; } = new();
@@ -29,6 +29,22 @@ namespace Prices.Calculation.Services.Export
             saveFileDialog.DefaultExt = "xlsx";
             saveFileDialog.Filter = "Excel|*.xlsx";
         }
+
+        protected Action<IXLCell> ActionHeaderSecondHeader = cell =>
+        {
+            cell.Style.Font.Bold = true;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        };
+
+        protected Action<IXLCell> ActionHeader = cell =>
+        {
+            cell.Style.Font.Bold = true;
+            cell.Style.Font.Italic = true;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        };
+
+
+        protected Action<IXLCell> ActionCurrency = cell => { cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right; };
 
         public void ExportFormulas()
         {
@@ -65,85 +81,81 @@ namespace Prices.Calculation.Services.Export
 
         protected void ExportIProducts(List<ExportSheet<IProduct>> exportConfiguration, string savePath)
         {
-            var actionDiscount = new Action<IXLCell>(cell =>
-            {
-                cell.Style.Font.Bold = true;
-                cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-            });
-
-            var actionHeader = new Action<IXLCell>(cell =>
-            {
-                cell.Style.Font.Bold = true;
-                cell.Style.Font.Italic = true;
-                cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
-            });
-
-            var actionCurrency = new Action<IXLCell>(cell => { cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right; });
-            Export(savePath, workbook =>
-            {
-                foreach (var sheet in exportConfiguration)
-                {
-                    var worksheet = workbook.Worksheets.Add(sheet.Name);
-                    var rowIndex = 1;
-                    worksheet.CreateCell(rowIndex, 1, Resources.Name, actionHeader);
-                    worksheet.CreateCell(rowIndex, 2, Resources.Presentation, actionHeader);
-                    worksheet.CreateCell(rowIndex, 3, Resources.UnitPrice, actionHeader);
-                    worksheet.CreateCell(rowIndex, 4, Resources.GrossPrice, actionHeader);
-                    worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, actionHeader);
-                    worksheet.SheetView.FreezeRows(1);
-
-                    foreach (var product in sheet.Items)
-                    {
-                        rowIndex += 1;
-                        var productRowStart = rowIndex;
-
-                        worksheet.CreateCell(rowIndex, 1, product.Name);
-                        worksheet.CreateCell(rowIndex, 2, _unitOfTypesServices.GetUnitOfSymbolDisplayName(product));
-
-                        worksheet.CreateCellCurrency(rowIndex, 3, product.UnitPrice, product.Round, actionCurrency);
-                        worksheet.CreateCellCurrency(rowIndex, 4, product.GrossPrice, product.Round, actionCurrency);
-                        worksheet.CreateCellCurrency(rowIndex, 5, product.SalePrice, product.Round, actionCurrency);
-
-
-                        if (product.Discounts.Any())
-                        {
-                            rowIndex += 2;
-
-                            worksheet.CreateCell(rowIndex, 2, Resources.From, actionDiscount);
-                            worksheet.CreateCell(rowIndex, 3, Resources.To, actionDiscount);
-                            worksheet.CreateCell(rowIndex, 4, Resources.Discount, actionDiscount);
-                            worksheet.CreateCell(rowIndex, 5, Resources.Price, actionDiscount);
-
-                            foreach (var discount in product.Discounts)
-                            {
-                                rowIndex += 1;
-                                worksheet.CreateCell(rowIndex, 2, discount.From);
-                                worksheet.CreateCell(rowIndex, 3, discount.To == null ? "∞" : discount.To.ToString(), discount.To == null ? cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right : null);
-                                worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
-                                worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, product.Round, actionCurrency);
-                            }
-
-                            rowIndex += 1;
-                            worksheet.CreateCell(rowIndex, 1, " ");
-                            // Grouping the rows under "Vegetables" and collapsing them
-                            var start = rowIndex - product.Discounts.Count - 2;
-                            worksheet.Rows(start, rowIndex).Group();
-                            worksheet.Rows(start, rowIndex).Collapse();
-                        }
-
-                        var productRowFinal = rowIndex; // Final row after all discount rows
-
-                        // Apply a single border around the entire product block (product + discounts)
-                        var productAndDiscountsRange = worksheet.Range(productRowStart, 1, productRowFinal, 5);
-                        productAndDiscountsRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
-                    }
-
-                    AddStyleToSheet(worksheet);
-                }
-            });
+            Export(savePath, workbook => { CreateWorkSheetForProducts(exportConfiguration, workbook); });
         }
 
-        private void AddStyleToSheet(IXLWorksheet worksheet)
+        protected void CreateWorkSheetForProducts(List<ExportSheet<IProduct>> exportConfiguration, XLWorkbook workbook)
+        {
+            foreach (var sheet in exportConfiguration)
+            {
+                var worksheet = workbook.Worksheets.Add(sheet.Name);
+                var rowIndex = 1;
+                worksheet.CreateCell(rowIndex, 1, Resources.Name, ActionHeader);
+                worksheet.CreateCell(rowIndex, 2, Resources.Presentation, ActionHeader);
+                worksheet.CreateCell(rowIndex, 3, Resources.UnitPrice, ActionHeader);
+                worksheet.CreateCell(rowIndex, 4, Resources.GrossPrice, ActionHeader);
+                worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+                worksheet.SheetView.FreezeRows(1);
+
+                foreach (var row in sheet.Items)
+                {
+                    rowIndex += 1;
+                    var rowStart = rowIndex;
+
+                    worksheet.CreateCell(rowIndex, 1, row.Name);
+                    worksheet.CreateCell(rowIndex, 2, _unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+
+                    worksheet.CreateCellCurrency(rowIndex, 3, row.UnitPrice, row.Round, ActionCurrency);
+                    worksheet.CreateCellCurrency(rowIndex, 4, row.GrossPrice, row.Round, ActionCurrency);
+                    worksheet.CreateCellCurrency(rowIndex, 5, row.SalePrice, row.Round, ActionCurrency);
+
+
+                    if (row.Discounts.Any())
+                    {
+                        rowIndex += 2;
+
+                        worksheet.CreateCell(rowIndex, 2, Resources.From, ActionHeaderSecondHeader);
+                        worksheet.CreateCell(rowIndex, 3, Resources.To, ActionHeaderSecondHeader);
+                        worksheet.CreateCell(rowIndex, 4, Resources.Discount, ActionHeaderSecondHeader);
+                        worksheet.CreateCell(rowIndex, 5, Resources.Price, ActionHeaderSecondHeader);
+
+                        foreach (var discount in row.Discounts)
+                        {
+                            rowIndex += 1;
+                            worksheet.CreateCell(rowIndex, 2, discount.From);
+                            if (discount.To == null)
+                            {
+                                worksheet.CreateCell(rowIndex, 3, "∞", cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right );
+                            }
+                            else
+                            {
+                                worksheet.CreateCell(rowIndex, 3, discount.To.Value);
+                            }
+
+                            worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
+                            worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, row.Round, ActionCurrency);
+                        }
+
+                        rowIndex += 1;
+                        worksheet.CreateCell(rowIndex, 1, " ");
+                        // Grouping the rows under "Vegetables" and collapsing them
+                        var start = rowIndex - row.Discounts.Count - 2;
+                        worksheet.Rows(start, rowIndex).Group();
+                        worksheet.Rows(start, rowIndex).Collapse();
+                    }
+
+                    var rowFinal = rowIndex; // Final row after all discount rows
+
+                    // Apply a single border around the entire product block (product + discounts)
+                    var range = worksheet.Range(rowStart, 1, rowFinal, 5);
+                    range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
+                }
+
+                AddStyleToSheet(worksheet);
+            }
+        }
+
+        protected void AddStyleToSheet(IXLWorksheet worksheet)
         {
             // Remove manual AutoFilter before creating a table
             var range = worksheet.RangeUsed(); // Detects the used range
@@ -152,7 +164,7 @@ namespace Prices.Calculation.Services.Export
             // Apply Table Formatting
             var table = range.CreateTable(); // Converts range into a table
             table.Theme = XLTableTheme.TableStyleMedium9; // Apply a predefined Excel table style
-            table.ShowAutoFilter = true; // Enable filtering in the table
+            table.ShowAutoFilter = false; // Enable filtering in the table
             table.ShowRowStripes = true; // Enable alternating row colors for readability
 
             // Set outline summary row above the detail rows
@@ -163,7 +175,7 @@ namespace Prices.Calculation.Services.Export
             worksheet.Columns().AdjustToContents();
         }
 
-        private void Export(string savePath, Action<XLWorkbook> action)
+        protected void Export(string savePath, Action<XLWorkbook> action)
         {
             using (var workbook = new XLWorkbook())
             {

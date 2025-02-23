@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.TextBoxs;
+using Filtec.Formula.Calculator.Suppliers;
 
 namespace Filtec.Formula.Calculator.Materials
 {
@@ -41,10 +42,11 @@ namespace Filtec.Formula.Calculator.Materials
             tabPage1 = new TabPage();
             dgw_Suppliers = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
             SuppliersName = new DataGridViewTextBoxColumn();
+            Contatctos = new DataGridViewTextBoxColumn();
             groupBox4 = new GroupBox();
-            imageButtonMiddleLeft1 = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            btn_BorrarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            btn_AgregarDescuento = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_DetailsSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_BorrarSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_AgregarSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
             tags_list = new Prices.Calculation.Controller.AutoCompleteBox();
             imageList1 = new ImageList(components);
@@ -79,7 +81,7 @@ namespace Filtec.Formula.Calculator.Materials
             tabControl1.Location = new Point(21, 327);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1511, 861);
+            tabControl1.Size = new Size(961, 861);
             tabControl1.TabIndex = 15;
             // 
             // tabPage1
@@ -90,7 +92,7 @@ namespace Filtec.Formula.Calculator.Materials
             tabPage1.Location = new Point(4, 55);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1503, 802);
+            tabPage1.Size = new Size(953, 802);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Proveedores";
             tabPage1.UseVisualStyleBackColor = true;
@@ -103,14 +105,14 @@ namespace Filtec.Formula.Calculator.Materials
             dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             dataGridViewCellStyle7.ForeColor = Color.White;
             dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
             dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName });
+            dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName, Contatctos });
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle9.BackColor = Color.White;
             dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
@@ -128,7 +130,7 @@ namespace Filtec.Formula.Calculator.Materials
             dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
             dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Suppliers.Size = new Size(1472, 603);
+            dgw_Suppliers.Size = new Size(922, 603);
             dgw_Suppliers.TabIndex = 5;
             dgw_Suppliers.TabStop = false;
             // 
@@ -143,83 +145,95 @@ namespace Filtec.Formula.Calculator.Materials
             SuppliersName.ReadOnly = true;
             SuppliersName.Width = 117;
             // 
+            // Contatctos
+            // 
+            Contatctos.DataPropertyName = "ContactsCount";
+            Contatctos.HeaderText = "Contatctos";
+            Contatctos.MinimumWidth = 8;
+            Contatctos.Name = "Contatctos";
+            Contatctos.ReadOnly = true;
+            Contatctos.Width = 150;
+            // 
             // groupBox4
             // 
-            groupBox4.Controls.Add(imageButtonMiddleLeft1);
-            groupBox4.Controls.Add(btn_BorrarDescuento);
-            groupBox4.Controls.Add(btn_AgregarDescuento);
+            groupBox4.Controls.Add(btn_DetailsSuppliers);
+            groupBox4.Controls.Add(btn_BorrarSuppliers);
+            groupBox4.Controls.Add(btn_AgregarSuppliers);
             groupBox4.Location = new Point(15, 9);
             groupBox4.Name = "groupBox4";
             groupBox4.Size = new Size(922, 153);
             groupBox4.TabIndex = 4;
             groupBox4.TabStop = false;
             // 
-            // imageButtonMiddleLeft1
+            // btn_DetailsSuppliers
             // 
-            imageButtonMiddleLeft1.BackColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BackgroundColor = Color.OliveDrab;
-            imageButtonMiddleLeft1.BorderColor = Color.PaleVioletRed;
-            imageButtonMiddleLeft1.BorderRadius = 10;
-            imageButtonMiddleLeft1.BorderSize = 0;
-            imageButtonMiddleLeft1.FlatStyle = FlatStyle.Flat;
-            imageButtonMiddleLeft1.ForeColor = Color.White;
-            imageButtonMiddleLeft1.Image = Properties.Resources.info;
-            imageButtonMiddleLeft1.ImageAlign = ContentAlignment.MiddleLeft;
-            imageButtonMiddleLeft1.Location = new Point(606, 48);
-            imageButtonMiddleLeft1.Margin = new Padding(4);
-            imageButtonMiddleLeft1.Name = "imageButtonMiddleLeft1";
-            imageButtonMiddleLeft1.Padding = new Padding(12, 0, 0, 0);
-            imageButtonMiddleLeft1.Size = new Size(261, 77);
-            imageButtonMiddleLeft1.TabIndex = 24;
-            imageButtonMiddleLeft1.TabStop = false;
-            imageButtonMiddleLeft1.Text = "Detalles";
-            imageButtonMiddleLeft1.TextColor = Color.White;
-            imageButtonMiddleLeft1.UseVisualStyleBackColor = false;
+            btn_DetailsSuppliers.BackColor = Color.OliveDrab;
+            btn_DetailsSuppliers.BackgroundColor = Color.OliveDrab;
+            btn_DetailsSuppliers.BorderColor = Color.PaleVioletRed;
+            btn_DetailsSuppliers.BorderRadius = 10;
+            btn_DetailsSuppliers.BorderSize = 0;
+            btn_DetailsSuppliers.FlatStyle = FlatStyle.Flat;
+            btn_DetailsSuppliers.ForeColor = Color.White;
+            btn_DetailsSuppliers.Image = Properties.Resources.info;
+            btn_DetailsSuppliers.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_DetailsSuppliers.Location = new Point(606, 48);
+            btn_DetailsSuppliers.Margin = new Padding(4);
+            btn_DetailsSuppliers.Name = "btn_DetailsSuppliers";
+            btn_DetailsSuppliers.Padding = new Padding(12, 0, 0, 0);
+            btn_DetailsSuppliers.Size = new Size(261, 77);
+            btn_DetailsSuppliers.TabIndex = 24;
+            btn_DetailsSuppliers.TabStop = false;
+            btn_DetailsSuppliers.Text = "Detalles";
+            btn_DetailsSuppliers.TextColor = Color.White;
+            btn_DetailsSuppliers.UseVisualStyleBackColor = false;
+            btn_DetailsSuppliers.Click += btn_DetailsSuppliers_Click;
             // 
-            // btn_BorrarDescuento
+            // btn_BorrarSuppliers
             // 
-            btn_BorrarDescuento.BackColor = Color.OrangeRed;
-            btn_BorrarDescuento.BackgroundColor = Color.OrangeRed;
-            btn_BorrarDescuento.BorderColor = Color.PaleVioletRed;
-            btn_BorrarDescuento.BorderRadius = 10;
-            btn_BorrarDescuento.BorderSize = 0;
-            btn_BorrarDescuento.Enabled = false;
-            btn_BorrarDescuento.FlatStyle = FlatStyle.Flat;
-            btn_BorrarDescuento.ForeColor = Color.White;
-            btn_BorrarDescuento.Image = Properties.Resources.delete_icon;
-            btn_BorrarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_BorrarDescuento.Location = new Point(316, 48);
-            btn_BorrarDescuento.Margin = new Padding(4);
-            btn_BorrarDescuento.Name = "btn_BorrarDescuento";
-            btn_BorrarDescuento.Padding = new Padding(12, 0, 0, 0);
-            btn_BorrarDescuento.Size = new Size(261, 77);
-            btn_BorrarDescuento.TabIndex = 23;
-            btn_BorrarDescuento.TabStop = false;
-            btn_BorrarDescuento.Text = "Borrar";
-            btn_BorrarDescuento.TextColor = Color.White;
-            btn_BorrarDescuento.UseVisualStyleBackColor = false;
+            btn_BorrarSuppliers.BackColor = Color.OrangeRed;
+            btn_BorrarSuppliers.BackgroundColor = Color.OrangeRed;
+            btn_BorrarSuppliers.BorderColor = Color.PaleVioletRed;
+            btn_BorrarSuppliers.BorderRadius = 10;
+            btn_BorrarSuppliers.BorderSize = 0;
+            btn_BorrarSuppliers.Enabled = false;
+            btn_BorrarSuppliers.FlatStyle = FlatStyle.Flat;
+            btn_BorrarSuppliers.ForeColor = Color.White;
+            btn_BorrarSuppliers.Image = Properties.Resources.delete_icon;
+            btn_BorrarSuppliers.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_BorrarSuppliers.Location = new Point(316, 48);
+            btn_BorrarSuppliers.Margin = new Padding(4);
+            btn_BorrarSuppliers.Name = "btn_BorrarSuppliers";
+            btn_BorrarSuppliers.Padding = new Padding(12, 0, 0, 0);
+            btn_BorrarSuppliers.Size = new Size(261, 77);
+            btn_BorrarSuppliers.TabIndex = 23;
+            btn_BorrarSuppliers.TabStop = false;
+            btn_BorrarSuppliers.Text = "Borrar";
+            btn_BorrarSuppliers.TextColor = Color.White;
+            btn_BorrarSuppliers.UseVisualStyleBackColor = false;
+            btn_BorrarSuppliers.Click += btn_BorrarSuppliers_Click;
             // 
-            // btn_AgregarDescuento
+            // btn_AgregarSuppliers
             // 
-            btn_AgregarDescuento.BackColor = Color.DeepSkyBlue;
-            btn_AgregarDescuento.BackgroundColor = Color.DeepSkyBlue;
-            btn_AgregarDescuento.BorderColor = Color.PaleVioletRed;
-            btn_AgregarDescuento.BorderRadius = 10;
-            btn_AgregarDescuento.BorderSize = 0;
-            btn_AgregarDescuento.FlatStyle = FlatStyle.Flat;
-            btn_AgregarDescuento.ForeColor = Color.White;
-            btn_AgregarDescuento.Image = Properties.Resources.add_icon;
-            btn_AgregarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_AgregarDescuento.Location = new Point(26, 48);
-            btn_AgregarDescuento.Margin = new Padding(4);
-            btn_AgregarDescuento.Name = "btn_AgregarDescuento";
-            btn_AgregarDescuento.Padding = new Padding(12, 0, 0, 0);
-            btn_AgregarDescuento.Size = new Size(261, 77);
-            btn_AgregarDescuento.TabIndex = 21;
-            btn_AgregarDescuento.TabStop = false;
-            btn_AgregarDescuento.Text = "Agregar";
-            btn_AgregarDescuento.TextColor = Color.White;
-            btn_AgregarDescuento.UseVisualStyleBackColor = false;
+            btn_AgregarSuppliers.BackColor = Color.DeepSkyBlue;
+            btn_AgregarSuppliers.BackgroundColor = Color.DeepSkyBlue;
+            btn_AgregarSuppliers.BorderColor = Color.PaleVioletRed;
+            btn_AgregarSuppliers.BorderRadius = 10;
+            btn_AgregarSuppliers.BorderSize = 0;
+            btn_AgregarSuppliers.FlatStyle = FlatStyle.Flat;
+            btn_AgregarSuppliers.ForeColor = Color.White;
+            btn_AgregarSuppliers.Image = Properties.Resources.add_icon;
+            btn_AgregarSuppliers.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_AgregarSuppliers.Location = new Point(26, 48);
+            btn_AgregarSuppliers.Margin = new Padding(4);
+            btn_AgregarSuppliers.Name = "btn_AgregarSuppliers";
+            btn_AgregarSuppliers.Padding = new Padding(12, 0, 0, 0);
+            btn_AgregarSuppliers.Size = new Size(261, 77);
+            btn_AgregarSuppliers.TabIndex = 21;
+            btn_AgregarSuppliers.TabStop = false;
+            btn_AgregarSuppliers.Text = "Agregar";
+            btn_AgregarSuppliers.TextColor = Color.White;
+            btn_AgregarSuppliers.UseVisualStyleBackColor = false;
+            btn_AgregarSuppliers.Click += btn_AgregarDescuento_Click;
             // 
             // tabPage2
             // 
@@ -228,7 +242,7 @@ namespace Filtec.Formula.Calculator.Materials
             tabPage2.Location = new Point(4, 55);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(10, 11, 10, 11);
-            tabPage2.Size = new Size(1503, 802);
+            tabPage2.Size = new Size(953, 802);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Etiquetas de Busqueda";
             tabPage2.UseVisualStyleBackColor = true;
@@ -245,7 +259,7 @@ namespace Filtec.Formula.Calculator.Materials
             tags_list.Name = "tags_list";
             tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
-            tags_list.Size = new Size(1483, 780);
+            tags_list.Size = new Size(933, 780);
             tags_list.TabIndex = 0;
             tags_list.TabStop = false;
             tags_list.ThemeName = "Fluent";
@@ -434,12 +448,12 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1563, 1210);
+            ClientSize = new Size(999, 1210);
             Controls.Add(panel1);
             Controls.Add(tabControl1);
             Margin = new Padding(5);
             Name = "FiltecMaterial";
-            Text = "FiltecMaterial";
+            Text = "Material";
             Load += FiltecMaterial_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             tabControl1.ResumeLayout(false);
@@ -455,6 +469,7 @@ namespace Filtec.Formula.Calculator.Materials
 
         #endregion
 
+        private DataGridViewTextBoxColumn Contatctos;
         private TabControl tabControl1;
         private TabPage tabPage1;
         private Label label5;
@@ -475,9 +490,9 @@ namespace Filtec.Formula.Calculator.Materials
         private ImageList imageList1;
         private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Suppliers;
         private GroupBox groupBox4;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarDescuento;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarDescuento;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarSuppliers;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_AgregarSuppliers;
         private DataGridViewTextBoxColumn SuppliersName;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft imageButtonMiddleLeft1;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_DetailsSuppliers;
     }
 }

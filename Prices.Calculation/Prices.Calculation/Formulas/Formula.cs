@@ -52,6 +52,8 @@ namespace Prices.Calculation.Formulas
             if (FormulaItem is not null)
             {
                 btn_Add.Text = Resources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Properties.Resources.edit_icon;
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
@@ -221,6 +223,7 @@ namespace Prices.Calculation.Formulas
                     Tax = numericUpDown_impuesto.Value.ToType<int>(),
                     UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
+                    CreateDateTime = FormulaItem?.CreateDateTime ?? DateTime.UtcNow
                 };
 
 

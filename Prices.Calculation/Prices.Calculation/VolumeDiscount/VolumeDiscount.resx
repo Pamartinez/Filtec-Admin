@@ -160,40 +160,40 @@
   <data name="&gt;&gt;btn_Close.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="btn_save.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btn_Add.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="btn_save.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btn_Add.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="btn_save.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btn_Add.Location" type="System.Drawing.Point, System.Drawing">
     <value>86, 236</value>
   </data>
-  <data name="btn_save.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btn_Add.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>5, 5, 5, 5</value>
   </data>
-  <data name="btn_save.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btn_Add.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>16, 0, 0, 0</value>
   </data>
-  <data name="btn_save.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btn_Add.Size" type="System.Drawing.Size, System.Drawing">
     <value>261, 77</value>
   </data>
-  <data name="btn_save.TabIndex" type="System.Int32, mscorlib">
+  <data name="btn_Add.TabIndex" type="System.Int32, mscorlib">
     <value>25</value>
   </data>
-  <data name="btn_save.Text" xml:space="preserve">
+  <data name="btn_Add.Text" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="&gt;&gt;btn_save.Name" xml:space="preserve">
-    <value>btn_save</value>
+  <data name="&gt;&gt;btn_Add.Name" xml:space="preserve">
+    <value>btn_Add</value>
   </data>
-  <data name="&gt;&gt;btn_save.Type" xml:space="preserve">
+  <data name="&gt;&gt;btn_Add.Type" xml:space="preserve">
     <value>CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;btn_save.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btn_Add.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;btn_save.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btn_Add.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
@@ -242,7 +242,7 @@
     <value>txt_desde</value>
   </data>
   <data name="&gt;&gt;txt_desde.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.TextBoxs.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;txt_desde.Parent" xml:space="preserve">
     <value>$this</value>
@@ -266,7 +266,7 @@
     <value>txt_hasta</value>
   </data>
   <data name="&gt;&gt;txt_hasta.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.TextBoxs.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;txt_hasta.Parent" xml:space="preserve">
     <value>$this</value>
@@ -320,7 +320,7 @@
     <value>txt_descuento</value>
   </data>
   <data name="&gt;&gt;txt_descuento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.TextBoxs.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;txt_descuento.Parent" xml:space="preserve">
     <value>$this</value>
@@ -344,7 +344,7 @@
     <value>txt_descuentoAutoAumento</value>
   </data>
   <data name="&gt;&gt;txt_descuentoAutoAumento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.TextBoxs.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;txt_descuentoAutoAumento.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -368,7 +368,7 @@
     <value>txt_hastaAutoAumento</value>
   </data>
   <data name="&gt;&gt;txt_hastaAutoAumento.Type" xml:space="preserve">
-    <value>CustomControllers.WindowsForm.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
+    <value>CustomControllers.WindowsForm.TextBoxs.NumericTextBox, CustomControllers.WindowsForm, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;txt_hastaAutoAumento.Parent" xml:space="preserve">
     <value>groupBox1</value>

@@ -39,7 +39,9 @@ namespace Prices.Calculation.Formulas
                 cb_Units.SelectedValue = Ingredient.UnitSymbol;
                 currentPrice = Ingredient.Price;
                 txt_Price.Text = currentPrice.ToRoundUp(Ingredient.Round).ToCurrency();
-                btn_save.Text = Resources.Update;
+                btn_Add.Text = Resources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Properties.Resources.edit_icon;
                 numericUpDown_redondeo.Value = Ingredient.Round;
             }
             else
@@ -58,26 +60,35 @@ namespace Prices.Calculation.Formulas
             cb_Ingredients.DataSource = new BindingSource(products, null);
         }
 
+        private void btn_search_Click(object sender, EventArgs e)
+        {
+            NewMethod();
+        }
+
+        private void NewMethod()
+        {
+            waitControl1.Visible = true;
+            Task.Run(() =>
+            {
+              btn_search.Invoke(() =>
+                {
+                    LoadData();
+                    waitControl1.Visible = false;
+                });
+            });
+        }
+
         private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
         {
             if (checkBox1.Checked)
             {
-                waitControl1.Visible = true;
-                LoadData();
-                waitControl1.Visible = false;
+                NewMethod();
             }
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
             btn_search.Enabled = !checkBox1.Checked;
-        }
-
-        private void btn_search_Click(object sender, EventArgs e)
-        {
-            waitControl1.Visible = true;
-            LoadData();
-            waitControl1.Visible = false;
         }
 
         private void cb_Ingredients_SelectedIndexChanged(object sender, EventArgs e)

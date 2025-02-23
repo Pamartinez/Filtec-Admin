@@ -32,15 +32,15 @@ namespace Prices.Calculation.VolumeDiscount
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(VolumeDiscount));
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             label1 = new Label();
-            txt_desde = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
-            txt_hasta = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
+            txt_desde = new NumericTextBox();
+            txt_hasta = new NumericTextBox();
             label3 = new Label();
-            txt_descuento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
+            txt_descuento = new NumericTextBox();
             groupBox1 = new GroupBox();
-            txt_descuentoAutoAumento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
-            txt_hastaAutoAumento = new CustomControllers.WindowsForm.TextBoxs.NumericTextBox();
+            txt_descuentoAutoAumento = new NumericTextBox();
+            txt_hastaAutoAumento = new NumericTextBox();
             checkBox1 = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
@@ -65,20 +65,20 @@ namespace Prices.Calculation.VolumeDiscount
             // 
             // btn_save
             // 
-            btn_save.BackColor = SystemColors.Highlight;
-            btn_save.BackgroundColor = SystemColors.Highlight;
-            btn_save.BorderColor = Color.PaleVioletRed;
-            btn_save.BorderRadius = 10;
-            btn_save.BorderSize = 0;
-            btn_save.Cursor = Cursors.Hand;
-            resources.ApplyResources(btn_save, "btn_save");
-            btn_save.ForeColor = Color.White;
-            btn_save.Image = Properties.Resources.save_icon;
-            btn_save.Name = "btn_save";
-            btn_save.TabStop = false;
-            btn_save.TextColor = Color.White;
-            btn_save.UseVisualStyleBackColor = false;
-            btn_save.Click += btn_save_Click;
+            btn_Add.BackColor = SystemColors.Highlight;
+            btn_Add.BackgroundColor = SystemColors.Highlight;
+            btn_Add.BorderColor = Color.PaleVioletRed;
+            btn_Add.BorderRadius = 10;
+            btn_Add.BorderSize = 0;
+            btn_Add.Cursor = Cursors.Hand;
+            resources.ApplyResources(btn_Add, "btn_Add");
+            btn_Add.ForeColor = Color.White;
+            btn_Add.Image = Properties.Resources.save_icon;
+            btn_Add.Name = "btn_Add";
+            btn_Add.TabStop = false;
+            btn_Add.TextColor = Color.White;
+            btn_Add.UseVisualStyleBackColor = false;
+            btn_Add.Click += btn_save_Click;
             // 
             // label1
             // 
@@ -148,7 +148,7 @@ namespace Prices.Calculation.VolumeDiscount
             Controls.Add(txt_hasta);
             Controls.Add(txt_descuento);
             Controls.Add(btn_Close);
-            Controls.Add(btn_save);
+            Controls.Add(btn_Add);
             Controls.Add(label1);
             Controls.Add(label3);
             Name = "VolumeDiscount";
@@ -163,7 +163,7 @@ namespace Prices.Calculation.VolumeDiscount
         #endregion
 
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_save;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private Label label1;
         private NumericTextBox txt_desde;
         private NumericTextBox txt_hasta;

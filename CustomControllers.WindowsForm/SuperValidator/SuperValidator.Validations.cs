@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.TextBoxs;
+using System.Text.RegularExpressions;
 
 namespace CustomControllers.WindowsForm.SuperValidator
 {
@@ -21,24 +22,29 @@ namespace CustomControllers.WindowsForm.SuperValidator
 
         public void Validate(TextBox txtbox, string message, ref bool enter)
         {
-            ShowError(txtbox, message, () => string.IsNullOrEmpty(txtbox.Text), ref enter);
+            ShowError(txtbox, message, () => string.IsNullOrEmpty(txtbox.Text.Trim()), ref enter);
         }
 
         public void Validate(NumericTextBox txtbox, int minValue, string message, ref bool enter)
         {
             ShowError(txtbox, message, () => txtbox.Value < minValue, ref enter);
         }
+        public void ValidateEmail(TextBox txtbox, string message, ref bool enter)
+        {
+            var pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            ShowError(txtbox, message, () => !Regex.IsMatch(txtbox.Text, pattern), ref enter);
+        }
 
         private void ShowError(Control control, string message, Func<bool> validFunc, ref bool enter)
         {
-            if (validFunc())
+            if (!validFunc())
             {
-                //highlighter.SetHighlightColor(control, highlightColor);
-                errorProvider.SetError(control, message);
-                enter = false;
+                
             }
             else
             {
+                errorProvider.SetError(control, message);
+                enter = false;
                 //highlighter.SetHighlightColor(control, eHighlightColor.None);
             }
         }

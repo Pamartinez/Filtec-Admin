@@ -20,7 +20,6 @@ public class AutoCompleteBox : CustomRadAutoCompleteBox
 
     public List<Guid> GetAllTagsIds()
     {
-
         var results = Items.Where(p => p.Value is not null).Select(p => Guid.Parse(p.Value.ToString())).ToList();
         var newItems = Items.Where(p => p.Value == null).DistinctBy(p=>p.Text.ToLower());
         if (newItems.Any())

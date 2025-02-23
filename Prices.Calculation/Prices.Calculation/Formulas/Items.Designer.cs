@@ -46,7 +46,7 @@ namespace Prices.Calculation.Formulas
             txt_Price = new TextBox();
             label4 = new Label();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
-            btn_save = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             panel1 = new Panel();
             label5 = new Label();
             numericUpDown_redondeo = new NumericUpDown();
@@ -192,20 +192,20 @@ namespace Prices.Calculation.Formulas
             // 
             // btn_save
             // 
-            btn_save.BackColor = SystemColors.Highlight;
-            btn_save.BackgroundColor = SystemColors.Highlight;
-            btn_save.BorderColor = Color.PaleVioletRed;
-            btn_save.BorderRadius = 10;
-            btn_save.BorderSize = 0;
-            btn_save.Cursor = Cursors.Hand;
-            resources.ApplyResources(btn_save, "btn_save");
-            btn_save.ForeColor = Color.White;
-            btn_save.Image = Properties.Resources.save_icon;
-            btn_save.Name = "btn_save";
-            btn_save.TabStop = false;
-            btn_save.TextColor = Color.White;
-            btn_save.UseVisualStyleBackColor = false;
-            btn_save.Click += button1_Click;
+            btn_Add.BackColor = SystemColors.Highlight;
+            btn_Add.BackgroundColor = SystemColors.Highlight;
+            btn_Add.BorderColor = Color.PaleVioletRed;
+            btn_Add.BorderRadius = 10;
+            btn_Add.BorderSize = 0;
+            btn_Add.Cursor = Cursors.Hand;
+            resources.ApplyResources(btn_Add, "btn_Add");
+            btn_Add.ForeColor = Color.White;
+            btn_Add.Image = Properties.Resources.save_icon;
+            btn_Add.Name = "btn_Add";
+            btn_Add.TabStop = false;
+            btn_Add.TextColor = Color.White;
+            btn_Add.UseVisualStyleBackColor = false;
+            btn_Add.Click += button1_Click;
             // 
             // panel1
             // 
@@ -214,7 +214,7 @@ namespace Prices.Calculation.Formulas
             panel1.Controls.Add(label1);
             panel1.Controls.Add(btn_Close);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(btn_save);
+            panel1.Controls.Add(btn_Add);
             panel1.Controls.Add(cb_Ingredients);
             panel1.Controls.Add(txt_Price);
             panel1.Controls.Add(cb_Units);
@@ -281,7 +281,7 @@ namespace Prices.Calculation.Formulas
         private TextBox txt_Price;
         private Label label4;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
-        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_save;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
         private Panel panel1;
         private CustomControllers.WindowsForm.WaitControl waitControl1;
         private Label label5;

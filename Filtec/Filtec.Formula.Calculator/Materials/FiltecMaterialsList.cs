@@ -1,8 +1,6 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
-using Filtec.Data;
-using Filtec.Data.Interface;
-using Filtec.Models;
+using Filtec.Formula.Calculator.Export;
 using Filtec.Services.Interface;
 using Prices.Calculation;
 using Prices.Calculation.Models;
@@ -13,22 +11,24 @@ using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Materials
 {
-    public partial class FiltecMaterialsList: BaseForm
+    public partial class FiltecMaterialsList : BaseForm
     {
         private readonly IMaterialsWithSuppliersServices _materialesService;
         private readonly IUnitOfTypesService _unitOfTypesService;
+        private readonly Export.IExportServices _exportServices;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly ISearchTagsHandler _searchTagsHandler;
         private BindingList<Material> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public FiltecMaterialsList(IMaterialsWithSuppliersServices materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler)
+        public FiltecMaterialsList(IMaterialsWithSuppliersServices materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IExportServices exportServices)
         {
             InitializeComponent();
             _materialesService = materialesService;
             _unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _searchTagsHandler = searchTagsHandler;
+            _exportServices = exportServices;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
             Monto.DoWork += MontoOnDoWork;
@@ -67,8 +67,6 @@ namespace Filtec.Formula.Calculator.Materials
             form.StartPosition = FormStartPosition.CenterParent;
             form.ShowDialog(this);
         }
-
-
 
         private void btn_Union_Click(object sender, EventArgs e)
         {
@@ -115,6 +113,7 @@ namespace Filtec.Formula.Calculator.Materials
                         {
                             var rowIndex = dgw_Products.CurrentRow.Index;
                             _dataSource.RemoveAt(rowIndex);
+                            btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
                         }
                         else
                         {
@@ -130,25 +129,42 @@ namespace Filtec.Formula.Calculator.Materials
             }
         }
 
+
+        private void btn_search_Click(object sender, EventArgs e)
+        {
+            NewMethod();
+        }
+
+        private void NewMethod()
+        {
+            waitControl1.Visible = true;
+            Task.Run(() =>
+            {
+                btn_Add.Invoke(() =>
+                {
+                    LoadData();
+                    waitControl1.Visible = false;
+                });
+            });
+        }
+
         private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
         {
             if (checkBox1.Checked)
             {
-                waitControl1.Visible = true;
-                LoadData();
-                waitControl1.Visible = false;
+                NewMethod();
             }
         }
 
         private void LoadData()
         {
-            btn_Union.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+            btn_Export.Enabled = btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
             var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
             var products = _materialesService.GetList(tags);
             _dataSource = new BindingList<Material>(products);
             dgw_Products.DataSource = _dataSource;
             btn_Add.Enabled = true;
-            btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+            btn_Export.Enabled = btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -156,11 +172,13 @@ namespace Filtec.Formula.Calculator.Materials
             btn_search.Enabled = !checkBox1.Checked;
         }
 
-        private void btn_search_Click(object sender, EventArgs e)
+        private void btn_Export_Click(object sender, EventArgs e)
         {
-            waitControl1.Visible = true;
-            LoadData();
-            waitControl1.Visible = false;
+            groupBox2.Enabled = false;
+            Cursor = Cursors.WaitCursor;
+            _exportServices.ExportMaterials();
+            Cursor = Cursors.Default;
+            groupBox2.Enabled = true;
         }
     }
 }

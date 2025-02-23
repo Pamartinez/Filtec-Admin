@@ -1,10 +1,10 @@
 ﻿using Data.Interface.Handlers;
 using Prices.Calculation.Models;
 
-namespace Data.Interface
+namespace Data.Interface;
+
+public interface IMaterialsHandler: IHandlerWitTags<Material>
 {
-    public interface IMaterialsHandler: IHandlerWitTags<Material>
-    {
-        bool CanByDeleted(Guid materialId);
-    }
+    bool CanByDeleted(Guid materialId);
+    List<MaterialSupplier> GetMaterialsSuppliers();
 }

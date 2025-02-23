@@ -46,6 +46,8 @@ namespace Filtec.Formula.Calculator.Productos
                 var producto = ProductoItem;
                 txt_Name.Text = producto.Name;
                 btn_Add.Text = PublicResources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Properties.Resources.edit_icon;
                 txt_PriceBruto.Text = producto.GrossPrice.ToString();
 
                 var tags = _searchTagsHandler.GetList(ProductoItem.SearchTagsIds);
@@ -223,7 +225,8 @@ namespace Filtec.Formula.Calculator.Productos
                     Tax = numericUpDown_impuesto.Value.ToType<int>(),
                     GrossPrice = txt_PriceBruto.GetDecimalValue(),
                     UnitOf = cb_Type.SelectedValue.ToString(),
-                    UnitSymbol = cb_Units.SelectedValue.ToString()
+                    UnitSymbol = cb_Units.SelectedValue.ToString(),
+                    CreateDateTime = ProductoItem?.CreateDateTime ?? DateTime.UtcNow
                 };
 
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();

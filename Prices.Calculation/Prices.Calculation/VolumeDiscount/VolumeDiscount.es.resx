@@ -120,7 +120,7 @@
   <data name="btn_Close.Text" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="btn_save.Text" xml:space="preserve">
+  <data name="btn_Add.Text" xml:space="preserve">
     <value>Salvar</value>
   </data>
   <data name="label1.Text" xml:space="preserve">

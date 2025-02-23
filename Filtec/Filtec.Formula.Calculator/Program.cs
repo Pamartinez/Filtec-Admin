@@ -53,7 +53,7 @@ namespace Filtec.Formula.Calculator
             var service = servicesCollection.BuildServiceProvider();
             servicesCollection.AddSingleton(_ => service);
 
-            var form = service.GetRequiredService<Supplier>();
+            var form = service.GetRequiredService<FiltecMainForm>();
             Application.Run(form);
 
         }
@@ -69,7 +69,8 @@ namespace Filtec.Formula.Calculator
 
             servicesCollection.AddTransient<FiltecMaterialsList>();
             servicesCollection.AddTransient<FiltecMaterial>();
-
+            servicesCollection.AddTransient<ManageSuppliers>();
+            
             servicesCollection.AddTransient<SuppliersList>();
             servicesCollection.AddTransient<Supplier>();
         }

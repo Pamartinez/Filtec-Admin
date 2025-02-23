@@ -19,7 +19,6 @@ internal class SearchTagsHandler(IApplicationDbContext applicationDbContext, ILo
     internal override string SqlSelectAll => "SELECT * FROM SearchTags ORDER BY Name";
     internal override string SqlSelectSingle => "SELECT * FROM SearchTags WHERE Id= @Id";
     internal override string SqlAdd => "INSERT INTO SearchTags (Id,Name) VALUES (@Id, @Name)";
-
     internal override string SqlUpdate => @"UPDATE SearchTags 
 	SET 
 	   Id = @Id
@@ -34,4 +33,6 @@ DELETE FROM Formula_SearchTags WHERE SearchTagId= @Id;
 DELETE FROM Products_SearchTags WHERE SearchTagId= @Id;
 DELETE FROM SearchTags WHERE Id= @Id;
 ";
+
+    internal override string SqlDeleteDiscountsAndSearchTags { get; }
 }

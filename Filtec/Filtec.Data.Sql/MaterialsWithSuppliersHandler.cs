@@ -13,19 +13,10 @@ internal class MaterialsWithSuppliersHandler(IApplicationDbContext applicationDb
     : HandlerWithTags<Material>(applicationDbContext, logger), IMaterialsHandler
 {
     #region Queries
-    internal override string SqlSelectAll => @"SELECT m.*, ISNULL(s.SupplierCount, 0) AS SupplierCount
-FROM Materials m
-LEFT JOIN (
-    SELECT Id, COUNT(1) AS SupplierCount
-    FROM Suppliers
-    GROUP BY Id
-) s ON m.Id = s.Id
-ORDER BY m.LogicalIdNumber;";
-
-    internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;{SelectSubTables}";
-    private string SelectSubTables= @"
-SELECT * FROM Materials_SearchTags where MaterialId = @Id;
-SELECT * FROM Materials_Suppliers where MaterialId = @Id;";
+    internal override string SqlSelectAll => @"SELECT * FROM Materials ORDER BY LogicalIdNumber;";
+    internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;\r\n{SelectSubTables}";
+    private string SelectSubTables= @"SELECT SearchTagId FROM Materials_SearchTags where MaterialId = @Id;
+SELECT SuppliersId FROM Materials_Suppliers where MaterialId = @Id;";
     internal override string SqlAdd => @"INSERT INTO Materials 
     (Id, 
     Name, 
@@ -54,8 +45,8 @@ SET
     Price = @Price,
     UpdateDateTime = @UpdateDateTime
 WHERE Id = @Id;";
-    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM MaterialId WHERE Id=@Id;";
-    internal string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Materials WHERE Id=@Id;";
+    internal override string SqlDeleteDiscountsAndSearchTags => @"
 DELETE FROM Materials_SearchTags WHERE MaterialId = @Id;
 DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
     internal string CanDelete => "SELECT COUNT(*) FROM Formula_Materials WHERE MaterialId = @Id";
@@ -73,26 +64,17 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
 
     public override List<Material> GetList()
     {
-        var products = base.GetList();
-        var options = new ParallelOptions { MaxDegreeOfParallelism = 1 };
-        Parallel.ForEach(products, options, (product, cancellationToken) =>
+        var items = base.GetList();
+        ParallelRequest(items, (connection, item) =>
         {
-            try
+            using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = item.Id }))
             {
-                var connection = GetConnection();
-                using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
-                {
-                    product.Suppliers = multi.Read<Guid>().ToList();
-                    product.SearchTagsIds = multi.Read<Guid>().ToList();
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Database error occurred");
+                item.SearchTagsIds = multi.Read<Guid>().ToList();
+                item.Suppliers = multi.Read<Guid>().ToList();
             }
         });
 
-        return products;
+        return items;
     }
 
     public override Material Get(Guid id)
@@ -113,61 +95,31 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
 
     public override bool Add(Material item)
     {
-        var result = ExecuteTransaction(transaction =>
+        var result = base.Add(item);
+        if (result)
         {
-            item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
-            item.Name = item.CreateDateTime.ToString();
-            var affectedRows = transaction.Execute(SqlAdd, item);
-
-            if (affectedRows == 1)
-            {
-                item.LogicalId = transaction.QuerySingle<string>("SELECT LogicalId FROM Materials WHERE Id = @Id;", new { Id = item.Id });
-                //AddRows(item, transaction);
-            }
-            else
-            {
-                transaction.Rollback();
-                throw new Exception($"Add fail for Material with Suppliers: {item.Id}");
-            }
-        });
-
+            item = Execute(connection => connection.QuerySingle<Material>("SELECT * FROM Materials WHERE Id = @Id;", new { Id = item.Id }));
+        }
         return result;
     }
 
-    public override bool Update(Material item)
+    public override List<Material> GetList(List<Guid> tags)
     {
-        var result = ExecuteTransaction(transaction =>
-        {
-            item.UpdateDateTime = DateTime.Now;
-            var affectedRows = transaction.Execute(SqlUpdate, item);
+        if (!tags.Any()) return GetList();
 
-            if (affectedRows == 1)
+        var items = Execute(connection => connection.Query<Material>(SqlGetAllFilterByTags, new { ids = tags }).ToList());
+        ParallelRequest(items, (connection, item) =>
+        {
+            using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = item.Id }))
             {
-                transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
-                AddRows(item, transaction);
-            }
-            else
-            {
-                transaction.Rollback();
-                throw new Exception($"Update fail for Material with Suppliers: {item.Id}");
+                item.Suppliers = multi.Read<Guid>().ToList();
+                item.SearchTagsIds = multi.Read<Guid>().ToList();
             }
         });
-
-        return result;
+        return items;
     }
 
-    public override bool Remove(Guid id)
-    {
-        var result = ExecuteTransaction(transaction =>
-        {
-            transaction.Execute(SqlDelete, new { Id = id });
-        });
-
-        return result;
-    }
-
-    private static void AddRows(Material item, SqlTransaction transaction)
+    public override void AddRows(Material item, SqlTransaction transaction)
     {
         var discounts = item.Suppliers.Select(id => new { MaterialId = item.Id, SuppliersId  = id});
         transaction.Execute("INSERT INTO Materials_Suppliers(MaterialId,SuppliersId) VALUES (@MaterialId ,@SuppliersId)", discounts);
@@ -180,5 +132,11 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
     {
         var result = Execute(connection => connection.ExecuteScalar<int>(CanDelete, new { Id = materialId }));
         return result == 0;
+    }
+
+    public List<MaterialSupplier> GetMaterialsSuppliers()
+    {
+        var results = Execute(connection => connection.Query<MaterialSupplier>(@"SELECT m.LogicalIdNumber, s.Name FROM dbo.Materials AS m INNER JOIN dbo.Materials_Suppliers AS ms ON m.Id = ms.MaterialId INNER JOIN dbo.Suppliers AS s ON ms.SuppliersId = s.Id Order BY m.LogicalIdNumber, s.Name").ToList());
+        return results;
     }
 }

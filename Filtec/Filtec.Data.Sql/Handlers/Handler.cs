@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using Dapper.Transaction;
 using Data.Interface.Handlers;
 using Filtec.Data.Sql.Dependency;
 using Library;
@@ -18,6 +19,7 @@ namespace Filtec.Data.Sql.Handlers
         internal abstract string SqlAdd { get; }
         internal abstract string SqlUpdate{ get; }
         internal abstract string SqlDelete { get; }
+        internal abstract string SqlDeleteDiscountsAndSearchTags { get; }
 
         public virtual List<T> GetList()
         {
@@ -33,22 +35,58 @@ namespace Filtec.Data.Sql.Handlers
 
         public virtual bool Add(T item)
         {
-            item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
-            var result = Execute(connection => connection.Execute(SqlAdd, item)) == 1;
+            var result = ExecuteTransaction(transaction =>
+            {
+                item.Id = Guid.NewGuid();
+                item.CreateDateTime = item.UpdateDateTime = DateTime.UtcNow;
+                var affectedRows = transaction.Execute(SqlAdd, item);
+
+                if (affectedRows == 1)
+                {
+                    AddRows(item, transaction);
+                }
+                else
+                {
+                    transaction.Rollback();
+                    Logger.LogError(new Exception($"Add fail: {item.Id}"), "Database error occurred");
+                }
+            });
+
             return result;
         }
 
         public virtual bool Update(T item)
         {
-            item.UpdateDateTime = DateTime.UtcNow;
-            var result = Execute(connection => connection.Execute(SqlUpdate, item)) == 1;
+            var result = ExecuteTransaction(transaction =>
+            {
+                item.UpdateDateTime = DateTime.UtcNow;
+                var affectedRows = transaction.Execute(SqlUpdate, item);
+
+                if (affectedRows == 1)
+                {
+                    if (SqlDeleteDiscountsAndSearchTags.IsNotNullOrWhiteSpaceOrEmpty())
+                    {
+                        transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
+                        AddRows(item, transaction);
+                    }
+                }
+                else
+                {
+                    transaction.Rollback();
+                    Logger.LogError(new Exception($"Update fail: {item.Id}"), "Database error occurred");
+                }
+            });
+
             return result;
         }
 
         public virtual bool Remove(Guid id)
         {
-            var result = Execute(connection => connection.Execute(SqlDelete, new { Id = id })) > 0;
+            var result = ExecuteTransaction(transaction =>
+            {
+                transaction.Execute(SqlDelete, new { Id = id });
+            });
+
             return result;
         }
 
@@ -74,8 +112,6 @@ namespace Filtec.Data.Sql.Handlers
             using var transaction = connection.BeginTransaction();
             try
             {
-              
-
                 func(transaction);
                 transaction.Commit();
 
@@ -90,62 +126,33 @@ namespace Filtec.Data.Sql.Handlers
             return false;
         }
 
+        internal void ParallelRequest(List<T> items, Action<SqlConnection, T> func)
+        {
+            var options = new ParallelOptions { MaxDegreeOfParallelism = applicationDbContext.MaxDegreeOfParallelism };
+            Parallel.ForEach(items, options, (item, cancellationToken) =>
+            {
+                try
+                {
+                    var connection = GetConnection();
+                    func(connection, item);
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Database error occurred");
+                }
+            });
+        }
+
+        public virtual void AddRows(T item, SqlTransaction transaction)
+        {
+          
+        }
+
         internal SqlConnection GetConnection()
         {
             return applicationDbContext.GetConnection();
         }
-
-        #region Async
-        public virtual async Task<List<T>> GetListAsync()
-        {
-            var results = await ExecuteAsync(connection => connection.QueryAsync<T>(SqlSelectAll).ToListAsync()).ConfigureAwait(false);
-            return results;
-        }
-
-        public virtual async Task<T> GetAsync(Guid id)
-        {
-            var result = await ExecuteAsync(connection => connection.QuerySingleAsync(SqlSelectSingle, new { Id = id })).ConfigureAwait(false);
-            return result;
-        }
-
-        public virtual async Task<bool> AddAsync(T item)
-        {
-            item.Id = Guid.NewGuid();
-            item.CreateDateTime = item.UpdateDateTime = DateTime.Now;
-            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlAdd, item)).ConfigureAwait(false);
-            return result == 1;
-        }
-
-        public virtual async Task<bool> UpdateAsync(T item)
-        {
-            item.UpdateDateTime = DateTime.Now;
-            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlUpdate, item)).ConfigureAwait(false);
-            return result == 1;
-        }
-
-        public virtual async Task<bool> RemoveAsync(Guid id)
-        {
-            var result = await ExecuteAsync(connection => connection.ExecuteAsync(SqlDelete, new { Id = id })).ConfigureAwait(false);
-            return result > 0;
-        }
-
-        internal async Task<TResult> ExecuteAsync<TResult>(Func<SqlConnection, Task<TResult>> func) where TResult : new()
-        {
-            try
-            {
-                await using var connection = applicationDbContext.GetConnection();
-                return await func(connection).ConfigureAwait(false);
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Database error occurred in the Async");
-            }
-
-            return new TResult();
-
-          
-        }
-        #endregion
+  
     }
 }
 

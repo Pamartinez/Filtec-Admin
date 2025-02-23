@@ -85,6 +85,7 @@ public partial class FormulaList : BaseForm
                 {
                     var rowIndex = dgw_Products.CurrentRow.Index;
                     _dataSource.RemoveAt(rowIndex);
+                    btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
                 }
                 else
                 {
@@ -103,19 +104,35 @@ public partial class FormulaList : BaseForm
         groupBox2.Enabled = true;
     }
 
+    private void btn_search_Click(object sender, EventArgs e)
+    {
+        NewMethod();
+    }
+
+    private void NewMethod()
+    {
+        waitControl1.Visible = true;
+        Task.Run(() =>
+        {
+            btn_Add.Invoke(() =>
+            {
+                LoadData();
+                waitControl1.Visible = false;
+            });
+        });
+    }
+
     private void OnItemsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
     {
         if (checkBox1.Checked)
         {
-            waitControl1.Visible = true;
-            LoadData();
-            waitControl1.Visible = false;
+            NewMethod();
         }
     }
 
     private void LoadData()
     {
-        btn_Export.Enabled = btn_Add.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
+        btn_Export.Enabled =  btn_Remove.Enabled = btn_Edit.Enabled = false;
         var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
         var items = _formulasService.GetListWithPrices(tags);
         _dataSource = new BindingList<Models.Formula>(items);
@@ -127,12 +144,5 @@ public partial class FormulaList : BaseForm
     private void checkBox1_CheckedChanged(object sender, EventArgs e)
     {
         btn_search.Enabled = !checkBox1.Checked;
-    }
-
-    private void btn_search_Click(object sender, EventArgs e)
-    {
-        waitControl1.Visible = true;
-        LoadData();
-        waitControl1.Visible = false;
     }
 }

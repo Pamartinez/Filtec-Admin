@@ -38,6 +38,8 @@ namespace Prices.Calculation.Materials
                 cb_Type.SelectedValue = product.UnitOf;
                 cb_Units.SelectedValue = product.UnitSymbol;
                 btn_Add.Text = Resources.Update;
+                btn_Add.BackgroundColor = Color.Orange;
+                btn_Add.Image = Resources.edit_icon;
 
                 var tags = _searchTagsHandler.GetList(MaterialItem.SearchTagsIds);
                 tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
@@ -78,7 +80,8 @@ namespace Prices.Calculation.Materials
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
                     Amount = txt_Amount.GetDecimalValue(),
                     Price = txt_Price.Text.CurrencyToDecimal(),
-                    SearchTagsIds = tags_list.GetAllTagsIds()
+                    SearchTagsIds = tags_list.GetAllTagsIds(),
+                    CreateDateTime = MaterialItem?.CreateDateTime ?? DateTime.UtcNow
                 };
 
 
