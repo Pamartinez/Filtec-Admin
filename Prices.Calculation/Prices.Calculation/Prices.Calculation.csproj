@@ -30,17 +30,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Update="PublicResources.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>PublicResources.tt</DependentUpon>
-    </Compile>
-
   </ItemGroup>
-
-
-
-
 
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
@@ -56,16 +46,6 @@
     <None Update="appsettings.local.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="PublicResources.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>PublicResources.cs</LastGenOutput>
-    </None>
   </ItemGroup>
-
-  <ItemGroup>
-    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
-  </ItemGroup>
-
-
 
 </Project>
