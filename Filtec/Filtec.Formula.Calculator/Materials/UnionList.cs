@@ -40,7 +40,7 @@ namespace Filtec.Formula.Calculator.Materials
         {
             var button = (Button)sender;
             var item = (Prices.Calculation.Models.Formula)button.Tag;
-            var form = _dependencyInjectionInvoker.GetForm<Prices.Calculation.Formulas.Formula>();
+            var form = _dependencyInjectionInvoker.GetForm<Formulas.Formula>();
             form.FormulaItem = item;
             form.OnInformationChange += (o, ingredient) =>
             {

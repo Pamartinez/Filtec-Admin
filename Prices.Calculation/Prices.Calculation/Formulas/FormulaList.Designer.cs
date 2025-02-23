@@ -108,7 +108,7 @@ namespace Prices.Calculation.Formulas
             // 
             // 
             // 
-            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 353, 122);
+            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 164, 26);
             filter_Tags.ShowClearButton = true;
             filter_Tags.Size = new Size(353, 122);
             filter_Tags.TabIndex = 22;

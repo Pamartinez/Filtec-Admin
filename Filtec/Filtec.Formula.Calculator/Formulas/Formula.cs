@@ -1,15 +1,16 @@
-﻿using System.ComponentModel;using System.Data.Common;
+﻿using System.ComponentModel;
 using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Library;
+using Prices.Calculation;
+using Prices.Calculation.Formulas;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services;
 using Services.Interface;
 using Telerik.Windows.Diagrams.Core;
-using static System.Decimal;
 
-namespace Prices.Calculation.Formulas
+namespace Filtec.Formula.Calculator.Formulas
 {
     public partial class Formula : BaseForm
     {
@@ -21,8 +22,8 @@ namespace Prices.Calculation.Formulas
         private readonly ISearchTagsHandler _searchTagsHandler;
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
-        public event EventHandler<Models.Formula> OnInformationChange;
-        public Models.Formula? FormulaItem { get; set; }
+        public event EventHandler<Prices.Calculation.Models.Formula> OnInformationChange;
+        public Prices.Calculation.Models.Formula? FormulaItem { get; set; }
 
         public Formula(IFormDependencyInjectionInvoker dependencyInjectionInvoker,
             IUnitOfTypesService unitOfTypesService, IFormulasService formulasService, ISearchTagsHandler searchTagsHandler)
@@ -44,7 +45,7 @@ namespace Prices.Calculation.Formulas
         private void Formula_Load(object sender, EventArgs e)
         {
             tags_list.SetAutoCompleteDataSource();
-            numericUpDown_unidades.Maximum = MaxValue;
+            numericUpDown_unidades.Maximum = Decimal.MaxValue;
 
             cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
@@ -52,7 +53,7 @@ namespace Prices.Calculation.Formulas
             {
                 btn_Add.Text = Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
-                btn_Add.Image = Properties.Resources.edit_icon;
+                btn_Add.Image = Resources.edit_icon;
                 var formula = FormulaItem;
                 txt_Name.Text = formula.Name;
 
@@ -176,7 +177,7 @@ namespace Prices.Calculation.Formulas
 
         private void CalculatePrices()
         {
-            var temp = new Models.Formula
+            var temp = new Prices.Calculation.Models.Formula
             {
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
                 Revenue = txt_ganancia.Text.ToType<decimal>(),
@@ -194,7 +195,7 @@ namespace Prices.Calculation.Formulas
             UpdateDiscounts(temp);
         }
 
-        private void UpdateDiscounts(Models.Formula temp)
+        private void UpdateDiscounts(Prices.Calculation.Models.Formula temp)
         {
             _dataSourceDescuentoItems.ForEach(item =>
             {
@@ -211,7 +212,7 @@ namespace Prices.Calculation.Formulas
             superValidator1.Validate(dgw_Ingredients, Resources.Error_Ingridients, ref valid);
             if (valid)
             {
-                var formula = new Models.Formula
+                var formula = new Prices.Calculation.Models.Formula
                 {
                     Id = FormulaItem?.Id ?? Guid.Empty,
                     Name = txt_Name.Text,
@@ -286,7 +287,7 @@ namespace Prices.Calculation.Formulas
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            var form = new VolumeDiscount.VolumeDiscount();
+            var form = new Prices.Calculation.VolumeDiscount.VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
             if (last is not null)
             {
@@ -297,7 +298,7 @@ namespace Prices.Calculation.Formulas
                 _dataSourceDescuentoItems.Add(ingredient);
                 _dataSourceDescuentoItems.ApplySort(p => p.From);
 
-                var temp = new Models.Formula
+                var temp = new Prices.Calculation.Models.Formula
                 {
                     Round = numericUpDown_redondeo.Value.ToType<int>(),
                     UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
@@ -318,7 +319,7 @@ namespace Prices.Calculation.Formulas
             {
                 var rowIndex = selectedRow.Index;
 
-                var form = new VolumeDiscount.VolumeDiscount();
+                var form = new Prices.Calculation.VolumeDiscount.VolumeDiscount();
                 var result = _dataSourceDescuentoItems[rowIndex];
                 form.Descuento = result;
 
@@ -327,7 +328,7 @@ namespace Prices.Calculation.Formulas
                     _dataSourceDescuentoItems[rowIndex] = descuento;
                     _dataSourceDescuentoItems.ApplySort(p => p.From); 
                     
-                    var temp = new Models.Formula
+                    var temp = new Prices.Calculation.Models.Formula
                     {
                         Round = numericUpDown_redondeo.Value.ToType<int>(),
                         UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()

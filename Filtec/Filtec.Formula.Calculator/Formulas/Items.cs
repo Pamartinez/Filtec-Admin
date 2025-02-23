@@ -1,11 +1,12 @@
 ﻿using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Library;
+using Prices.Calculation;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
-namespace Prices.Calculation.Formulas
+namespace Filtec.Formula.Calculator.Formulas
 {
     public partial class Items : BaseForm
     {
@@ -41,7 +42,7 @@ namespace Prices.Calculation.Formulas
                 txt_Price.Text = currentPrice.ToRoundUp(Ingredient.Round).ToCurrency();
                 btn_Add.Text = Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
-                btn_Add.Image = Properties.Resources.edit_icon;
+                btn_Add.Image = Resources.edit_icon;
                 numericUpDown_redondeo.Value = Ingredient.Round;
             }
             else

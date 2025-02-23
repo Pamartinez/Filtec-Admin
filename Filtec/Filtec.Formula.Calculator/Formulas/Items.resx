@@ -194,7 +194,7 @@
     <value>21</value>
   </data>
   <data name="btn_search.Text" xml:space="preserve">
-    <value>Search</value>
+    <value>Buscar</value>
   </data>
   <data name="&gt;&gt;btn_search.Name" xml:space="preserve">
     <value>btn_search</value>
@@ -221,7 +221,7 @@
     <value>0</value>
   </data>
   <data name="checkBox1.Text" xml:space="preserve">
-    <value>Auto Search</value>
+    <value>Búsqueda automática</value>
   </data>
   <data name="&gt;&gt;checkBox1.Name" xml:space="preserve">
     <value>checkBox1</value>
@@ -278,7 +278,7 @@
     <value>0</value>
   </data>
   <data name="groupBox_search_by_tag.Text" xml:space="preserve">
-    <value>Search Tags</value>
+    <value>Etiquetas de Busqueda</value>
   </data>
   <data name="&gt;&gt;groupBox_search_by_tag.Name" xml:space="preserve">
     <value>groupBox_search_by_tag</value>
@@ -302,7 +302,7 @@
     <value>1</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>Product:</value>
+    <value>Producto:</value>
   </data>
   <data name="label1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -350,7 +350,7 @@
     <value>1</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
-    <value>Type:</value>
+    <value>Tipo:</value>
   </data>
   <data name="label2.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -398,7 +398,7 @@
     <value>3</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
-    <value>Amount:</value>
+    <value>Cantidad:</value>
   </data>
   <data name="label3.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -467,7 +467,7 @@
     <value>5</value>
   </data>
   <data name="label4.Text" xml:space="preserve">
-    <value>Price:</value>
+    <value>Precio:</value>
   </data>
   <data name="label4.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -506,7 +506,7 @@
     <value>23</value>
   </data>
   <data name="btn_Close.Text" xml:space="preserve">
-    <value>Cancel</value>
+    <value>Cancelar</value>
   </data>
   <data name="&gt;&gt;btn_Close.Name" xml:space="preserve">
     <value>btn_Close</value>
@@ -542,7 +542,7 @@
     <value>22</value>
   </data>
   <data name="btn_Add.Text" xml:space="preserve">
-    <value>Save</value>
+    <value>Salvar</value>
   </data>
   <data name="&gt;&gt;btn_Add.Name" xml:space="preserve">
     <value>btn_Add</value>
@@ -566,7 +566,7 @@
     <value>29</value>
   </data>
   <data name="label5.Text" xml:space="preserve">
-    <value>Rounding:</value>
+    <value>Redondeo:</value>
   </data>
   <data name="label5.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleRight</value>
@@ -641,7 +641,7 @@
     <value>957, 714</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Items</value>
+    <value>Elementos</value>
   </data>
   <data name="&gt;&gt;superValidator1.Name" xml:space="preserve">
     <value>superValidator1</value>

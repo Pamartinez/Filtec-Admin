@@ -1,6 +1,6 @@
 ﻿using CustomControllers.WindowsForm.TextBoxs;
 
-namespace Prices.Calculation.Formulas
+namespace Filtec.Formula.Calculator.Formulas
 {
     partial class Items
     {

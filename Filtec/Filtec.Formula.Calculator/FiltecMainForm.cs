@@ -6,6 +6,7 @@ using Prices.Calculation.Formulas;
 using Prices.Calculation.SearchTags;
 using Prices.Calculation;
 using Prices.Calculation.Services;
+using FormulaList = Filtec.Formula.Calculator.Formulas.FormulaList;
 using SearchTagsList = Filtec.Formula.Calculator.SearchTags.SearchTagsList;
 
 namespace Filtec.Formula.Calculator

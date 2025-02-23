@@ -16,6 +16,7 @@ public interface IExportServices
     void ExportProduct();
     void ExportSupplier();
     void ExportMaterials();
+    void ExportFormulas();
 }
 
 
