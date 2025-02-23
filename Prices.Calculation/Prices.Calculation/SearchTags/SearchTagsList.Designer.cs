@@ -27,11 +27,10 @@ namespace Prices.Calculation.SearchTags
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SearchTagsList));
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
             splitContainer2 = new SplitContainer();
             groupBox2 = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -52,9 +51,12 @@ namespace Prices.Calculation.SearchTags
             // 
             // splitContainer2
             // 
-            resources.ApplyResources(splitContainer2, "splitContainer2");
+            splitContainer2.Dock = DockStyle.Fill;
             splitContainer2.FixedPanel = FixedPanel.Panel1;
+            splitContainer2.IsSplitterFixed = true;
+            splitContainer2.Location = new Point(0, 0);
             splitContainer2.Name = "splitContainer2";
+            splitContainer2.Orientation = Orientation.Horizontal;
             // 
             // splitContainer2.Panel1
             // 
@@ -63,15 +65,20 @@ namespace Prices.Calculation.SearchTags
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(dgw_Items);
-            resources.ApplyResources(splitContainer2.Panel2, "splitContainer2.Panel2");
+            splitContainer2.Panel2.Padding = new Padding(20, 0, 20, 20);
+            splitContainer2.Size = new Size(1765, 852);
+            splitContainer2.SplitterDistance = 240;
+            splitContainer2.TabIndex = 5;
             // 
             // groupBox2
             // 
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            resources.ApplyResources(groupBox2, "groupBox2");
+            groupBox2.Location = new Point(11, 11);
             groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(1731, 221);
+            groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             // 
             // btn_Remove
@@ -81,11 +88,19 @@ namespace Prices.Calculation.SearchTags
             btn_Remove.BorderColor = Color.PaleVioletRed;
             btn_Remove.BorderRadius = 10;
             btn_Remove.BorderSize = 0;
-            resources.ApplyResources(btn_Remove, "btn_Remove");
+            btn_Remove.Enabled = false;
+            btn_Remove.FlatStyle = FlatStyle.Flat;
             btn_Remove.ForeColor = Color.White;
             btn_Remove.Image = Resources.delete_icon;
+            btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Remove.Location = new Point(520, 88);
+            btn_Remove.Margin = new Padding(4);
             btn_Remove.Name = "btn_Remove";
+            btn_Remove.Padding = new Padding(12, 0, 0, 0);
+            btn_Remove.Size = new Size(240, 77);
+            btn_Remove.TabIndex = 23;
             btn_Remove.TabStop = false;
+            btn_Remove.Text = "Delete";
             btn_Remove.TextColor = Color.White;
             btn_Remove.UseVisualStyleBackColor = false;
             btn_Remove.Click += btn_Remove_Click;
@@ -97,27 +112,42 @@ namespace Prices.Calculation.SearchTags
             btn_Edit.BorderColor = Color.PaleVioletRed;
             btn_Edit.BorderRadius = 10;
             btn_Edit.BorderSize = 0;
-            resources.ApplyResources(btn_Edit, "btn_Edit");
+            btn_Edit.Enabled = false;
+            btn_Edit.FlatStyle = FlatStyle.Flat;
             btn_Edit.ForeColor = Color.White;
             btn_Edit.Image = Resources.edit_icon;
+            btn_Edit.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Edit.Location = new Point(265, 88);
+            btn_Edit.Margin = new Padding(4);
             btn_Edit.Name = "btn_Edit";
+            btn_Edit.Padding = new Padding(12, 0, 0, 0);
+            btn_Edit.Size = new Size(240, 77);
+            btn_Edit.TabIndex = 22;
             btn_Edit.TabStop = false;
+            btn_Edit.Text = "Update";
             btn_Edit.TextColor = Color.White;
             btn_Edit.UseVisualStyleBackColor = false;
             btn_Edit.Click += btn_Edit_Click;
             // 
             // btn_Add
             // 
-            btn_Add.BackColor = Color.LimeGreen;
-            btn_Add.BackgroundColor = Color.LimeGreen;
+            btn_Add.BackColor = Color.DeepSkyBlue;
+            btn_Add.BackgroundColor = Color.DeepSkyBlue;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
-            resources.ApplyResources(btn_Add, "btn_Add");
+            btn_Add.FlatStyle = FlatStyle.Flat;
             btn_Add.ForeColor = Color.White;
             btn_Add.Image = Resources.add_icon;
+            btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Add.Location = new Point(10, 88);
+            btn_Add.Margin = new Padding(4);
             btn_Add.Name = "btn_Add";
+            btn_Add.Padding = new Padding(12, 0, 0, 0);
+            btn_Add.Size = new Size(240, 77);
+            btn_Add.TabIndex = 21;
             btn_Add.TabStop = false;
+            btn_Add.Text = "Add";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
@@ -126,49 +156,57 @@ namespace Prices.Calculation.SearchTags
             // 
             dgw_Items.AllowUserToAddRows = false;
             dgw_Items.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle6.ForeColor = Color.White;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle13.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle14.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle14.ForeColor = Color.White;
+            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle7.BackColor = Color.White;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle7.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgw_Items.DefaultCellStyle = dataGridViewCellStyle7;
-            resources.ApplyResources(dgw_Items, "dgw_Items");
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle15.BackColor = Color.White;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle15.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle15;
+            dgw_Items.Dock = DockStyle.Fill;
             dgw_Items.EnableHeadersVisualStyles = false;
+            dgw_Items.Location = new Point(20, 0);
             dgw_Items.MultiSelect = false;
             dgw_Items.Name = "dgw_Items";
             dgw_Items.ReadOnly = true;
-            dataGridViewCellStyle8.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dgw_Items.RowHeadersWidth = 72;
+            dataGridViewCellStyle16.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle16;
             dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgw_Items.Size = new Size(1725, 588);
+            dgw_Items.TabIndex = 2;
             dgw_Items.TabStop = false;
             // 
             // ColumnName
             // 
             ColumnName.DataPropertyName = "Name";
-            resources.ApplyResources(ColumnName, "ColumnName");
+            ColumnName.HeaderText = "Name";
+            ColumnName.MinimumWidth = 8;
             ColumnName.Name = "ColumnName";
             ColumnName.ReadOnly = true;
+            ColumnName.Width = 114;
             // 
             // CreateDateTime
             // 
             CreateDateTime.DataPropertyName = "CreateDateTime";
-            resources.ApplyResources(CreateDateTime, "CreateDateTime");
+            CreateDateTime.HeaderText = "Created";
+            CreateDateTime.MinimumWidth = 8;
             CreateDateTime.Name = "CreateDateTime";
             CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 133;
             // 
             // waitControl1
             // 
@@ -177,10 +215,12 @@ namespace Prices.Calculation.SearchTags
             // 
             // SearchTagsList
             // 
-            resources.ApplyResources(this, "$this");
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1765, 852);
             Controls.Add(splitContainer2);
             Name = "SearchTagsList";
+            Text = "Search Tags";
             Load += SearchTagsList_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             splitContainer2.Panel1.ResumeLayout(false);

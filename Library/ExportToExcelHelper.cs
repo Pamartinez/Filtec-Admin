@@ -1,7 +1,7 @@
-﻿using ClosedXML.Excel;
-using System.Globalization;
+﻿using System.Globalization;
+using ClosedXML.Excel;
 
-namespace Prices.Calculation.Services.Export
+namespace Library
 {
     public static class ExportToExcelHelper
     {
@@ -47,7 +47,7 @@ namespace Prices.Calculation.Services.Export
 
         private static int GetDecimalPlaces(decimal value)
         {
-            string valueStr = value.ToString(CultureInfo.InvariantCulture);
+            var valueStr = value.ToString(CultureInfo.InvariantCulture);
             if (valueStr.Contains("."))
                 return valueStr.Split('.')[1].Length; // Count digits after decimal point
             return 0; // No decimal places

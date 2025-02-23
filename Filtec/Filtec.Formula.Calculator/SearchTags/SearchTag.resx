@@ -117,16 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btn_Close.Text" xml:space="preserve">
-    <value>Cancelar</value>
-  </data>
-  <data name="btn_Add.Text" xml:space="preserve">
-    <value>Salvar</value>
-  </data>
-  <data name="label6.Text" xml:space="preserve">
-    <value>Nombre:</value>
-  </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>Etiquetas de Busqueda</value>
-  </data>
+  <metadata name="superValidator1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
 </root>
