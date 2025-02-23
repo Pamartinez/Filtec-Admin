@@ -7,6 +7,7 @@ using Prices.Calculation.SearchTags;
 using Prices.Calculation;
 using Prices.Calculation.Services;
 using FormulaList = Filtec.Formula.Calculator.Formulas.FormulaList;
+using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 using SearchTagsList = Filtec.Formula.Calculator.SearchTags.SearchTagsList;
 
 namespace Filtec.Formula.Calculator

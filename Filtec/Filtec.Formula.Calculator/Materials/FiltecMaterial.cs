@@ -7,6 +7,7 @@ using Prices.Calculation.Models;
 using Prices.Calculation.Properties;
 using Prices.Calculation.Services;
 using Services.Interface;
+using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Materials;
 

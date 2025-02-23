@@ -7,17 +7,11 @@ namespace Prices.Calculation.Services
         T GetForm<T>() where T : Form;
     }
 
-    internal class FormDependencyInjectionInvoker(IServiceProvider serviceProvider, IIconSetUp iconSetUp) : IFormDependencyInjectionInvoker
+    internal class FormDependencyInjectionInvoker(IServiceProvider serviceProvider) : IFormDependencyInjectionInvoker
     {
         public T GetForm<T>() where T : Form
         {
             var form = serviceProvider.GetRequiredService<T>();
-            var icon = iconSetUp.GetIcon();
-            if (icon is not null)
-            {
-                form.Icon = icon;
-            }
-
             return form;
         }
     }

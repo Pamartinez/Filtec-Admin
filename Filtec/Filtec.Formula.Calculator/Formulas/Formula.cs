@@ -9,6 +9,7 @@ using Prices.Calculation.Services;
 using Services;
 using Services.Interface;
 using Telerik.Windows.Diagrams.Core;
+using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Formulas
 {

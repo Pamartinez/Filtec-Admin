@@ -6,6 +6,7 @@ using Prices.Calculation.Services;
 using System.ComponentModel;
 using Telerik.WinControls.Data;
 using Prices.Calculation.Properties;
+using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Suppliers
 {
