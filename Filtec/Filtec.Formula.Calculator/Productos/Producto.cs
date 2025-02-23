@@ -131,7 +131,7 @@ namespace Filtec.Formula.Calculator.Productos
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            var form = new VolumeDiscount();
+            var form = new VolumeDiscount.VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
             if (last is not null)
             {
@@ -162,7 +162,7 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 var rowIndex = selectedRow.Index;
 
-                var form = new VolumeDiscount();
+                var form = new VolumeDiscount.VolumeDiscount();
                 var result = _dataSourceDescuentoItems[rowIndex];
                 form.Descuento = result;
 
