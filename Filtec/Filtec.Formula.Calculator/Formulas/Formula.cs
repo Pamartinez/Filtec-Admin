@@ -1,15 +1,13 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
 using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Library;
 using Prices.Calculation;
-using Prices.Calculation.Formulas;
 using Prices.Calculation.Models;
-using Prices.Calculation.Services;
 using Services;
 using Services.Interface;
 using Telerik.Windows.Diagrams.Core;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Formulas
 {
@@ -52,7 +50,7 @@ namespace Filtec.Formula.Calculator.Formulas
 
             if (FormulaItem is not null)
             {
-                btn_Add.Text = Resources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
                 var formula = FormulaItem;
@@ -288,7 +286,7 @@ namespace Filtec.Formula.Calculator.Formulas
 
         private void btn_AgregarDescuento_Click(object sender, EventArgs e)
         {
-            var form = new Prices.Calculation.VolumeDiscount.VolumeDiscount();
+            var form = new VolumeDiscount.VolumeDiscount();
             var last = _dataSourceDescuentoItems.LastOrDefault();
             if (last is not null)
             {
@@ -320,7 +318,7 @@ namespace Filtec.Formula.Calculator.Formulas
             {
                 var rowIndex = selectedRow.Index;
 
-                var form = new Prices.Calculation.VolumeDiscount.VolumeDiscount();
+                var form = new VolumeDiscount.VolumeDiscount();
                 var result = _dataSourceDescuentoItems[rowIndex];
                 form.Descuento = result;
 

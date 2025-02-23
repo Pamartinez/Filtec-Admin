@@ -31,19 +31,23 @@ namespace Prices.Calculation
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BaseForm));
             superValidator1 = new SuperValidator(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             SuspendLayout();
             // 
             // BaseForm
             // 
-            resources.ApplyResources(this, "$this");
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1000, 570);
+            Font = new Font("Segoe UI", 12F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Margin = new Padding(4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "BaseForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "BaseForm";
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ResumeLayout(false);
         }

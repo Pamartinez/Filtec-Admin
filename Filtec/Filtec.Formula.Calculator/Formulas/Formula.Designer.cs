@@ -1,6 +1,6 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
 using CustomControllers.WindowsForm.TextBoxs;
-using Prices.Calculation.Controller;
+using Filtec.Formula.Calculator.Controller;
 
 namespace Filtec.Formula.Calculator.Formulas
 {

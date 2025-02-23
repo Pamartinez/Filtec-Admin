@@ -4,7 +4,6 @@ using System.Globalization;
 using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
-using Prices.Calculation.Services;
 using System.Diagnostics;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
@@ -46,8 +45,6 @@ namespace Filtec.Formula.Calculator
             var servicesCollection = new ServiceCollection();
             servicesCollection.RegistryServices();
             servicesCollection.RegistryHandlers(configuration);
-
-            servicesCollection.RegistryWindowsCommon();
             RegisterForms(servicesCollection);
 
             var service = servicesCollection.BuildServiceProvider();
@@ -61,7 +58,6 @@ namespace Filtec.Formula.Calculator
         private static void RegisterForms(IServiceCollection servicesCollection)
         {
             servicesCollection.AddSingleton<IExportServices, ExportServices>();
-            servicesCollection.AddSingleton<IIconSetUp, IconSetUp>();
             servicesCollection.AddTransient<FiltecMainForm>();
 
             servicesCollection.AddTransient<ProductosLista>();
@@ -73,15 +69,6 @@ namespace Filtec.Formula.Calculator
             
             servicesCollection.AddTransient<SuppliersList>();
             servicesCollection.AddTransient<Supplier>();
-        }
-    }
-
-    class IconSetUp : IIconSetUp
-    {
-        public Icon GetIcon()
-        {
-            var icon = new Icon(new MemoryStream(Properties.Resources.Icon));
-            return icon;
         }
     }
 }

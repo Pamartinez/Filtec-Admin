@@ -24,7 +24,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
                 txt_hasta.Text = Descuento.To.ToType<string>();
                 txt_descuento.Text = Descuento.Discount.ToString();
                 checkBox1.Checked = Descuento.To is not null;
-                btn_Add.Text = Resources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
             }

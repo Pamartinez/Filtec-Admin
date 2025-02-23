@@ -1,9 +1,8 @@
 ﻿using CustomControllers.WindowsForm.Buttons;
 using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Prices.Calculation;
-using Prices.Calculation.Services;
 using Services.Interface;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Materials
 {

@@ -2,12 +2,11 @@
 using Data.Interface;
 using Filtec.Formula.Calculator.Export;
 using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Library;
 using Prices.Calculation;
-using Prices.Calculation.Services;
 using Services.Interface;
 using Telerik.WinControls.Data;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Formulas;
 

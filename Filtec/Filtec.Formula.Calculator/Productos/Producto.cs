@@ -1,14 +1,13 @@
 ﻿using Library;
 using Prices.Calculation;
 using Services.Interface;
-using Prices.Calculation.VolumeDiscount;
 using Services;
 using static System.Decimal;
 using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
 using Telerik.Windows.Diagrams.Core;
 
 namespace Filtec.Formula.Calculator.Productos
@@ -44,7 +43,7 @@ namespace Filtec.Formula.Calculator.Productos
             {
                 var producto = ProductoItem;
                 txt_Name.Text = producto.Name;
-                btn_Add.Text = PublicResources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Properties.Resources.edit_icon;
                 txt_PriceBruto.Text = producto.GrossPrice.ToString();
@@ -193,7 +192,7 @@ namespace Filtec.Formula.Calculator.Productos
             }
             else
             {
-                MessageBox.Show(PublicResources.SelectRowForDelete);
+                MessageBox.Show(Resources.SelectRowForDelete);
             }
 
             btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
@@ -208,8 +207,8 @@ namespace Filtec.Formula.Calculator.Productos
         {
             var valid = true;
             superValidator1.Clear();
-            superValidator1.Validate(txt_Name, PublicResources.Error_Name, ref valid);
-            superValidator1.Validate(txt_PriceBruto,1, PublicResources.Error_Price, ref valid);
+            superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
+            superValidator1.Validate(txt_PriceBruto,1, Resources.Error_Price, ref valid);
             if (valid)
             {
 
@@ -238,12 +237,12 @@ namespace Filtec.Formula.Calculator.Productos
                     if (result)
                     {
                         OnInformationChange?.Invoke(this, formula);
-                        MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         Close();
                     }
                     else
                     {
-                        MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 else
@@ -252,7 +251,7 @@ namespace Filtec.Formula.Calculator.Productos
                     if (result)
                     {
                         OnInformationChange?.Invoke(this, formula);
-                        var result2 = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                         if (result2 == DialogResult.Yes)
                         {
                             btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
@@ -275,7 +274,7 @@ namespace Filtec.Formula.Calculator.Productos
                     }
                     else
                     {
-                        MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

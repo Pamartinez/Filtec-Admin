@@ -1,10 +1,7 @@
 ﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
-using Library;
 using Microsoft.IdentityModel.Tokens;
 using Prices.Calculation;
-using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
 
 namespace Filtec.Formula.Calculator.Suppliers
 {
@@ -27,7 +24,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                 txt_Phone.Text = SupplierContact.Phone;
                 txt_Email.Text = SupplierContact.Email;
 
-                btn_Add.Text = PublicResources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
             }
@@ -37,7 +34,7 @@ namespace Filtec.Formula.Calculator.Suppliers
         {
             var valid = true;
             superValidator1.Clear();
-            superValidator1.Validate(txt_Name,  PublicResources.Error_Name, ref valid);
+            superValidator1.Validate(txt_Name,  Resources.Error_Name, ref valid);
             if (txt_Email.Text.IsNullOrEmpty() && txt_Phone.Text.IsNullOrEmpty())
             {
                 superValidator1.Validate(txt_Email, "Ingrese un telefono or email.", ref valid);
@@ -62,12 +59,12 @@ namespace Filtec.Formula.Calculator.Suppliers
 
                 if (SupplierContact is not null)
                 {
-                    MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
-                    var result = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result == DialogResult.Yes)
                     {
                         txt_Email.Text= txt_Phone.Text= txt_Name.Text = "";

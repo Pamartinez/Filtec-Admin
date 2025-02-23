@@ -1,12 +1,11 @@
-﻿using Data.Interface;
+﻿using System.ComponentModel;
+using Data.Interface;
 using Filtec.Formula.Calculator.Export;
+using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Filtec.Services.Interface;
 using Prices.Calculation;
-using Prices.Calculation.Services;
-using System.ComponentModel;
 using Telerik.WinControls.Data;
-using Prices.Calculation.Properties;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Suppliers
 {
@@ -66,7 +65,7 @@ namespace Filtec.Formula.Calculator.Suppliers
 
         private void btn_Remove_Click(object sender, EventArgs e)
         {
-            var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
                 var currentRow = dgw_Items.CurrentRow;
@@ -82,7 +81,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                     }
                     else
                     {
-                        MessageBox.Show(PublicResources.ErrorDelete, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.ErrorDelete, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

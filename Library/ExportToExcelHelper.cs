@@ -53,4 +53,52 @@ namespace Library
             return 0; // No decimal places
         }
     }
+
+    public class ExportBase
+    {
+        protected Action<IXLCell> ActionHeaderSecondHeader = cell =>
+        {
+            cell.Style.Font.Bold = true;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        };
+
+        protected Action<IXLCell> ActionHeader = cell =>
+        {
+            cell.Style.Font.Bold = true;
+            cell.Style.Font.Italic = true;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        };
+
+
+        protected Action<IXLCell> ActionCurrency = cell => { cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right; };
+
+        protected void AddStyleToSheet(IXLWorksheet worksheet)
+        {
+            // Remove manual AutoFilter before creating a table
+            var range = worksheet.RangeUsed(); // Detects the used range
+            range.SetAutoFilter(false); // Disables existing AutoFilter
+
+            // Apply Table Formatting
+            var table = range.CreateTable(); // Converts range into a table
+            table.Theme = XLTableTheme.TableStyleMedium9; // Apply a predefined Excel table style
+            table.ShowAutoFilter = false; // Enable filtering in the table
+            table.ShowRowStripes = true; // Enable alternating row colors for readability
+
+            // Set outline summary row above the detail rows
+            worksheet.Outline.SummaryVLocation = XLOutlineSummaryVLocation.Top;
+            // worksheet.Outline.SummaryHLocation = XLOutlineSummaryHLocation.Right;
+
+            // Adjust column widths for better visibility
+            worksheet.Columns().AdjustToContents();
+        }
+
+        protected void Export(string savePath, Action<XLWorkbook> action)
+        {
+            using (var workbook = new XLWorkbook())
+            {
+                action.Invoke(workbook);
+                workbook.SaveAs(savePath);
+            }
+        }
+    }
 }

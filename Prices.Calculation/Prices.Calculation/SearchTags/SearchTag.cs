@@ -21,7 +21,7 @@ namespace Prices.Calculation.SearchTags
             if (SearchTagItem is not null)
             {
                 txt_Name.Text = SearchTagItem.Name;
-                btn_Add.Text = Resources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
             }

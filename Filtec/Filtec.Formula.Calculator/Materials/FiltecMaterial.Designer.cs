@@ -1,4 +1,5 @@
 ﻿using CustomControllers.WindowsForm.TextBoxs;
+using Filtec.Formula.Calculator.Controller;
 using Filtec.Formula.Calculator.Suppliers;
 
 namespace Filtec.Formula.Calculator.Materials
@@ -48,7 +49,7 @@ namespace Filtec.Formula.Calculator.Materials
             btn_BorrarSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_AgregarSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
-            tags_list = new Prices.Calculation.Controller.AutoCompleteBox();
+            tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             label5 = new Label();
             txt_Price = new NumericTextBox();
@@ -485,7 +486,7 @@ namespace Filtec.Formula.Calculator.Materials
         private TextBox txt_Name;
         private Label label6;
         private TabPage tabPage2;
-        private Prices.Calculation.Controller.AutoCompleteBox tags_list;
+        private AutoCompleteBox tags_list;
         private Panel panel1;
         private ImageList imageList1;
         private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Suppliers;

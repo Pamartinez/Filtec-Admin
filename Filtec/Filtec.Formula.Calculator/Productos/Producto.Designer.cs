@@ -1,10 +1,10 @@
 ﻿using CustomControllers.WindowsForm.DataGridView;
 using CustomControllers.WindowsForm.Buttons;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn;
-using Prices.Calculation.Controller;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColumn;
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn;
 using CustomControllers.WindowsForm.TextBoxs;
+using Filtec.Formula.Calculator.Controller;
 
 namespace Filtec.Formula.Calculator.Productos
 {

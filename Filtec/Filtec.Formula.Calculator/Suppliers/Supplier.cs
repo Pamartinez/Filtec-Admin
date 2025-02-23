@@ -1,8 +1,8 @@
 ﻿using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
-using Prices.Calculation.Properties;
 
 namespace Filtec.Formula.Calculator.Suppliers
 {
@@ -34,7 +34,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                 SetTimes(supplier.StartWorkingHours, numericUpDown_Desde, customNumericUpDown_Desde, comboBox_Desde);
                 SetTimes(supplier.EndWorkingHours, numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta);
 
-                btn_Add.Text = PublicResources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange; 
                 btn_Add.Image = Properties.Resources.edit_icon;
 
@@ -61,7 +61,7 @@ namespace Filtec.Formula.Calculator.Suppliers
         {
             var valid = true;
             superValidator1.Clear();
-            superValidator1.Validate(txt_Name, PublicResources.Error_Name, ref valid);
+            superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
 
             if (valid)
             {
@@ -83,12 +83,12 @@ namespace Filtec.Formula.Calculator.Suppliers
                     if (result)
                     {
                         OnInformationChange?.Invoke(this, model);
-                        MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                         Close();
                     }
                     else
                     {
-                        MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 else
@@ -97,7 +97,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                     if (result)
                     {
                         OnInformationChange?.Invoke(this, model);
-                        var result2 = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                        var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                         if (result2 == DialogResult.Yes)
                         {
                             txt_Name.Text = "";
@@ -115,7 +115,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                     }
                     else
                     {
-                        MessageBox.Show(PublicResources.ErrorInsert, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.ErrorInsert, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -182,7 +182,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             }
             else
             {
-                MessageBox.Show(PublicResources.SelectRowForDelete);
+                MessageBox.Show(Resources.SelectRowForDelete);
             }
 
             btn_BorrarSupplierContact.Enabled = btn_ActualizarSupplierContact.Enabled = _dataSourceSuppliers.Any();

@@ -1,13 +1,12 @@
 ﻿using Data.Interface;
+using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
-using Prices.Calculation.Services;
 using Services.Interface;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Materials;
 
@@ -49,7 +48,7 @@ public partial class FiltecMaterial : BaseForm
             txt_Price.Text = product.Price.ToString();
             cb_Type.SelectedValue = product.UnitOf;
             cb_Units.SelectedValue = product.UnitSymbol;
-            btn_Add.Text = PublicResources.Update;
+            btn_Add.Text = Properties.Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
             btn_Add.Image = Properties.Resources.edit_icon;
 
@@ -86,11 +85,11 @@ public partial class FiltecMaterial : BaseForm
     {
         var valid = true;
         superValidator1.Clear();
-        superValidator1.Validate(txt_Name, PublicResources.Error_Name, ref valid);
-        superValidator1.Validate(txt_Amount, 1, PublicResources.Error_Amount, ref valid);
-        superValidator1.Validate(txt_Price, 1, PublicResources.Error_Price, ref valid);
-        superValidator1.Validate(cb_Type, PublicResources.Error_Type, ref valid);
-        superValidator1.Validate(cb_Units, PublicResources.Error_Units, ref valid);
+        superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
+        superValidator1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
+        superValidator1.Validate(txt_Price, 1, Resources.Error_Price, ref valid);
+        superValidator1.Validate(cb_Type, Resources.Error_Type, ref valid);
+        superValidator1.Validate(cb_Units, Resources.Error_Units, ref valid);
 
         if (valid)
         {
@@ -114,12 +113,12 @@ public partial class FiltecMaterial : BaseForm
                 if (result)
                 {
                     OnInformationChange?.Invoke(this, model);
-                    MessageBox.Show(PublicResources.SuccessUpdate, PublicResources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Close();
                 }
                 else
                 {
-                    MessageBox.Show(PublicResources.ErrorUpdate, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(Resources.ErrorUpdate, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
@@ -128,7 +127,7 @@ public partial class FiltecMaterial : BaseForm
                 if (result)
                 {
                     OnInformationChange?.Invoke(this, model);
-                    var result2 = MessageBox.Show(PublicResources.AddAnotherOne, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                     if (result2 == DialogResult.Yes)
                     {
                         cb_Type.SelectedIndex = 0;
@@ -143,7 +142,7 @@ public partial class FiltecMaterial : BaseForm
                 }
                 else
                 {
-                    MessageBox.Show(PublicResources.ErrorInsert, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(Resources.ErrorInsert, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -175,7 +174,7 @@ public partial class FiltecMaterial : BaseForm
         }
         else
         {
-            MessageBox.Show(PublicResources.SelectRowForDelete);
+            MessageBox.Show(Resources.SelectRowForDelete);
         }
 
         btn_BorrarSuppliers.Enabled = btn_DetailsSuppliers.Enabled = _dataSourceSuppliers.Any();

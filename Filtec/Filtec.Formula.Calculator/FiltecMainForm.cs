@@ -2,10 +2,7 @@
 using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Formula.Calculator.Suppliers;
-using Prices.Calculation.Formulas;
-using Prices.Calculation.SearchTags;
 using Prices.Calculation;
-using Prices.Calculation.Services;
 using FormulaList = Filtec.Formula.Calculator.Formulas.FormulaList;
 using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 using SearchTagsList = Filtec.Formula.Calculator.SearchTags.SearchTagsList;
@@ -16,7 +13,7 @@ namespace Filtec.Formula.Calculator
     {
         private readonly IExportServices _exportServices;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-        public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices, IIconSetUp iconSetUp) 
+        public FiltecMainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices) 
         {
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             _exportServices = exportServices;

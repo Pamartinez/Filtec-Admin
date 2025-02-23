@@ -40,7 +40,7 @@ namespace Filtec.Formula.Calculator.Formulas
                 cb_Units.SelectedValue = Ingredient.UnitSymbol;
                 currentPrice = Ingredient.Price;
                 txt_Price.Text = currentPrice.ToRoundUp(Ingredient.Round).ToCurrency();
-                btn_Add.Text = Resources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
                 numericUpDown_redondeo.Value = Ingredient.Round;

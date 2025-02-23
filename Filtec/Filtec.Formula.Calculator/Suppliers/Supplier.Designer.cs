@@ -1,4 +1,6 @@
-﻿namespace Filtec.Formula.Calculator.Suppliers
+﻿using Filtec.Formula.Calculator.Controller;
+
+namespace Filtec.Formula.Calculator.Suppliers
 {
     partial class Supplier
     {
@@ -65,7 +67,7 @@
             btn_ActualizarSupplierContact = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_AgregarSupplierContact = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabPage2 = new TabPage();
-            tags_list = new Prices.Calculation.Controller.AutoCompleteBox();
+            tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             panel1.SuspendLayout();
@@ -560,7 +562,7 @@
         private CustomControllers.WindowsForm.DataGridView.CustomDataGridView dgw_Contacts;
         private GroupBox groupBox4;
         private TabPage tabPage2;
-        private Prices.Calculation.Controller.AutoCompleteBox tags_list;
+        private AutoCompleteBox tags_list;
         private ImageList imageList1;
         private NumericUpDown numericUpDown_Desde;
         private ComboBox comboBox_Desde;

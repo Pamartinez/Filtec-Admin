@@ -1,12 +1,11 @@
 ﻿using ClosedXML.Excel;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
-using Prices.Calculation.Services.Export;
+using Prices.Calculation.Models.BaseItems;
 using Services.Interface;
-using static Prices.Calculation.Services.Export.ExportServices;
 
 namespace Filtec.Formula.Calculator.Export;
 
@@ -25,55 +24,83 @@ internal class ExportServices(
     IFormulasService formulasService,
     IProductosService productosService,
     ISuppliersServices suppliersServices,
-    IMaterialsWithSuppliersServices materialsWithSuppliersServices)
-    : Prices.Calculation.Services.Export.ExportServices(unitOfTypesServices, formulasService), IExportServices
+    IMaterialsWithSuppliersServices materialsWithSuppliersServices): ExportBase, IExportServices
 {
-    private readonly IFormulasService _formulasService = formulasService;
+    protected enum ExcelType
+    {
+        Formulas = 1,
+        Productos = 2,
+        Materiales = 3,
+        MaterialesProveedores = 4,
+        Proveedores = 5
+    }
 
+    protected interface IExportSheet<T>
+    {
+        string Name { get; set; }
+        List<T> Items { get; set; }
+        ExcelType ExcelType { get; set; }
+    }
+    protected class ExportSheet<T> : IExportSheet<T>
+    {
+        public string Name { get; set; }
+        public List<T> Items { get; set; } = new();
+        public ExcelType ExcelType { get; set; }
 
+    }
+
+    private readonly SaveFileDialog saveFileDialog = new()
+    {
+        DefaultExt = "xlsx",
+        Filter = "Excel|*.xlsx"
+    };
 
     public void ExportAll()
     {
-        SaveDialog((savePath) =>
-        {
-            var configuration = new List<ExportSheet<IProduct>>
-            {
-                new()
-                {
-                    Items = _formulasService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
-                    Name = "Formulas"
-                },
-                new()
-                {
-                    Items = productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
-                    Name = "Productos"
-                }
-            };
+        //SaveDialog((savePath) =>
+        //{
+        //    var configuration = new List<IExportSheet>
+        //    {
+        //        new ExportSheet<Prices.Calculation.Models.Formula>
+        //        {
+        //            Items = formulasService.GetListWithPrices(new List<Guid>()).ToList(),
+        //            Name = "Formulas",
+        //            ExcelType = ExcelType.Formulas
+        //        },
+        //        new ExportSheet<Product>
+        //        {
+        //            Items = productosService.GetListWithPrices(new List<Guid>()).ToList(),
+        //            Name = "Productos",
+        //            ExcelType = ExcelType.Productos
+        //        },
+        //        new ExportSheet<Material>
+        //        {
+        //            Items = materialsWithSuppliersServices.GetList(),
+        //            Name = "Materiales",
+        //            ExcelType = ExcelType.Materiales
+        //        },
+        //        new ExportSheet<MaterialSupplier>
+        //        {
+        //            Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
+        //            Name = "Materiales Proveedores",
+        //            ExcelType = ExcelType.MaterialesProveedores
+        //        },
+        //        new ExportSheet<Supplier>
+        //        {
+        //            Items = suppliersServices.GetList(),
+        //            Name = "Proveedores",
+        //            ExcelType = ExcelType.Proveedores
+        //        }
+        //    };
 
-            var configuration2 = new ExportSheet<Material>
-            {
-                Items = materialsWithSuppliersServices.GetList(),
-                Name = "Materiales"
-            };
-            var configuration3 = new ExportSheet<MaterialSupplier>
-            {
-                Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
-                Name = "Materiales Proveedores"
-            }; 
-            var configuration4 = new ExportSheet<Supplier>
-            {
-                Items = suppliersServices.GetList(),
-                Name = "Proveedores"
-            };
-
-            Export(savePath, workbook =>
-            {
-                CreateWorkSheetForProducts(configuration, workbook);
-                CreateWorkSheetForMaterials(configuration2, workbook);
-                CreateWorkSheetForMaterialSupplier(configuration3, workbook);
-                CreateWorkSheetForSuppliers(configuration4, workbook);
-            });
-        });
+        //    Export(savePath, workbook =>
+        //    {
+        //        CreateWorkSheetForProducts(configuration, workbook);
+        //        CreateWorkSheetForMaterials(configuration2, workbook);
+        //        CreateWorkSheetForMaterialSupplier(configuration3, workbook);
+        //        CreateWorkSheetForSuppliers(configuration4, workbook);
+        //    });
+        //});
     }
 
     public void ExportProduct()
@@ -91,8 +118,24 @@ internal class ExportServices(
             ExportIProducts(configuration, savePath);
         });
     }
+  
+    public void ExportFormulas()
+    {
+        SaveDialog((savePath) =>
+        {
+            var configuration = new List<ExportSheet<IProduct>>
+                {
+                    new()
+                    {
+                        Items = formulasService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                        Name = "Formulas"
+                    }
+                };
+            ExportIProducts(configuration, savePath);
+        });
 
-    #region Suppliers
+    }
+
     public void ExportSupplier()
     {
         SaveDialog((savePath) =>
@@ -105,6 +148,104 @@ internal class ExportServices(
             ExportSupplier(configuration, savePath);
         });
     }
+
+    public void ExportMaterials()
+    {
+        SaveDialog((savePath) =>
+        {
+            var configuration = new ExportSheet<Material>
+            {
+                Items = materialsWithSuppliersServices.GetList(),
+                Name = "Materiales"
+            };
+            var configuration2 = new ExportSheet<MaterialSupplier>
+            {
+                Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
+                Name = "Materiales Proveedores"
+            };
+            ExportMaterials(configuration, configuration2, savePath);
+        });
+    }
+
+    #region IProducts
+    protected void ExportIProducts(List<ExportSheet<IProduct>> exportConfiguration, string savePath)
+    {
+        Export(savePath, workbook => { CreateWorkSheetForProducts(exportConfiguration, workbook); });
+    }
+
+    protected void CreateWorkSheetForProducts(List<ExportSheet<IProduct>> exportConfiguration, XLWorkbook workbook)
+    {
+        foreach (var sheet in exportConfiguration)
+        {
+            var worksheet = workbook.Worksheets.Add(sheet.Name);
+            var rowIndex = 1;
+            worksheet.CreateCell(rowIndex, 1, Resources.Name, ActionHeader);
+            worksheet.CreateCell(rowIndex, 2, Resources.Presentation, ActionHeader);
+            worksheet.CreateCell(rowIndex, 3, Resources.UnitPrice, ActionHeader);
+            worksheet.CreateCell(rowIndex, 4, Resources.GrossPrice, ActionHeader);
+            worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+            worksheet.SheetView.FreezeRows(1);
+
+            foreach (var row in sheet.Items)
+            {
+                rowIndex += 1;
+                var rowStart = rowIndex;
+
+                worksheet.CreateCell(rowIndex, 1, row.Name);
+                worksheet.CreateCell(rowIndex, 2, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+
+                worksheet.CreateCellCurrency(rowIndex, 3, row.UnitPrice, row.Round, ActionCurrency);
+                worksheet.CreateCellCurrency(rowIndex, 4, row.GrossPrice, row.Round, ActionCurrency);
+                worksheet.CreateCellCurrency(rowIndex, 5, row.SalePrice, row.Round, ActionCurrency);
+
+
+                if (row.Discounts.Any())
+                {
+                    rowIndex += 2;
+
+                    worksheet.CreateCell(rowIndex, 2, Resources.From, ActionHeaderSecondHeader);
+                    worksheet.CreateCell(rowIndex, 3, Resources.To, ActionHeaderSecondHeader);
+                    worksheet.CreateCell(rowIndex, 4, Resources.Discount, ActionHeaderSecondHeader);
+                    worksheet.CreateCell(rowIndex, 5, Resources.Price, ActionHeaderSecondHeader);
+
+                    foreach (var discount in row.Discounts)
+                    {
+                        rowIndex += 1;
+                        worksheet.CreateCell(rowIndex, 2, discount.From);
+                        if (discount.To == null)
+                        {
+                            worksheet.CreateCell(rowIndex, 3, "∞", cell => cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right);
+                        }
+                        else
+                        {
+                            worksheet.CreateCell(rowIndex, 3, discount.To.Value);
+                        }
+
+                        worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
+                        worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, row.Round, ActionCurrency);
+                    }
+
+                    rowIndex += 1;
+                    worksheet.CreateCell(rowIndex, 1, " ");
+                    // Grouping the rows under "Vegetables" and collapsing them
+                    var start = rowIndex - row.Discounts.Count - 2;
+                    worksheet.Rows(start, rowIndex).Group();
+                    worksheet.Rows(start, rowIndex).Collapse();
+                }
+
+                var rowFinal = rowIndex; // Final row after all discount rows
+
+                // Apply a single border around the entire product block (product + discounts)
+                var range = worksheet.Range(rowStart, 1, rowFinal, 5);
+                range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
+            }
+
+            AddStyleToSheet(worksheet);
+        }
+    }
+    #endregion
+
+    #region Suppliers
 
     protected void ExportSupplier(ExportSheet<Models.Supplier> exportConfiguration, string savePath)
     {
@@ -169,27 +310,9 @@ internal class ExportServices(
     #endregion
 
     #region Materials
-    public void ExportMaterials()
-    {
-        SaveDialog((savePath) =>
-        {
-            var configuration = new ExportSheet<Material>
-            {
-                Items = materialsWithSuppliersServices.GetList(),
-                Name = "Materiales"
-            };
-            var configuration2 = new ExportSheet<MaterialSupplier>
-            {
-                Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
-                Name = "Materiales Proveedores"
-            };
-            ExportMaterials(configuration, configuration2, savePath);
-        });
-    }
 
     protected void ExportMaterials(ExportSheet<Material> exportConfiguration, ExportSheet<MaterialSupplier> exportConfiguration2, string savePath)
     {
-
         Export(savePath, workbook =>
         {
             CreateWorkSheetForMaterials(exportConfiguration, workbook);
@@ -205,10 +328,10 @@ internal class ExportServices(
         var rowIndex = 1;
 
         worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, PublicResources.Name, ActionHeader);
-        worksheet.CreateCell(rowIndex, 3, PublicResources.Presentation, ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, Resources.Presentation, ActionHeader);
         worksheet.CreateCell(rowIndex, 4, "Cantidad", ActionHeader);
-        worksheet.CreateCell(rowIndex, 5, PublicResources.SalePrice, ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
         worksheet.CreateCell(rowIndex, 6, "Proveedores", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
@@ -233,7 +356,7 @@ internal class ExportServices(
         var rowIndex = 1;
 
         worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, PublicResources.Name, ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
         foreach (var row in exportConfiguration.Items)
@@ -247,4 +370,20 @@ internal class ExportServices(
         AddStyleToSheet(worksheet);
     }
     #endregion
+
+    public void SaveDialog(Action<string> action)
+    {
+        if (saveFileDialog.ShowDialog() == DialogResult.OK)
+        {
+            try
+            {
+                action.Invoke(saveFileDialog.FileName);
+                MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(Resources.ErrorExcel + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
 }

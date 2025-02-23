@@ -37,7 +37,7 @@ namespace Prices.Calculation.Materials
                 txt_Price.Text = product.Price.ToString();
                 cb_Type.SelectedValue = product.UnitOf;
                 cb_Units.SelectedValue = product.UnitSymbol;
-                btn_Add.Text = Resources.Update;
+                btn_Add.Text = Properties.Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
                 btn_Add.Image = Resources.edit_icon;
 

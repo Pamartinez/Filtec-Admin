@@ -1,14 +1,13 @@
 ﻿using System.ComponentModel;
 using Data.Interface;
 using Filtec.Formula.Calculator.Export;
+using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Filtec.Services.Interface;
 using Prices.Calculation;
 using Prices.Calculation.Models;
-using Prices.Calculation.Properties;
-using Prices.Calculation.Services;
 using Services.Interface;
 using Telerik.WinControls.Data;
-using IFormDependencyInjectionInvoker = Filtec.Formula.Calculator.Services.IFormDependencyInjectionInvoker;
 
 namespace Filtec.Formula.Calculator.Materials
 {
@@ -106,7 +105,7 @@ namespace Filtec.Formula.Calculator.Materials
                 var id = item.Id;
                 if (_materialesService.CanByDeleted(id))
                 {
-                    var result = MessageBox.Show(PublicResources.DeleteConfirmation, PublicResources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    var result = MessageBox.Show(Resources.DeleteConfirmation, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (result == DialogResult.Yes)
                     {
                         var resultDelete = _materialesService.Remove(id);
@@ -118,13 +117,13 @@ namespace Filtec.Formula.Calculator.Materials
                         }
                         else
                         {
-                            MessageBox.Show(PublicResources.ErrorDelete, PublicResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(Resources.ErrorDelete, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
                 }
                 else
                 {
-                    MessageBox.Show(PublicResources.MaterialCanNotDelete, PublicResources.CanNotBeDeleted, MessageBoxButtons.OK,
+                    MessageBox.Show(Resources.MaterialCanNotDelete, Resources.CanNotBeDeleted, MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                 }
             }
