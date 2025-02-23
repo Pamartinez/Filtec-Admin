@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UnionList));
             flowLayoutPanel1 = new FlowLayoutPanel();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
@@ -36,9 +35,13 @@
             // 
             // flowLayoutPanel1
             // 
-            resources.ApplyResources(flowLayoutPanel1, "flowLayoutPanel1");
+            flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.BorderStyle = BorderStyle.Fixed3D;
+            flowLayoutPanel1.Location = new Point(16, 15);
+            flowLayoutPanel1.Margin = new Padding(4);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(649, 430);
+            flowLayoutPanel1.TabIndex = 0;
             // 
             // btn_Close
             // 
@@ -47,22 +50,33 @@
             btn_Close.BorderColor = Color.PaleVioletRed;
             btn_Close.BorderRadius = 10;
             btn_Close.BorderSize = 0;
-            resources.ApplyResources(btn_Close, "btn_Close");
+            btn_Close.FlatStyle = FlatStyle.Flat;
             btn_Close.ForeColor = Color.White;
             btn_Close.Image = Properties.Resources.exit_icon;
+            btn_Close.ImageAlign = ContentAlignment.MiddleLeft;
+            btn_Close.ImeMode = ImeMode.NoControl;
+            btn_Close.Location = new Point(404, 469);
+            btn_Close.Margin = new Padding(6);
             btn_Close.Name = "btn_Close";
+            btn_Close.Padding = new Padding(12, 0, 0, 0);
+            btn_Close.Size = new Size(261, 78);
+            btn_Close.TabIndex = 10;
             btn_Close.TabStop = false;
+            btn_Close.Text = "Cancel";
             btn_Close.TextColor = Color.White;
             btn_Close.UseVisualStyleBackColor = false;
             btn_Close.Click += btn_Close_Click;
             // 
             // UnionList
             // 
-            resources.ApplyResources(this, "$this");
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(672, 566);
             Controls.Add(btn_Close);
             Controls.Add(flowLayoutPanel1);
+            Margin = new Padding(5);
             Name = "UnionList";
+            Text = "";
             Load += UnionList_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ResumeLayout(false);
