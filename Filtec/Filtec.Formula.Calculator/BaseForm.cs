@@ -1,4 +1,4 @@
-﻿namespace Prices.Calculation;
+﻿namespace Filtec.Formula.Calculator;
 
 public partial class BaseForm : Form
 {

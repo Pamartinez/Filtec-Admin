@@ -5,6 +5,7 @@ using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCurrencyColu
 using CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxPercentageColumn;
 using CustomControllers.WindowsForm.TextBoxs;
 using Filtec.Formula.Calculator.Controller;
+using Filtec.Formula.Calculator.Suppliers;
 
 namespace Filtec.Formula.Calculator.Productos
 {
@@ -37,10 +38,6 @@ namespace Filtec.Formula.Calculator.Productos
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
             groupBox1 = new GroupBox();
             cb_Units = new ComboBox();
@@ -69,15 +66,9 @@ namespace Filtec.Formula.Calculator.Productos
             txt_Name = new TextBox();
             tabControl1 = new TabControl();
             tabPage2 = new TabPage();
-            dgw_Discounts = new CustomDataGridView();
-            DesdeColumn = new DataGridViewTextBoxColumn();
-            HastaColumn = new DataGridViewTextBoxCustomColumn();
-            DescuentoColumn = new DataGridViewTextBoxPercentageColumn();
-            PriceColumn = new DataGridViewTextBoxCurrencyColumn();
-            groupBox4 = new GroupBox();
-            btn_BorrarDescuento = new ImageButtonMiddleLeft();
-            btn_ActualizarDescuento = new ImageButtonMiddleLeft();
-            btn_AgregarDescuento = new ImageButtonMiddleLeft();
+            volumeDiscountComponent1 = new Filtec.Formula.Calculator.VolumeDiscount.VolumeDiscountComponent();
+            tabPage1 = new TabPage();
+            supplierComponent1 = new SupplierComponent();
             tabPage3 = new TabPage();
             tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
@@ -89,8 +80,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).BeginInit();
             tabControl1.SuspendLayout();
             tabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).BeginInit();
-            groupBox4.SuspendLayout();
+            tabPage1.SuspendLayout();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
             SuspendLayout();
@@ -399,6 +389,7 @@ namespace Filtec.Formula.Calculator.Productos
             // tabControl1
             // 
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage3);
             tabControl1.ImageList = imageList1;
             tabControl1.Location = new Point(18, 426);
@@ -409,8 +400,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(dgw_Discounts);
-            tabPage2.Controls.Add(groupBox4);
+            tabPage2.Controls.Add(volumeDiscountComponent1);
             tabPage2.ImageKey = "deals.png";
             tabPage2.Location = new Point(4, 55);
             tabPage2.Name = "tabPage2";
@@ -420,162 +410,33 @@ namespace Filtec.Formula.Calculator.Productos
             tabPage2.Text = "Descuento por volumen";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // dgw_Discounts
+            // volumeDiscountComponent1
             // 
-            dgw_Discounts.AllowUserToAddRows = false;
-            dgw_Discounts.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Discounts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgw_Discounts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Discounts.Columns.AddRange(new DataGridViewColumn[] { DesdeColumn, HastaColumn, DescuentoColumn, PriceColumn });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgw_Discounts.DefaultCellStyle = dataGridViewCellStyle3;
-            dgw_Discounts.EnableHeadersVisualStyles = false;
-            dgw_Discounts.Location = new Point(21, 179);
-            dgw_Discounts.MultiSelect = false;
-            dgw_Discounts.Name = "dgw_Discounts";
-            dgw_Discounts.ReadOnly = true;
-            dgw_Discounts.RowHeadersWidth = 72;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Discounts.RowsDefaultCellStyle = dataGridViewCellStyle4;
-            dgw_Discounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Discounts.Size = new Size(1472, 797);
-            dgw_Discounts.TabIndex = 3;
-            dgw_Discounts.TabStop = false;
+            volumeDiscountComponent1.Dock = DockStyle.Fill;
+            volumeDiscountComponent1.Location = new Point(3, 3);
+            volumeDiscountComponent1.Name = "volumeDiscountComponent1";
+            volumeDiscountComponent1.Size = new Size(1511, 988);
+            volumeDiscountComponent1.TabIndex = 0;
             // 
-            // DesdeColumn
+            // tabPage1
             // 
-            DesdeColumn.DataPropertyName = "From";
-            DesdeColumn.HeaderText = "Desde";
-            DesdeColumn.MinimumWidth = 9;
-            DesdeColumn.Name = "DesdeColumn";
-            DesdeColumn.ReadOnly = true;
-            DesdeColumn.Width = 117;
+            tabPage1.Controls.Add(supplierComponent1);
+            tabPage1.ImageKey = "Suppliers_48x48.png";
+            tabPage1.Location = new Point(4, 55);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(1517, 994);
+            tabPage1.TabIndex = 3;
+            tabPage1.Text = "Proveedores";
+            tabPage1.UseVisualStyleBackColor = true;
             // 
-            // HastaColumn
+            // supplierComponent1
             // 
-            HastaColumn.HeaderText = "Hasta";
-            HastaColumn.MinimumWidth = 9;
-            HastaColumn.Name = "HastaColumn";
-            HastaColumn.ReadOnly = true;
-            HastaColumn.Resizable = DataGridViewTriState.True;
-            HastaColumn.Width = 109;
-            // 
-            // DescuentoColumn
-            // 
-            DescuentoColumn.DataPropertyName = "Discount";
-            DescuentoColumn.HeaderText = "Descuento";
-            DescuentoColumn.MinimumWidth = 9;
-            DescuentoColumn.Name = "DescuentoColumn";
-            DescuentoColumn.ReadOnly = true;
-            DescuentoColumn.Resizable = DataGridViewTriState.True;
-            DescuentoColumn.Width = 164;
-            // 
-            // PriceColumn
-            // 
-            PriceColumn.DataPropertyName = "Price";
-            PriceColumn.HeaderText = "Precio";
-            PriceColumn.MinimumWidth = 9;
-            PriceColumn.Name = "PriceColumn";
-            PriceColumn.ReadOnly = true;
-            PriceColumn.Resizable = DataGridViewTriState.True;
-            PriceColumn.Width = 115;
-            // 
-            // groupBox4
-            // 
-            groupBox4.Controls.Add(btn_BorrarDescuento);
-            groupBox4.Controls.Add(btn_ActualizarDescuento);
-            groupBox4.Controls.Add(btn_AgregarDescuento);
-            groupBox4.Location = new Point(21, 7);
-            groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(910, 137);
-            groupBox4.TabIndex = 2;
-            groupBox4.TabStop = false;
-            // 
-            // btn_BorrarDescuento
-            // 
-            btn_BorrarDescuento.BackColor = Color.OrangeRed;
-            btn_BorrarDescuento.BackgroundColor = Color.OrangeRed;
-            btn_BorrarDescuento.BorderColor = Color.PaleVioletRed;
-            btn_BorrarDescuento.BorderRadius = 10;
-            btn_BorrarDescuento.BorderSize = 0;
-            btn_BorrarDescuento.Enabled = false;
-            btn_BorrarDescuento.FlatStyle = FlatStyle.Flat;
-            btn_BorrarDescuento.ForeColor = Color.White;
-            btn_BorrarDescuento.Image = Properties.Resources.delete_icon;
-            btn_BorrarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_BorrarDescuento.Location = new Point(606, 48);
-            btn_BorrarDescuento.Margin = new Padding(4);
-            btn_BorrarDescuento.Name = "btn_BorrarDescuento";
-            btn_BorrarDescuento.Padding = new Padding(12, 0, 0, 0);
-            btn_BorrarDescuento.Size = new Size(261, 77);
-            btn_BorrarDescuento.TabIndex = 23;
-            btn_BorrarDescuento.TabStop = false;
-            btn_BorrarDescuento.Text = "Borrar";
-            btn_BorrarDescuento.TextColor = Color.White;
-            btn_BorrarDescuento.UseVisualStyleBackColor = false;
-            btn_BorrarDescuento.Click += btn_BorrarDescuento_Click;
-            // 
-            // btn_ActualizarDescuento
-            // 
-            btn_ActualizarDescuento.BackColor = Color.Orange;
-            btn_ActualizarDescuento.BackgroundColor = Color.Orange;
-            btn_ActualizarDescuento.BorderColor = Color.PaleVioletRed;
-            btn_ActualizarDescuento.BorderRadius = 10;
-            btn_ActualizarDescuento.BorderSize = 0;
-            btn_ActualizarDescuento.Enabled = false;
-            btn_ActualizarDescuento.FlatStyle = FlatStyle.Flat;
-            btn_ActualizarDescuento.ForeColor = Color.White;
-            btn_ActualizarDescuento.Image = Properties.Resources.edit_icon;
-            btn_ActualizarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_ActualizarDescuento.Location = new Point(316, 48);
-            btn_ActualizarDescuento.Margin = new Padding(4);
-            btn_ActualizarDescuento.Name = "btn_ActualizarDescuento";
-            btn_ActualizarDescuento.Padding = new Padding(12, 0, 0, 0);
-            btn_ActualizarDescuento.Size = new Size(261, 77);
-            btn_ActualizarDescuento.TabIndex = 22;
-            btn_ActualizarDescuento.TabStop = false;
-            btn_ActualizarDescuento.Text = "Actualizar";
-            btn_ActualizarDescuento.TextColor = Color.White;
-            btn_ActualizarDescuento.UseVisualStyleBackColor = false;
-            btn_ActualizarDescuento.Click += btn_ActualizarDescuento_Click;
-            // 
-            // btn_AgregarDescuento
-            // 
-            btn_AgregarDescuento.BackColor = Color.DeepSkyBlue;
-            btn_AgregarDescuento.BackgroundColor = Color.DeepSkyBlue;
-            btn_AgregarDescuento.BorderColor = Color.PaleVioletRed;
-            btn_AgregarDescuento.BorderRadius = 10;
-            btn_AgregarDescuento.BorderSize = 0;
-            btn_AgregarDescuento.FlatStyle = FlatStyle.Flat;
-            btn_AgregarDescuento.ForeColor = Color.White;
-            btn_AgregarDescuento.Image = Properties.Resources.add_icon;
-            btn_AgregarDescuento.ImageAlign = ContentAlignment.MiddleLeft;
-            btn_AgregarDescuento.Location = new Point(26, 48);
-            btn_AgregarDescuento.Margin = new Padding(4);
-            btn_AgregarDescuento.Name = "btn_AgregarDescuento";
-            btn_AgregarDescuento.Padding = new Padding(12, 0, 0, 0);
-            btn_AgregarDescuento.Size = new Size(261, 77);
-            btn_AgregarDescuento.TabIndex = 21;
-            btn_AgregarDescuento.TabStop = false;
-            btn_AgregarDescuento.Text = "Agregar";
-            btn_AgregarDescuento.TextColor = Color.White;
-            btn_AgregarDescuento.UseVisualStyleBackColor = false;
-            btn_AgregarDescuento.Click += btn_AgregarDescuento_Click;
+            supplierComponent1.Dock = DockStyle.Fill;
+            supplierComponent1.Location = new Point(3, 3);
+            supplierComponent1.Name = "supplierComponent1";
+            supplierComponent1.Size = new Size(1511, 988);
+            supplierComponent1.TabIndex = 0;
             // 
             // tabPage3
             // 
@@ -603,7 +464,6 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // 
             tags_list.RootElement.ControlBounds = new Rectangle(10, 10, 164, 26);
-            tags_list.SearchTagsHandler = null;
             tags_list.ShowClearButton = true;
             tags_list.Size = new Size(1497, 974);
             tags_list.TabIndex = 1;
@@ -617,6 +477,7 @@ namespace Filtec.Formula.Calculator.Productos
             imageList1.TransparentColor = Color.Transparent;
             imageList1.Images.SetKeyName(0, "search.png");
             imageList1.Images.SetKeyName(1, "deals.png");
+            imageList1.Images.SetKeyName(2, "Suppliers_48x48.png");
             // 
             // Producto
             // 
@@ -639,8 +500,7 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgw_Discounts).EndInit();
-            groupBox4.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
             ResumeLayout(false);
@@ -671,21 +531,15 @@ namespace Filtec.Formula.Calculator.Productos
         private TextBox txt_Name;
         private TabControl tabControl1;
         private TabPage tabPage2;
-        private CustomDataGridView dgw_Discounts;
-        private GroupBox groupBox4;
-        private ImageButtonMiddleLeft btn_BorrarDescuento;
-        private ImageButtonMiddleLeft btn_ActualizarDescuento;
-        private ImageButtonMiddleLeft btn_AgregarDescuento;
         private TabPage tabPage3;
         private AutoCompleteBox tags_list;
         private ComboBox cb_Units;
         private Label label8;
         private ComboBox cb_Type;
         private Label label9;
-        private DataGridViewTextBoxColumn DesdeColumn;
-        private DataGridViewTextBoxCustomColumn HastaColumn;
-        private DataGridViewTextBoxPercentageColumn DescuentoColumn;
-        private DataGridViewTextBoxCurrencyColumn PriceColumn;
         private ImageList imageList1;
+        private TabPage tabPage1;
+        private SupplierComponent supplierComponent1;
+        private VolumeDiscount.VolumeDiscountComponent volumeDiscountComponent1;
     }
 }

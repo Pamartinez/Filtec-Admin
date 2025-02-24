@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
-using Data.Interface;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Services.Interface;
 using Prices.Calculation;
+using Services.Interface;
 using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Suppliers
@@ -11,14 +11,14 @@ namespace Filtec.Formula.Calculator.Suppliers
     public partial class SuppliersList : BaseForm
     {
         private readonly ISuppliersServices _suppliersServices;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices _searchTagsServices;
         private readonly IExportServices _exportServices;
         private BindingList<Models.Supplier> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-        public SuppliersList(ISuppliersServices suppliersServices, ISearchTagsHandler searchTagsHandler, IExportServices exportServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        public SuppliersList(ISuppliersServices suppliersServices, ISearchTagsServices searchTagsServices, IExportServices exportServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
             _suppliersServices = suppliersServices;
-            _searchTagsHandler = searchTagsHandler;
+            _searchTagsServices = searchTagsServices;
             _exportServices = exportServices;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
             InitializeComponent();
@@ -27,7 +27,7 @@ namespace Filtec.Formula.Calculator.Suppliers
         private void SuppliersList_Load(object sender, EventArgs e)
         {
             var tags = _suppliersServices.GetAllTags();
-            var source = _searchTagsHandler.GetList(tags);
+            var source = _searchTagsServices.GetList(tags);
             filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
             filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
             LoadData();

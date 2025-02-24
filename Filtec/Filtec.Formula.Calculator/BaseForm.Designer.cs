@@ -1,6 +1,6 @@
 ﻿using CustomControllers.WindowsForm.SuperValidator;
 
-namespace Prices.Calculation
+namespace Filtec.Formula.Calculator
 {
     partial class BaseForm
     {

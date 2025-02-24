@@ -1,38 +1,35 @@
-﻿using Data.Interface;
-using Filtec.Formula.Calculator.Properties;
+﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
-using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
 using Prices.Calculation.Models;
 using Services.Interface;
+using System.Collections.Generic;
 
 namespace Filtec.Formula.Calculator.Materials;
 
 public partial class FiltecMaterial : BaseForm
 {
-    private readonly ISearchTagsHandler _searchTagsHandler;
+    private readonly ISearchTagsServices _searchTagsServices;
     private readonly IMaterialsWithSuppliersServices _materialsWithSuppliersServices;
-    private readonly ISuppliersServices _suppliersServices;
     public event EventHandler<Material> OnInformationChange;
     public Material? MaterialItem { get; set; }
     private readonly Dictionary<string, string> _unitTypes;
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
-    private SortableBindingList<Models.Supplier> _dataSourceSuppliers;
-    private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
 
-    public FiltecMaterial(ISearchTagsHandler searchTagsHandler, IUnitOfTypesService unitOfTypesService, IMaterialsWithSuppliersServices materialsWithSuppliersServices, ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+    public FiltecMaterial(ISearchTagsServices searchTagsServices, IUnitOfTypesService unitOfTypesService, 
+        IMaterialsWithSuppliersServices materialsWithSuppliersServices, ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
     {
-        _searchTagsHandler = searchTagsHandler;
-        _materialsWithSuppliersServices = materialsWithSuppliersServices;
-        _suppliersServices = suppliersServices;
-        _dependencyInjectionInvoker = dependencyInjectionInvoker;
         InitializeComponent();
+        _searchTagsServices = searchTagsServices;
+        _materialsWithSuppliersServices = materialsWithSuppliersServices;
         txt_Price.PlaceholderText = 0.ToCurrency();
         _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
         _unitTypes = unitOfTypesService.GetUnitTypes();
-        tags_list.SearchTagsHandler = searchTagsHandler;
+        tags_list.SearchTagsServices = searchTagsServices;
+        supplierComponent1.DependencyInjectionInvoker = dependencyInjectionInvoker;
+        supplierComponent1.SuppliersServices = suppliersServices;
     }
 
     private void FiltecMaterial_Load(object sender, EventArgs e)
@@ -42,17 +39,17 @@ public partial class FiltecMaterial : BaseForm
 
         if (MaterialItem is not null)
         {
-            var product = MaterialItem;
-            txt_Name.Text = product.Name;
-            txt_Amount.Text = product.Amount.ToString();
-            txt_Price.Text = product.Price.ToString();
-            cb_Type.SelectedValue = product.UnitOf;
-            cb_Units.SelectedValue = product.UnitSymbol;
-            btn_Add.Text = Properties.Resources.Update;
+            var item = MaterialItem;
+            txt_Name.Text = item.Name;
+            txt_Amount.Text = item.Amount.ToString();
+            txt_Price.Text = item.Price.ToString();
+            cb_Type.SelectedValue = item.UnitOf;
+            cb_Units.SelectedValue = item.UnitSymbol;
+            btn_Add.Text = Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
-            btn_Add.Image = Properties.Resources.edit_icon;
+            btn_Add.Image = Resources.edit_icon;
 
-            var tags = _searchTagsHandler.GetList(MaterialItem.SearchTagsIds);
+            var tags = _searchTagsServices.GetList(MaterialItem.SearchTagsIds);
             tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
             if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
@@ -60,16 +57,12 @@ public partial class FiltecMaterial : BaseForm
                 tags_list.Text += tags_list.Delimiter;
             }
 
-            var suppliers = _suppliersServices.GeList(MaterialItem.Suppliers);
-            _dataSourceSuppliers = new SortableBindingList<Models.Supplier>(suppliers);
+            supplierComponent1.SetData(item.Suppliers);
         }
         else
         {
-            _dataSourceSuppliers = new SortableBindingList<Models.Supplier>();
+            supplierComponent1.SetData(new List<Guid>());
         }
-
-        btn_BorrarSuppliers.Enabled = btn_DetailsSuppliers.Enabled = _dataSourceSuppliers.Any();
-        dgw_Suppliers.DataSource = _dataSourceSuppliers;
     }
 
     private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)
@@ -102,7 +95,7 @@ public partial class FiltecMaterial : BaseForm
                 Amount = txt_Amount.GetDecimalValue(),
                 Price = txt_Price.Text.CurrencyToDecimal(),
                 SearchTagsIds = tags_list.GetAllTagsIds(),
-                Suppliers = _dataSourceSuppliers.Select(p => p.Id).ToList(),
+                Suppliers = supplierComponent1.GetSuppliersIds(),
                 CreateDateTime = MaterialItem?.CreateDateTime ?? DateTime.UtcNow,
             };
 
@@ -134,6 +127,7 @@ public partial class FiltecMaterial : BaseForm
                         txt_Name.Text = "";
                         txt_Amount.Text = "";
                         txt_Price.Text = "";
+                        supplierComponent1.SetData(new List<Guid>());
                     }
                     else
                     {
@@ -148,52 +142,4 @@ public partial class FiltecMaterial : BaseForm
         }
     }
 
-    private void btn_AgregarDescuento_Click(object sender, EventArgs e)
-    {
-        var form = _dependencyInjectionInvoker.GetForm<ManageSuppliers>();
-        form.OnInformationChange += (o, items) =>
-        {
-            _dataSourceSuppliers.Clear();
-            foreach (var item in items)
-            {
-                _dataSourceSuppliers.Add(item);
-            }
-            btn_BorrarSuppliers.Enabled = btn_DetailsSuppliers.Enabled = _dataSourceSuppliers.Any();
-        };
-        form.StartPosition = FormStartPosition.CenterParent;
-        form.ShowDialog(this);
-    }
-
-    private void btn_BorrarSuppliers_Click(object sender, EventArgs e)
-    {
-        var selectedRow = dgw_Suppliers.CurrentRow;
-        if (selectedRow is not null)
-        {
-            var rowIndex = selectedRow.Index;
-            _dataSourceSuppliers.RemoveAt(rowIndex);
-        }
-        else
-        {
-            MessageBox.Show(Resources.SelectRowForDelete);
-        }
-
-        btn_BorrarSuppliers.Enabled = btn_DetailsSuppliers.Enabled = _dataSourceSuppliers.Any();
-    }
-
-    private void btn_DetailsSuppliers_Click(object sender, EventArgs e)
-    {
-        var currentRow = dgw_Suppliers.CurrentRow;
-        if (currentRow is { DataBoundItem: Models.Supplier item })
-        {
-            var form = _dependencyInjectionInvoker.GetForm<Supplier>();
-            form.Item = item;
-            form.OnInformationChange += (o, ingredient) =>
-            {
-                var rowIndex = dgw_Suppliers.CurrentRow.Index;
-                _dataSourceSuppliers[rowIndex] = ingredient;
-            };
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog(this);
-        }
-    }
 }

@@ -502,7 +502,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             tags_list.Margin = new Padding(0);
             tags_list.Multiline = true;
             tags_list.Name = "tags_list";
-            tags_list.SearchTagsHandler = null;
+            tags_list.SearchTagsServices = null;
             tags_list.ShowClearButton = true;
             tags_list.Size = new Size(1483, 780);
             tags_list.TabIndex = 0;

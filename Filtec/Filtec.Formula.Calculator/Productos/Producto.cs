@@ -1,36 +1,36 @@
 ﻿using Library;
-using Prices.Calculation;
 using Services.Interface;
 using Services;
 using static System.Decimal;
-using Data.Interface;
 using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Prices.Calculation.Models;
-using Telerik.Windows.Diagrams.Core;
 
 namespace Filtec.Formula.Calculator.Productos
 {
     public partial class Producto : BaseForm
     {
-        private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
         private readonly IProductosService _productosService;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices searchTagsServices;
         public event EventHandler<Product> OnInformationChange;
         public Product? ProductoItem { get; set; }
         private readonly Dictionary<string, string> _unitTypes;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
-        public Producto(IProductosService productosService, IUnitOfTypesService unitOfTypesService, ISearchTagsHandler searchTagsHandler)
+        public Producto(IProductosService productosService, IUnitOfTypesService unitOfTypesService, ISearchTagsServices searchTagsServices,
+            ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
         {
-            _productosService = productosService;
-            _searchTagsHandler = searchTagsHandler;
             InitializeComponent();
-            HastaColumn.DoWork += HastaColumnOnDoWork; 
+            _productosService = productosService;
+            this.searchTagsServices = searchTagsServices;
             _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
             _unitTypes = unitOfTypesService.GetUnitTypes();
-            tags_list.SearchTagsHandler = searchTagsHandler;
+            tags_list.SearchTagsServices = searchTagsServices;
+
+            supplierComponent1.DependencyInjectionInvoker = dependencyInjectionInvoker;
+            supplierComponent1.SuppliersServices = suppliersServices;
         }
 
         private void Producto_Load(object sender, EventArgs e)
@@ -41,14 +41,14 @@ namespace Filtec.Formula.Calculator.Productos
 
             if (ProductoItem is not null)
             {
-                var producto = ProductoItem;
-                txt_Name.Text = producto.Name;
-                btn_Add.Text = Properties.Resources.Update;
+                var item = ProductoItem;
+                txt_Name.Text = item.Name;
+                btn_Add.Text = Resources.Update;
                 btn_Add.BackgroundColor = Color.Orange;
-                btn_Add.Image = Properties.Resources.edit_icon;
-                txt_PriceBruto.Text = producto.GrossPrice.ToString();
+                btn_Add.Image = Resources.edit_icon;
+                txt_PriceBruto.Text = item.GrossPrice.ToString();
 
-                var tags = _searchTagsHandler.GetList(ProductoItem.SearchTagsIds);
+                var tags = searchTagsServices.GetList(ProductoItem.SearchTagsIds);
                 tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
                 if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())
@@ -56,16 +56,16 @@ namespace Filtec.Formula.Calculator.Productos
                     tags_list.Text += tags_list.Delimiter;
                 }
 
-                numericUpDown_impuesto.Value = producto.Tax.ToType<decimal>();
-                numericUpDown_redondeo.Value = producto.Round;
-                txt_ganancia.Text = producto.Revenue.ToString();
-                numericUpDown_unidades.Value = producto.Amount;
-                cb_Type.SelectedValue = producto.UnitOf;
-                cb_Units.SelectedValue = producto.UnitSymbol; 
-                txt_PriceVenta.Text = producto.SalePrice.ToCurrency();
-                txt_precio_unidad.Text = producto.UnitPrice.ToCurrency();
+                numericUpDown_impuesto.Value = item.Tax.ToType<decimal>();
+                numericUpDown_redondeo.Value = item.Round;
+                txt_ganancia.Text = item.Revenue.ToString();
+                numericUpDown_unidades.Value = item.Amount;
+                cb_Type.SelectedValue = item.UnitOf;
+                cb_Units.SelectedValue = item.UnitSymbol; 
+                txt_PriceVenta.Text = item.SalePrice.ToCurrency();
+                txt_precio_unidad.Text = item.UnitPrice.ToCurrency();
 
-                if (producto.IsProfitPercentage)
+                if (item.IsProfitPercentage)
                 {
                     radioButton_Procentaje.Checked = true;
                 }
@@ -74,16 +74,15 @@ namespace Filtec.Formula.Calculator.Productos
                     radioButton_Neto.Checked = true;
                 }
 
-                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(producto.Discounts);
+                supplierComponent1.SetData(item.Suppliers);
+                volumeDiscountComponent1.SetData(item.Discounts);
             }
             else
             {
-                _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
+                supplierComponent1.SetData(new List<Guid>());
+                volumeDiscountComponent1.SetData(new List<DiscountItem>());
             }
 
-
-            dgw_Discounts.DataSource = _dataSourceDescuentoItems;
-            btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
 
             numericUpDown_impuesto.ValueChanged += numericUpDown1_ValueChanged;
             numericUpDown_unidades.ValueChanged += numericUpDown1_ValueChanged;
@@ -94,11 +93,6 @@ namespace Filtec.Formula.Calculator.Productos
 
         }
         private void numericUpDown1_ValueChanged(object sender, EventArgs e)
-        {
-            CalculatePrices();
-        }
-
-        private void CalculatePrices()
         {
             var temp = new Product
             {
@@ -112,90 +106,10 @@ namespace Filtec.Formula.Calculator.Productos
 
             temp.SetCalculatePrices();
 
-            UpdateDiscounts(temp);
+            volumeDiscountComponent1.UpdateDiscounts(temp);
 
             txt_PriceVenta.Text = temp.SalePrice.ToCurrency();
             txt_precio_unidad.Text = temp.UnitPrice.ToCurrency();
-        }
-
-        private void UpdateDiscounts(Product temp)
-        {
-            _dataSourceDescuentoItems.ForEach(item =>
-            {
-                item.CalculatePriceDiscount(temp);
-            });
-            dgw_Discounts.Refresh();
-        }
-
-        private void btn_AgregarDescuento_Click(object sender, EventArgs e)
-        {
-            var form = new VolumeDiscount.VolumeDiscount();
-            var last = _dataSourceDescuentoItems.LastOrDefault();
-            if (last is not null)
-            {
-                form.Incrementar(last);
-            }
-            form.OnInformationChange += (o, ingredient) =>
-            {
-                _dataSourceDescuentoItems.Add(ingredient);
-                _dataSourceDescuentoItems.ApplySort(p => p.From);
-
-                var temp = new Product
-                {
-                    Round = numericUpDown_redondeo.Value.ToType<int>(),
-                    UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
-                };
-                UpdateDiscounts(temp);
-
-                btn_AgregarDescuento.Enabled = btn_BorrarDescuento.Enabled = true;
-            };
-            form.StartPosition = FormStartPosition.CenterParent;
-            form.ShowDialog(this);
-        }
-
-        private void btn_ActualizarDescuento_Click(object sender, EventArgs e)
-        {
-            var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow is not null)
-            {
-                var rowIndex = selectedRow.Index;
-
-                var form = new VolumeDiscount.VolumeDiscount();
-                var result = _dataSourceDescuentoItems[rowIndex];
-                form.Descuento = result;
-
-                form.OnInformationChange += (o, descuento) =>
-                {
-                    _dataSourceDescuentoItems[rowIndex] = descuento;
-                    _dataSourceDescuentoItems.ApplySort(p => p.From);
-
-                    var temp = new Product
-                    {
-                        Round = numericUpDown_redondeo.Value.ToType<int>(),
-                        UnitPrice = txt_precio_unidad.Text.CurrencyToDecimal()
-                    };
-                    UpdateDiscounts(temp);
-                };
-
-                form.StartPosition = FormStartPosition.CenterParent;
-                form.ShowDialog(this);
-            }
-        }
-
-        private void btn_BorrarDescuento_Click(object sender, EventArgs e)
-        {
-            var selectedRow = dgw_Discounts.CurrentRow;
-            if (selectedRow is not null)
-            {
-                var rowIndex = selectedRow.Index;
-                _dataSourceDescuentoItems.RemoveAt(rowIndex);
-            }
-            else
-            {
-                MessageBox.Show(Resources.SelectRowForDelete);
-            }
-
-            btn_BorrarDescuento.Enabled = btn_ActualizarDescuento.Enabled = _dataSourceDescuentoItems.Any();
         }
 
         private void btn_Close_Click(object sender, EventArgs e)
@@ -224,12 +138,13 @@ namespace Filtec.Formula.Calculator.Productos
                     GrossPrice = txt_PriceBruto.GetDecimalValue(),
                     UnitOf = cb_Type.SelectedValue.ToString(),
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
-                    CreateDateTime = ProductoItem?.CreateDateTime ?? DateTime.UtcNow
+                    CreateDateTime = ProductoItem?.CreateDateTime ?? DateTime.UtcNow,
+                    Suppliers = supplierComponent1.GetSuppliersIds(),
                 };
 
                 formula.SearchTagsIds = tags_list.GetAllTagsIds();
 
-                formula.Discounts = _dataSourceDescuentoItems.ToList();
+                formula.Discounts = volumeDiscountComponent1.GetDiscountItem();
 
                 if (ProductoItem is not null)
                 {
@@ -254,17 +169,17 @@ namespace Filtec.Formula.Calculator.Productos
                         var result2 = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                         if (result2 == DialogResult.Yes)
                         {
-                            btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = false;
+                            supplierComponent1.SetData(new List<Guid>());
+                            volumeDiscountComponent1.SetData(new List<DiscountItem>());
                             txt_Name.Text = "";
                             txt_PriceBruto.Text = "";
                             txt_PriceVenta.Text = "";
                             txt_precio_unidad.Text = "";
-                            txt_ganancia.Text = @"10";
+                            txt_ganancia.Text = "";
                             radioButton_Procentaje.Checked = true;
                             numericUpDown_impuesto.Value = 1;
                             numericUpDown_redondeo.Value = 0;
                             numericUpDown_unidades.Value = 1;
-                            _dataSourceDescuentoItems.Clear();
                             tags_list.Clear();
                         }
                         else
@@ -278,12 +193,6 @@ namespace Filtec.Formula.Calculator.Productos
                     }
                 }
             }
-        }
-
-        private object? HastaColumnOnDoWork(object arg)
-        {
-            if (arg is not DiscountItem item) return null;
-            return item.To == null ? "∞" : item.To.ToString();
         }
 
         private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)

@@ -16,9 +16,9 @@ namespace Filtec.Formula.Calculator.Formulas
         private readonly Dictionary<string, string> _unitOfTypeList;
         private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
         private readonly IConverterService _converterService;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices _searchTagsHandler;
         private decimal currentPrice = 0;
-        public Items(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IConverterService converterService, ISearchTagsHandler searchTagsHandler)
+        public Items(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IConverterService converterService, ISearchTagsServices searchTagsHandler)
         {
             this.materialesService = materialesService;
             _converterService = converterService;

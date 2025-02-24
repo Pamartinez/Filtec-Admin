@@ -4,6 +4,12 @@
     <_LastSelectedProfileId>E:\Mis Proyectos\MoveImageHandler\MoveImageHandler\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="BaseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Controller\AutoCompleteBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="FiltecMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -22,7 +28,7 @@
     <Compile Update="Materials\FiltecMaterialsList.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Materials\ManageSuppliers.cs">
+    <Compile Update="Suppliers\ManageSuppliers.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Materials\UnionList.cs">
@@ -31,7 +37,7 @@
     <Compile Update="Productos\Producto.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Productos\ProductosLista.cs">
+    <Compile Update="Productos\ProductosList.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="SearchTags\SearchTag.cs">
@@ -39,6 +45,9 @@
     </Compile>
     <Compile Update="SearchTags\SearchTagsList.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Suppliers\SupplierComponent.cs">
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Suppliers\Contacts.cs">
       <SubType>Form</SubType>
@@ -51,6 +60,9 @@
     </Compile>
     <Compile Update="VolumeDiscount\VolumeDiscount.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="VolumeDiscount\VolumeDiscountComponent.cs">
+      <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>

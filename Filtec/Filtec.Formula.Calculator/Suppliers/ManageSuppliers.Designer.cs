@@ -1,4 +1,4 @@
-﻿namespace Filtec.Formula.Calculator.Materials
+﻿namespace Filtec.Formula.Calculator.Suppliers
 {
     partial class ManageSuppliers
     {

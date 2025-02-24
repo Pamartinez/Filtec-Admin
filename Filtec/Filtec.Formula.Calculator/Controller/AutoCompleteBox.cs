@@ -1,19 +1,23 @@
 ﻿using CustomControllers.WindowsForm;
-using Data.Interface;
 using Prices.Calculation.Models;
+using Services.Interface;
+using System.ComponentModel;
 
 namespace Filtec.Formula.Calculator.Controller;
 
 public class AutoCompleteBox : CustomRadAutoCompleteBox
 {
-    public ISearchTagsHandler SearchTagsHandler { get; set; }
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public ISearchTagsServices SearchTagsServices { get; set; }
     private List<SearchTag> Source = new();
 
     public void SetAutoCompleteDataSource()
     {
-        if (SearchTagsHandler is not null)
+        if (SearchTagsServices is not null)
         {
-            Source = SearchTagsHandler.GetList();
+            Source = SearchTagsServices.GetList();
             AutoCompleteDataSource = new BindingSource(Source, string.Empty);
         }
     }
@@ -27,7 +31,7 @@ public class AutoCompleteBox : CustomRadAutoCompleteBox
             foreach (var item in newItems)
             {
                 var searchTags = new SearchTag { Name = item.Text };
-                SearchTagsHandler.Add(searchTags);
+                SearchTagsServices.Add(searchTags);
                 Source.Add(searchTags);
                 results.Add(searchTags.Id);
             }

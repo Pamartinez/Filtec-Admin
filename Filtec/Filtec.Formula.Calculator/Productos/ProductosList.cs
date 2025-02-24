@@ -1,27 +1,25 @@
 ﻿using System.ComponentModel;
-using Data.Interface;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
-using Prices.Calculation;
 using Services.Interface;
 using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Productos
 {
-    public partial class ProductosLista : BaseForm
+    public partial class ProductosList : BaseForm
     {
         private readonly IProductosService _productosService;
         private readonly IUnitOfTypesService _unitOfTypesService;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices _searchTagsHandler;
         private readonly IExportServices _exportServices;
         private BindingList<Product> _dataSource;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public ProductosLista(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IExportServices exportServices)
+        public ProductosList(IProductosService productosService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsServices searchTagsHandler, IExportServices exportServices)
         {
             InitializeComponent();
             _productosService = productosService;

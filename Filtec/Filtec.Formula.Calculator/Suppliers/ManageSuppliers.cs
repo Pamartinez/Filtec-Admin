@@ -1,14 +1,13 @@
 ﻿using Filtec.Services.Interface;
 using Prices.Calculation;
-using Prices.Calculation.Models;
 
-namespace Filtec.Formula.Calculator.Materials
+namespace Filtec.Formula.Calculator.Suppliers
 {
     public partial class ManageSuppliers : BaseForm
     {
         private readonly ISuppliersServices _suppliersServices;
         public event EventHandler<List<Models.Supplier>> OnInformationChange;
-        public Material? MaterialItem { get; set; }
+        public List<Guid> SuppliersId { get; set; } = new();
         public ManageSuppliers(ISuppliersServices suppliersServices)
         {
             _suppliersServices = suppliersServices;
@@ -17,14 +16,13 @@ namespace Filtec.Formula.Calculator.Materials
 
         private void ManageSuppliers_Load(object sender, EventArgs e)
         {
-            var selected = MaterialItem?.Suppliers ?? new List<Guid>();
             var items = _suppliersServices.GetList();
             foreach (var item in items)
             {
                 var node = new TreeNode(item.Name)
                 {
                     Tag = item,
-                    Checked = selected.Contains(item.Id)
+                    Checked = SuppliersId.Contains(item.Id)
                 };
                 treeView1.Nodes.Add(node);
             }

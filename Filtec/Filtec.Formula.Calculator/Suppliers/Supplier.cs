@@ -1,25 +1,25 @@
-﻿using Data.Interface;
-using Filtec.Formula.Calculator.Properties;
+﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Services.Interface;
 using Library;
 using Prices.Calculation;
+using Services.Interface;
 
 namespace Filtec.Formula.Calculator.Suppliers
 {
     public partial class Supplier : BaseForm
     {
         private readonly ISuppliersServices _suppliersServices;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices searchTagsServices;
         public event EventHandler<Models.Supplier> OnInformationChange;
         public Models.Supplier? Item { get; set; }
         private SortableBindingList<Models.SupplierContact> _dataSourceSuppliers;
 
-        public Supplier(ISuppliersServices suppliersServices, ISearchTagsHandler searchTagsHandler)
+        public Supplier(ISuppliersServices suppliersServices, ISearchTagsServices searchTagsServices)
         {
-            _suppliersServices = suppliersServices;
-            _searchTagsHandler = searchTagsHandler;
             InitializeComponent();
-            tags_list.SearchTagsHandler = searchTagsHandler;
+            _suppliersServices = suppliersServices;
+            this.searchTagsServices = searchTagsServices;
+            tags_list.SearchTagsServices = searchTagsServices;
         }
 
         private void Supplier_Load(object sender, EventArgs e)
@@ -38,7 +38,7 @@ namespace Filtec.Formula.Calculator.Suppliers
                 btn_Add.BackgroundColor = Color.Orange; 
                 btn_Add.Image = Properties.Resources.edit_icon;
 
-                var tags = _searchTagsHandler.GetList(Item.SearchTagsIds);
+                var tags = searchTagsServices.GetList(Item.SearchTagsIds);
                 tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
 
                 if (tags_list.Text.IsNotNullOrWhiteSpaceOrEmpty())

@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using Data.Interface;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Library;
@@ -14,10 +13,10 @@ public partial class FormulaList : BaseForm
     private readonly IFormulasService _formulasService;
     private BindingList<Prices.Calculation.Models.Formula> _dataSource;
     private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-    private readonly ISearchTagsHandler _searchTagsHandler;
+    private readonly ISearchTagsServices _searchTagsHandler;
     private readonly IExportServices _exportServices;
 
-    public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IExportServices exportServices)
+    public FormulaList(IFormulasService formulasService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsServices searchTagsHandler, IExportServices exportServices)
     {
         InitializeComponent();
         _formulasService = formulasService;

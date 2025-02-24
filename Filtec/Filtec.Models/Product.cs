@@ -21,4 +21,5 @@ public class Product : BaseItemWithTags, IProduct
     [JsonIgnore]
     public decimal UnitPrice { get; set; }
     public List<DiscountItem> Discounts { get; set; } = [];
+    public List<Guid> Suppliers { get; set; }
 }

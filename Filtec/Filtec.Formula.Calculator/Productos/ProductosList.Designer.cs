@@ -5,7 +5,7 @@ using Filtec.Formula.Calculator.Properties;
 
 namespace Filtec.Formula.Calculator.Productos
 {
-    partial class ProductosLista
+    partial class ProductosList
     {
         /// <summary>
         /// Required designer variable.
@@ -408,7 +408,7 @@ namespace Filtec.Formula.Calculator.Productos
             Controls.Add(splitContainer2);
             Location = new Point(978, 24);
             Margin = new Padding(2, 3, 2, 3);
-            Name = "ProductosLista";
+            Name = "ProductosList";
             Text = "Productos";
             Load += ProductosLista_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();

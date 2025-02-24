@@ -35,7 +35,7 @@ namespace Filtec.Formula.Calculator
 
         private void btn_Products_Click(object sender, EventArgs e)
         {
-            ShowForm<ProductosLista>();
+            ShowForm<ProductosList>();
         }
 
         private void btn_SearchTags_Click(object sender, EventArgs e)

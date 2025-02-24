@@ -53,21 +53,25 @@ namespace Services
             product.UnitPrice = precioUnidades.ToRoundUp(round);
         }
 
-        public static void CalculatePriceDiscount(this DiscountItem discount, IProduct product)
-        {
-            if (discount.Discount == 0)
-                discount.Price = product.UnitPrice.ToRoundUp(product.Round);
-            else
-            {
-                var value = product.UnitPrice * (1 - discount.Discount / 100);
-                discount.Price = value.ToRoundUp(product.Round);
-            }
-
-        }
-
         public static void CalculatePriceDiscount(this List<DiscountItem> discounts, IProduct product)
         {
-          discounts.ForEach(p=> p.CalculatePriceDiscount(product));
+            discounts.ForEach(p => p.CalculatePriceDiscount(product));
+        }
+
+        public static void CalculatePriceDiscount(this DiscountItem discount, IProduct product)
+        {
+            discount.CalculatePriceDiscount(product.Round, product.UnitPrice);
+        }
+
+        public static void CalculatePriceDiscount(this DiscountItem discount, int round, decimal unitPrice)
+        {
+            if (discount.Discount == 0)
+                discount.Price = unitPrice.ToRoundUp(round);
+            else
+            {
+                var value = unitPrice * (1 - discount.Discount / 100);
+                discount.Price = value.ToRoundUp(round);
+            }
         }
     }
 }

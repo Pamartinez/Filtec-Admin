@@ -16,17 +16,17 @@ namespace Filtec.Formula.Calculator.Materials
         private readonly IUnitOfTypesService _unitOfTypesService;
         private readonly IExportServices _exportServices;
         private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-        private readonly ISearchTagsHandler _searchTagsHandler;
+        private readonly ISearchTagsServices _searchTagsServices;
         private BindingList<Material> _dataSource;
         private readonly Dictionary<string, string> _unitTypes;
 
-        public FiltecMaterialsList(IMaterialsWithSuppliersServices materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsHandler searchTagsHandler, IExportServices exportServices)
+        public FiltecMaterialsList(IMaterialsWithSuppliersServices materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsServices searchTagsServices, IExportServices exportServices)
         {
             InitializeComponent();
             _materialesService = materialesService;
             _unitOfTypesService = unitOfTypesService;
             _dependencyInjectionInvoker = dependencyInjectionInvoker;
-            _searchTagsHandler = searchTagsHandler;
+            _searchTagsServices = searchTagsServices;
             _exportServices = exportServices;
             _unitTypes = unitOfTypesService.GetUnitTypes();
             Unidades.DoWork += UnitOfOnDoWork;
@@ -35,7 +35,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void MaterialesLista_Load(object sender, EventArgs e)
         {
             var tags = _materialesService.GetAllTags();
-            var source = _searchTagsHandler.GetList(tags);
+            var source = _searchTagsServices.GetList(tags);
             filter_Tags.AutoCompleteDataSource = new BindingSource(source, string.Empty);
             filter_Tags.Items.CollectionChanged += OnItemsCollectionChanged;
             LoadData();
