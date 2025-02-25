@@ -1,21 +1,20 @@
 ﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
-using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
 
 namespace Filtec.Formula.Calculator.Materials;
 
-public partial class FiltecMaterial : BaseForm
+public partial class Material : BaseForm
 {
     private readonly ISearchTagsServices _searchTagsServices;
     private readonly IMaterialesService materialesService;
-    public event EventHandler<Material> OnInformationChange;
-    public Material? MaterialItem { get; set; }
+    public event EventHandler<Models.Material> OnInformationChange;
+    public Models.Material? MaterialItem { get; set; }
     private readonly Dictionary<string, string> _unitTypes;
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
-    public FiltecMaterial(ISearchTagsServices searchTagsServices, IUnitOfTypesService unitOfTypesService, 
+    public Material(ISearchTagsServices searchTagsServices, IUnitOfTypesService unitOfTypesService, 
         IMaterialesService materialesService, ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
     {
         InitializeComponent();
@@ -83,7 +82,7 @@ public partial class FiltecMaterial : BaseForm
 
         if (valid)
         {
-            var model = new Material
+            var model = new Models.Material
             {
                 Id = MaterialItem?.Id ?? Guid.Empty,
                 Name = txt_Name.Text,

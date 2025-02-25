@@ -7,17 +7,17 @@ using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Materials;
 
-public partial class FiltecMaterialsList : BaseForm
+public partial class MaterialsList : BaseForm
 {
     private readonly IMaterialesService _materialesService;
     private readonly IUnitOfTypesService _unitOfTypesService;
     private readonly IExportServices _exportServices;
     private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
     private readonly ISearchTagsServices _searchTagsServices;
-    private BindingList<Material> _dataSource;
+    private BindingList<Models.Material> _dataSource;
     private readonly Dictionary<string, string> _unitTypes;
 
-    public FiltecMaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsServices searchTagsServices, IExportServices exportServices)
+    public MaterialsList(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IFormDependencyInjectionInvoker dependencyInjectionInvoker, ISearchTagsServices searchTagsServices, IExportServices exportServices)
     {
         InitializeComponent();
         _materialesService = materialesService;
@@ -40,21 +40,21 @@ public partial class FiltecMaterialsList : BaseForm
 
     private object? MontoOnDoWork(object arg)
     {
-        if (arg is not Material item) return null;
+        if (arg is not Models.Material item) return null;
 
         return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
     }
 
     private object? UnitOfOnDoWork(object arg)
     {
-        if (arg is not Material item) return null;
+        if (arg is not Models.Material item) return null;
 
         return _unitTypes.GetValueOrDefault(item.UnitOf);
     }
 
     private void btn_Add_Click(object sender, EventArgs e)
     {
-        var form = _dependencyInjectionInvoker.GetForm<FiltecMaterial>();
+        var form = _dependencyInjectionInvoker.GetForm<Material>();
         form.OnInformationChange += (o, item) =>
         {
             _dataSource.Add(item);
@@ -67,7 +67,7 @@ public partial class FiltecMaterialsList : BaseForm
     private void btn_Union_Click(object sender, EventArgs e)
     {
         var currentRow = dgw_Items.CurrentRow;
-        if (currentRow is { DataBoundItem: Material item })
+        if (currentRow is { DataBoundItem: Models.Material item })
         {
             var form = _dependencyInjectionInvoker.GetForm<UnionList>();
             form.MaterialId = item.Id;
@@ -79,9 +79,9 @@ public partial class FiltecMaterialsList : BaseForm
     private void btn_Edit_Click(object sender, EventArgs e)
     {
         var currentRow = dgw_Items.CurrentRow;
-        if (currentRow is { DataBoundItem: Material item })
+        if (currentRow is { DataBoundItem: Models.Material item })
         {
-            var form = _dependencyInjectionInvoker.GetForm<FiltecMaterial>();
+            var form = _dependencyInjectionInvoker.GetForm<Material>();
             form.MaterialItem = item;
             form.OnInformationChange += (o, ingredient) =>
             {
@@ -96,7 +96,7 @@ public partial class FiltecMaterialsList : BaseForm
     private void btn_Remove_Click(object sender, EventArgs e)
     {
         var currentRow = dgw_Items.CurrentRow;
-        if (currentRow is { DataBoundItem: Material item })
+        if (currentRow is { DataBoundItem: Models.Material item })
         {
             var id = item.Id;
             if (_materialesService.CanByDeleted(id))
@@ -157,7 +157,7 @@ public partial class FiltecMaterialsList : BaseForm
         btn_Export.Enabled = btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
         var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
         var products = _materialesService.GetList(tags);
-        _dataSource = new BindingList<Material>(products);
+        _dataSource = new BindingList<Models.Material>(products);
         dgw_Items.DataSource = _dataSource;
         btn_Add.Enabled = true;
         btn_Export.Enabled = btn_Union.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();

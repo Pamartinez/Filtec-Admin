@@ -128,7 +128,7 @@ public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILo
 
     internal void ParallelRequest(List<T> items, Action<SqlConnection, T> func)
     {
-        var options = new ParallelOptions { MaxDegreeOfParallelism = applicationDbContext.MaxDegreeOfParallelism };
+        var options = new ParallelOptions { MaxDegreeOfParallelism =1 };
         Parallel.ForEach(items, options, (item, cancellationToken) =>
         {
             try

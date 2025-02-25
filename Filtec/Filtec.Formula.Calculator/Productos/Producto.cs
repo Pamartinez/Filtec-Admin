@@ -138,11 +138,11 @@ public partial class Producto : BaseForm
                 UnitSymbol = cb_Units.SelectedValue.ToString(),
                 CreateDateTime = ProductoItem?.CreateDateTime ?? DateTime.UtcNow,
                 Suppliers = supplierComponent1.GetSuppliersIds(),
+                SearchTagsIds = tags_list.GetAllTagsIds(),
+                Discounts = volumeDiscountComponent1.GetDiscountItem()
             };
 
-            formula.SearchTagsIds = tags_list.GetAllTagsIds();
-
-            formula.Discounts = volumeDiscountComponent1.GetDiscountItem();
+            formula.SetCalculatePrices();
 
             if (ProductoItem is not null)
             {

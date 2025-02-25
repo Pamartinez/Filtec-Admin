@@ -20,7 +20,7 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogg
     private string SelectSubTables = @"
 SELECT * FROM Products_Discounts where ProductId = @Id;
 SELECT SearchTagId FROM Products_SearchTags where ProductId = @Id;
-SELECT SuppliersId FROM Products_Suppliers where ProductId = @Id;""
+SELECT SuppliersId FROM Products_Suppliers where ProductId = @Id;
 ";
 
     internal override string SqlAdd => @"INSERT INTO Products
@@ -79,11 +79,13 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
     public override List<Product> GetList()
     {
         var items = base.GetList();
-        ParallelRequest(items, (connection, item) => {
+        ParallelRequest(items, (connection, item) =>
+        {
             using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = item.Id }))
             {
                 item.Discounts = multi.Read<DiscountItem>().ToList();
                 item.SearchTagsIds = multi.Read<Guid>().ToList();
+                item.Suppliers = multi.Read<Guid>().ToList();
             }
         });
 
@@ -96,11 +98,12 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
         {
             using (var multi = connection.QueryMultiple(SqlSelectSingle, new { Id = id }))
             {
-                var product = multi.ReadFirst<Product>();
-                product.Discounts = multi.Read<DiscountItem>().ToList();
-                product.SearchTagsIds = multi.Read<Guid>().ToList();
+                var item = multi.ReadFirst<Product>();
+                item.Discounts = multi.Read<DiscountItem>().ToList();
+                item.SearchTagsIds = multi.Read<Guid>().ToList();
+                item.Suppliers = multi.Read<Guid>().ToList();
 
-                return product;
+                return item;
             }
         });
         return result;
@@ -119,10 +122,10 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
     public override void AddRows(Product item, SqlTransaction transaction)
     {
         var suppliers = item.Suppliers.Select(id => new { ProductId = item.Id, SuppliersId = id });
-        transaction.Execute("INSERT INTO Products(ProductId,SuppliersId) VALUES (@ProductId, @SuppliersId)", suppliers);
+        transaction.Execute("INSERT INTO Products_Suppliers(ProductId,SuppliersId) VALUES (@ProductId, @SuppliersId)", suppliers);
 
         var discounts = item.Discounts.Select(discount => new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
-        transaction.Execute("INSERT INTO Products_Discounts(ProductId,From,To,Discount) VALUES (@ProductId, @From, @To, @Discount)", discounts);
+        transaction.Execute("INSERT INTO Products_Discounts(ProductId,[From],[To],Discount) VALUES (@ProductId, @From, @To, @Discount)", discounts);
 
         var searchTags = item.SearchTagsIds.Select(searchTagsId => new { ProductId = item.Id, SearchTagId = searchTagsId });
         transaction.Execute("INSERT INTO Products_SearchTags(ProductId,SearchTagId) VALUES (@ProductId, @SearchTagId)", searchTags);

@@ -77,8 +77,8 @@ DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
             using (var multi = connection.QueryMultiple(SqlSelectSingle, new { Id = id }))
             {
                 var product = multi.ReadFirst<Material>();
-                product.Suppliers = multi.Read<Guid>().ToList();
                 product.SearchTagsIds = multi.Read<Guid>().ToList();
+                product.Suppliers = multi.Read<Guid>().ToList();
 
                 return product;
             }

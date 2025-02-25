@@ -19,7 +19,7 @@ public partial class MainForm : Form
 
     public void btn_Materials_Click(object sender, EventArgs e)
     {
-        ShowForm<FiltecMaterialsList>();
+        ShowForm<MaterialsList>();
     }
     private void btn_Suppliers_Click(object sender, EventArgs e)
     {

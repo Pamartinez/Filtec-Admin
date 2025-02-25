@@ -8,6 +8,8 @@ using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Formula.Calculator.Services;
+using Filtec.Formula.Calculator.Formulas;
+using Filtec.Formula.Calculator.SearchTags;
 
 namespace Filtec.Formula.Calculator;
 
@@ -19,6 +21,7 @@ internal static class Program
     [STAThread]
     static void Main()
     {
+
         ApplicationConfiguration.Initialize();
 
         var culture = new CultureInfo("es-CR")
@@ -50,7 +53,7 @@ internal static class Program
         var service = servicesCollection.BuildServiceProvider();
         servicesCollection.AddSingleton(_ => service);
 
-        var form = service.GetRequiredService<ProductosList>();
+        var form = service.GetRequiredService<MainForm>();
         Application.Run(form);
 
     }
@@ -64,9 +67,17 @@ internal static class Program
         service.AddTransient<ProductosList>();
         service.AddTransient<Producto>();
 
-        service.AddTransient<FiltecMaterialsList>();
-        service.AddTransient<FiltecMaterial>();
-        service.AddTransient<ManageSuppliers>();
+        service.AddTransient<MaterialsList>();
+        service.AddTransient<Material>();
+        service.AddTransient<ManageSuppliers>(); 
+        service.AddTransient<UnionList>();
+
+        service.AddTransient<FormulaList>();
+        service.AddTransient<Formulas.Formula>();
+        service.AddTransient<Items>();
+
+        service.AddTransient<SearchTagsList>();
+        service.AddTransient<SearchTag>();
 
         service.AddTransient<SuppliersList>();
         service.AddTransient<Supplier>();

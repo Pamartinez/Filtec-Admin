@@ -210,11 +210,9 @@ internal class ExportServices(
                 worksheet.Rows(start, rowIndex).Group();
                 worksheet.Rows(start, rowIndex).Collapse();
             }
-
-            var rowFinal = rowIndex; // Final row after all discount rows
-
+            
             // Apply a single border around the entire product block (product + discounts)
-            var range = worksheet.Range(rowStart, 1, rowFinal, 5);
+            var range = worksheet.Range(rowStart, 1, rowIndex, 5);
             range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
         }
 
@@ -284,14 +282,39 @@ internal class ExportServices(
         var rowIndex = 1;
 
         worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Proveedores", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
-        foreach (var row in exportConfiguration.Items)
+        var group = exportConfiguration.Items.GroupBy(p => p.LogicalId);
+        foreach (var row in group)
         {
             rowIndex += 1;
-            worksheet.CreateCell(rowIndex, 1, row.LogicalId);
-            worksheet.CreateCell(rowIndex, 2, row.Name);
+            var rowStart = rowIndex;
+            worksheet.CreateCell(rowIndex, 1, row.Key);
+            worksheet.CreateCell(rowIndex, 2, row.Count());
+
+            if (row.Any())
+            {
+                rowIndex += 2;
+                worksheet.CreateCell(rowIndex, 2, "Nombre", ActionHeaderSecondHeader);
+
+                foreach (var r in row)
+                {
+                    rowIndex += 1;
+                    worksheet.CreateCell(rowIndex, 2, r.Name);
+                }
+
+                rowIndex += 1;
+                worksheet.CreateCell(rowIndex, 1, " ");
+                // Grouping the rows under "Vegetables" and collapsing them
+                var start = rowIndex - row.Count() - 2;
+                worksheet.Rows(start, rowIndex).Group();
+                worksheet.Rows(start, rowIndex).Collapse();
+            }
+
+            // Apply a single border around the entire product block (product + discounts)
+            var range = worksheet.Range(rowStart, 1, rowIndex, 2);
+            range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
         }
 
         AddStyleToSheet(worksheet);

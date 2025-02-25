@@ -19,8 +19,10 @@ public class Product : BaseItemWithTags, IProduct
     [JsonIgnore]
     public decimal UnitPrice { get; set; }
     public List<DiscountItem> Discounts { get; set; } = [];
-    public List<Guid> Suppliers { get; set; }
+    public List<Guid> Suppliers { get; set; } = [];
 
+    [JsonIgnore]
+    public int SupplierCount => Suppliers.Count;
     public string LogicalId => $"{SupplierITem.Product}{LogicalIdNumber}";
     public int LogicalIdNumber { get; set; }
 }

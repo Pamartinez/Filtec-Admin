@@ -4,7 +4,7 @@ using Filtec.Formula.Calculator.Suppliers;
 
 namespace Filtec.Formula.Calculator.Materials
 {
-    partial class FiltecMaterial
+    partial class Material
     {
         /// <summary>
         /// Required designer variable.
@@ -33,7 +33,7 @@ namespace Filtec.Formula.Calculator.Materials
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FiltecMaterial));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Material));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             supplierComponent1 = new SupplierComponent();
@@ -308,7 +308,7 @@ namespace Filtec.Formula.Calculator.Materials
             Controls.Add(panel1);
             Controls.Add(tabControl1);
             Margin = new Padding(5);
-            Name = "FiltecMaterial";
+            Name = "Material";
             Text = "Material";
             Load += FiltecMaterial_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();

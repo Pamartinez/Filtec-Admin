@@ -15,7 +15,7 @@ public class Material : BaseItemWithTags
 
     public string LogicalId => $"{SupplierITem.Material}{LogicalIdNumber}";
     public int LogicalIdNumber { get; set; }
-    public List<Guid> Suppliers { get; set; }
+    public List<Guid> Suppliers { get; set; } = [];
 }
 
 public class MaterialSupplier: ISupplier

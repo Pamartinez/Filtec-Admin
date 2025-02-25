@@ -92,8 +92,12 @@ public class ExportBase
         // Adjust column widths for better visibility
         worksheet.Columns().AdjustToContents();
 
-        worksheet.Protect()
-            .AllowElement(XLSheetProtectionElements.Everything);
+        worksheet.Protect("LeonardoPaniagua")
+            .AllowElement(XLSheetProtectionElements.FormatColumns)
+            .AllowElement(XLSheetProtectionElements.FormatRows)
+            .AllowElement(XLSheetProtectionElements.SelectEverything)
+            .AllowElement(XLSheetProtectionElements.Sort)
+            .AllowElement(XLSheetProtectionElements.AutoFilter);
     }
 
     protected void Export(string savePath, Action<XLWorkbook> action)

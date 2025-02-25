@@ -62,7 +62,7 @@
             btn_Products.ForeColor = Color.White;
             btn_Products.Image = Properties.Resources.products;
             btn_Products.ImeMode = ImeMode.NoControl;
-            btn_Products.Location = new Point(707, 28);
+            btn_Products.Location = new Point(248, 28);
             btn_Products.Margin = new Padding(4);
             btn_Products.Name = "btn_Products";
             btn_Products.Padding = new Padding(11, 0, 0, 0);
@@ -114,7 +114,7 @@
             btn_Suppliers.ForeColor = Color.White;
             btn_Suppliers.Image = Properties.Resources.Suppliers;
             btn_Suppliers.ImeMode = ImeMode.NoControl;
-            btn_Suppliers.Location = new Point(248, 28);
+            btn_Suppliers.Location = new Point(707, 28);
             btn_Suppliers.Margin = new Padding(4);
             btn_Suppliers.Name = "btn_Suppliers";
             btn_Suppliers.Padding = new Padding(11, 0, 0, 0);
@@ -303,7 +303,7 @@
             tabPage1.Size = new Size(200, 100);
             tabPage1.TabIndex = 0;
             // 
-            // FiltecMainForm
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;

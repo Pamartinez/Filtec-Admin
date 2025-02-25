@@ -100,7 +100,7 @@
             Controls.Add(treeView1);
             Margin = new Padding(5);
             Name = "ManageSuppliers";
-            Text = "ManageSuppliers";
+            Text = "Manego de Proveedores";
             Load += ManageSuppliers_Load;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ResumeLayout(false);

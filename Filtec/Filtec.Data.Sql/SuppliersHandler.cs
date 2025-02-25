@@ -47,6 +47,8 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
     internal override string SqlDeleteDiscountsAndSearchTags => @"
 DELETE FROM Suppliers_SearchTags WHERE SupplierId = @Id;
 DELETE FROM Suppliers_Contact WHERE SupplierId = @Id;
+DELETE FROM Materials_Suppliers where SupplierId = @Id;
+DELETE FROM Products_Suppliers where SupplierId = @Id;
 ";
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Suppliers_SearchTags AS pst ON st.Id = pst.SearchTagId";
     internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Suppliers_SearchTags AS pst INNER JOIN Suppliers AS p ON pst.SupplierId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
