@@ -1,5 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-using Prices.Calculation.Models.BaseItems;
+using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
 
@@ -23,5 +23,10 @@ public class SupplierContact
     public DateTime UpdateDateTime { get; set; }
     [JsonIgnore]
     public bool IsUpdate { get; set; }
-
 }
+
+public static class SupplierITem
+{
+    public static string Product => "P";
+    public static string Material => "M";
+} 

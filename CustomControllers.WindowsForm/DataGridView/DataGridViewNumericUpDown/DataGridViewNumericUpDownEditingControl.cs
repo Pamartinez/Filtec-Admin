@@ -1,352 +1,351 @@
-namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown
+namespace CustomControllers.WindowsForm.DataGridView.DataGridViewNumericUpDown;
+
+/// <summary>
+/// Defines the editing control for the DataGridViewNumericUpDownCell custom cell type.
+/// </summary>
+[System.Drawing.ToolboxBitmap("NumericUpDown.bmp")]
+class DataGridViewNumericUpDownEditingControl : NumericUpDown, IDataGridViewEditingControl
 {
+    // Needed to forward keyboard messages to the child TextBox control.
+    [System.Runtime.InteropServices.DllImport("USER32.DLL", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+    // The grid that owns this editing control
+    private System.Windows.Forms.DataGridView dataGridView;
+    // Stores whether the editing control's value has changed or not
+    private bool valueChanged;
+    // Stores the row index in which the editing control resides
+    private int rowIndex;
+
     /// <summary>
-    /// Defines the editing control for the DataGridViewNumericUpDownCell custom cell type.
+    /// Constructor of the editing control class
     /// </summary>
-    [System.Drawing.ToolboxBitmap("NumericUpDown.bmp")]
-    class DataGridViewNumericUpDownEditingControl : NumericUpDown, IDataGridViewEditingControl
+    public DataGridViewNumericUpDownEditingControl()
     {
-        // Needed to forward keyboard messages to the child TextBox control.
-        [System.Runtime.InteropServices.DllImport("USER32.DLL", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
-        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+        // The editing control must not be part of the tabbing loop
+        this.TabStop = false;
+    }
 
-        // The grid that owns this editing control
-        private System.Windows.Forms.DataGridView dataGridView;
-        // Stores whether the editing control's value has changed or not
-        private bool valueChanged;
-        // Stores the row index in which the editing control resides
-        private int rowIndex;
+    // Beginning of the IDataGridViewEditingControl interface implementation
 
-        /// <summary>
-        /// Constructor of the editing control class
-        /// </summary>
-        public DataGridViewNumericUpDownEditingControl()
+    /// <summary>
+    /// Property which caches the grid that uses this editing control
+    /// </summary>
+    public virtual System.Windows.Forms.DataGridView EditingControlDataGridView
+    {
+        get
         {
-            // The editing control must not be part of the tabbing loop
-            this.TabStop = false;
+            return this.dataGridView;
         }
-
-        // Beginning of the IDataGridViewEditingControl interface implementation
-
-        /// <summary>
-        /// Property which caches the grid that uses this editing control
-        /// </summary>
-        public virtual System.Windows.Forms.DataGridView EditingControlDataGridView
+        set
         {
-            get
-            {
-                return this.dataGridView;
-            }
-            set
-            {
-                this.dataGridView = value;
-            }
+            this.dataGridView = value;
         }
+    }
 
-        /// <summary>
-        /// Property which represents the current formatted value of the editing control
-        /// </summary>
-        public virtual object EditingControlFormattedValue
+    /// <summary>
+    /// Property which represents the current formatted value of the editing control
+    /// </summary>
+    public virtual object EditingControlFormattedValue
+    {
+        get
         {
-            get
-            {
-                return GetEditingControlFormattedValue(DataGridViewDataErrorContexts.Formatting);
-            }
-            set
-            {
-                this.Text = (string) value;
-            }
+            return GetEditingControlFormattedValue(DataGridViewDataErrorContexts.Formatting);
         }
-
-        /// <summary>
-        /// Property which represents the row in which the editing control resides
-        /// </summary>
-        public virtual int EditingControlRowIndex
+        set
         {
-            get
-            {
-                return this.rowIndex;
-            }
-            set
-            {
-                this.rowIndex = value;
-            }
+            this.Text = (string) value;
         }
+    }
 
-        /// <summary>
-        /// Property which indicates whether the value of the editing control has changed or not
-        /// </summary>
-        public virtual bool EditingControlValueChanged
+    /// <summary>
+    /// Property which represents the row in which the editing control resides
+    /// </summary>
+    public virtual int EditingControlRowIndex
+    {
+        get
         {
-            get
-            {
-                return this.valueChanged;
-            }
-            set
-            {
-                this.valueChanged = value;
-            }
+            return this.rowIndex;
         }
-
-        /// <summary>
-        /// Property which determines which cursor must be used for the editing panel,
-        /// i.e. the parent of the editing control.
-        /// </summary>
-        public virtual Cursor EditingPanelCursor
+        set
         {
-            get
-            {
-                return Cursors.Default;
-            }
+            this.rowIndex = value;
         }
+    }
 
-        /// <summary>
-        /// Property which indicates whether the editing control needs to be repositioned 
-        /// when its value changes.
-        /// </summary>
-        public virtual bool RepositionEditingControlOnValueChange
+    /// <summary>
+    /// Property which indicates whether the value of the editing control has changed or not
+    /// </summary>
+    public virtual bool EditingControlValueChanged
+    {
+        get
         {
-            get
-            {
-                return false;
-            }
+            return this.valueChanged;
         }
-
-        /// <summary>
-        /// Method called by the grid before the editing control is shown so it can adapt to the 
-        /// provided cell style.
-        /// </summary>
-        public virtual void ApplyCellStyleToEditingControl(DataGridViewCellStyle dataGridViewCellStyle)
+        set
         {
-            this.Font = dataGridViewCellStyle.Font;
-            if (dataGridViewCellStyle.BackColor.A < 255)
-            {
-                // The NumericUpDown control does not support transparent back colors
-                Color opaqueBackColor = Color.FromArgb(255, dataGridViewCellStyle.BackColor);
-                this.BackColor = opaqueBackColor;
-                this.dataGridView.EditingPanel.BackColor = opaqueBackColor;
-            }
-            else
-            {
-                this.BackColor = dataGridViewCellStyle.BackColor;
-            }
-            this.ForeColor = dataGridViewCellStyle.ForeColor;
-            this.TextAlign = DataGridViewNumericUpDownCell.TranslateAlignment(dataGridViewCellStyle.Alignment);
+            this.valueChanged = value;
         }
+    }
 
-        /// <summary>
-        /// Method called by the grid on keystrokes to determine if the editing control is
-        /// interested in the key or not.
-        /// </summary>
-        public virtual bool EditingControlWantsInputKey(Keys keyData, bool dataGridViewWantsInputKey)
+    /// <summary>
+    /// Property which determines which cursor must be used for the editing panel,
+    /// i.e. the parent of the editing control.
+    /// </summary>
+    public virtual Cursor EditingPanelCursor
+    {
+        get
         {
-            switch (keyData & Keys.KeyCode)
+            return Cursors.Default;
+        }
+    }
+
+    /// <summary>
+    /// Property which indicates whether the editing control needs to be repositioned 
+    /// when its value changes.
+    /// </summary>
+    public virtual bool RepositionEditingControlOnValueChange
+    {
+        get
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Method called by the grid before the editing control is shown so it can adapt to the 
+    /// provided cell style.
+    /// </summary>
+    public virtual void ApplyCellStyleToEditingControl(DataGridViewCellStyle dataGridViewCellStyle)
+    {
+        this.Font = dataGridViewCellStyle.Font;
+        if (dataGridViewCellStyle.BackColor.A < 255)
+        {
+            // The NumericUpDown control does not support transparent back colors
+            Color opaqueBackColor = Color.FromArgb(255, dataGridViewCellStyle.BackColor);
+            this.BackColor = opaqueBackColor;
+            this.dataGridView.EditingPanel.BackColor = opaqueBackColor;
+        }
+        else
+        {
+            this.BackColor = dataGridViewCellStyle.BackColor;
+        }
+        this.ForeColor = dataGridViewCellStyle.ForeColor;
+        this.TextAlign = DataGridViewNumericUpDownCell.TranslateAlignment(dataGridViewCellStyle.Alignment);
+    }
+
+    /// <summary>
+    /// Method called by the grid on keystrokes to determine if the editing control is
+    /// interested in the key or not.
+    /// </summary>
+    public virtual bool EditingControlWantsInputKey(Keys keyData, bool dataGridViewWantsInputKey)
+    {
+        switch (keyData & Keys.KeyCode)
+        {
+            case Keys.Right:
             {
-                case Keys.Right:
+                if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
                 {
-                    if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
-                    {
-                        // If the end of the selection is at the end of the string,
-                        // let the DataGridView treat the key message
-                        if ((this.RightToLeft == RightToLeft.No && !(textBox.SelectionLength == 0 && textBox.SelectionStart == textBox.Text.Length)) ||
-                            (this.RightToLeft == RightToLeft.Yes && !(textBox.SelectionLength == 0 && textBox.SelectionStart == 0)))
-                        {
-                            return true;
-                        }
-                    }
-                    break;
-                }
-
-                case Keys.Left:
-                {
-                    if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
-                    {
-                        // If the end of the selection is at the begining of the string
-                        // or if the entire text is selected and we did not start editing,
-                        // send this character to the dataGridView, else process the key message
-                        if ((this.RightToLeft == RightToLeft.No && !(textBox.SelectionLength == 0 && textBox.SelectionStart == 0)) ||
-                            (this.RightToLeft == RightToLeft.Yes && !(textBox.SelectionLength == 0 && textBox.SelectionStart == textBox.Text.Length)))
-                        {
-                            return true;
-                        }
-                    }
-                    break;
-                }
-
-                case Keys.Down:
-                    // If the current value hasn't reached its minimum yet, handle the key. Otherwise let
-                    // the grid handle it.
-                    if (this.Value > this.Minimum)
+                    // If the end of the selection is at the end of the string,
+                    // let the DataGridView treat the key message
+                    if ((this.RightToLeft == RightToLeft.No && !(textBox.SelectionLength == 0 && textBox.SelectionStart == textBox.Text.Length)) ||
+                        (this.RightToLeft == RightToLeft.Yes && !(textBox.SelectionLength == 0 && textBox.SelectionStart == 0)))
                     {
                         return true;
                     }
-                    break;
+                }
+                break;
+            }
 
-                case Keys.Up:
-                    // If the current value hasn't reached its maximum yet, handle the key. Otherwise let
-                    // the grid handle it.
-                    if (this.Value < this.Maximum)
+            case Keys.Left:
+            {
+                if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
+                {
+                    // If the end of the selection is at the begining of the string
+                    // or if the entire text is selected and we did not start editing,
+                    // send this character to the dataGridView, else process the key message
+                    if ((this.RightToLeft == RightToLeft.No && !(textBox.SelectionLength == 0 && textBox.SelectionStart == 0)) ||
+                        (this.RightToLeft == RightToLeft.Yes && !(textBox.SelectionLength == 0 && textBox.SelectionStart == textBox.Text.Length)))
                     {
                         return true;
                     }
-                    break;
+                }
+                break;
+            }
 
-                case Keys.Home:
-                case Keys.End:
+            case Keys.Down:
+                // If the current value hasn't reached its minimum yet, handle the key. Otherwise let
+                // the grid handle it.
+                if (this.Value > this.Minimum)
                 {
-                    // Let the grid handle the key if the entire text is selected.
-                    if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
+                    return true;
+                }
+                break;
+
+            case Keys.Up:
+                // If the current value hasn't reached its maximum yet, handle the key. Otherwise let
+                // the grid handle it.
+                if (this.Value < this.Maximum)
+                {
+                    return true;
+                }
+                break;
+
+            case Keys.Home:
+            case Keys.End:
+            {
+                // Let the grid handle the key if the entire text is selected.
+                if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
+                {
+                    if (textBox.SelectionLength != textBox.Text.Length)
                     {
-                        if (textBox.SelectionLength != textBox.Text.Length)
-                        {
-                            return true;
-                        }
+                        return true;
                     }
-                    break;
                 }
+                break;
+            }
 
-                case Keys.Delete:
+            case Keys.Delete:
+            {
+                // Let the grid handle the key if the carret is at the end of the text.
+                if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
                 {
-                        // Let the grid handle the key if the carret is at the end of the text.
-                        if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
-                        {
-                            if (textBox.SelectionLength > 0 ||
-                                textBox.SelectionStart < textBox.Text.Length)
-                            {
-                                return true;
-                            }
-                        }
-
-                        break;
+                    if (textBox.SelectionLength > 0 ||
+                        textBox.SelectionStart < textBox.Text.Length)
+                    {
+                        return true;
+                    }
                 }
-            }
-            return !dataGridViewWantsInputKey;
-        }
 
-        /// <summary>
-        /// Returns the current value of the editing control.
-        /// </summary>
-        public virtual object GetEditingControlFormattedValue(DataGridViewDataErrorContexts context)
-        {
-            bool userEdit = this.UserEdit;
-            try
-            {   
-                // Prevent the Value from being set to Maximum or Minimum when the cell is being painted.
-                this.UserEdit = (context & DataGridViewDataErrorContexts.Display) == 0;
-                return this.Value.ToString((this.ThousandsSeparator ? "N" : "F") + this.DecimalPlaces.ToString());
-            }
-            finally
-            {
-                this.UserEdit = userEdit;
+                break;
             }
         }
+        return !dataGridViewWantsInputKey;
+    }
 
-        /// <summary>
-        /// Called by the grid to give the editing control a chance to prepare itself for
-        /// the editing session.
-        /// </summary>
-        public virtual void PrepareEditingControlForEdit(bool selectAll)
-        {
-            if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
-            {
-                if (selectAll)
-                {
-                    textBox.SelectAll();
-                }
-                else
-                {
-                    // Do not select all the text, but
-                    // position the caret at the end of the text
-                    textBox.SelectionStart = textBox.Text.Length;
-                }
-            }
+    /// <summary>
+    /// Returns the current value of the editing control.
+    /// </summary>
+    public virtual object GetEditingControlFormattedValue(DataGridViewDataErrorContexts context)
+    {
+        bool userEdit = this.UserEdit;
+        try
+        {   
+            // Prevent the Value from being set to Maximum or Minimum when the cell is being painted.
+            this.UserEdit = (context & DataGridViewDataErrorContexts.Display) == 0;
+            return this.Value.ToString((this.ThousandsSeparator ? "N" : "F") + this.DecimalPlaces.ToString());
         }
-
-        // End of the IDataGridViewEditingControl interface implementation
-
-        /// <summary>
-        /// Small utility function that updates the local dirty state and 
-        /// notifies the grid of the value change.
-        /// </summary>
-        private void NotifyDataGridViewOfValueChange()
+        finally
         {
-            if (!this.valueChanged)
-            {
-                this.valueChanged = true;
-                this.dataGridView.NotifyCurrentCellDirty(true);
-            }
+            this.UserEdit = userEdit;
         }
+    }
 
-        /// <summary>
-        /// Listen to the KeyPress notification to know when the value changed, and 
-        /// notify the grid of the change.
-        /// </summary>
-        protected override void OnKeyPress(KeyPressEventArgs e)
+    /// <summary>
+    /// Called by the grid to give the editing control a chance to prepare itself for
+    /// the editing session.
+    /// </summary>
+    public virtual void PrepareEditingControlForEdit(bool selectAll)
+    {
+        if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
         {
-            base.OnKeyPress(e);
-
-            // The value changes when a digit, the decimal separator, the group separator or
-            // the negative sign is pressed.
-            bool notifyValueChange = false;
-            if (char.IsDigit(e.KeyChar))
+            if (selectAll)
             {
-                notifyValueChange = true;
+                textBox.SelectAll();
             }
             else
             {
-                System.Globalization.NumberFormatInfo numberFormatInfo = System.Globalization.CultureInfo.CurrentCulture.NumberFormat;
-                string decimalSeparatorStr = numberFormatInfo.NumberDecimalSeparator;
-                string groupSeparatorStr = numberFormatInfo.NumberGroupSeparator;
-                string negativeSignStr = numberFormatInfo.NegativeSign;
-                if (!string.IsNullOrEmpty(decimalSeparatorStr) && decimalSeparatorStr.Length == 1)
-                {
-                    notifyValueChange = decimalSeparatorStr[0] == e.KeyChar;
-                }
-                if (!notifyValueChange && !string.IsNullOrEmpty(groupSeparatorStr) && groupSeparatorStr.Length == 1)
-                {
-                    notifyValueChange = groupSeparatorStr[0] == e.KeyChar;
-                }
-                if (!notifyValueChange && !string.IsNullOrEmpty(negativeSignStr) && negativeSignStr.Length == 1)
-                {
-                    notifyValueChange = negativeSignStr[0] == e.KeyChar;
-                }
+                // Do not select all the text, but
+                // position the caret at the end of the text
+                textBox.SelectionStart = textBox.Text.Length;
             }
+        }
+    }
 
-            if (notifyValueChange)
+    // End of the IDataGridViewEditingControl interface implementation
+
+    /// <summary>
+    /// Small utility function that updates the local dirty state and 
+    /// notifies the grid of the value change.
+    /// </summary>
+    private void NotifyDataGridViewOfValueChange()
+    {
+        if (!this.valueChanged)
+        {
+            this.valueChanged = true;
+            this.dataGridView.NotifyCurrentCellDirty(true);
+        }
+    }
+
+    /// <summary>
+    /// Listen to the KeyPress notification to know when the value changed, and 
+    /// notify the grid of the change.
+    /// </summary>
+    protected override void OnKeyPress(KeyPressEventArgs e)
+    {
+        base.OnKeyPress(e);
+
+        // The value changes when a digit, the decimal separator, the group separator or
+        // the negative sign is pressed.
+        bool notifyValueChange = false;
+        if (char.IsDigit(e.KeyChar))
+        {
+            notifyValueChange = true;
+        }
+        else
+        {
+            System.Globalization.NumberFormatInfo numberFormatInfo = System.Globalization.CultureInfo.CurrentCulture.NumberFormat;
+            string decimalSeparatorStr = numberFormatInfo.NumberDecimalSeparator;
+            string groupSeparatorStr = numberFormatInfo.NumberGroupSeparator;
+            string negativeSignStr = numberFormatInfo.NegativeSign;
+            if (!string.IsNullOrEmpty(decimalSeparatorStr) && decimalSeparatorStr.Length == 1)
             {
-                // Let the DataGridView know about the value change
-                NotifyDataGridViewOfValueChange();
+                notifyValueChange = decimalSeparatorStr[0] == e.KeyChar;
+            }
+            if (!notifyValueChange && !string.IsNullOrEmpty(groupSeparatorStr) && groupSeparatorStr.Length == 1)
+            {
+                notifyValueChange = groupSeparatorStr[0] == e.KeyChar;
+            }
+            if (!notifyValueChange && !string.IsNullOrEmpty(negativeSignStr) && negativeSignStr.Length == 1)
+            {
+                notifyValueChange = negativeSignStr[0] == e.KeyChar;
             }
         }
 
-        /// <summary>
-        /// Listen to the ValueChanged notification to forward the change to the grid.
-        /// </summary>
-        protected override void OnValueChanged(EventArgs e)
+        if (notifyValueChange)
         {
-            base.OnValueChanged(e);
-            if (this.Focused)
-            {
-                // Let the DataGridView know about the value change
-                NotifyDataGridViewOfValueChange();
-            }
+            // Let the DataGridView know about the value change
+            NotifyDataGridViewOfValueChange();
         }
+    }
 
-        /// <summary>
-        /// A few keyboard messages need to be forwarded to the inner textbox of the
-        /// NumericUpDown control so that the first character pressed appears in it.
-        /// </summary>
-        protected override bool ProcessKeyEventArgs(ref Message m)
+    /// <summary>
+    /// Listen to the ValueChanged notification to forward the change to the grid.
+    /// </summary>
+    protected override void OnValueChanged(EventArgs e)
+    {
+        base.OnValueChanged(e);
+        if (this.Focused)
         {
-            if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
-            {
-                SendMessage(textBox.Handle, m.Msg, m.WParam, m.LParam);
-                return true;
-            }
-            else
-            {
-                return base.ProcessKeyEventArgs(ref m);
-            }
+            // Let the DataGridView know about the value change
+            NotifyDataGridViewOfValueChange();
+        }
+    }
+
+    /// <summary>
+    /// A few keyboard messages need to be forwarded to the inner textbox of the
+    /// NumericUpDown control so that the first character pressed appears in it.
+    /// </summary>
+    protected override bool ProcessKeyEventArgs(ref Message m)
+    {
+        if (this.Controls[1] is System.Windows.Forms.TextBox textBox)
+        {
+            SendMessage(textBox.Handle, m.Msg, m.WParam, m.LParam);
+            return true;
+        }
+        else
+        {
+            return base.ProcessKeyEventArgs(ref m);
         }
     }
 }

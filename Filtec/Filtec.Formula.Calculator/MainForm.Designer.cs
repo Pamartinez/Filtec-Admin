@@ -1,6 +1,6 @@
 ﻿namespace Filtec.Formula.Calculator
 {
-    partial class FiltecMainForm
+    partial class MainForm
     {
         /// <summary>
         /// Required designer variable.
@@ -310,7 +310,7 @@
             ClientSize = new Size(1798, 1214);
             Controls.Add(panel2);
             IsMdiContainer = true;
-            Name = "FiltecMainForm";
+            Name = "MainForm";
             Text = "Formulario principal";
             panel2.ResumeLayout(false);
             tabControl2.ResumeLayout(false);

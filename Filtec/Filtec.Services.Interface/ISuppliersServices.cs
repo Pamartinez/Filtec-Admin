@@ -1,5 +1,5 @@
 ﻿using Filtec.Models;
-using Services.Interface.BaseServices;
+using Filtec.Services.Interface.BaseServices;
 
 namespace Filtec.Services.Interface;
 

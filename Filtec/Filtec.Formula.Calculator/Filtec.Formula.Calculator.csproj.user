@@ -10,7 +10,7 @@
     <Compile Update="Controller\AutoCompleteBox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="FiltecMainForm.cs">
+    <Compile Update="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Formulas\Formula.cs">

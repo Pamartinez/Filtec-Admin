@@ -1,9 +1,10 @@
 ﻿using Filtec.Models;
-using Services.Interface.BaseServices;
+using Filtec.Services.Interface.BaseServices;
 
 namespace Filtec.Services.Interface;
 
 public interface IProductosService : IBaseServiceWitTags<Product>
 {
     List<Product> GetListWithPrices(List<Guid> tags);
+    List<ProductSupplier> GetSuppliers();
 }

@@ -1,7 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-using Prices.Calculation.Models;
-using Prices.Calculation.Models.BaseItems;
-
+using Filtec.Models.BaseItems;
 namespace Filtec.Models;
 
 public class Product : BaseItemWithTags, IProduct
@@ -22,4 +20,14 @@ public class Product : BaseItemWithTags, IProduct
     public decimal UnitPrice { get; set; }
     public List<DiscountItem> Discounts { get; set; } = [];
     public List<Guid> Suppliers { get; set; }
+
+    public string LogicalId => $"{SupplierITem.Product}{LogicalIdNumber}";
+    public int LogicalIdNumber { get; set; }
+}
+
+public class ProductSupplier: ISupplier
+{
+    public string Name { get; set; }
+    public string LogicalId => $"{SupplierITem.Product}{LogicalIdNumber}";
+    public int LogicalIdNumber { get; set; }
 }

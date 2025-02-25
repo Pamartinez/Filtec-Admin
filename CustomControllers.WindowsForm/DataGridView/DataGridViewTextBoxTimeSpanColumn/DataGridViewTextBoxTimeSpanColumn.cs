@@ -1,35 +1,34 @@
 ﻿using System.ComponentModel;
 using Library;
 
-namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn
+namespace CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn;
+
+public class DataGridViewTextBoxTimeSpanColumn : DataGridViewTextBoxColumn
 {
-    public class DataGridViewTextBoxTimeSpanColumn : DataGridViewTextBoxColumn
+    public DataGridViewTextBoxTimeSpanColumn()
     {
-        public DataGridViewTextBoxTimeSpanColumn()
-        {
-            CellTemplate = new DataGridViewTextBoxTimeSpanColumnCell();
-        }
+        CellTemplate = new DataGridViewTextBoxTimeSpanColumnCell();
     }
+}
 
-    internal class DataGridViewTextBoxTimeSpanColumnCell : DataGridViewTextBoxCell
+internal class DataGridViewTextBoxTimeSpanColumnCell : DataGridViewTextBoxCell
+{
+    protected override object GetFormattedValue(object? value,
+        int rowIndex,
+        ref DataGridViewCellStyle cellStyle,
+        TypeConverter valueTypeConverter,
+        TypeConverter formattedValueTypeConverter,
+        DataGridViewDataErrorContexts context)
     {
-        protected override object GetFormattedValue(object? value,
-            int rowIndex,
-            ref DataGridViewCellStyle cellStyle,
-            TypeConverter valueTypeConverter,
-            TypeConverter formattedValueTypeConverter,
-            DataGridViewDataErrorContexts context)
+
+        if (value is TimeSpan timeSpan)
         {
-
-            if (value is TimeSpan timeSpan)
-            {
-                var formattedDate = timeSpan.FormatTimeSpan();
-                return base.GetFormattedValue(formattedDate, rowIndex, ref cellStyle, valueTypeConverter,
-                    formattedValueTypeConverter, context);
-            }
-
-            return base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter,
+            var formattedDate = timeSpan.FormatTimeSpan();
+            return base.GetFormattedValue(formattedDate, rowIndex, ref cellStyle, valueTypeConverter,
                 formattedValueTypeConverter, context);
         }
+
+        return base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter,
+            formattedValueTypeConverter, context);
     }
 }

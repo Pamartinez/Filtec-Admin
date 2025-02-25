@@ -1,85 +1,82 @@
 ﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Microsoft.IdentityModel.Tokens;
-using Prices.Calculation;
+namespace Filtec.Formula.Calculator.Suppliers;
 
-namespace Filtec.Formula.Calculator.Suppliers
+public partial class Contacts : BaseForm
 {
-    public partial class Contacts : BaseForm
-    {
-        public SupplierContact? SupplierContact { get; set; }
-        public event EventHandler<SupplierContact> OnInformationChange;
+    public SupplierContact? SupplierContact { get; set; }
+    public event EventHandler<SupplierContact> OnInformationChange;
 
-        public Contacts()
+    public Contacts()
+    {
+        InitializeComponent();
+    }
+
+    private void Contacts_Load(object sender, EventArgs e)
+    {
+
+        if (SupplierContact is not null)
         {
-            InitializeComponent();
+            txt_Name.Text = SupplierContact.Name;
+            txt_Phone.Text = SupplierContact.Phone;
+            txt_Email.Text = SupplierContact.Email;
+
+            btn_Add.Text = Properties.Resources.Update;
+            btn_Add.BackgroundColor = Color.Orange;
+            btn_Add.Image = Resources.edit_icon;
+        }
+    }
+
+    private void BtnAddClick(object sender, EventArgs e)
+    {
+        var valid = true;
+        superValidator1.Clear();
+        superValidator1.Validate(txt_Name,  Resources.Error_Name, ref valid);
+        if (txt_Email.Text.IsNullOrEmpty() && txt_Phone.Text.IsNullOrEmpty())
+        {
+            superValidator1.Validate(txt_Email, "Ingrese un telefono or email.", ref valid);
+            superValidator1.Validate(txt_Phone, "Ingrese un telefono or email.", ref valid);
         }
 
-        private void Contacts_Load(object sender, EventArgs e)
+        if (!txt_Email.Text.IsNullOrEmpty())
         {
+            superValidator1.ValidateEmail(txt_Email, "El correo no tiene el formato correcto.", ref valid);
+        }
+
+        if (valid)
+        {
+            var descuento = new SupplierContact
+            {
+                Name = txt_Name.Text,
+                Phone = txt_Phone.Text,
+                Email = txt_Email.Text
+            };
+
+            OnInformationChange?.Invoke(this, descuento);
 
             if (SupplierContact is not null)
             {
-                txt_Name.Text = SupplierContact.Name;
-                txt_Phone.Text = SupplierContact.Phone;
-                txt_Email.Text = SupplierContact.Email;
-
-                btn_Add.Text = Properties.Resources.Update;
-                btn_Add.BackgroundColor = Color.Orange;
-                btn_Add.Image = Resources.edit_icon;
+                MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Close();
             }
-        }
-
-        private void BtnAddClick(object sender, EventArgs e)
-        {
-            var valid = true;
-            superValidator1.Clear();
-            superValidator1.Validate(txt_Name,  Resources.Error_Name, ref valid);
-            if (txt_Email.Text.IsNullOrEmpty() && txt_Phone.Text.IsNullOrEmpty())
+            else
             {
-                superValidator1.Validate(txt_Email, "Ingrese un telefono or email.", ref valid);
-                superValidator1.Validate(txt_Phone, "Ingrese un telefono or email.", ref valid);
-            }
-
-            if (!txt_Email.Text.IsNullOrEmpty())
-            {
-                superValidator1.ValidateEmail(txt_Email, "El correo no tiene el formato correcto.", ref valid);
-            }
-
-            if (valid)
-            {
-                var descuento = new SupplierContact
+                var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (result == DialogResult.Yes)
                 {
-                    Name = txt_Name.Text,
-                    Phone = txt_Phone.Text,
-                    Email = txt_Email.Text
-                };
-
-                OnInformationChange?.Invoke(this, descuento);
-
-                if (SupplierContact is not null)
-                {
-                    MessageBox.Show(Resources.SuccessUpdate, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Close();
+                    txt_Email.Text= txt_Phone.Text= txt_Name.Text = "";
                 }
                 else
                 {
-                    var result = MessageBox.Show(Resources.AddAnotherOne, Resources.Confirmation, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                    if (result == DialogResult.Yes)
-                    {
-                        txt_Email.Text= txt_Phone.Text= txt_Name.Text = "";
-                    }
-                    else
-                    {
-                        Close();
-                    }
+                    Close();
                 }
             }
         }
+    }
 
-        private void btn_Close_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
+    private void btn_Close_Click(object sender, EventArgs e)
+    {
+        Close();
     }
 }

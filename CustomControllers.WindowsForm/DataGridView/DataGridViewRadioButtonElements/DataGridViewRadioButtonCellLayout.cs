@@ -1,175 +1,174 @@
-namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElements
+namespace CustomControllers.WindowsForm.DataGridView.DataGridViewRadioButtonElements;
+
+/// <summary>
+/// Internal class that represents the layout of a DataGridViewRadioButtonCell cell.
+/// It tracks the first displayed item index, the number of displayed items, 
+/// scrolling information and various location/size information.
+/// </summary>
+internal class DataGridViewRadioButtonCellLayout
 {
-    /// <summary>
-    /// Internal class that represents the layout of a DataGridViewRadioButtonCell cell.
-    /// It tracks the first displayed item index, the number of displayed items, 
-    /// scrolling information and various location/size information.
-    /// </summary>
-    internal class DataGridViewRadioButtonCellLayout
+    private int firstDisplayedItemIndex;
+    private int displayedItemsCount;
+    private int totallyDisplayedItemsCount;
+    private bool scrollingNeeded;
+    private Point upButtonLocation;
+    private Point downButtonLocation;
+    private Size scrollButtonsSize;
+    private Point firstDisplayedItemLocation;
+    private Size radioButtonsSize;
+    private Rectangle contentBounds;
+
+    public DataGridViewRadioButtonCellLayout()
     {
-        private int firstDisplayedItemIndex;
-        private int displayedItemsCount;
-        private int totallyDisplayedItemsCount;
-        private bool scrollingNeeded;
-        private Point upButtonLocation;
-        private Point downButtonLocation;
-        private Size scrollButtonsSize;
-        private Point firstDisplayedItemLocation;
-        private Size radioButtonsSize;
-        private Rectangle contentBounds;
+    }
 
-        public DataGridViewRadioButtonCellLayout()
+    /// <summary>
+    /// Boundaries of the cell content defined as the radio buttons of the displayed items.
+    /// </summary>
+    public Rectangle ContentBounds
+    {
+        get
         {
+            return this.contentBounds;
         }
-
-        /// <summary>
-        /// Boundaries of the cell content defined as the radio buttons of the displayed items.
-        /// </summary>
-        public Rectangle ContentBounds
+        set
         {
-            get
-            {
-                return this.contentBounds;
-            }
-            set
-            {
-                this.contentBounds = value;
-            }
+            this.contentBounds = value;
         }
+    }
 
-        /// <summary>
-        /// Index of the first displayed item.
-        /// </summary>
-        public int FirstDisplayedItemIndex
+    /// <summary>
+    /// Index of the first displayed item.
+    /// </summary>
+    public int FirstDisplayedItemIndex
+    {
+        get
         {
-            get
-            {
-                return this.firstDisplayedItemIndex;
-            }
-            set
-            {
-                this.firstDisplayedItemIndex = value;
-            }
+            return this.firstDisplayedItemIndex;
         }
-
-        /// <summary>
-        /// Number of displayed items (includes potential partially displayed one).
-        /// </summary>
-        public int DisplayedItemsCount
+        set
         {
-            get
-            {
-                return this.displayedItemsCount;
-            }
-            set
-            {
-                this.displayedItemsCount = value;
-            }
+            this.firstDisplayedItemIndex = value;
         }
+    }
 
-        /// <summary>
-        /// Number of totally displayed items.
-        /// </summary>
-        public int TotallyDisplayedItemsCount
+    /// <summary>
+    /// Number of displayed items (includes potential partially displayed one).
+    /// </summary>
+    public int DisplayedItemsCount
+    {
+        get
         {
-            get
-            {
-                return this.totallyDisplayedItemsCount;
-            }
-            set
-            {
-                this.totallyDisplayedItemsCount = value;
-            }
+            return this.displayedItemsCount;
         }
-
-        /// <summary>
-        /// Indicates whether the scroll buttons need to be shown or not.
-        /// </summary>
-        public bool ScrollingNeeded
+        set
         {
-            get
-            {
-                return this.scrollingNeeded;
-            }
-            set
-            {
-                this.scrollingNeeded = value;
-            }
+            this.displayedItemsCount = value;
         }
+    }
 
-        /// <summary>
-        /// Location of the Down scroll button.
-        /// </summary>
-        public Point DownButtonLocation
+    /// <summary>
+    /// Number of totally displayed items.
+    /// </summary>
+    public int TotallyDisplayedItemsCount
+    {
+        get
         {
-            get
-            {
-                return this.downButtonLocation;
-            }
-            set
-            {
-                this.downButtonLocation = value;
-            }
+            return this.totallyDisplayedItemsCount;
         }
-
-        /// <summary>
-        /// Location of the Up scroll button.
-        /// </summary>
-        public Point UpButtonLocation
+        set
         {
-            get
-            {
-                return this.upButtonLocation;
-            }
-            set
-            {
-                this.upButtonLocation = value;
-            }
+            this.totallyDisplayedItemsCount = value;
         }
+    }
 
-        /// <summary>
-        /// Location of the top most displayed item.
-        /// </summary>
-        public Point FirstDisplayedItemLocation
+    /// <summary>
+    /// Indicates whether the scroll buttons need to be shown or not.
+    /// </summary>
+    public bool ScrollingNeeded
+    {
+        get
         {
-            get
-            {
-                return this.firstDisplayedItemLocation;
-            }
-            set
-            {
-                this.firstDisplayedItemLocation = value;
-            }
+            return this.scrollingNeeded;
         }
-
-        /// <summary>
-        /// Size of the scroll buttons.
-        /// </summary>
-        public Size ScrollButtonsSize
+        set
         {
-            get
-            {
-                return this.scrollButtonsSize;
-            }
-            set
-            {
-                this.scrollButtonsSize = value;
-            }
+            this.scrollingNeeded = value;
         }
+    }
 
-        /// <summary>
-        /// Size of the radio button glyphs.
-        /// </summary>
-        public Size RadioButtonsSize
+    /// <summary>
+    /// Location of the Down scroll button.
+    /// </summary>
+    public Point DownButtonLocation
+    {
+        get
         {
-            get
-            {
-                return this.radioButtonsSize;
-            }
-            set
-            {
-                this.radioButtonsSize = value;
-            }
+            return this.downButtonLocation;
+        }
+        set
+        {
+            this.downButtonLocation = value;
+        }
+    }
+
+    /// <summary>
+    /// Location of the Up scroll button.
+    /// </summary>
+    public Point UpButtonLocation
+    {
+        get
+        {
+            return this.upButtonLocation;
+        }
+        set
+        {
+            this.upButtonLocation = value;
+        }
+    }
+
+    /// <summary>
+    /// Location of the top most displayed item.
+    /// </summary>
+    public Point FirstDisplayedItemLocation
+    {
+        get
+        {
+            return this.firstDisplayedItemLocation;
+        }
+        set
+        {
+            this.firstDisplayedItemLocation = value;
+        }
+    }
+
+    /// <summary>
+    /// Size of the scroll buttons.
+    /// </summary>
+    public Size ScrollButtonsSize
+    {
+        get
+        {
+            return this.scrollButtonsSize;
+        }
+        set
+        {
+            this.scrollButtonsSize = value;
+        }
+    }
+
+    /// <summary>
+    /// Size of the radio button glyphs.
+    /// </summary>
+    public Size RadioButtonsSize
+    {
+        get
+        {
+            return this.radioButtonsSize;
+        }
+        set
+        {
+            this.radioButtonsSize = value;
         }
     }
 }

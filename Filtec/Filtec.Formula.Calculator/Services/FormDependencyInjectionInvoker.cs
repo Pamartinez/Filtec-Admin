@@ -1,18 +1,17 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace Filtec.Formula.Calculator.Services
-{
-    public interface IFormDependencyInjectionInvoker
-    {
-        T GetForm<T>() where T : Form;
-    }
+namespace Filtec.Formula.Calculator.Services;
 
-    internal class FormDependencyInjectionInvoker(IServiceProvider serviceProvider) : IFormDependencyInjectionInvoker
+public interface IFormDependencyInjectionInvoker
+{
+    T GetForm<T>() where T : Form;
+}
+
+internal class FormDependencyInjectionInvoker(IServiceProvider serviceProvider) : IFormDependencyInjectionInvoker
+{
+    public T GetForm<T>() where T : Form
     {
-        public T GetForm<T>() where T : Form
-        {
-            var form = serviceProvider.GetRequiredService<T>();
-            return form;
-        }
+        var form = serviceProvider.GetRequiredService<T>();
+        return form;
     }
 }

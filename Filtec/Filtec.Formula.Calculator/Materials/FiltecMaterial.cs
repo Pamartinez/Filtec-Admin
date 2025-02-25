@@ -1,29 +1,26 @@
 ﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
+using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
-using Prices.Calculation;
-using Prices.Calculation.Models;
-using Services.Interface;
-using System.Collections.Generic;
 
 namespace Filtec.Formula.Calculator.Materials;
 
 public partial class FiltecMaterial : BaseForm
 {
     private readonly ISearchTagsServices _searchTagsServices;
-    private readonly IMaterialsWithSuppliersServices _materialsWithSuppliersServices;
+    private readonly IMaterialesService materialesService;
     public event EventHandler<Material> OnInformationChange;
     public Material? MaterialItem { get; set; }
     private readonly Dictionary<string, string> _unitTypes;
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
 
     public FiltecMaterial(ISearchTagsServices searchTagsServices, IUnitOfTypesService unitOfTypesService, 
-        IMaterialsWithSuppliersServices materialsWithSuppliersServices, ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
+        IMaterialesService materialesService, ISuppliersServices suppliersServices, IFormDependencyInjectionInvoker dependencyInjectionInvoker)
     {
         InitializeComponent();
         _searchTagsServices = searchTagsServices;
-        _materialsWithSuppliersServices = materialsWithSuppliersServices;
+        this.materialesService = materialesService;
         txt_Price.PlaceholderText = 0.ToCurrency();
         _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
         _unitTypes = unitOfTypesService.GetUnitTypes();
@@ -102,7 +99,7 @@ public partial class FiltecMaterial : BaseForm
 
             if (MaterialItem is not null)
             {
-                var result = _materialsWithSuppliersServices.Update(model);
+                var result = materialesService.Update(model);
                 if (result)
                 {
                     OnInformationChange?.Invoke(this, model);
@@ -116,7 +113,7 @@ public partial class FiltecMaterial : BaseForm
             }
             else
             {
-                var result = _materialsWithSuppliersServices.Add(model);
+                var result = materialesService.Add(model);
                 if (result)
                 {
                     OnInformationChange?.Invoke(this, model);

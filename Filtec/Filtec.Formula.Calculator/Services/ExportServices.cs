@@ -3,9 +3,6 @@ using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
-using Prices.Calculation.Models;
-using Prices.Calculation.Models.BaseItems;
-using Services.Interface;
 
 namespace Filtec.Formula.Calculator.Services;
 
@@ -24,16 +21,19 @@ internal class ExportServices(
     IFormulasService formulasService,
     IProductosService productosService,
     ISuppliersServices suppliersServices,
-    IMaterialsWithSuppliersServices materialsWithSuppliersServices): ExportBase, IExportServices
+    IMaterialesService materialesService): ExportBase, IExportServices
 {
     protected enum ExcelType
     {
-        Formulas = 1,
-        Products = 2,
-        Materials = 3,
-        MaterialsSupplier = 4,
-        Supplier = 5
+        Formulas,
+        Products,
+        ProductsSupplier,
+        Materials,
+        MaterialsSupplier,
+        Supplier
     }
+
+
     protected class ExportSheet<T> 
     {
         public string Name { get; set; }
@@ -55,7 +55,7 @@ internal class ExportServices(
 
     public void ExportProduct()
     {
-        CreateExcel(ExcelType.Products);
+        CreateExcel(ExcelType.Products, ExcelType.ProductsSupplier);
     }
   
     public void ExportFormulas()
@@ -88,29 +88,39 @@ internal class ExportServices(
                     {
                         case ExcelType.Formulas:
                         {
-                            var configuration = new ExportSheet<IProduct>
+                            var configuration = new ExportSheet<Models.Formula>
                             {
-                                Items = formulasService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                                Items = formulasService.GetListWithPrices(new List<Guid>()),
                                 Name = "Formulas"
                             };
-                            CreateWorkSheetForProducts(configuration, workbook);
+                            CreateWorkSheetForIProducts(configuration, workbook);
                             break;
                         }
                         case ExcelType.Products:
                         {
-                            var configuration = new ExportSheet<IProduct>
+                            var configuration = new ExportSheet<Product>
                             {
-                                Items = productosService.GetListWithPrices(new List<Guid>()).ToList<IProduct>(),
+                                Items = productosService.GetListWithPrices(new List<Guid>()),
                                 Name = "Productos"
                             };
-                            CreateWorkSheetForProducts(configuration, workbook);
+                            CreateWorkSheetForIProducts(configuration, workbook);
+                            break;
+                        }
+                        case ExcelType.ProductsSupplier:
+                        {
+                            var configuration = new ExportSheet<ProductSupplier>
+                            {
+                                Items = productosService.GetSuppliers(),
+                                Name = "Productos Proveedores"
+                            };
+                            CreateWorkSheetForSupplierAndItems(configuration, workbook);
                             break;
                         }
                         case ExcelType.Materials:
                         {
                             var configuration = new ExportSheet<Material>
                             {
-                                Items = materialsWithSuppliersServices.GetList(),
+                                Items = materialesService.GetList(),
                                 Name = "Materiales"
                             };
 
@@ -121,10 +131,10 @@ internal class ExportServices(
                         {
                             var configuration = new ExportSheet<MaterialSupplier>
                             {
-                                Items = materialsWithSuppliersServices.GetMaterialsSuppliers(),
+                                Items = materialesService.GetSuppliers(),
                                 Name = "Materiales Proveedores"
                             };
-                            CreateWorkSheetForMaterialSupplier(configuration, workbook);
+                            CreateWorkSheetForSupplierAndItems(configuration, workbook);
                             break;
                         }
                         case ExcelType.Supplier:
@@ -143,7 +153,7 @@ internal class ExportServices(
         });
     }
     #region IProducts
-    protected void CreateWorkSheetForProducts(ExportSheet<IProduct> configuration, XLWorkbook workbook)
+    protected void CreateWorkSheetForIProducts<TP>(ExportSheet<TP> configuration, XLWorkbook workbook) where TP: IProduct
     {
         var worksheet = workbook.Worksheets.Add(configuration.Name);
         var rowIndex = 1;
@@ -267,6 +277,25 @@ internal class ExportServices(
 
         AddStyleToSheet(worksheet);
     }
+
+    private void CreateWorkSheetForSupplierAndItems<TS>(ExportSheet<TS> exportConfiguration, XLWorkbook workbook) where TS : ISupplier
+    {
+        var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
+        var rowIndex = 1;
+
+        worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in exportConfiguration.Items)
+        {
+            rowIndex += 1;
+            worksheet.CreateCell(rowIndex, 1, row.LogicalId);
+            worksheet.CreateCell(rowIndex, 2, row.Name);
+        }
+
+        AddStyleToSheet(worksheet);
+    }
     #endregion
 
     #region Materials
@@ -288,33 +317,12 @@ internal class ExportServices(
         foreach (var row in exportConfiguration.Items)
         {
             rowIndex += 1;
-            var rowStart = rowIndex;
             worksheet.CreateCell(rowIndex, 1, row.LogicalId);
             worksheet.CreateCell(rowIndex, 2, row.Name);
             worksheet.CreateCell(rowIndex, 3, unitTypes.GetValueOrDefault(row.UnitOf));
             worksheet.CreateCell(rowIndex, 4, $"{row.Amount} {unitOfTypesServices.GetUnitOfSymbolDisplayName(row.UnitOf, row.UnitSymbol)}");
             worksheet.CreateCellCurrency(rowIndex, 5, row.Price, ActionCurrency);
             worksheet.CreateCell(rowIndex, 6, row.SupplierCount);
-        }
-
-        AddStyleToSheet(worksheet);
-    }
-
-    private void CreateWorkSheetForMaterialSupplier(ExportSheet<MaterialSupplier> exportConfiguration, XLWorkbook workbook)
-    {
-        var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
-        var rowIndex = 1;
-
-        worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
-        worksheet.SheetView.FreezeRows(1);
-
-        foreach (var row in exportConfiguration.Items)
-        {
-            rowIndex += 1;
-            var rowStart = rowIndex;
-            worksheet.CreateCell(rowIndex, 1, row.LogicalId);
-            worksheet.CreateCell(rowIndex, 2, row.Name);
         }
 
         AddStyleToSheet(worksheet);

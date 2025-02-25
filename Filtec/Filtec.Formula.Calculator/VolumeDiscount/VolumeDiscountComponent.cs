@@ -1,7 +1,7 @@
 ﻿using Filtec.Formula.Calculator.Properties;
+using Filtec.Models;
+using Filtec.Services;
 using Library;
-using Prices.Calculation.Models;
-using Services;
 using Telerik.Windows.Diagrams.Core;
 
 namespace Filtec.Formula.Calculator.VolumeDiscount;

@@ -1,21 +1,22 @@
 ﻿using Dapper;
 using Dapper.Transaction;
-using Data.Interface;
+using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
+using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Prices.Calculation.Models;
 
 namespace Filtec.Data.Sql;
 
-internal class MaterialsWithSuppliersHandler(IApplicationDbContext applicationDbContext, ILogger<MaterialsWithSuppliersHandler> logger)
+internal class MaterialsHandler(IApplicationDbContext applicationDbContext, ILogger<MaterialsHandler> logger)
     : HandlerWithTags<Material>(applicationDbContext, logger), IMaterialsHandler
 {
     #region Queries
     internal override string SqlSelectAll => @"SELECT * FROM Materials ORDER BY LogicalIdNumber;";
-    internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;\r\n{SelectSubTables}";
-    private string SelectSubTables= @"SELECT SearchTagId FROM Materials_SearchTags where MaterialId = @Id;
+    internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;{SelectSubTables}";
+    private string SelectSubTables= @"
+SELECT SearchTagId FROM Materials_SearchTags where MaterialId = @Id;
 SELECT SuppliersId FROM Materials_Suppliers where MaterialId = @Id;";
     internal override string SqlAdd => @"INSERT INTO Materials 
     (Id, 
@@ -51,15 +52,7 @@ DELETE FROM Materials_SearchTags WHERE MaterialId = @Id;
 DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
     internal string CanDelete => "SELECT COUNT(*) FROM Formula_Materials WHERE MaterialId = @Id";
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Materials_SearchTags AS mst  ON st.Id = mst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => @"SELECT m.* 
-FROM Materials AS m 
-INNER JOIN Materials_SearchTags AS mst ON m.Id = mst.MaterialId 
-LEFT JOIN (
-    SELECT Id, COUNT(1) AS SupplierCount
-    FROM Suppliers
-    GROUP BY Id
-) s ON m.Id = s.Id
-WHERE mst.MaterialId in @ids ORDER BY m.Name";
+    internal override string SqlGetAllFilterByTags => @"SELECT m.* FROM Materials AS m INNER JOIN Materials_SearchTags AS mst ON m.Id = mst.MaterialId WHERE mst.MaterialId in @ids ORDER BY m.Name";
     #endregion
 
     public override List<Material> GetList()
@@ -121,11 +114,11 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
 
     public override void AddRows(Material item, SqlTransaction transaction)
     {
-        var discounts = item.Suppliers.Select(id => new { MaterialId = item.Id, SuppliersId  = id});
-        transaction.Execute("INSERT INTO Materials_Suppliers(MaterialId,SuppliersId) VALUES (@MaterialId ,@SuppliersId)", discounts);
+        var suppliers = item.Suppliers.Select(id => new { MaterialId = item.Id, SuppliersId  = id});
+        transaction.Execute("INSERT INTO Materials_Suppliers(MaterialId,SuppliersId) VALUES (@MaterialId, @SuppliersId)", suppliers);
 
         var searchTags = item.SearchTagsIds.Select(searchTagsId => new { MaterialId = item.Id, SearchTagId = searchTagsId });
-        transaction.Execute("INSERT INTO Materials_SearchTags(MaterialId,SearchTagId) VALUES (@MaterialId ,@SearchTagId)", searchTags);
+        transaction.Execute("INSERT INTO Materials_SearchTags(MaterialId,SearchTagId) VALUES (@MaterialId, @SearchTagId)", searchTags);
     }
 
     public bool CanByDeleted(Guid materialId)
@@ -134,9 +127,14 @@ WHERE mst.MaterialId in @ids ORDER BY m.Name";
         return result == 0;
     }
 
-    public List<MaterialSupplier> GetMaterialsSuppliers()
+    private const string SqlGetMaterialsSuppliers = @"SELECT m.LogicalIdNumber, s.Name FROM Materials AS m 
+INNER JOIN Materials_Suppliers AS ms ON m.Id = ms.MaterialId 
+INNER JOIN Suppliers AS s ON ms.SuppliersId = s.Id
+Order BY m.LogicalIdNumber, s.Name";
+
+    public List<MaterialSupplier> GetSuppliers()
     {
-        var results = Execute(connection => connection.Query<MaterialSupplier>(@"SELECT m.LogicalIdNumber, s.Name FROM dbo.Materials AS m INNER JOIN dbo.Materials_Suppliers AS ms ON m.Id = ms.MaterialId INNER JOIN dbo.Suppliers AS s ON ms.SuppliersId = s.Id Order BY m.LogicalIdNumber, s.Name").ToList());
+        var results = Execute(connection => connection.Query<MaterialSupplier>(SqlGetMaterialsSuppliers).ToList());
         return results;
     }
 }

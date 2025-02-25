@@ -1,7 +1,7 @@
 ﻿using CustomControllers.WindowsForm;
-using Prices.Calculation.Models;
-using Services.Interface;
 using System.ComponentModel;
+using Filtec.Models;
+using Filtec.Services.Interface;
 
 namespace Filtec.Formula.Calculator.Controller;
 

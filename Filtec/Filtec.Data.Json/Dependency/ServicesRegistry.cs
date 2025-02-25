@@ -1,21 +1,25 @@
-﻿using BaseServicesRegistry = Data.Json.Data.Dependency.ServicesRegistry;
+﻿using Filtec.Data.Interface;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Filtec.Data.Interface;
-using Filtec.Data.Json;
-using Data.Interface;
 
-// ReSharper disable once CheckNamespace
-namespace Filtec.Data.Dependency
+namespace Filtec.Data.Json.Dependency;
+
+public static class ServicesRegistry
 {
-    public static class ServicesRegistry
+    public static void RegistryHandlers(this IServiceCollection service, IConfiguration configuration)
     {
-        public static void RegistryHandlers(this IServiceCollection service, IConfiguration configuration)
+        var path = configuration.GetSection("FolderPath").Get<string>();
+        var folder = new DirectoryInfo(path);
+        if (!folder.Exists)
         {
-            BaseServicesRegistry.RegistryHandlers(service, configuration);
-            service.AddSingleton<IMaterialsHandler, MaterialsWithSuppliersHandler>();
-            service.AddSingleton<IProductsHandler, ProductsHandler>();
-            service.AddSingleton<ISuppliersHandler, SuppliersHandler>();
+            folder.Create();
         }
+            
+        service.AddSingleton(new FolderJson { Path = folder.FullName });
+        service.AddSingleton<IMaterialsHandler, MaterialsHandler>();
+        service.AddSingleton<IFormulasHandler, FormulasHandler>();
+        service.AddSingleton<ISearchTagsHandler, SearchTagsHandler>(); 
+        service.AddSingleton<IProductsHandler, ProductsHandler>();
+        service.AddSingleton<ISuppliersHandler, SuppliersHandler>();
     }
 }

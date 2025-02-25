@@ -1,6 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="..\..\Prices.Calculation\Data.Interface\Data.Interface.csproj" />
     <ProjectReference Include="..\Filtec.Models\Filtec.Models.csproj" />
   </ItemGroup>
 </Project>

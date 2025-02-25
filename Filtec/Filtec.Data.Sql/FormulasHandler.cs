@@ -1,16 +1,16 @@
 ﻿using Dapper.Transaction;
 using Dapper;
-using Data.Interface;
+using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
+using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Prices.Calculation.Models;
 
 namespace Filtec.Data.Sql;
 
-internal class FormulasHandler(IApplicationDbContext applicationDbContex, ILogger<FormulasHandler> logger)
-    : HandlerWithTags<Formula>(applicationDbContex, logger), IFormulasHandler
+internal class FormulasHandler(IApplicationDbContext applicationDbContext, ILogger<FormulasHandler> logger)
+    : HandlerWithTags<Formula>(applicationDbContext, logger), IFormulasHandler
 {
     #region Queries
 

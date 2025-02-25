@@ -1,7 +1,6 @@
-﻿namespace Converters.Converters
+﻿namespace Converters.Converters;
+
+public interface IConverter
 {
-    public interface IConverter
-    {
-        double ConvertNow(string fromName, string toName, double amount);
-    }
+    double ConvertNow(string fromName, string toName, double amount);
 }

@@ -1,11 +1,12 @@
-﻿using Data.Json.Dependency;
-using Data.Json.Handlers;
-using Filtec.Data.Interface;
+﻿using Filtec.Data.Interface;
+using Filtec.Data.Json.Dependency;
+using Filtec.Data.Json.Handlers;
 using Filtec.Models;
 
 namespace Filtec.Data.Json;
 
-internal class SuppliersHandler(FolderJson confFolderJson) : HandlerWitTags<Supplier>(confFolderJson, "suppliers.json"), ISuppliersHandler
+internal class SuppliersHandler(FolderJson confFolderJson) : 
+    HandlerWitTags<Supplier>(confFolderJson, "suppliers.json"), ISuppliersHandler
 {
     public override bool Update(Supplier item)
     {

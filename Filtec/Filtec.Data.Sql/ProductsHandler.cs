@@ -6,7 +6,6 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using Prices.Calculation.Models;
 
 namespace Filtec.Data.Sql;
 
@@ -21,6 +20,7 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogg
     private string SelectSubTables = @"
 SELECT * FROM Products_Discounts where ProductId = @Id;
 SELECT SearchTagId FROM Products_SearchTags where ProductId = @Id;
+SELECT SuppliersId FROM Products_Suppliers where ProductId = @Id;""
 ";
 
     internal override string SqlAdd => @"INSERT INTO Products
@@ -68,7 +68,8 @@ VALUES
     internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Products WHERE Id=@Id;";
     internal override string SqlDeleteDiscountsAndSearchTags => @"
 DELETE FROM Products_Discounts WHERE ProductId = @Id;
-DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
+DELETE FROM Products_SearchTags WHERE ProductId = @Id;
+DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
 
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
     internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
@@ -105,12 +106,36 @@ DELETE FROM Products_SearchTags WHERE ProductId = @Id;";
         return result;
     }
 
+    public override bool Add(Product item)
+    {
+        var result = base.Add(item);
+        if (result)
+        {
+            item = Execute(connection => connection.QuerySingle<Product>("SELECT * FROM Products WHERE Id = @Id;", new { Id = item.Id }));
+        }
+        return result;
+    }
+
     public override void AddRows(Product item, SqlTransaction transaction)
     {
+        var suppliers = item.Suppliers.Select(id => new { ProductId = item.Id, SuppliersId = id });
+        transaction.Execute("INSERT INTO Products(ProductId,SuppliersId) VALUES (@ProductId, @SuppliersId)", suppliers);
+
         var discounts = item.Discounts.Select(discount => new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
-        transaction.Execute("INSERT INTO Products_Discounts(ProductId,From,To,Discount) VALUES (@ProductId ,@From  ,@To, @Discount)", discounts);
+        transaction.Execute("INSERT INTO Products_Discounts(ProductId,From,To,Discount) VALUES (@ProductId, @From, @To, @Discount)", discounts);
 
         var searchTags = item.SearchTagsIds.Select(searchTagsId => new { ProductId = item.Id, SearchTagId = searchTagsId });
-        transaction.Execute("INSERT INTO Products_SearchTags(ProductId,SearchTagId) VALUES (@ProductId ,@SearchTagId)", searchTags);
+        transaction.Execute("INSERT INTO Products_SearchTags(ProductId,SearchTagId) VALUES (@ProductId, @SearchTagId)", searchTags);
+    }
+
+    private const string SqlGetMaterialsSuppliers = @"SELECT p.LogicalIdNumber, s.Name FROM dbo.Products AS p
+INNER JOIN dbo.Products_Suppliers AS ps ON p.Id = ps.ProductId 
+INNER JOIN dbo.Suppliers AS s ON ps.SuppliersId = s.Id
+Order BY p.LogicalIdNumber, s.Name";
+
+    public List<ProductSupplier> GetSuppliers()
+    {
+        var results = Execute(connection => connection.Query<ProductSupplier>(SqlGetMaterialsSuppliers).ToList());
+        return results;
     }
 }

@@ -1,9 +1,8 @@
 ﻿using System.ComponentModel;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
+using Filtec.Services.Interface;
 using Library;
-using Prices.Calculation;
-using Services.Interface;
 using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Formulas;
@@ -11,7 +10,7 @@ namespace Filtec.Formula.Calculator.Formulas;
 public partial class FormulaList : BaseForm
 {
     private readonly IFormulasService _formulasService;
-    private BindingList<Prices.Calculation.Models.Formula> _dataSource;
+    private BindingList<Models.Formula> _dataSource;
     private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
     private readonly ISearchTagsServices _searchTagsHandler;
     private readonly IExportServices _exportServices;
@@ -37,7 +36,7 @@ public partial class FormulaList : BaseForm
 
     private object? GananciaOnDoWork(object arg)
     {
-        if (arg is not Prices.Calculation.Models.Formula item) return null;
+        if (arg is not Models.Formula item) return null;
         return item.IsProfitPercentage ? item.Revenue.ToPercentage() : item.Revenue.ToCurrency();
     }
 
@@ -56,7 +55,7 @@ public partial class FormulaList : BaseForm
     private void btn_Edit_Click(object sender, EventArgs e)
     {
         var currentRow = dgw_Items.CurrentRow;
-        if (currentRow is { DataBoundItem: Prices.Calculation.Models.Formula item })
+        if (currentRow is { DataBoundItem: Models.Formula item })
         {
             var form = _dependencyInjectionInvoker.GetForm<Filtec.Formula.Calculator.Formulas.Formula>();
             form.FormulaItem = item;
@@ -76,7 +75,7 @@ public partial class FormulaList : BaseForm
         if (result == DialogResult.Yes)
         {
             var currentRow = dgw_Items.CurrentRow;
-            if (currentRow is { DataBoundItem: Prices.Calculation.Models.Formula item })
+            if (currentRow is { DataBoundItem: Models.Formula item })
             {
                 var id = item.Id;
                 var resultDelete = _formulasService.Remove(id);
@@ -134,7 +133,7 @@ public partial class FormulaList : BaseForm
         btn_Export.Enabled =  btn_Remove.Enabled = btn_Edit.Enabled = false;
         var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
         var items = _formulasService.GetListWithPrices(tags);
-        _dataSource = new BindingList<Prices.Calculation.Models.Formula>(items);
+        _dataSource = new BindingList<Models.Formula>(items);
         dgw_Items.DataSource = _dataSource;
         btn_Add.Enabled = true;
         btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();

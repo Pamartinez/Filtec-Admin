@@ -9,67 +9,66 @@ using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Formula.Calculator.Services;
 
-namespace Filtec.Formula.Calculator
+namespace Filtec.Formula.Calculator;
+
+internal static class Program
 {
-    internal static class Program
+    /// <summary>
+    ///  The main entry point for the application.
+    /// </summary>
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            ApplicationConfiguration.Initialize();
+        ApplicationConfiguration.Initialize();
 
-            var culture = new CultureInfo("es-CR")
+        var culture = new CultureInfo("es-CR")
+        {
+            NumberFormat =
             {
-                NumberFormat =
-                {
-                    CurrencyDecimalSeparator = ".",
-                    CurrencyGroupSeparator = ","
-                }
-            };
+                CurrencyDecimalSeparator = ".",
+                CurrencyGroupSeparator = ","
+            }
+        };
 
-            Thread.CurrentThread.CurrentCulture = culture;
-            Thread.CurrentThread.CurrentUICulture = culture;
+        Thread.CurrentThread.CurrentCulture = culture;
+        Thread.CurrentThread.CurrentUICulture = culture;
 
-            var isDevelopMachine = Debugger.IsAttached;
+        var isDevelopMachine = Debugger.IsAttached;
 
-            var configurationBuilder = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.json", true);
+        var configurationBuilder = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json", true);
 
-            if (isDevelopMachine)
-                configurationBuilder.AddJsonFile("appsettings.local.json");
+        if (isDevelopMachine)
+            configurationBuilder.AddJsonFile("appsettings.local.json");
 
-            var configuration = configurationBuilder.Build();
-            var servicesCollection = new ServiceCollection();
-            servicesCollection.RegistryServices();
-            servicesCollection.RegistryHandlers(configuration);
-            RegisterForms(servicesCollection);
+        var configuration = configurationBuilder.Build();
+        var servicesCollection = new ServiceCollection();
+        servicesCollection.RegistryServices();
+        servicesCollection.RegistryHandlers(configuration);
+        RegisterForms(servicesCollection);
 
-            var service = servicesCollection.BuildServiceProvider();
-            servicesCollection.AddSingleton(_ => service);
+        var service = servicesCollection.BuildServiceProvider();
+        servicesCollection.AddSingleton(_ => service);
 
-            var form = service.GetRequiredService<ProductosList>();
-            Application.Run(form);
+        var form = service.GetRequiredService<ProductosList>();
+        Application.Run(form);
 
-        }
+    }
 
-        private static void RegisterForms(IServiceCollection service)
-        {
-            service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
-            service.AddSingleton<IExportServices, ExportServices>();
-            service.AddTransient<FiltecMainForm>();
+    private static void RegisterForms(IServiceCollection service)
+    {
+        service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
+        service.AddSingleton<IExportServices, ExportServices>();
+        service.AddTransient<MainForm>();
 
-            service.AddTransient<ProductosList>();
-            service.AddTransient<Producto>();
+        service.AddTransient<ProductosList>();
+        service.AddTransient<Producto>();
 
-            service.AddTransient<FiltecMaterialsList>();
-            service.AddTransient<FiltecMaterial>();
-            service.AddTransient<ManageSuppliers>();
+        service.AddTransient<FiltecMaterialsList>();
+        service.AddTransient<FiltecMaterial>();
+        service.AddTransient<ManageSuppliers>();
 
-            service.AddTransient<SuppliersList>();
-            service.AddTransient<Supplier>();
-        }
+        service.AddTransient<SuppliersList>();
+        service.AddTransient<Supplier>();
     }
 }
