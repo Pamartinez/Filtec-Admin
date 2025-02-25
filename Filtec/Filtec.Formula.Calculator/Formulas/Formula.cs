@@ -193,7 +193,8 @@ public partial class Formula : BaseForm
         var valid = true;
         superValidator1.Clear();
         superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
-        superValidator1.Validate(dgw_Ingredients, Resources.Error_Ingridients, ref valid);
+        superValidator1.Validate(dgw_Ingredients, @"Los materiales son requeridos.", ref valid);
+
         if (valid)
         {
             var model = new Models.Formula
@@ -266,12 +267,6 @@ public partial class Formula : BaseForm
                    
             }
         }
-    }
-
-    private object? HastaColumnOnDoWork(object arg)
-    {
-        if (arg is not DiscountItem item) return null;
-        return item.To == null ? "∞" : item.To.ToString();
     }
 
     private object? Unidades_DoWork(object arg)

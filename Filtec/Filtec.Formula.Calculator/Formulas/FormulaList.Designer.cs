@@ -32,11 +32,11 @@ namespace Filtec.Formula.Calculator.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -108,7 +108,7 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             // 
             // 
-            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 353, 122);
+            filter_Tags.RootElement.ControlBounds = new Rectangle(10, 11, 164, 26);
             filter_Tags.ShowClearButton = true;
             filter_Tags.Size = new Size(353, 122);
             filter_Tags.TabIndex = 22;
@@ -295,26 +295,26 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             dgw_Items.AllowUserToAddRows = false;
             dgw_Items.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Items.Columns.AddRange(new DataGridViewColumn[] { FormulaName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgw_Items.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle9;
             dgw_Items.Dock = DockStyle.Fill;
             dgw_Items.EnableHeadersVisualStyles = false;
             dgw_Items.Location = new Point(20, 0);
@@ -322,8 +322,8 @@ namespace Filtec.Formula.Calculator.Formulas
             dgw_Items.Name = "dgw_Items";
             dgw_Items.ReadOnly = true;
             dgw_Items.RowHeadersWidth = 72;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Items.Size = new Size(1729, 598);
             dgw_Items.TabIndex = 2;
@@ -332,8 +332,8 @@ namespace Filtec.Formula.Calculator.Formulas
             // FormulaName
             // 
             FormulaName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            FormulaName.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            FormulaName.DefaultCellStyle = dataGridViewCellStyle8;
             FormulaName.HeaderText = "Nombre";
             FormulaName.MinimumWidth = 9;
             FormulaName.Name = "FormulaName";

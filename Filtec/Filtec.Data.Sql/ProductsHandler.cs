@@ -20,7 +20,7 @@ internal class ProductsHandler(IApplicationDbContext applicationDbContext, ILogg
     private string SelectSubTables = @"
 SELECT * FROM Products_Discounts where ProductId = @Id;
 SELECT SearchTagId FROM Products_SearchTags where ProductId = @Id;
-SELECT SuppliersId FROM Products_Suppliers where ProductId = @Id;
+SELECT SupplierId FROM Products_Suppliers where ProductId = @Id;
 ";
 
     internal override string SqlAdd => @"INSERT INTO Products
@@ -121,8 +121,8 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
 
     public override void AddRows(Product item, SqlTransaction transaction)
     {
-        var suppliers = item.Suppliers.Select(id => new { ProductId = item.Id, SuppliersId = id });
-        transaction.Execute("INSERT INTO Products_Suppliers(ProductId,SuppliersId) VALUES (@ProductId, @SuppliersId)", suppliers);
+        var suppliers = item.Suppliers.Select(id => new { ProductId = item.Id, SupplierId = id });
+        transaction.Execute("INSERT INTO Products_Suppliers(ProductId,SupplierId) VALUES (@ProductId, @SupplierId)", suppliers);
 
         var discounts = item.Discounts.Select(discount => new { ProductId = item.Id, discount.From, discount.To, discount.Discount });
         transaction.Execute("INSERT INTO Products_Discounts(ProductId,[From],[To],Discount) VALUES (@ProductId, @From, @To, @Discount)", discounts);
@@ -133,7 +133,7 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
 
     private const string SqlGetMaterialsSuppliers = @"SELECT p.LogicalIdNumber, s.Name FROM dbo.Products AS p
 INNER JOIN dbo.Products_Suppliers AS ps ON p.Id = ps.ProductId 
-INNER JOIN dbo.Suppliers AS s ON ps.SuppliersId = s.Id
+INNER JOIN dbo.Suppliers AS s ON ps.SupplierId = s.Id
 Order BY p.LogicalIdNumber, s.Name";
 
     public List<ProductSupplier> GetSuppliers()

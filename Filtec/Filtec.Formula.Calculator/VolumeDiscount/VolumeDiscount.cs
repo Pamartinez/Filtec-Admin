@@ -34,7 +34,7 @@ public partial class VolumeDiscount : BaseForm
         superValidator1.Clear();
         superValidator1.Validate(txt_desde, 1, Resources.Error_From, ref valid);
         superValidator1.Validate(txt_hasta, txt_desde.Value.ToType<int>() + 1, string.Format(Resources.Error_To, txt_desde.GetInt32Value() + 1), ref valid);
-        superValidator1.Validate(txt_descuento, 0, Resources.Error_From, ref valid);
+        superValidator1.Validate(txt_descuento, 0, @"El descuento es requerido", ref valid);
 
         if (valid)
         {

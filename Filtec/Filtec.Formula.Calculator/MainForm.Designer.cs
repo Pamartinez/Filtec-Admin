@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             btn_Products = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Suppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
@@ -63,7 +64,7 @@
             btn_Products.Image = Properties.Resources.products;
             btn_Products.ImeMode = ImeMode.NoControl;
             btn_Products.Location = new Point(248, 28);
-            btn_Products.Margin = new Padding(4);
+            btn_Products.Margin = new Padding(4, 4, 4, 4);
             btn_Products.Name = "btn_Products";
             btn_Products.Padding = new Padding(11, 0, 0, 0);
             btn_Products.Size = new Size(181, 181);
@@ -89,7 +90,7 @@
             btn_Export.Image = Properties.Resources.excel2;
             btn_Export.ImeMode = ImeMode.NoControl;
             btn_Export.Location = new Point(1574, 28);
-            btn_Export.Margin = new Padding(5);
+            btn_Export.Margin = new Padding(5, 5, 5, 5);
             btn_Export.Name = "btn_Export";
             btn_Export.Padding = new Padding(11, 0, 0, 0);
             btn_Export.Size = new Size(181, 181);
@@ -115,7 +116,7 @@
             btn_Suppliers.Image = Properties.Resources.Suppliers;
             btn_Suppliers.ImeMode = ImeMode.NoControl;
             btn_Suppliers.Location = new Point(707, 28);
-            btn_Suppliers.Margin = new Padding(4);
+            btn_Suppliers.Margin = new Padding(4, 4, 4, 4);
             btn_Suppliers.Name = "btn_Suppliers";
             btn_Suppliers.Padding = new Padding(11, 0, 0, 0);
             btn_Suppliers.Size = new Size(181, 181);
@@ -132,7 +133,7 @@
             panel2.Controls.Add(tabControl2);
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(0, 0);
-            panel2.Margin = new Padding(2);
+            panel2.Margin = new Padding(2, 2, 2, 2);
             panel2.Name = "panel2";
             panel2.Size = new Size(1798, 279);
             panel2.TabIndex = 2;
@@ -143,7 +144,7 @@
             tabControl2.Controls.Add(tabPage4);
             tabControl2.Dock = DockStyle.Fill;
             tabControl2.Location = new Point(0, 0);
-            tabControl2.Margin = new Padding(2);
+            tabControl2.Margin = new Padding(2, 2, 2, 2);
             tabControl2.Name = "tabControl2";
             tabControl2.SelectedIndex = 0;
             tabControl2.Size = new Size(1798, 279);
@@ -158,9 +159,9 @@
             tabPage3.Controls.Add(btn_Products);
             tabPage3.Controls.Add(btn_Export);
             tabPage3.Location = new Point(4, 34);
-            tabPage3.Margin = new Padding(2);
+            tabPage3.Margin = new Padding(2, 2, 2, 2);
             tabPage3.Name = "tabPage3";
-            tabPage3.Padding = new Padding(2);
+            tabPage3.Padding = new Padding(2, 2, 2, 2);
             tabPage3.Size = new Size(1790, 241);
             tabPage3.TabIndex = 0;
             tabPage3.Text = "Formularios";
@@ -180,7 +181,7 @@
             btn_SearchTags.Image = Properties.Resources.search;
             btn_SearchTags.ImeMode = ImeMode.NoControl;
             btn_SearchTags.Location = new Point(937, 27);
-            btn_SearchTags.Margin = new Padding(5);
+            btn_SearchTags.Margin = new Padding(5, 5, 5, 5);
             btn_SearchTags.Name = "btn_SearchTags";
             btn_SearchTags.Padding = new Padding(11, 0, 0, 0);
             btn_SearchTags.Size = new Size(181, 181);
@@ -206,7 +207,7 @@
             btn_Formulas.Image = Properties.Resources.formula;
             btn_Formulas.ImeMode = ImeMode.NoControl;
             btn_Formulas.Location = new Point(477, 28);
-            btn_Formulas.Margin = new Padding(5);
+            btn_Formulas.Margin = new Padding(5, 5, 5, 5);
             btn_Formulas.Name = "btn_Formulas";
             btn_Formulas.Padding = new Padding(11, 0, 0, 0);
             btn_Formulas.Size = new Size(181, 181);
@@ -232,7 +233,7 @@
             btn_Materials.Image = Properties.Resources.products1;
             btn_Materials.ImeMode = ImeMode.NoControl;
             btn_Materials.Location = new Point(18, 28);
-            btn_Materials.Margin = new Padding(5);
+            btn_Materials.Margin = new Padding(5, 5, 5, 5);
             btn_Materials.Name = "btn_Materials";
             btn_Materials.Padding = new Padding(11, 0, 0, 0);
             btn_Materials.Size = new Size(181, 181);
@@ -248,9 +249,9 @@
             // 
             tabPage4.Controls.Add(groupBox2);
             tabPage4.Location = new Point(4, 34);
-            tabPage4.Margin = new Padding(2);
+            tabPage4.Margin = new Padding(2, 2, 2, 2);
             tabPage4.Name = "tabPage4";
-            tabPage4.Padding = new Padding(2);
+            tabPage4.Padding = new Padding(2, 2, 2, 2);
             tabPage4.Size = new Size(1790, 241);
             tabPage4.TabIndex = 1;
             tabPage4.Text = "Configuración";
@@ -261,9 +262,9 @@
             groupBox2.Controls.Add(MdiChild);
             groupBox2.Controls.Add(radioButton3);
             groupBox2.Location = new Point(28, 25);
-            groupBox2.Margin = new Padding(2);
+            groupBox2.Margin = new Padding(2, 2, 2, 2);
             groupBox2.Name = "groupBox2";
-            groupBox2.Padding = new Padding(2);
+            groupBox2.Padding = new Padding(2, 2, 2, 2);
             groupBox2.Size = new Size(232, 182);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
@@ -275,7 +276,7 @@
             MdiChild.Checked = true;
             MdiChild.ImeMode = ImeMode.NoControl;
             MdiChild.Location = new Point(29, 41);
-            MdiChild.Margin = new Padding(2);
+            MdiChild.Margin = new Padding(2, 2, 2, 2);
             MdiChild.Name = "MdiChild";
             MdiChild.Size = new Size(118, 29);
             MdiChild.TabIndex = 0;
@@ -289,7 +290,7 @@
             radioButton3.AutoSize = true;
             radioButton3.ImeMode = ImeMode.NoControl;
             radioButton3.Location = new Point(29, 88);
-            radioButton3.Margin = new Padding(2);
+            radioButton3.Margin = new Padding(2, 2, 2, 2);
             radioButton3.Name = "radioButton3";
             radioButton3.Size = new Size(139, 29);
             radioButton3.TabIndex = 0;
@@ -309,7 +310,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1798, 1214);
             Controls.Add(panel2);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             IsMdiContainer = true;
+            Margin = new Padding(4, 4, 4, 4);
             Name = "MainForm";
             Text = "Formulario principal";
             panel2.ResumeLayout(false);

@@ -222,7 +222,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             txt_PriceVenta.BackColor = SystemColors.Window;
             txt_PriceVenta.ForeColor = Color.FromArgb(64, 64, 64);
-            txt_PriceVenta.Location = new Point(972, 246);
+            txt_PriceVenta.Location = new Point(970, 246);
             txt_PriceVenta.Name = "txt_PriceVenta";
             txt_PriceVenta.ReadOnly = true;
             txt_PriceVenta.Size = new Size(264, 39);

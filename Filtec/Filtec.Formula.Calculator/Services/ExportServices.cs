@@ -73,7 +73,6 @@ internal class ExportServices(
         CreateExcel(ExcelType.Materials, ExcelType.MaterialsSupplier);
     }
 
-
     private void CreateExcel(params ExcelType[] types)
     {
         var uniqueTypes = new HashSet<ExcelType>(types); // Remove duplicates automatically
@@ -152,16 +151,45 @@ internal class ExportServices(
             });
         });
     }
+
+    protected void CreateWorkSheetForProducts(Models.Formula formula, XLWorkbook workbook)
+    {
+        var worksheet = workbook.Worksheets.Add(formula.Name);
+        var rowIndex = 1;
+        worksheet.CreateCell(rowIndex, 1, "Producto", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Unidad", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Cantidad", ActionHeader);
+        worksheet.SheetView.FreezeRows(1);
+
+        foreach (var row in formula.Materials)
+        {
+            //rowIndex += 1;
+            //worksheet.CreateCell(rowIndex, 1, row.Name);
+            //worksheet.CreateCell(rowIndex, 2, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+            //worksheet.CreateCell(rowIndex, 3, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+        }
+
+        AddStyleToSheet(worksheet);
+    }
+
     #region IProducts
     protected void CreateWorkSheetForIProducts<TP>(ExportSheet<TP> configuration, XLWorkbook workbook) where TP: IProduct
     {
+        var isProductos = typeof(TP) == typeof(Product);
         var worksheet = workbook.Worksheets.Add(configuration.Name);
         var rowIndex = 1;
-        worksheet.CreateCell(rowIndex, 1, Resources.Name, ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, Resources.Presentation, ActionHeader);
-        worksheet.CreateCell(rowIndex, 3, Resources.UnitPrice, ActionHeader);
-        worksheet.CreateCell(rowIndex, 4, Resources.GrossPrice, ActionHeader);
-        worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+        var starColumnt = isProductos ? 1 : 0;
+        worksheet.CreateCell(rowIndex, 1, "Nombre", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Presentación", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Precio Unitario", ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, "Precio Bruto", ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, "Precio de venta", ActionHeader);
+       
+        if (isProductos)
+        {
+            worksheet.CreateCell(rowIndex, 6, "Proveedores", ActionHeader);
+        }
+
         worksheet.SheetView.FreezeRows(1);
 
         foreach (var row in configuration.Items)
@@ -176,15 +204,21 @@ internal class ExportServices(
             worksheet.CreateCellCurrency(rowIndex, 4, row.GrossPrice, row.Round, ActionCurrency);
             worksheet.CreateCellCurrency(rowIndex, 5, row.SalePrice, row.Round, ActionCurrency);
 
+            if (isProductos)
+            {
+                worksheet.CreateCell(rowIndex, 6, (row as Product).SupplierCount);
+            }
+          
+
 
             if (row.Discounts.Any())
             {
                 rowIndex += 2;
 
-                worksheet.CreateCell(rowIndex, 2, Resources.From, ActionHeaderSecondHeader);
-                worksheet.CreateCell(rowIndex, 3, Resources.To, ActionHeaderSecondHeader);
-                worksheet.CreateCell(rowIndex, 4, Resources.Discount, ActionHeaderSecondHeader);
-                worksheet.CreateCell(rowIndex, 5, Resources.Price, ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 2, "Desde", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 3, "Hasta", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 4, "Descuento", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 5, "Precio", ActionHeaderSecondHeader);
 
                 foreach (var discount in row.Discounts)
                 {
@@ -212,7 +246,7 @@ internal class ExportServices(
             }
             
             // Apply a single border around the entire product block (product + discounts)
-            var range = worksheet.Range(rowStart, 1, rowIndex, 5);
+            var range = worksheet.Range(rowStart, 1, rowIndex, 5 + starColumnt);
             range.Style.Border.OutsideBorder = XLBorderStyleValues.Thick;
         }
 
@@ -226,20 +260,20 @@ internal class ExportServices(
         var worksheet = workbook.Worksheets.Add(exportConfiguration.Name);
         var rowIndex = 1;
 
-        worksheet.CreateCell(rowIndex, 1, "Nombre   ", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, "Desde   ", ActionHeader);
-        worksheet.CreateCell(rowIndex, 3, "Hasta   ", ActionHeader);
-        worksheet.CreateCell(rowIndex, 4, "Descripcion", ActionHeader);
+        worksheet.CreateCell(rowIndex, 1, "Nombre", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Desde", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Hasta", ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, "Descripción", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
         foreach (var row in exportConfiguration.Items)
         {
             rowIndex += 1;
             var rowStart = rowIndex;
-            worksheet.CreateCell(rowIndex, 1, row.Name);
-            worksheet.CreateCell(rowIndex, 2, row.StartWorkingHours.FormatTimeSpan());
-            worksheet.CreateCell(rowIndex, 3, row.EndWorkingHours.FormatTimeSpan());
-            worksheet.CreateCell(rowIndex, 4, row.Description);
+            worksheet.CreateCell(rowIndex, 1, row.Name, ActionTop);
+            worksheet.CreateCell(rowIndex, 2, row.StartWorkingHours.FormatTimeSpan(), ActionTop);
+            worksheet.CreateCell(rowIndex, 3, row.EndWorkingHours.FormatTimeSpan(), ActionTop);
+            worksheet.CreateCell(rowIndex, 4, row.Description, ActionTop);
 
             if (row.SupplierContact.Any())
             {
@@ -247,7 +281,7 @@ internal class ExportServices(
 
                 worksheet.CreateCell(rowIndex, 2, "Nombre", ActionHeaderSecondHeader);
                 worksheet.CreateCell(rowIndex, 3, "Email", ActionHeaderSecondHeader);
-                worksheet.CreateCell(rowIndex, 4, "Telefono", ActionHeaderSecondHeader);
+                worksheet.CreateCell(rowIndex, 4, "Teléfono", ActionHeaderSecondHeader);
 
                 foreach (var supplierContact in row.SupplierContact)
                 {
@@ -330,10 +364,10 @@ internal class ExportServices(
         var rowIndex = 1;
 
         worksheet.CreateCell(rowIndex, 1, "Codigo", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, Resources.Name, ActionHeader);
-        worksheet.CreateCell(rowIndex, 3, Resources.Presentation, ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Nombre", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Presentación", ActionHeader);
         worksheet.CreateCell(rowIndex, 4, "Cantidad", ActionHeader);
-        worksheet.CreateCell(rowIndex, 5, Resources.SalePrice, ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, "Precio de venta", ActionHeader);
         worksheet.CreateCell(rowIndex, 6, "Proveedores", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
@@ -359,11 +393,11 @@ internal class ExportServices(
             try
             {
                 action.Invoke(saveFileDialog.FileName);
-                MessageBox.Show(Resources.ExportSuccess, Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(@"El archivo fue creado exitosamente.", Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception exception)
             {
-                MessageBox.Show(Resources.ErrorExcel + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(@"Un error a ocurrido tratando de crear el archivo." + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

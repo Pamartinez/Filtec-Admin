@@ -97,8 +97,7 @@ public partial class Items : BaseForm
         if (currentRow is not null && currentRow is Material)
         {
             var cells = currentRow as Material;
-            var unitsOfTypes = _unitOfTypeList[cells.UnitOf];
-            var value = _typeSymbols[unitsOfTypes];
+            var value = _typeSymbols[cells.UnitOf];
             cb_Units.DataSource = new BindingSource(value, null);
         }
     }
@@ -134,7 +133,7 @@ public partial class Items : BaseForm
         superValidator1.Clear();
         superValidator1.Validate(cb_Ingredients, Resources.Error_Name, ref valid);
         superValidator1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
-        superValidator1.Validate(cb_Ingredients, Resources.Error_Material, ref valid);
+        superValidator1.Validate(cb_Ingredients, @"El material es requerido.", ref valid);
 
         if (valid)
         {

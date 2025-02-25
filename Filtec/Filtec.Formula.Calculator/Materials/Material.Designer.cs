@@ -300,7 +300,7 @@ namespace Filtec.Formula.Calculator.Materials
             panel1.Size = new Size(848, 280);
             panel1.TabIndex = 16;
             // 
-            // FiltecMaterial
+            // Material
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;

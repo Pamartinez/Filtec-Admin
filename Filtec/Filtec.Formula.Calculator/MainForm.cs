@@ -115,7 +115,6 @@ public partial class MainForm : Form
                 }
                 else
                 {
-                    doc.MaximizeBox = true;
                     ButtonEnable(true);
                     Cursor = Cursors.Default;
                     doc.ShowDialog();

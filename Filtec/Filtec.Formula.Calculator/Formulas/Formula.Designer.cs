@@ -465,7 +465,7 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             txt_precio_unidad.BackColor = SystemColors.Window;
             txt_precio_unidad.ForeColor = Color.FromArgb(64, 64, 64);
-            txt_precio_unidad.Location = new Point(972, 246);
+            txt_precio_unidad.Location = new Point(970, 246);
             txt_precio_unidad.Name = "txt_precio_unidad";
             txt_precio_unidad.ReadOnly = true;
             txt_precio_unidad.Size = new Size(264, 39);

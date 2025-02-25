@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Dapper.Transaction;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
@@ -43,12 +44,13 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
       ,Description=@Description
       ,UpdateDateTime=@UpdateDateTime
  WHERE Id =@Id";
-    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}DELETE FROM Suppliers WHERE Id= @Id;";
+    internal override string SqlDelete => $@"{SqlDeleteDiscountsAndSearchTags}DELETE FROM Suppliers WHERE Id= @Id;
+DELETE FROM Materials_Suppliers where SupplierId = @Id;
+DELETE FROM Products_Suppliers where SupplierId = @Id;";
+
     internal override string SqlDeleteDiscountsAndSearchTags => @"
 DELETE FROM Suppliers_SearchTags WHERE SupplierId = @Id;
 DELETE FROM Suppliers_Contact WHERE SupplierId = @Id;
-DELETE FROM Materials_Suppliers where SupplierId = @Id;
-DELETE FROM Products_Suppliers where SupplierId = @Id;
 ";
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Suppliers_SearchTags AS pst ON st.Id = pst.SearchTagId";
     internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Suppliers_SearchTags AS pst INNER JOIN Suppliers AS p ON pst.SupplierId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
@@ -57,16 +59,7 @@ DELETE FROM Products_Suppliers where SupplierId = @Id;
     public override List<Supplier> GetList()
     {
         var items = base.GetList();
-
-        ParallelRequest(items, (connection, product) =>
-        {
-            using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = product.Id }))
-            {
-                product.SupplierContact = multi.Read<SupplierContact>().ToList();
-                product.SearchTagsIds = multi.Read<Guid>().ToList();
-            }
-        });
-
+        GetDetails(items);
         return items;
     }
 
@@ -125,6 +118,19 @@ DELETE FROM Products_Suppliers where SupplierId = @Id;
     public List<Supplier> GeList(List<Guid> ids)
     {
         var results = Execute(connection => connection.Query<Supplier>("SELECT * FROM Suppliers WHERE Id in @Ids Order by Name;", new { Ids = ids }).ToList());
+        GetDetails(results);
         return results;
+    }
+
+    private void GetDetails(List<Supplier> results)
+    {
+        ParallelRequest(results, (connection, items) =>
+        {
+            using (var multi = connection.QueryMultiple(SelectSubTables, new { Id = items.Id }))
+            {
+                items.SupplierContact = multi.Read<SupplierContact>().ToList();
+                items.SearchTagsIds = multi.Read<Guid>().ToList();
+            }
+        });
     }
 }

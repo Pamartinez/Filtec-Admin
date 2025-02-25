@@ -72,7 +72,7 @@ public class ExportBase
 
 
     protected Action<IXLCell> ActionCurrency = cell => { cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right; };
-
+    protected Action<IXLCell> ActionTop = cell => { cell.Style.Alignment.Vertical = XLAlignmentVerticalValues.Top; };
     protected void AddStyleToSheet(IXLWorksheet worksheet)
     {
         // Remove manual AutoFilter before creating a table
@@ -92,12 +92,12 @@ public class ExportBase
         // Adjust column widths for better visibility
         worksheet.Columns().AdjustToContents();
 
-        worksheet.Protect("LeonardoPaniagua")
-            .AllowElement(XLSheetProtectionElements.FormatColumns)
-            .AllowElement(XLSheetProtectionElements.FormatRows)
-            .AllowElement(XLSheetProtectionElements.SelectEverything)
-            .AllowElement(XLSheetProtectionElements.Sort)
-            .AllowElement(XLSheetProtectionElements.AutoFilter);
+        //worksheet.Protect("LeonardoPaniagua")
+        //    .AllowElement(XLSheetProtectionElements.FormatColumns)
+        //    .AllowElement(XLSheetProtectionElements.FormatRows)
+        //    .AllowElement(XLSheetProtectionElements.SelectEverything)
+        //    .AllowElement(XLSheetProtectionElements.Sort)
+        //    .AllowElement(XLSheetProtectionElements.AutoFilter);
     }
 
     protected void Export(string savePath, Action<XLWorkbook> action)

@@ -127,15 +127,6 @@ namespace Filtec.Formula.Calculator.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Descuento.
-        /// </summary>
-        internal static string Discount {
-            get {
-                return ResourceManager.GetString("Discount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap edit_icon {
@@ -164,38 +155,11 @@ namespace Filtec.Formula.Calculator.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to El descuento es requerido..
-        /// </summary>
-        internal static string Error_Discount {
-            get {
-                return ResourceManager.GetString("Error_Discount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to El valor es requerido. Tiene que ser mayor que 0..
         /// </summary>
         internal static string Error_From {
             get {
                 return ResourceManager.GetString("Error_From", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Los materiales son requeridos..
-        /// </summary>
-        internal static string Error_Ingridients {
-            get {
-                return ResourceManager.GetString("Error_Ingridients", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to El material es requerido..
-        /// </summary>
-        internal static string Error_Material {
-            get {
-                return ResourceManager.GetString("Error_Material", resourceCulture);
             }
         }
         
@@ -254,15 +218,6 @@ namespace Filtec.Formula.Calculator.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Un error a acurrido tratando de crear el archivo..
-        /// </summary>
-        internal static string ErrorExcel {
-            get {
-                return ResourceManager.GetString("ErrorExcel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Se produjo un error al tratar de agregar el registro..
         /// </summary>
         internal static string ErrorInsert {
@@ -307,15 +262,6 @@ namespace Filtec.Formula.Calculator.Properties {
             get {
                 object obj = ResourceManager.GetObject("exit_icon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to El archivo fue creado exitosamente..
-        /// </summary>
-        internal static string ExportSuccess {
-            get {
-                return ResourceManager.GetString("ExportSuccess", resourceCulture);
             }
         }
         
@@ -387,42 +333,6 @@ namespace Filtec.Formula.Calculator.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to El material no se puede eliminar porque ha sido utilizado..
-        /// </summary>
-        internal static string MaterialCanNotDelete {
-            get {
-                return ResourceManager.GetString("MaterialCanNotDelete", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nombre.
-        /// </summary>
-        internal static string Name {
-            get {
-                return ResourceManager.GetString("Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Presentación.
-        /// </summary>
-        internal static string Presentation {
-            get {
-                return ResourceManager.GetString("Presentation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Precio.
-        /// </summary>
-        internal static string Price {
-            get {
-                return ResourceManager.GetString("Price", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap products {
@@ -439,15 +349,6 @@ namespace Filtec.Formula.Calculator.Properties {
             get {
                 object obj = ResourceManager.GetObject("products1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Precio de venta.
-        /// </summary>
-        internal static string SalePrice {
-            get {
-                return ResourceManager.GetString("SalePrice", resourceCulture);
             }
         }
         
@@ -506,24 +407,6 @@ namespace Filtec.Formula.Calculator.Properties {
             get {
                 object obj = ResourceManager.GetObject("Suppliers", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hasta.
-        /// </summary>
-        internal static string To {
-            get {
-                return ResourceManager.GetString("To", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Precio Unitario.
-        /// </summary>
-        internal static string UnitPrice {
-            get {
-                return ResourceManager.GetString("UnitPrice", resourceCulture);
             }
         }
         

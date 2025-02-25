@@ -17,7 +17,7 @@ internal class MaterialsHandler(IApplicationDbContext applicationDbContext, ILog
     internal override string SqlSelectSingle => $"SELECT * FROM Materials WHERE Id = @Id;{SelectSubTables}";
     private string SelectSubTables= @"
 SELECT SearchTagId FROM Materials_SearchTags where MaterialId = @Id;
-SELECT SuppliersId FROM Materials_Suppliers where MaterialId = @Id;";
+SELECT SupplierId FROM Materials_Suppliers where MaterialId = @Id;";
     internal override string SqlAdd => @"INSERT INTO Materials 
     (Id, 
     Name, 
@@ -114,8 +114,8 @@ DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
 
     public override void AddRows(Material item, SqlTransaction transaction)
     {
-        var suppliers = item.Suppliers.Select(id => new { MaterialId = item.Id, SuppliersId  = id});
-        transaction.Execute("INSERT INTO Materials_Suppliers(MaterialId,SuppliersId) VALUES (@MaterialId, @SuppliersId)", suppliers);
+        var suppliers = item.Suppliers.Select(id => new { MaterialId = item.Id, SupplierId = id});
+        transaction.Execute("INSERT INTO Materials_Suppliers(MaterialId,SupplierId) VALUES (@MaterialId, @SupplierId)", suppliers);
 
         var searchTags = item.SearchTagsIds.Select(searchTagsId => new { MaterialId = item.Id, SearchTagId = searchTagsId });
         transaction.Execute("INSERT INTO Materials_SearchTags(MaterialId,SearchTagId) VALUES (@MaterialId, @SearchTagId)", searchTags);
@@ -129,7 +129,7 @@ DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
 
     private const string SqlGetMaterialsSuppliers = @"SELECT m.LogicalIdNumber, s.Name FROM Materials AS m 
 INNER JOIN Materials_Suppliers AS ms ON m.Id = ms.MaterialId 
-INNER JOIN Suppliers AS s ON ms.SuppliersId = s.Id
+INNER JOIN Suppliers AS s ON ms.SupplierId = s.Id
 Order BY m.LogicalIdNumber, s.Name";
 
     public List<MaterialSupplier> GetSuppliers()

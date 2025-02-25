@@ -119,7 +119,7 @@ public partial class MaterialsList : BaseForm
             }
             else
             {
-                MessageBox.Show(Resources.MaterialCanNotDelete, Resources.CanNotBeDeleted, MessageBoxButtons.OK,
+                MessageBox.Show(@"El material no se puede eliminar porque ha sido utilizado.", Resources.CanNotBeDeleted, MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
         }

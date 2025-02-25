@@ -439,7 +439,7 @@ namespace Filtec.Formula.Calculator.Materials
             splitContainer2.SplitterDistance = 240;
             splitContainer2.TabIndex = 5;
             // 
-            // FiltecMaterialsList
+            // MaterialsList
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;

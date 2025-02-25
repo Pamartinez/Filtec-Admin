@@ -6,6 +6,7 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
+using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Filtec.Data.Sql;
 
@@ -105,7 +106,7 @@ DELETE FROM Formula_SearchTags WHERE FormulaId = @Id;";
     public List<Formula> GetByMaterialId(Guid materialId)
     {
         var sql = "SELECT f.* FROM Formula_Materials AS fm INNER JOIN  Formulas AS f ON fm.FormulaId = f.Id WHERE fm.MaterialId = @Id;";
-        var results = Execute(connection => connection.Query<Formula>(sql).ToList());
+        var results = Execute(connection => connection.Query<Formula>(sql, new{ Id = materialId }).ToList());
         return results;
     }
 

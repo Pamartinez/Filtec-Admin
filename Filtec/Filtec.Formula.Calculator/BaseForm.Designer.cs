@@ -41,7 +41,6 @@ namespace Filtec.Formula.Calculator
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             MinimizeBox = false;
             Name = "BaseForm";
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();

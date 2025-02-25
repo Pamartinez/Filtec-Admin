@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle31 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle32 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle34 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle35 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle33 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             groupBox4 = new GroupBox();
             btn_DetailsSuppliers = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -156,26 +156,26 @@
             // 
             dgw_Suppliers.AllowUserToAddRows = false;
             dgw_Suppliers.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle31.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle31;
-            dataGridViewCellStyle32.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle32.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle32.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle32.ForeColor = Color.White;
-            dataGridViewCellStyle32.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle32.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle32.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle32;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Suppliers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Suppliers.Columns.AddRange(new DataGridViewColumn[] { SuppliersName, Contatctos });
-            dataGridViewCellStyle34.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle34.BackColor = Color.White;
-            dataGridViewCellStyle34.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle34.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle34.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle34.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle34.WrapMode = DataGridViewTriState.False;
-            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle34;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgw_Suppliers.DefaultCellStyle = dataGridViewCellStyle9;
             dgw_Suppliers.Dock = DockStyle.Fill;
             dgw_Suppliers.EnableHeadersVisualStyles = false;
             dgw_Suppliers.Location = new Point(20, 10);
@@ -183,8 +183,8 @@
             dgw_Suppliers.Name = "dgw_Suppliers";
             dgw_Suppliers.ReadOnly = true;
             dgw_Suppliers.RowHeadersWidth = 72;
-            dataGridViewCellStyle35.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle35;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Suppliers.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgw_Suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Suppliers.Size = new Size(910, 797);
             dgw_Suppliers.TabIndex = 6;
@@ -193,8 +193,8 @@
             // SuppliersName
             // 
             SuppliersName.DataPropertyName = "Name";
-            dataGridViewCellStyle33.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            SuppliersName.DefaultCellStyle = dataGridViewCellStyle33;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle8;
             SuppliersName.HeaderText = "Name";
             SuppliersName.MinimumWidth = 9;
             SuppliersName.Name = "SuppliersName";
