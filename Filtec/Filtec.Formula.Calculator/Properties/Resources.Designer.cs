@@ -418,5 +418,15 @@ namespace Filtec.Formula.Calculator.Properties {
                 return ResourceManager.GetString("Update", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap xlsx_files {
+            get {
+                object obj = ResourceManager.GetObject("xlsx-files", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

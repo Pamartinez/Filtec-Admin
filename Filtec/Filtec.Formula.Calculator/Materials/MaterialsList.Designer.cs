@@ -438,6 +438,7 @@ namespace Filtec.Formula.Calculator.Materials
             splitContainer2.Size = new Size(1769, 862);
             splitContainer2.SplitterDistance = 240;
             splitContainer2.TabIndex = 5;
+            btn_Add.Enabled = true;
             // 
             // MaterialsList
             // 

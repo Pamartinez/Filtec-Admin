@@ -11,7 +11,6 @@ public partial class Items : BaseForm
     public MaterialItem? Ingredient { get; set; }
 
     private readonly IMaterialesService materialesService;
-    private readonly Dictionary<string, string> _unitOfTypeList;
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
     private readonly IConverterService _converterService;
     private readonly ISearchTagsServices _searchTagsHandler;
@@ -21,7 +20,6 @@ public partial class Items : BaseForm
         this.materialesService = materialesService;
         _converterService = converterService;
         _searchTagsHandler = searchTagsHandler;
-        _unitOfTypeList = unitOfTypesService.GetUnitTypes();
         _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
         InitializeComponent();
     }
@@ -38,7 +36,7 @@ public partial class Items : BaseForm
             cb_Units.SelectedValue = Ingredient.UnitSymbol;
             currentPrice = Ingredient.Price;
             txt_Price.Text = currentPrice.ToRoundUp(Ingredient.Round).ToCurrency();
-            btn_Add.Text = Properties.Resources.Update;
+            btn_Add.Text = Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
             btn_Add.Image = Resources.edit_icon;
             numericUpDown_redondeo.Value = Ingredient.Round;

@@ -6,7 +6,6 @@ using Filtec.Data.Sql.Handlers;
 using Filtec.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
-using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace Filtec.Data.Sql;
 
@@ -27,7 +26,6 @@ SELECT SearchTagId FROM Formula_SearchTags where FormulaId = @Id
     internal override string SqlAdd => @"INSERT INTO Formulas 
 	(Id, 
 	Name, 
-	UpdateDateTime,
 	Round, 
 	Revenue,
 	IsProfitPercentage, 
@@ -39,7 +37,6 @@ SELECT SearchTagId FROM Formula_SearchTags where FormulaId = @Id
 VALUES 
 	(@Id, 
 	@Name, 
-	@UpdateDateTime,
 	@Round, 
 	@Revenue, 
 	@IsProfitPercentage, 

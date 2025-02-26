@@ -42,7 +42,7 @@ public partial class FormulaList : BaseForm
 
     private void btn_Add_Click(object sender, EventArgs e)
     {
-        var form = _dependencyInjectionInvoker.GetForm<Filtec.Formula.Calculator.Formulas.Formula>();
+        var form = _dependencyInjectionInvoker.GetForm<Formula>();
         form.OnInformationChange += (o, item) =>
         {
             _dataSource.Add(item);
@@ -57,7 +57,7 @@ public partial class FormulaList : BaseForm
         var currentRow = dgw_Items.CurrentRow;
         if (currentRow is { DataBoundItem: Models.Formula item })
         {
-            var form = _dependencyInjectionInvoker.GetForm<Filtec.Formula.Calculator.Formulas.Formula>();
+            var form = _dependencyInjectionInvoker.GetForm<Formula>();
             form.FormulaItem = item;
             form.OnInformationChange += (o, ingredient) =>
             {
@@ -102,6 +102,16 @@ public partial class FormulaList : BaseForm
         groupBox2.Enabled = true;
     }
 
+
+    private void bt_Export_All_Click(object sender, EventArgs e)
+    {
+        groupBox2.Enabled = false;
+        Cursor = Cursors.WaitCursor;
+        _exportServices.ExportFormulasSeparate();
+        Cursor = Cursors.Default;
+        groupBox2.Enabled = true;
+    }
+
     private void btn_search_Click(object sender, EventArgs e)
     {
         NewMethod();
@@ -130,13 +140,12 @@ public partial class FormulaList : BaseForm
 
     private void LoadData()
     {
-        btn_Export.Enabled =  btn_Remove.Enabled = btn_Edit.Enabled = false;
+        bt_Export_All.Enabled = btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = false;
         var tags = filter_Tags.Items.Select(item => Guid.Parse(item.Value.ToString())).ToList();
         var items = _formulasService.GetListWithPrices(tags);
         _dataSource = new BindingList<Models.Formula>(items);
         dgw_Items.DataSource = _dataSource;
-        btn_Add.Enabled = true;
-        btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+        bt_Export_All.Enabled = btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
     }
 
     private void checkBox1_CheckedChanged(object sender, EventArgs e)

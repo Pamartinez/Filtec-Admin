@@ -151,6 +151,7 @@ namespace Filtec.Formula.Calculator.SearchTags
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_Add_Click;
+            btn_Add.Enabled = true;
             // 
             // dgw_Items
             // 

@@ -3,6 +3,7 @@ using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
+using System.Text.RegularExpressions;
 
 namespace Filtec.Formula.Calculator.Services;
 
@@ -13,6 +14,7 @@ public interface IExportServices
     void ExportSupplier();
     void ExportMaterials();
     void ExportFormulas();
+    void ExportFormulasSeparate();
 }
 
 
@@ -61,6 +63,38 @@ internal class ExportServices(
     public void ExportFormulas()
     {
         CreateExcel(ExcelType.Formulas);
+    }
+
+    public void ExportFormulasSeparate()
+    {
+        var folderBrowserDialog = new FolderBrowserDialog();
+        if (folderBrowserDialog.ShowDialog() == DialogResult.OK)
+        {
+            try
+            {
+                var path = folderBrowserDialog.SelectedPath;
+                var formulas = formulasService.GetListWithPrices(new List<Guid>());
+
+                foreach (var formula in formulas)
+                {
+                    var validFileName = Regex.Replace(formula.Name, @"[<>:""/\\|?*\x00-\x1F]", "");
+
+                    var savePath = Path.Combine(path, validFileName + ".xlsx");
+                    Export(savePath, workbook =>
+                    {
+                        CreateWorkSheetForProducts(formula, workbook);
+                    });
+                }
+
+
+                MessageBox.Show(@"El archivo fue creado exitosamente.", Resources.Confirmation, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(@"Un error a ocurrido tratando de crear el archivo." + Environment.NewLine + Environment.NewLine + exception.Message, Resources.Failed, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
     }
 
     public void ExportSupplier()
@@ -156,17 +190,30 @@ internal class ExportServices(
     {
         var worksheet = workbook.Worksheets.Add(formula.Name);
         var rowIndex = 1;
-        worksheet.CreateCell(rowIndex, 1, "Producto", ActionHeader);
-        worksheet.CreateCell(rowIndex, 2, "Unidad", ActionHeader);
-        worksheet.CreateCell(rowIndex, 3, "Cantidad", ActionHeader);
+        worksheet.CreateCell(rowIndex, 1, "Nombre", ActionHeader);
+        worksheet.CreateCell(rowIndex, 2, "Cantidad", ActionHeader);
+        worksheet.CreateCell(rowIndex, 3, "Unidad", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
+
+        rowIndex += 1;
+        worksheet.CreateCell(rowIndex, 1, formula.Name);
+        worksheet.CreateCell(rowIndex, 2, unitOfTypesServices.GetUnitOfSymbolDisplayName(formula.UnitOf, formula.UnitSymbol));
+        worksheet.CreateCell(rowIndex, 3, formula.Amount);
+
+        rowIndex += 2;
+        worksheet.CreateCell(rowIndex, 2, "Materiales" , ActionHeader);
+        rowIndex += 2;
+
+        worksheet.CreateCell(rowIndex, 1, "Producto", ActionHeaderSecondHeader);
+        worksheet.CreateCell(rowIndex, 2, "Cantidad", ActionHeaderSecondHeader);
+        worksheet.CreateCell(rowIndex, 3, "Unidad", ActionHeaderSecondHeader);
 
         foreach (var row in formula.Materials)
         {
-            //rowIndex += 1;
-            //worksheet.CreateCell(rowIndex, 1, row.Name);
-            //worksheet.CreateCell(rowIndex, 2, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
-            //worksheet.CreateCell(rowIndex, 3, unitOfTypesServices.GetUnitOfSymbolDisplayName(row));
+            rowIndex += 1;
+            worksheet.CreateCell(rowIndex, 1, row.Name);
+            worksheet.CreateCell(rowIndex, 2, row.Amount);
+            worksheet.CreateCell(rowIndex, 3, unitOfTypesServices.GetUnitOfSymbolDisplayName(row.UnitOf, row.UnitSymbol));
         }
 
         AddStyleToSheet(worksheet);

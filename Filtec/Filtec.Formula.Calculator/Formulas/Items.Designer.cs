@@ -244,15 +244,15 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             // btn_Add
             // 
-            btn_Add.BackColor = SystemColors.Highlight;
-            btn_Add.BackgroundColor = SystemColors.Highlight;
+            btn_Add.BackColor = Color.DeepSkyBlue;
+            btn_Add.BackgroundColor = Color.DeepSkyBlue;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
             btn_Add.Cursor = Cursors.Hand;
             btn_Add.FlatStyle = FlatStyle.Flat;
             btn_Add.ForeColor = Color.White;
-            btn_Add.Image = Properties.Resources.save_icon;
+            btn_Add.Image = Properties.Resources.add_icon;
             btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Add.Location = new Point(175, 307);
             btn_Add.Margin = new Padding(4);
@@ -261,7 +261,7 @@ namespace Filtec.Formula.Calculator.Formulas
             btn_Add.Size = new Size(261, 77);
             btn_Add.TabIndex = 22;
             btn_Add.TabStop = false;
-            btn_Add.Text = "Salvar";
+            btn_Add.Text = "Agregar";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += button1_Click;

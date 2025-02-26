@@ -18,6 +18,12 @@ public static class ExportToExcelHelper
         cell.Value = value;
         action?.Invoke(cell);
     }
+    public static void CreateCell(this IXLWorksheet worksheet, int row, int column, decimal value, Action<IXLCell> action = null)
+    {
+        var cell = worksheet.Cell(row, column);
+        cell.Value = value;
+        action?.Invoke(cell);
+    }
 
     public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, decimal value, Action<IXLCell> action = null)
     {
@@ -92,12 +98,12 @@ public class ExportBase
         // Adjust column widths for better visibility
         worksheet.Columns().AdjustToContents();
 
-        //worksheet.Protect("LeonardoPaniagua")
-        //    .AllowElement(XLSheetProtectionElements.FormatColumns)
-        //    .AllowElement(XLSheetProtectionElements.FormatRows)
-        //    .AllowElement(XLSheetProtectionElements.SelectEverything)
-        //    .AllowElement(XLSheetProtectionElements.Sort)
-        //    .AllowElement(XLSheetProtectionElements.AutoFilter);
+        worksheet.Protect("LeonardoPaniagua")
+            .AllowElement(XLSheetProtectionElements.FormatColumns)
+            .AllowElement(XLSheetProtectionElements.FormatRows)
+            .AllowElement(XLSheetProtectionElements.SelectEverything)
+            .AllowElement(XLSheetProtectionElements.Sort)
+            .AllowElement(XLSheetProtectionElements.AutoFilter);
     }
 
     protected void Export(string savePath, Action<XLWorkbook> action)

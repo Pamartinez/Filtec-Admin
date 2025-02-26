@@ -53,7 +53,7 @@ internal static class Program
         var service = servicesCollection.BuildServiceProvider();
         servicesCollection.AddSingleton(_ => service);
 
-        var form = service.GetRequiredService<MainForm>();
+        var form = service.GetRequiredService<FormulaList>();
         Application.Run(form);
 
     }

@@ -32,17 +32,18 @@ namespace Filtec.Formula.Calculator.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             splitContainer1 = new SplitContainer();
             filter_Tags = new CustomControllers.WindowsForm.CustomRadAutoCompleteBox();
             btn_search = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             checkBox1 = new CheckBox();
             splitContainer2 = new SplitContainer();
             groupBox2 = new GroupBox();
+            bt_Export_All = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -58,6 +59,7 @@ namespace Filtec.Formula.Calculator.Formulas
             CreateDateTime = new DataGridViewDateTimeColumn();
             UpdateDateTime = new DataGridViewDateTimeColumn();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
+            toolTip1 = new ToolTip(components);
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -174,6 +176,7 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(bt_Export_All);
             groupBox2.Controls.Add(btn_Export);
             groupBox2.Controls.Add(groupBox_search_by_tag);
             groupBox2.Controls.Add(btn_Remove);
@@ -184,6 +187,32 @@ namespace Filtec.Formula.Calculator.Formulas
             groupBox2.Size = new Size(1731, 221);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
+            // 
+            // bt_Export_All
+            // 
+            bt_Export_All.BackColor = Color.LimeGreen;
+            bt_Export_All.BackgroundColor = Color.LimeGreen;
+            bt_Export_All.BorderColor = Color.PaleVioletRed;
+            bt_Export_All.BorderRadius = 10;
+            bt_Export_All.BorderSize = 0;
+            bt_Export_All.Enabled = false;
+            bt_Export_All.FlatStyle = FlatStyle.Flat;
+            bt_Export_All.ForeColor = Color.White;
+            bt_Export_All.Image = Properties.Resources.xlsx_files;
+            bt_Export_All.ImageAlign = ContentAlignment.MiddleLeft;
+            bt_Export_All.ImeMode = ImeMode.NoControl;
+            bt_Export_All.Location = new Point(775, 39);
+            bt_Export_All.Margin = new Padding(4);
+            bt_Export_All.Name = "bt_Export_All";
+            bt_Export_All.Padding = new Padding(12, 0, 0, 0);
+            bt_Export_All.Size = new Size(240, 77);
+            bt_Export_All.TabIndex = 24;
+            bt_Export_All.TabStop = false;
+            bt_Export_All.Text = "Exportar";
+            bt_Export_All.TextColor = Color.White;
+            toolTip1.SetToolTip(bt_Export_All, "Exporta cada formula con los detalles de los materiales");
+            bt_Export_All.UseVisualStyleBackColor = false;
+            bt_Export_All.Click += bt_Export_All_Click;
             // 
             // btn_Export
             // 
@@ -198,7 +227,7 @@ namespace Filtec.Formula.Calculator.Formulas
             btn_Export.Image = Properties.Resources.excel;
             btn_Export.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Export.ImeMode = ImeMode.NoControl;
-            btn_Export.Location = new Point(775, 88);
+            btn_Export.Location = new Point(775, 137);
             btn_Export.Margin = new Padding(4);
             btn_Export.Name = "btn_Export";
             btn_Export.Padding = new Padding(12, 0, 0, 0);
@@ -207,6 +236,7 @@ namespace Filtec.Formula.Calculator.Formulas
             btn_Export.TabStop = false;
             btn_Export.Text = "Exportar";
             btn_Export.TextColor = Color.White;
+            toolTip1.SetToolTip(btn_Export, "Para uso de ventas");
             btn_Export.UseVisualStyleBackColor = false;
             btn_Export.Click += btn_Export_Click;
             // 
@@ -295,26 +325,26 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             dgw_Items.AllowUserToAddRows = false;
             dgw_Items.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle7.ForeColor = Color.White;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Items.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Items.Columns.AddRange(new DataGridViewColumn[] { FormulaName, Unidades, Ganancia, PrecioUnidad, PrecioBruto, PrecioVenta, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            dgw_Items.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Items.DefaultCellStyle = dataGridViewCellStyle4;
             dgw_Items.Dock = DockStyle.Fill;
             dgw_Items.EnableHeadersVisualStyles = false;
             dgw_Items.Location = new Point(20, 0);
@@ -322,8 +352,8 @@ namespace Filtec.Formula.Calculator.Formulas
             dgw_Items.Name = "dgw_Items";
             dgw_Items.ReadOnly = true;
             dgw_Items.RowHeadersWidth = 72;
-            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Items.Size = new Size(1729, 598);
             dgw_Items.TabIndex = 2;
@@ -332,8 +362,8 @@ namespace Filtec.Formula.Calculator.Formulas
             // FormulaName
             // 
             FormulaName.DataPropertyName = "Name";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            FormulaName.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            FormulaName.DefaultCellStyle = dataGridViewCellStyle3;
             FormulaName.HeaderText = "Nombre";
             FormulaName.MinimumWidth = 9;
             FormulaName.Name = "FormulaName";
@@ -457,5 +487,7 @@ namespace Filtec.Formula.Calculator.Formulas
         private DataGridViewDateTimeColumn CreateDateTime;
         private DataGridViewDateTimeColumn UpdateDateTime;
         private SplitContainer splitContainer2;
+        private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft bt_Export_All;
+        private ToolTip toolTip1;
     }
 }

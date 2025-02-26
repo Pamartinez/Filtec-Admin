@@ -16,6 +16,7 @@ public partial class Formula : BaseForm
 
     private readonly IFormulasService _formulasService;
     private readonly ISearchTagsServices searchTagsServices;
+    private readonly IUnitOfTypesService _unitOfTypesService;
     private readonly Dictionary<string, string> _unitTypes;
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
     public event EventHandler<Models.Formula> OnInformationChange;
@@ -26,6 +27,7 @@ public partial class Formula : BaseForm
     {
         InitializeComponent();
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
+        _unitOfTypesService = unitOfTypesService;
         _formulasService = formulasService;
         this.searchTagsServices = searchTagsServices;
         txt_PriceBruto.PlaceholderText = 0.ToCurrency();
@@ -113,13 +115,34 @@ public partial class Formula : BaseForm
         CalculatePrices();
     }
 
+    private void numericUpDown1_ValueChanged(object sender, EventArgs e)
+    {
+        CalculatePrices();
+    }
+
     private void BtnAddProductClick(object sender, EventArgs e)
     {
         var form = _dependencyInjectionInvoker.GetForm<Items>();
         form.OnInformationChange += (o, ingredient) =>
         {
-            _dataSourceMateriales.Add(ingredient);
-            btn_edit_product.Enabled = btn_delete_product.Enabled = true;
+
+            var rowIndex = _dataSourceMateriales.ToList()
+                .FindIndex(p => p.MaterialId == ingredient.MaterialId && p.UnitSymbol== ingredient.UnitSymbol);
+            if (rowIndex > -1)
+            {
+                var item = _dataSourceMateriales[rowIndex];
+                item.Amount += ingredient.Amount;
+                item.Round = ingredient.Round;
+                item.Price += ingredient.Price;
+                _dataSourceMateriales.ResetItem(rowIndex);
+            }
+            else
+            {
+                _dataSourceMateriales.Add(ingredient);
+            }
+
+            
+            btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSourceMateriales.Any(); 
         };
         form.StartPosition = FormStartPosition.CenterParent;
         form.ShowDialog(this);
@@ -136,7 +159,10 @@ public partial class Formula : BaseForm
             var result = _dataSourceMateriales[rowIndex];
             form.Ingredient = result;
 
-            form.OnInformationChange += (o, ingredient) => { _dataSourceMateriales[rowIndex] = ingredient; };
+            form.OnInformationChange += (o, ingredient) =>
+            {
+                _dataSourceMateriales[rowIndex] = ingredient;
+            };
             form.StartPosition = FormStartPosition.CenterParent;
             form.ShowDialog(this);
         }
@@ -156,11 +182,6 @@ public partial class Formula : BaseForm
         }
 
         btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSourceMateriales.Any();
-    }
-
-    private void numericUpDown1_ValueChanged(object sender, EventArgs e)
-    {
-        CalculatePrices();
     }
 
     private void btn_Close_Click(object sender, EventArgs e)
@@ -215,6 +236,7 @@ public partial class Formula : BaseForm
             model.Materials = _dataSourceMateriales.ToList();
             model.Discounts = volumeDiscountComponent1.GetDiscountItem();
             model.SearchTagsIds = tags_list.GetAllTagsIds();
+            model.SetCalculatePrices();
 
             if (FormulaItem is not null)
             {
@@ -272,8 +294,7 @@ public partial class Formula : BaseForm
     private object? Unidades_DoWork(object arg)
     {
         if (arg is not MaterialItem item) return null;
-
-        return _unitTypes.TryGetValue(item.UnitOf, out var unitType) ? unitType : null;
+        return _unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol);
     }
 
     private object? PriceOnDoWork(object arg)
