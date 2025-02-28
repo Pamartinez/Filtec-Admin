@@ -30,6 +30,7 @@ SELECT SearchTagId FROM Formula_SearchTags where FormulaId = @Id
 	Revenue,
 	IsProfitPercentage, 
 	Amount, 
+    Tax,
 	UnitSymbol, 
 	UnitOf,
     CreateDateTime,
@@ -41,6 +42,7 @@ VALUES
 	@Revenue, 
 	@IsProfitPercentage, 
 	@Amount,
+	@Tax,
 	@UnitSymbol, 
 	@UnitOf,
     @CreateDateTime,
@@ -54,6 +56,7 @@ SET
     Revenue = @Revenue,
     IsProfitPercentage = @IsProfitPercentage,
     Amount = @Amount,
+    Tax = @Tax,
     UnitSymbol = @UnitSymbol,
     UnitOf = @UnitOf,
     UpdateDateTime=@UpdateDateTime

@@ -41,7 +41,7 @@ namespace Filtec.Formula.Calculator.Materials
             tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             label5 = new Label();
-            txt_Price = new NumericTextBox();
+            txt_Price = new CurrencyNumericTextBox();
             txt_Amount = new NumericTextBox();
             label4 = new Label();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
@@ -140,7 +140,7 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             // txt_Price
             // 
-            txt_Price.DecimalPlaces = 0;
+            txt_Price.DecimalPlaces = 5;
             txt_Price.Location = new Point(147, 221);
             txt_Price.Margin = new Padding(3, 5, 3, 5);
             txt_Price.Name = "txt_Price";
@@ -150,7 +150,7 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             // txt_Amount
             // 
-            txt_Amount.DecimalPlaces = 0;
+            txt_Amount.DecimalPlaces = 5;
             txt_Amount.Location = new Point(147, 169);
             txt_Amount.Margin = new Padding(3, 5, 3, 5);
             txt_Amount.Name = "txt_Amount";
@@ -325,7 +325,7 @@ namespace Filtec.Formula.Calculator.Materials
         private TabControl tabControl1;
         private TabPage tabPage1;
         private Label label5;
-        private NumericTextBox txt_Price;
+        private CurrencyNumericTextBox txt_Price;
         private NumericTextBox txt_Amount;
         private Label label4;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;

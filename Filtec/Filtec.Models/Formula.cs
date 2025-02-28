@@ -6,15 +6,15 @@ namespace Filtec.Models;
 public class Formula : BaseItemWithTags, IProduct
 {
     public int Round { get; set; }
-    public decimal Revenue { get; set; }
+    public double Revenue { get; set; }
     public bool IsProfitPercentage { get; set; }
-    public int Amount { get; set; }
-    public decimal Tax { get; set; }
+    public double Amount { get; set; }
+    public double Tax { get; set; }
     public string UnitSymbol { get; set; }
     public string UnitOf { get; set; }
-    public decimal GrossPrice { get; set; }
-    public decimal SalePrice { get; set; }
-    public decimal UnitPrice { get; set; }
+    public double GrossPrice { get; set; }
+    public double SalePrice { get; set; }
+    public double UnitPrice { get; set; }
 
     public List<MaterialItem> Materials { get; set; } = [];
     public List<DiscountItem> Discounts { get; set; } = [];
@@ -24,11 +24,11 @@ public class MaterialItem
 {
     public Guid MaterialId { get; set; }
     public string UnitSymbol { get; set; }
-    public decimal Amount { get; set; }
+    public double Amount { get; set; }
     public int Round { get; set; }
 
     [JsonIgnore]
-    public decimal Price { get; set; }
+    public double Price { get; set; }
 
     [JsonIgnore]
     public string Name { get; set; }
@@ -44,5 +44,5 @@ public class DiscountItem
     public decimal Discount { get; set; }
 
     [JsonIgnore]
-    public decimal Price { get; set; }
+    public double Price { get; set; }
 }

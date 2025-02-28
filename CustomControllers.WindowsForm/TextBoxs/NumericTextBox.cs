@@ -1,119 +1,104 @@
-﻿namespace CustomControllers.WindowsForm.TextBoxs;
+﻿using Library;
+using System.ComponentModel;
+using System.Globalization;
+
+namespace CustomControllers.WindowsForm.TextBoxs;
 
 [ToolboxBitmap("NumericTextBox.ico")]
 public class NumericTextBox : TextBox
 {
     public int DecimalPlaces { get; set; }
-
-    protected override void OnTextChanged(EventArgs e)
+    [Browsable(false)]
+    //[EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public virtual double Value
     {
-        if (Text.IndexOf('.') == 0)
-        {
-            Text = Text.Remove(0, 1);
-        }
-
-        if (Text.Length > 1)
-        {
-            string text = Text;
-            int num = 0;
-            while (num < text.Length && text.Substring(num, 1) == "0")
-            {
-                text = text.Remove(num, 1);
-                num--;
-                num++;
-            }
-
-            Text = text;
-        }
-
-        if (Text.Length == 0)
-        {
-            Text = "0";
-        }
-        base.OnTextChanged(e);
+        get => Text.ToType<double>();
+        set => Text = Math.Round(value).ToString(CultureInfo.InvariantCulture);
     }
 
-    //protected override void OnKeyPress(KeyPressEventArgs e)
-    //{
-    //    // allows 0-9, backspace, and decimal
-    //    if (((e.KeyChar < 48 || e.KeyChar > 57) && e.KeyChar != 8 && e.KeyChar != 46))
-    //    {
-    //        e.Handled = true;
-    //        return;
-    //    }
-
-    //    // checks to make sure only 1 decimal is allowed
-    //    if (e.KeyChar == 46)
-    //    {
-    //        if (Text.IndexOf(e.KeyChar) != -1)
-    //            e.Handled = true;
-    //    }
-
-    //    base.OnKeyPress(e);
-    //}
-
-    public decimal Value => IsNullOrWhiteSpaceOrEmpty() ? 0 : Convert.ToDecimal(Text);
-    
-    public bool IsNullOrWhiteSpaceOrEmpty()
-    {
-        return string.IsNullOrEmpty(Text) || string.IsNullOrWhiteSpace(Text);
-    }
     protected override void OnKeyPress(KeyPressEventArgs e)
     {
-        if (e.KeyChar >= '0' && e.KeyChar <= '9')
+        char decimalSeparator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
+      
+        if (e.KeyChar == '\b')
         {
-            if (DecimalPlaces >= 0 && SelectionLength == 0)
-            {
-                int num = Text.IndexOf('.');
-                if (base.SelectionStart > num && num >= 0 && Text.Length - num - 1 >= DecimalPlaces)
-                {
-                    e.Handled = true;
-                    return;
-                }
-            }
+            e.Handled = false;
+            return;
+        }
 
-            e.Handled = false;
-        }
-        else if (e.KeyChar == '\b')
-        {
-            e.Handled = false;
-        }
-        else if (e.KeyChar == '-')
-        {
-            e.Handled = false;
-        }
-        else if (e.KeyChar == '.')
-        {
-            if (Text.Length == 0 || DecimalPlaces == 0 || Text.IndexOf('.') >= 0)
-            {
-                e.Handled = true;
-            }
-            else
-            {
-                e.Handled = false;
-            }
-        }
-        else
+        if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != decimalSeparator)
         {
             e.Handled = true;
+            return;
         }
-    }
-    public decimal GetDecimalValue()
-    {
-        return Convert.ToDecimal(Text);
-    }
-    public double GetDoubleValue()
-    {
-        return Convert.ToDouble(Text);
+
+        // Ensure only one decimal separator
+        if (e.KeyChar == decimalSeparator && Text.Contains(decimalSeparator.ToString()))
+        {
+            e.Handled = true;
+            return;
+        }
+
+        // Limit decimal places while typing
+        if (Text.Contains(decimalSeparator.ToString()))
+        {
+            int decimalIndex = Text.IndexOf(decimalSeparator);
+            if (SelectionStart > decimalIndex && Text.Substring(decimalIndex + 1).Length >= DecimalPlaces)
+            {
+                e.Handled = true;
+                return;
+            }
+        }
+        if (e.KeyChar == '\b')
+        {
+            e.Handled = false;
+        }
+        base.OnKeyPress(e);
     }
 
-    public float GetFloatValue()
+    
+    public decimal GetDecimalValue()
     {
-        return Convert.ToSingle(Text);
+        return Value.ToType<decimal>();
     }
+
 
     public int GetInt32Value()
     {
-        return Convert.ToInt32(GetDoubleValue());
+        return Convert.ToInt32(Value, CultureInfo.InvariantCulture);
+    }
+}
+
+public class CurrencyNumericTextBox : NumericTextBox
+{
+    private string CurrencySymbol => CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol;
+
+    [Browsable(false)]
+    //[EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public override double Value
+    {
+        get => Text.CurrencyToDouble();
+        set => Text = value.ToCurrency();
+    }
+
+    protected override void OnEnter(EventArgs e)
+    {
+        if (string.IsNullOrEmpty(Text) || !Text.StartsWith(CurrencySymbol))
+        {
+            Text = CurrencySymbol;
+        }
+        base.OnEnter(e);
+    }
+
+    protected override void OnTextChanged(EventArgs e)
+    {
+        if (string.IsNullOrEmpty(Text) || !Text.StartsWith(CurrencySymbol))
+        {
+            Text = CurrencySymbol;
+            SelectionStart = Text.Length;
+        }
+        base.OnTextChanged(e);
     }
 }

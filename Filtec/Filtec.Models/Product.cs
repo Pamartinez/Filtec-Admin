@@ -5,19 +5,19 @@ namespace Filtec.Models;
 public class Product : BaseItemWithTags, IProduct
 {
     public int Round { get; set; }
-    public decimal Revenue { get; set; }
+    public double Revenue { get; set; }
     public bool IsProfitPercentage { get; set; }
-    public int Amount { get; set; }
-    public decimal Tax { get; set; }
+    public double Amount { get; set; }
+    public double Tax { get; set; }
     public string UnitSymbol { get; set; }
     public string UnitOf { get; set; }
-    public decimal GrossPrice { get; set; }
+    public double GrossPrice { get; set; }
 
     [JsonIgnore]
-    public decimal SalePrice { get; set; }
+    public double SalePrice { get; set; }
 
     [JsonIgnore]
-    public decimal UnitPrice { get; set; }
+    public double UnitPrice { get; set; }
     public List<DiscountItem> Discounts { get; set; } = [];
     public List<Guid> Suppliers { get; set; } = [];
 

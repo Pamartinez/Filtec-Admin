@@ -1,7 +1,9 @@
-﻿using Filtec.Formula.Calculator.Properties;
+﻿using Filtec.Formula.Calculator.ConfigurationModel;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services.Interface;
 using Library;
+using Microsoft.Extensions.Options;
 using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Formulas;
@@ -14,14 +16,17 @@ public partial class Items : BaseForm
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
     private readonly IConverterService _converterService;
     private readonly ISearchTagsServices _searchTagsHandler;
-    private decimal currentPrice = 0;
-    public Items(IMaterialesService materialesService, IUnitOfTypesService unitOfTypesService, IConverterService converterService, ISearchTagsServices searchTagsHandler)
+    private double currentPrice = 0;
+    public Items(IMaterialesService materialesService, 
+        IUnitOfTypesService unitOfTypesService, IConverterService converterService, 
+        ISearchTagsServices searchTagsHandler, IOptions<NumberConfiguration> options)
     {
         this.materialesService = materialesService;
         _converterService = converterService;
         _searchTagsHandler = searchTagsHandler;
         _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
         InitializeComponent();
+        txt_Amount.DecimalPlaces = options.Value.DecimalPlaces;
     }
 
     private void Items_Load(object sender, EventArgs e)
@@ -116,7 +121,7 @@ public partial class Items : BaseForm
             var round = numericUpDown_redondeo.Value.ToType<int>();
             var ingredient = cb_Ingredients.SelectedItem as Material;
             currentPrice= _converterService
-                .GetPriceOfIngredient(ingredient, cb_Units.SelectedValue.ToString(), txt_Amount.GetDecimalValue());
+                .GetPriceOfIngredient(ingredient, cb_Units.SelectedValue.ToString(), txt_Amount.Value);
             txt_Price.Text = currentPrice.ToRoundUp(round).ToCurrency();
         }
         else
@@ -130,7 +135,7 @@ public partial class Items : BaseForm
         var valid = true;
         superValidator1.Clear();
         superValidator1.Validate(cb_Ingredients, Resources.Error_Name, ref valid);
-        superValidator1.Validate(txt_Amount, 1, Resources.Error_Amount, ref valid);
+        superValidator1.Validate(txt_Amount, 0, Resources.Error_Amount, ref valid);
         superValidator1.Validate(cb_Ingredients, @"El material es requerido.", ref valid);
 
         if (valid)
@@ -143,8 +148,8 @@ public partial class Items : BaseForm
                     MaterialId = productItem.Id,
                     UnitOf = productItem.UnitOf,
                     UnitSymbol = cb_Units.SelectedValue.ToString(),
-                    Amount = txt_Amount.GetDecimalValue(),
-                    Price = txt_Price.Text.CurrencyToDecimal(),
+                    Amount = txt_Amount.Value,
+                    Price = txt_Price.Text.CurrencyToDouble(),
                     Round = numericUpDown_redondeo.Value.ToType<int>()
                 };
 

@@ -12,8 +12,8 @@ public partial class VolumeDiscount : BaseForm
     public VolumeDiscount()
     {
         InitializeComponent();
+        //txt_descuento.DecimalPlaces = options.Value.DecimalPlaces;
     }
-
 
     private void DescuentoPorVolumen_Load(object sender, EventArgs e)
     {
@@ -23,7 +23,7 @@ public partial class VolumeDiscount : BaseForm
             txt_hasta.Text = Descuento.To.ToType<string>();
             txt_descuento.Text = Descuento.Discount.ToString();
             checkBox1.Checked = Descuento.To is not null;
-            btn_Add.Text = Properties.Resources.Update;
+            btn_Add.Text = Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
             btn_Add.Image = Resources.edit_icon;
         }
@@ -88,7 +88,7 @@ public partial class VolumeDiscount : BaseForm
             txt_hasta.Text = (descuento.From + txt_hastaAutoAumento.Value).ToString();
         }
 
-        txt_descuento.Text = (descuento.Discount + txt_descuentoAutoAumento.Value).ToString();
+        txt_descuento.Text = (descuento.Discount.ToType<double>() + txt_descuentoAutoAumento.Value).ToString();
     }
 
     private void btn_Close_Click(object sender, EventArgs e)

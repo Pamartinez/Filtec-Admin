@@ -91,7 +91,7 @@ DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
         var result = base.Add(item);
         if (result)
         {
-            item = Execute(connection => connection.QuerySingle<Material>("SELECT * FROM Materials WHERE Id = @Id;", new { Id = item.Id }));
+            item.LogicalIdNumber = Execute(connection => connection.QuerySingle<int>("SELECT LogicalIdNumber FROM Materials WHERE Id = @Id;", new { Id = item.Id }));
         }
         return result;
     }

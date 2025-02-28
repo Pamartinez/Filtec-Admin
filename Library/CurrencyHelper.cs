@@ -18,27 +18,33 @@ public static class CurrencyHelper
     public static string ToCurrency(this decimal value)
     {
         var decimalPart = GetDecimalPlaces(value);
+        return ToCurrency(value, decimalPart);
+    }
+
+    public static string ToCurrency(this decimal value, int decimalPart)
+    {
         return value.ToString("C" + decimalPart);
     }
 
-    public static string ToCurrency(this int value)
+    public static string ToCurrency(this int value, int decimalPart = 0)
     {
-        return value.ToString("C");
+        return value.ToString("C" + decimalPart);
     }
 
-    public static double CurrencyToDouble(this object value)
+    public static double CurrencyToDouble(this string value)
     {
-        double number;
-        var ok = double.TryParse(value.ToString(), NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out number);
+        var ok = double.TryParse(value, NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out var number);
         return ok ? number : 0;
     }
-    public static decimal CurrencyToDecimal(this object value)
+    public static decimal CurrencyToDecimal(this string value)
     {
-        decimal number;
-        var ok = decimal.TryParse(value.ToString(), NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out number);
+        var ok = decimal.TryParse(value, NumberStyles.Currency, CultureInfo.CurrentCulture.NumberFormat, out var number);
         return ok ? number : 0;
     }
-
+    public static string ToPercentage(this double value)
+    {
+        return $"{value}%";
+    }
     public static string ToPercentage(this decimal value)
     {
         return $"{value}%";

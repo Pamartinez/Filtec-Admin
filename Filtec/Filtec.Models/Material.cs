@@ -7,9 +7,9 @@ public class Material : BaseItemWithTags
 {
     public string UnitSymbol { get; set; }
     public string UnitOf { get; set; }
-    public decimal Amount { get; set; }
-    public decimal Price { get; set; }
-    public decimal PriceByUnit => Price / Amount;
+    public double Amount { get; set; }
+    public double Price { get; set; }
+    public double PriceByUnit => Price / Amount;
 
     [JsonIgnore] public int SupplierCount => Suppliers.Count;
 

@@ -24,11 +24,29 @@ public static class ExportToExcelHelper
         cell.Value = value;
         action?.Invoke(cell);
     }
-
-    public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, decimal value, Action<IXLCell> action = null)
+    public static void CreateCell(this IXLWorksheet worksheet, int row, int column, double value, Action<IXLCell> action = null)
     {
-        var decimalPlaces = GetDecimalPlaces(value);
-        worksheet.CreateCellCurrency(row, column, value, decimalPlaces, action);
+        var cell = worksheet.Cell(row, column);
+        cell.Value = value;
+        action?.Invoke(cell);
+    }
+
+    public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, double value, Action<IXLCell> action = null)
+    {
+        var decimalValue = value.ToType<decimal>();
+        var decimalPlaces = GetDecimalPlaces(decimalValue);
+        worksheet.CreateCellCurrency(row, column, decimalValue, decimalPlaces, action);
+    }
+
+    public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, double value, int numberOfDecimals, Action<IXLCell> action = null)
+    {
+        var currencySymbol = Thread.CurrentThread.CurrentCulture.NumberFormat.CurrencySymbol;
+
+        var cell = worksheet.Cell(row, column);
+        cell.Value = value;
+        var format = "#,##" + (numberOfDecimals == 0 ? "0" : $"0.{new string('0', numberOfDecimals)} ");
+        cell.Style.NumberFormat.Format = $"\"{currencySymbol}\"{format}";  // Apply percentage format
+        action?.Invoke(cell);
     }
 
     public static void CreateCellCurrency(this IXLWorksheet worksheet, int row, int column, decimal value, int numberOfDecimals, Action<IXLCell> action = null)

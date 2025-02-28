@@ -26,7 +26,7 @@ public static class FormulaHelper
         var impuesto = product.Tax;
         var cantidad = product.Amount;
         var round = product.Round;
-        decimal finalPrice = 0;
+        double finalPrice = 0;
 
         var priceValue = price;
         ;
@@ -44,13 +44,14 @@ public static class FormulaHelper
         }
 
         finalPrice *= (1 + impuesto / 100);
-
-        var precioUnidades = finalPrice / cantidad;
-
-
+        
         product.GrossPrice = price.ToRoundUp(round);
-        product.SalePrice = (finalPrice).ToRoundUp(round);
-        product.UnitPrice = precioUnidades.ToRoundUp(round);
+        product.SalePrice = finalPrice.ToRoundUp(round);
+        
+        if (cantidad > 0)
+            product.UnitPrice = (product.SalePrice / cantidad).ToRoundUp(round);
+        else 
+            product.UnitPrice = 0;
     }
 
     public static void CalculatePriceDiscount(this List<DiscountItem> discounts, IProduct product)
@@ -63,13 +64,13 @@ public static class FormulaHelper
         discount.CalculatePriceDiscount(product.Round, product.UnitPrice);
     }
 
-    public static void CalculatePriceDiscount(this DiscountItem discount, int round, decimal unitPrice)
+    public static void CalculatePriceDiscount(this DiscountItem discount, int round, double unitPrice)
     {
         if (discount.Discount == 0)
             discount.Price = unitPrice.ToRoundUp(round);
         else
         {
-            var value = unitPrice * (1 - discount.Discount / 100);
+            var value = unitPrice * (1 - discount.Discount.ToType<double>() / 100);
             discount.Price = value.ToRoundUp(round);
         }
     }

@@ -40,15 +40,15 @@ namespace Filtec.Formula.Calculator.Productos
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Producto));
             groupBox1 = new GroupBox();
+            txt_Amount = new NumericTextBox();
             cb_Units = new ComboBox();
             label8 = new Label();
             cb_Type = new ComboBox();
             label9 = new Label();
-            txt_PriceBruto = new NumericTextBox();
+            txt_PriceBruto = new CurrencyNumericTextBox();
             label7 = new Label();
             numericUpDown_impuesto = new NumericUpDown();
             label3 = new Label();
-            numericUpDown_unidades = new NumericUpDown();
             txt_precio_unidad = new TextBox();
             txt_PriceVenta = new TextBox();
             label4 = new Label();
@@ -75,7 +75,6 @@ namespace Filtec.Formula.Calculator.Productos
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).BeginInit();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).BeginInit();
             tabControl1.SuspendLayout();
@@ -87,6 +86,7 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(txt_Amount);
             groupBox1.Controls.Add(cb_Units);
             groupBox1.Controls.Add(label8);
             groupBox1.Controls.Add(cb_Type);
@@ -95,7 +95,6 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(numericUpDown_impuesto);
             groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(numericUpDown_unidades);
             groupBox1.Controls.Add(txt_precio_unidad);
             groupBox1.Controls.Add(txt_PriceVenta);
             groupBox1.Controls.Add(label4);
@@ -113,6 +112,14 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox1.Size = new Size(1525, 398);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
+            // 
+            // txt_Amount
+            // 
+            txt_Amount.DecimalPlaces = 0;
+            txt_Amount.Location = new Point(514, 306);
+            txt_Amount.Name = "txt_Amount";
+            txt_Amount.Size = new Size(247, 39);
+            txt_Amount.TabIndex = 47;
             // 
             // cb_Units
             // 
@@ -132,7 +139,7 @@ namespace Filtec.Formula.Calculator.Productos
             label8.Name = "label8";
             label8.Size = new Size(114, 32);
             label8.TabIndex = 44;
-            label8.Text = "Cantidad:";
+            label8.Text = "Medida:";
             label8.TextAlign = ContentAlignment.MiddleRight;
             // 
             // cb_Type
@@ -189,23 +196,12 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // label3
             // 
-            label3.Location = new Point(387, 306);
+            label3.Location = new Point(361, 309);
             label3.Name = "label3";
-            label3.Size = new Size(237, 32);
+            label3.Size = new Size(145, 32);
             label3.TabIndex = 34;
-            label3.Text = "Cantidad producida:";
+            label3.Text = "Cantidad:";
             label3.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // numericUpDown_unidades
-            // 
-            numericUpDown_unidades.Location = new Point(631, 303);
-            numericUpDown_unidades.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_unidades.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_unidades.Name = "numericUpDown_unidades";
-            numericUpDown_unidades.Size = new Size(130, 39);
-            numericUpDown_unidades.TabIndex = 33;
-            numericUpDown_unidades.TabStop = false;
-            numericUpDown_unidades.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // txt_precio_unidad
             // 
@@ -232,7 +228,7 @@ namespace Filtec.Formula.Calculator.Productos
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(791, 306);
+            label4.Location = new Point(791, 305);
             label4.Name = "label4";
             label4.Size = new Size(173, 32);
             label4.TabIndex = 31;
@@ -241,11 +237,11 @@ namespace Filtec.Formula.Calculator.Productos
             // 
             // label2
             // 
-            label2.Location = new Point(767, 251);
+            label2.Location = new Point(767, 249);
             label2.Name = "label2";
             label2.Size = new Size(199, 32);
             label2.TabIndex = 31;
-            label2.Text = "Precio de Venta:";
+            label2.Text = "Precio de venta:";
             label2.TextAlign = ContentAlignment.MiddleRight;
             // 
             // groupBox3
@@ -494,7 +490,6 @@ namespace Filtec.Formula.Calculator.Productos
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).EndInit();
@@ -509,11 +504,10 @@ namespace Filtec.Formula.Calculator.Productos
         #endregion
 
         private GroupBox groupBox1;
-        private NumericTextBox txt_PriceBruto;
+        private CurrencyNumericTextBox txt_PriceBruto;
         private Label label7;
         private NumericUpDown numericUpDown_impuesto;
         private Label label3;
-        private NumericUpDown numericUpDown_unidades;
         private TextBox txt_precio_unidad;
         private TextBox txt_PriceVenta;
         private Label label4;
@@ -541,5 +535,6 @@ namespace Filtec.Formula.Calculator.Productos
         private TabPage tabPage1;
         private SupplierComponent supplierComponent1;
         private VolumeDiscount.VolumeDiscountComponent volumeDiscountComponent1;
+        private NumericTextBox txt_Amount;
     }
 }

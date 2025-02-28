@@ -18,7 +18,15 @@ internal class ConverterService : IConverterService
     {
         var converter = _converters[item.UnitOf];
         var newAmount = converter.ConvertNow(item.UnitSymbol, toName, amount.ToType<double>());
-        var price = newAmount.ToType<decimal>() * item.PriceByUnit;
+        var price = newAmount.ToType<decimal>() * item.PriceByUnit.ToType<decimal>();
+        return price;
+    }
+
+    public double GetPriceOfIngredient(Material item, string toName, double amount)
+    {
+        var converter = _converters[item.UnitOf];
+        var newAmount = converter.ConvertNow(item.UnitSymbol, toName, amount);
+        var price = newAmount * item.PriceByUnit;
         return price;
     }
 }

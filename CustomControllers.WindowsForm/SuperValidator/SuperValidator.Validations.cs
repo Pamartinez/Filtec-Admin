@@ -29,6 +29,12 @@ public partial class SuperValidator
     {
         ShowError(txtbox, message, () => txtbox.Value < minValue, ref enter);
     }
+
+    public void Validate(CurrencyNumericTextBox txtbox, int minValue, string message, ref bool enter)
+    {
+        ShowError(txtbox, message, () => txtbox.Value < minValue, ref enter);
+    }
+
     public void ValidateEmail(TextBox txtbox, string message, ref bool enter)
     {
         var pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";

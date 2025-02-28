@@ -8,8 +8,8 @@ CREATE TABLE Materials (
     LogicalIdNumber int IDENTITY(1,1) NOT NULL,
     UnitOf VARCHAR(10) NOT NULL,
     UnitSymbol VARCHAR(10) NOT NULL,
-    Amount DECIMAL(18) NOT NULL,
-    Price DECIMAL(18) NOT NULL,
+    Amount FLOAT NOT NULL,
+    Price FLOAT NOT NULL,
     CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
     UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
 );
@@ -89,11 +89,12 @@ CREATE TABLE Formulas (
     Id UNIQUEIDENTIFIER PRIMARY KEY,
     Name NVARCHAR(255) NOT NULL,
     Round INT NOT NULL,
-    Revenue INT NOT NULL,
+    Revenue FLOAT NOT NULL,
     IsProfitPercentage BIT  NOT NULL,
-    UnitOf VARCHAR(10) NOT NULL,
+    Amount FLOAT NOT NULL,
+    Tax FLOAT NOT NULL,
     UnitSymbol VARCHAR(10) NOT NULL,
-    Amount DECIMAL(18) NOT NULL,
+    UnitOf VARCHAR(10) NOT NULL,
     CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
     UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
 );
@@ -119,7 +120,7 @@ CREATE TABLE Formula_Materials(
     MaterialId UNIQUEIDENTIFIER NOT NULL,
     FormulaId UNIQUEIDENTIFIER NOT NULL,
     UnitSymbol NVARCHAR(50) NOT NULL,
-    Amount DECIMAL(18, 0) NOT NULL,
+    Amount FLOAT NOT NULL,
     Round INT,
     FOREIGN KEY (FormulaId) REFERENCES Formulas(Id),
     FOREIGN KEY (MaterialId) REFERENCES Materials(Id) 
@@ -159,13 +160,13 @@ CREATE TABLE Products (
     Name NVARCHAR(255) NOT NULL,
     LogicalIdNumber int IDENTITY(1,1) NOT NULL,
     Round INT NOT NULL,
-    Revenue INT NOT NULL,
+    Revenue FLOAT NOT NULL,
     IsProfitPercentage BIT  NOT NULL,    
-    Amount DECIMAL(18,2) NOT NULL,
-    Tax INT NOT NULL,
-    UnitOf VARCHAR(10) NOT NULL,    
+    Amount FLOAT NOT NULL,
+    Tax FLOAT NOT NULL,
     UnitSymbol VARCHAR(10) NOT NULL,
-    GrossPrice DECIMAL(18) NOT NULL,
+    UnitOf VARCHAR(10) NOT NULL,    
+    GrossPrice FLOAT NOT NULL,
     CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
     UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
 );

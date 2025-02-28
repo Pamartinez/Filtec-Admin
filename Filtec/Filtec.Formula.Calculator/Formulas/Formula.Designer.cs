@@ -33,11 +33,11 @@ namespace Filtec.Formula.Calculator.Formulas
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Formula));
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
@@ -56,6 +56,9 @@ namespace Filtec.Formula.Calculator.Formulas
             tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
             groupBox1 = new GroupBox();
+            txt_Amount = new NumericTextBox();
+            label3 = new Label();
+            txt_PriceVenta = new TextBox();
             cb_Type = new ComboBox();
             cb_Units = new ComboBox();
             label8 = new Label();
@@ -63,10 +66,7 @@ namespace Filtec.Formula.Calculator.Formulas
             txt_PriceBruto = new TextBox();
             label7 = new Label();
             numericUpDown_impuesto = new NumericUpDown();
-            label3 = new Label();
-            numericUpDown_unidades = new NumericUpDown();
             txt_precio_unidad = new TextBox();
-            txt_PriceVenta = new TextBox();
             label4 = new Label();
             label2 = new Label();
             groupBox3 = new GroupBox();
@@ -90,7 +90,6 @@ namespace Filtec.Formula.Calculator.Formulas
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).BeginInit();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).BeginInit();
             SuspendLayout();
@@ -124,34 +123,34 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             dgw_Ingredients.AllowUserToAddRows = false;
             dgw_Ingredients.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Ingredients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle11.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Ingredients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle12.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle12.ForeColor = Color.White;
+            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
+            dgw_Ingredients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
             dgw_Ingredients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Ingredients.Columns.AddRange(new DataGridViewColumn[] { ProductName, Unidades, Amount, Price });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgw_Ingredients.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle14.BackColor = Color.White;
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle14.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
+            dgw_Ingredients.DefaultCellStyle = dataGridViewCellStyle14;
             dgw_Ingredients.EnableHeadersVisualStyles = false;
             dgw_Ingredients.Location = new Point(21, 179);
             dgw_Ingredients.MultiSelect = false;
             dgw_Ingredients.Name = "dgw_Ingredients";
             dgw_Ingredients.ReadOnly = true;
             dgw_Ingredients.RowHeadersWidth = 72;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Ingredients.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle15.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Ingredients.RowsDefaultCellStyle = dataGridViewCellStyle15;
             dgw_Ingredients.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Ingredients.Size = new Size(1472, 797);
             dgw_Ingredients.TabIndex = 1;
@@ -160,8 +159,8 @@ namespace Filtec.Formula.Calculator.Formulas
             // ProductName
             // 
             ProductName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            ProductName.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ProductName.DefaultCellStyle = dataGridViewCellStyle13;
             ProductName.HeaderText = "Producto";
             ProductName.MinimumWidth = 9;
             ProductName.Name = "ProductName";
@@ -342,6 +341,9 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(txt_Amount);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(txt_PriceVenta);
             groupBox1.Controls.Add(cb_Type);
             groupBox1.Controls.Add(cb_Units);
             groupBox1.Controls.Add(label8);
@@ -349,10 +351,7 @@ namespace Filtec.Formula.Calculator.Formulas
             groupBox1.Controls.Add(txt_PriceBruto);
             groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(numericUpDown_impuesto);
-            groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(numericUpDown_unidades);
             groupBox1.Controls.Add(txt_precio_unidad);
-            groupBox1.Controls.Add(txt_PriceVenta);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(groupBox3);
@@ -368,6 +367,34 @@ namespace Filtec.Formula.Calculator.Formulas
             groupBox1.Size = new Size(1525, 398);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
+            // 
+            // txt_Amount
+            // 
+            txt_Amount.DecimalPlaces = 0;
+            txt_Amount.Location = new Point(514, 306);
+            txt_Amount.Name = "txt_Amount";
+            txt_Amount.Size = new Size(247, 39);
+            txt_Amount.TabIndex = 49;
+            // 
+            // label3
+            // 
+            label3.Location = new Point(361, 309);
+            label3.Name = "label3";
+            label3.Size = new Size(145, 32);
+            label3.TabIndex = 48;
+            label3.Text = "Cantidad:";
+            label3.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // txt_PriceVenta
+            // 
+            txt_PriceVenta.BackColor = SystemColors.Window;
+            txt_PriceVenta.ForeColor = Color.FromArgb(64, 64, 64);
+            txt_PriceVenta.Location = new Point(970, 246);
+            txt_PriceVenta.Name = "txt_PriceVenta";
+            txt_PriceVenta.ReadOnly = true;
+            txt_PriceVenta.Size = new Size(264, 39);
+            txt_PriceVenta.TabIndex = 32;
+            txt_PriceVenta.TabStop = false;
             // 
             // cb_Type
             // 
@@ -400,7 +427,7 @@ namespace Filtec.Formula.Calculator.Formulas
             label8.Name = "label8";
             label8.Size = new Size(114, 32);
             label8.TabIndex = 44;
-            label8.Text = "Cantidad:";
+            label8.Text = "Medida:";
             label8.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label9
@@ -441,64 +468,33 @@ namespace Filtec.Formula.Calculator.Formulas
             numericUpDown_impuesto.TabStop = false;
             numericUpDown_impuesto.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
-            // label3
-            // 
-            label3.Location = new Point(387, 306);
-            label3.Name = "label3";
-            label3.Size = new Size(237, 32);
-            label3.TabIndex = 34;
-            label3.Text = "Cantidad producida:";
-            label3.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // numericUpDown_unidades
-            // 
-            numericUpDown_unidades.Location = new Point(631, 303);
-            numericUpDown_unidades.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_unidades.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_unidades.Name = "numericUpDown_unidades";
-            numericUpDown_unidades.Size = new Size(130, 39);
-            numericUpDown_unidades.TabIndex = 33;
-            numericUpDown_unidades.TabStop = false;
-            numericUpDown_unidades.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
             // txt_precio_unidad
             // 
             txt_precio_unidad.BackColor = SystemColors.Window;
             txt_precio_unidad.ForeColor = Color.FromArgb(64, 64, 64);
-            txt_precio_unidad.Location = new Point(970, 246);
+            txt_precio_unidad.Location = new Point(970, 302);
             txt_precio_unidad.Name = "txt_precio_unidad";
             txt_precio_unidad.ReadOnly = true;
             txt_precio_unidad.Size = new Size(264, 39);
             txt_precio_unidad.TabIndex = 32;
             txt_precio_unidad.TabStop = false;
             // 
-            // txt_PriceVenta
-            // 
-            txt_PriceVenta.BackColor = SystemColors.Window;
-            txt_PriceVenta.ForeColor = Color.FromArgb(64, 64, 64);
-            txt_PriceVenta.Location = new Point(970, 302);
-            txt_PriceVenta.Name = "txt_PriceVenta";
-            txt_PriceVenta.ReadOnly = true;
-            txt_PriceVenta.Size = new Size(264, 39);
-            txt_PriceVenta.TabIndex = 32;
-            txt_PriceVenta.TabStop = false;
-            // 
             // label4
             // 
-            label4.Location = new Point(769, 248);
+            label4.Location = new Point(767, 249);
             label4.Name = "label4";
             label4.Size = new Size(199, 32);
             label4.TabIndex = 31;
-            label4.Text = "Precio unitario:";
+            label4.Text = "Precio de venta:";
             label4.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label2
             // 
-            label2.Location = new Point(769, 305);
+            label2.Location = new Point(765, 305);
             label2.Name = "label2";
             label2.Size = new Size(199, 32);
             label2.TabIndex = 31;
-            label2.Text = "Precio de venta:";
+            label2.Text = "Precio unitario:";
             label2.TextAlign = ContentAlignment.MiddleRight;
             // 
             // groupBox3
@@ -521,7 +517,6 @@ namespace Filtec.Formula.Calculator.Formulas
             txt_ganancia.Size = new Size(238, 39);
             txt_ganancia.TabIndex = 30;
             txt_ganancia.TabStop = false;
-            txt_ganancia.Text = "10";
             // 
             // radioButton_Procentaje
             // 
@@ -661,7 +656,6 @@ namespace Filtec.Formula.Calculator.Formulas
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_impuesto).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_unidades).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_redondeo).EndInit();
@@ -684,8 +678,6 @@ namespace Filtec.Formula.Calculator.Formulas
         private TextBox txt_PriceBruto;
         private Label label7;
         private NumericUpDown numericUpDown_impuesto;
-        private Label label3;
-        private NumericUpDown numericUpDown_unidades;
         private TextBox txt_precio_unidad;
         private TextBox txt_PriceVenta;
         private Label label4;
@@ -710,5 +702,7 @@ namespace Filtec.Formula.Calculator.Formulas
         private DataGridViewTextBoxColumn Amount;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Price;
         private VolumeDiscount.VolumeDiscountComponent volumeDiscountComponent1;
+        private NumericTextBox txt_Amount;
+        private Label label3;
     }
 }

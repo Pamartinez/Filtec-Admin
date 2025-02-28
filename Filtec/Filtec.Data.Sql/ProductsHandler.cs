@@ -76,6 +76,16 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
 
     #endregion
 
+    public override bool Add(Product item)
+    {
+        var result = base.Add(item);
+        if (result)
+        {
+            item.LogicalIdNumber = Execute(connection => connection.QuerySingle<int>("SELECT LogicalIdNumber FROM Products WHERE Id = @Id;", new { Id = item.Id }));
+        }
+        return result;
+    }
+
     public override List<Product> GetList()
     {
         var items = base.GetList();
@@ -106,16 +116,6 @@ DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
                 return item;
             }
         });
-        return result;
-    }
-
-    public override bool Add(Product item)
-    {
-        var result = base.Add(item);
-        if (result)
-        {
-            item = Execute(connection => connection.QuerySingle<Product>("SELECT * FROM Products WHERE Id = @Id;", new { Id = item.Id }));
-        }
         return result;
     }
 

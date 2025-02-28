@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
+using Filtec.Formula.Calculator.ConfigurationModel;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
 using Filtec.Services;
 using Filtec.Services.Interface;
 using Library;
-using static System.Decimal;
+using Microsoft.Extensions.Options;
 
 namespace Filtec.Formula.Calculator.Formulas;
 
@@ -23,7 +24,7 @@ public partial class Formula : BaseForm
     public Models.Formula? FormulaItem { get; set; }
 
     public Formula(IFormDependencyInjectionInvoker dependencyInjectionInvoker,
-        IUnitOfTypesService unitOfTypesService, IFormulasService formulasService, ISearchTagsServices searchTagsServices)
+        IUnitOfTypesService unitOfTypesService, IFormulasService formulasService, ISearchTagsServices searchTagsServices, IOptions<NumberConfiguration> options)
     {
         InitializeComponent();
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
@@ -37,12 +38,14 @@ public partial class Formula : BaseForm
         Price.DoWork += PriceOnDoWork;
 
         tags_list.SearchTagsServices = searchTagsServices;
+
+        txt_Amount.DecimalPlaces = txt_ganancia.DecimalPlaces = options.Value.DecimalPlaces;
+        txt_PriceVenta.PlaceholderText = txt_precio_unidad.PlaceholderText = txt_PriceBruto.PlaceholderText = 0.ToCurrency(options.Value.DecimalPlaces);
     }
 
     private void Formula_Load(object sender, EventArgs e)
     {
         tags_list.SetAutoCompleteDataSource();
-        numericUpDown_unidades.Maximum = MaxValue;
 
         cb_Type.DataSource = new BindingSource(_unitTypes, null);
 
@@ -70,7 +73,7 @@ public partial class Formula : BaseForm
             numericUpDown_impuesto.Value = formula.Tax.ToType<decimal>();
             numericUpDown_redondeo.Value = formula.Round;
             txt_ganancia.Text = formula.Revenue.ToString();
-            numericUpDown_unidades.Value = formula.Amount;
+            txt_Amount.Value = formula.Amount;
 
             cb_Type.SelectedValue = formula.UnitOf;
             cb_Units.SelectedValue = formula.UnitSymbol;
@@ -104,7 +107,7 @@ public partial class Formula : BaseForm
         btn_edit_product.Enabled = btn_delete_product.Enabled = _dataSourceMateriales.Any();
 
         numericUpDown_impuesto.ValueChanged += numericUpDown1_ValueChanged;
-        numericUpDown_unidades.ValueChanged += numericUpDown1_ValueChanged;
+        txt_Amount.TextChanged += numericUpDown1_ValueChanged;
         txt_ganancia.TextChanged += numericUpDown1_ValueChanged;
         radioButton_Procentaje.CheckedChanged += numericUpDown1_ValueChanged;
         numericUpDown_redondeo.ValueChanged += numericUpDown1_ValueChanged;
@@ -194,9 +197,9 @@ public partial class Formula : BaseForm
         var temp = new Models.Formula
         {
             Round = numericUpDown_redondeo.Value.ToType<int>(),
-            Revenue = txt_ganancia.Text.ToType<decimal>(),
+            Revenue = txt_ganancia.Value,
             Tax = numericUpDown_impuesto.Value.ToType<int>(),
-            Amount = numericUpDown_unidades.Value.ToType<int>(),
+            Amount = txt_Amount.Value,
             IsProfitPercentage = radioButton_Procentaje.Checked,
             Materials = _dataSourceMateriales.ToList()
         };
@@ -223,9 +226,9 @@ public partial class Formula : BaseForm
                 Id = FormulaItem?.Id ?? Guid.Empty,
                 Name = txt_Name.Text,
                 Round = numericUpDown_redondeo.Value.ToType<int>(),
-                Revenue = txt_ganancia.GetDecimalValue(),
+                Revenue = txt_ganancia.Value,
                 IsProfitPercentage = radioButton_Procentaje.Checked,
-                Amount = numericUpDown_unidades.Value.ToType<int>(),
+                Amount = txt_Amount.Value,
                 Tax = numericUpDown_impuesto.Value.ToType<int>(),
                 UnitOf = cb_Type.SelectedValue.ToString(),
                 UnitSymbol = cb_Units.SelectedValue.ToString(),
@@ -271,7 +274,7 @@ public partial class Formula : BaseForm
                         radioButton_Procentaje.Checked = true;
                         numericUpDown_impuesto.Value = 1;
                         numericUpDown_redondeo.Value = 0;
-                        numericUpDown_unidades.Value = 1;
+                        txt_Amount.Text = "";
                         _dataSourceMateriales.Clear();
                         volumeDiscountComponent1.SetData(new List<DiscountItem>());
                         tags_list.Clear();

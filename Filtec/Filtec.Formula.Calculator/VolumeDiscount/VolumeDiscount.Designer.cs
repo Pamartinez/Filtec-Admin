@@ -175,7 +175,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             checkBox1.AutoSize = true;
             checkBox1.Checked = true;
             checkBox1.CheckState = CheckState.Checked;
-            checkBox1.Location = new Point(112, 97);
+            checkBox1.Location = new Point(77, 97);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(104, 36);
             checkBox1.TabIndex = 29;

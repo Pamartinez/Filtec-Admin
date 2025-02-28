@@ -10,6 +10,7 @@ using Filtec.Formula.Calculator.Suppliers;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Formula.Calculator.Formulas;
 using Filtec.Formula.Calculator.SearchTags;
+using Filtec.Formula.Calculator.ConfigurationModel;
 
 namespace Filtec.Formula.Calculator;
 
@@ -24,15 +25,8 @@ internal static class Program
 
         ApplicationConfiguration.Initialize();
 
-        var culture = new CultureInfo("es-CR")
-        {
-            NumberFormat =
-            {
-                CurrencyDecimalSeparator = ".",
-                CurrencyGroupSeparator = ","
-            }
-        };
-
+        var culture = new CultureInfo("es-CR");
+        culture.NumberFormat.CurrencyGroupSeparator = ".";
         Thread.CurrentThread.CurrentCulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
 
@@ -48,38 +42,39 @@ internal static class Program
         var servicesCollection = new ServiceCollection();
         servicesCollection.RegistryServices();
         servicesCollection.RegistryHandlers(configuration);
-        RegisterForms(servicesCollection);
+        RegisterForms(servicesCollection, configuration);
 
         var service = servicesCollection.BuildServiceProvider();
         servicesCollection.AddSingleton(_ => service);
 
-        var form = service.GetRequiredService<FormulaList>();
+        var form = service.GetRequiredService<MainForm>();
         Application.Run(form);
 
     }
 
-    private static void RegisterForms(IServiceCollection service)
+    private static void RegisterForms(IServiceCollection services, IConfiguration configuration)
     {
-        service.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
-        service.AddSingleton<IExportServices, ExportServices>();
-        service.AddTransient<MainForm>();
+        services.Configure<NumberConfiguration>(configuration.GetSection("NumberConfiguration"));
+        services.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
+        services.AddSingleton<IExportServices, ExportServices>();
+        services.AddTransient<MainForm>();
 
-        service.AddTransient<ProductosList>();
-        service.AddTransient<Producto>();
+        services.AddTransient<ProductosList>();
+        services.AddTransient<Producto>();
 
-        service.AddTransient<MaterialsList>();
-        service.AddTransient<Material>();
-        service.AddTransient<ManageSuppliers>(); 
-        service.AddTransient<UnionList>();
+        services.AddTransient<MaterialsList>();
+        services.AddTransient<Material>();
+        services.AddTransient<ManageSuppliers>(); 
+        services.AddTransient<UnionList>();
 
-        service.AddTransient<FormulaList>();
-        service.AddTransient<Formulas.Formula>();
-        service.AddTransient<Items>();
+        services.AddTransient<FormulaList>();
+        services.AddTransient<Formulas.Formula>();
+        services.AddTransient<Items>();
 
-        service.AddTransient<SearchTagsList>();
-        service.AddTransient<SearchTag>();
+        services.AddTransient<SearchTagsList>();
+        services.AddTransient<SearchTag>();
 
-        service.AddTransient<SuppliersList>();
-        service.AddTransient<Supplier>();
+        services.AddTransient<SuppliersList>();
+        services.AddTransient<Supplier>();
     }
 }

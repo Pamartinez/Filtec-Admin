@@ -3,6 +3,7 @@ using Filtec.Data.Interface;
 using Filtec.Models;
 using Filtec.Services.BaseServices;
 using Filtec.Services.Interface;
+using Library;
 
 namespace Filtec.Services;
 
@@ -42,7 +43,7 @@ internal class FormulasService(IFormulasHandler handler, IMaterialesService mate
                 if (product is not null)
                 {
                     ingredient.Name = product.Name;
-                    ingredient.Price = converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount);
+                    ingredient.Price = converterService.GetPriceOfIngredient(product, ingredient.UnitSymbol, ingredient.Amount.ToType<decimal>()).ToType<double>();
                     ingredient.UnitOf = product.UnitOf;
                 }
             }
