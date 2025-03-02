@@ -27,6 +27,8 @@ internal static class Program
 
         var culture = new CultureInfo("es-CR");
         culture.NumberFormat.CurrencyGroupSeparator = ".";
+        culture.NumberFormat.NumberGroupSeparator = ".";
+
         Thread.CurrentThread.CurrentCulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
 

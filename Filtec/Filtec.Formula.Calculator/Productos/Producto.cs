@@ -1,5 +1,4 @@
 ﻿using Library;
-using static System.Decimal;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
@@ -48,7 +47,7 @@ public partial class Producto : BaseForm
             btn_Add.Text = Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
             btn_Add.Image = Resources.edit_icon;
-            txt_PriceBruto.Text = item.GrossPrice.ToString();
+            txt_PriceBruto.Value = item.GrossPrice;
 
             var tags = searchTagsServices.GetList(ProductoItem.SearchTagsIds);
             tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
@@ -60,7 +59,7 @@ public partial class Producto : BaseForm
 
             numericUpDown_impuesto.Value = item.Tax.ToType<decimal>();
             numericUpDown_redondeo.Value = item.Round;
-            txt_ganancia.Text = item.Revenue.ToString();
+            txt_ganancia.Value = item.Revenue;
             txt_Amount.Value = item.Amount;
             cb_Type.SelectedValue = item.UnitOf;
             cb_Units.SelectedValue = item.UnitSymbol; 
@@ -75,14 +74,13 @@ public partial class Producto : BaseForm
             {
                 radioButton_Neto.Checked = true;
             }
-
-            supplierComponent1.SetData(item.Suppliers);
-            volumeDiscountComponent1.SetData(item.Discounts);
+            supplierComponent1.SetData([..item.Suppliers]);
+            volumeDiscountComponent1.SetData([..item.Discounts], item);
         }
         else
         {
             supplierComponent1.SetData(new List<Guid>());
-            volumeDiscountComponent1.SetData(new List<DiscountItem>());
+            volumeDiscountComponent1.SetData(new List<DiscountItem>(), null);
         }
 
 
@@ -92,6 +90,7 @@ public partial class Producto : BaseForm
         radioButton_Procentaje.CheckedChanged += numericUpDown1_ValueChanged;
         numericUpDown_redondeo.ValueChanged += numericUpDown1_ValueChanged;
         txt_PriceBruto.TextChanged += numericUpDown1_ValueChanged;
+        txt_Name.Focus();
 
     }
     private void numericUpDown1_ValueChanged(object sender, EventArgs e)
@@ -148,13 +147,14 @@ public partial class Producto : BaseForm
                 CreateDateTime = ProductoItem?.CreateDateTime ?? DateTime.UtcNow,
                 Suppliers = supplierComponent1.GetSuppliersIds(),
                 SearchTagsIds = tags_list.GetAllTagsIds(),
-                Discounts = volumeDiscountComponent1.GetDiscountItem()
+                Discounts = volumeDiscountComponent1.GetDiscountItem(),
             };
 
             product.SetCalculatePrices();
 
             if (ProductoItem is not null)
             {
+                product.LogicalIdNumber = ProductoItem.LogicalIdNumber;
                 var result = _productosService.Update(product);
                 if (result)
                 {
@@ -177,7 +177,7 @@ public partial class Producto : BaseForm
                     if (result2 == DialogResult.Yes)
                     {
                         supplierComponent1.SetData(new List<Guid>());
-                        volumeDiscountComponent1.SetData(new List<DiscountItem>());
+                        volumeDiscountComponent1.SetData(new List<DiscountItem>(), null);
                         txt_Name.Text = "";
                         txt_PriceBruto.Text = "";
                         txt_PriceVenta.Text = "";

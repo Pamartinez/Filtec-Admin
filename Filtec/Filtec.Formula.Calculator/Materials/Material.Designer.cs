@@ -71,6 +71,7 @@ namespace Filtec.Formula.Calculator.Materials
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(961, 861);
             tabControl1.TabIndex = 15;
+            tabControl1.TabStop = false;
             // 
             // tabPage1
             // 
@@ -145,8 +146,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Price.Margin = new Padding(3, 5, 3, 5);
             txt_Price.Name = "txt_Price";
             txt_Price.Size = new Size(301, 39);
-            txt_Price.TabIndex = 19;
-            txt_Price.TabStop = false;
+            txt_Price.TabIndex = 5;
             // 
             // txt_Amount
             // 
@@ -155,8 +155,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Amount.Margin = new Padding(3, 5, 3, 5);
             txt_Amount.Name = "txt_Amount";
             txt_Amount.Size = new Size(301, 39);
-            txt_Amount.TabIndex = 17;
-            txt_Amount.TabStop = false;
+            txt_Amount.TabIndex = 4;
             // 
             // label4
             // 
@@ -199,8 +198,7 @@ namespace Filtec.Formula.Calculator.Materials
             cb_Units.Margin = new Padding(3, 5, 3, 5);
             cb_Units.Name = "cb_Units";
             cb_Units.Size = new Size(301, 40);
-            cb_Units.TabIndex = 15;
-            cb_Units.TabStop = false;
+            cb_Units.TabIndex = 3;
             cb_Units.ValueMember = "Key";
             // 
             // btn_Add
@@ -245,8 +243,7 @@ namespace Filtec.Formula.Calculator.Materials
             cb_Type.Margin = new Padding(3, 5, 3, 5);
             cb_Type.Name = "cb_Type";
             cb_Type.Size = new Size(301, 40);
-            cb_Type.TabIndex = 13;
-            cb_Type.TabStop = false;
+            cb_Type.TabIndex = 2;
             cb_Type.ValueMember = "Key";
             cb_Type.SelectedIndexChanged += cb_Type_SelectedIndexChanged;
             // 
@@ -267,8 +264,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Name.MaxLength = 255;
             txt_Name.Name = "txt_Name";
             txt_Name.Size = new Size(650, 39);
-            txt_Name.TabIndex = 11;
-            txt_Name.TabStop = false;
+            txt_Name.TabIndex = 1;
             // 
             // label6
             // 

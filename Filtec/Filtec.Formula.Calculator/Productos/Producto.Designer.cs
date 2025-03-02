@@ -119,7 +119,7 @@ namespace Filtec.Formula.Calculator.Productos
             txt_Amount.Location = new Point(514, 306);
             txt_Amount.Name = "txt_Amount";
             txt_Amount.Size = new Size(247, 39);
-            txt_Amount.TabIndex = 47;
+            txt_Amount.TabIndex = 8;
             // 
             // cb_Units
             // 
@@ -129,8 +129,7 @@ namespace Filtec.Formula.Calculator.Productos
             cb_Units.Margin = new Padding(3, 4, 3, 4);
             cb_Units.Name = "cb_Units";
             cb_Units.Size = new Size(290, 40);
-            cb_Units.TabIndex = 45;
-            cb_Units.TabStop = false;
+            cb_Units.TabIndex = 4;
             cb_Units.ValueMember = "Key";
             // 
             // label8
@@ -150,8 +149,7 @@ namespace Filtec.Formula.Calculator.Productos
             cb_Type.Margin = new Padding(3, 4, 3, 4);
             cb_Type.Name = "cb_Type";
             cb_Type.Size = new Size(289, 40);
-            cb_Type.TabIndex = 46;
-            cb_Type.TabStop = false;
+            cb_Type.TabIndex = 3;
             cb_Type.ValueMember = "Key";
             cb_Type.SelectedIndexChanged += cb_Type_SelectedIndexChanged;
             // 
@@ -172,8 +170,7 @@ namespace Filtec.Formula.Calculator.Productos
             txt_PriceBruto.Location = new Point(828, 36);
             txt_PriceBruto.Name = "txt_PriceBruto";
             txt_PriceBruto.Size = new Size(341, 39);
-            txt_PriceBruto.TabIndex = 37;
-            txt_PriceBruto.TabStop = false;
+            txt_PriceBruto.TabIndex = 2;
             // 
             // label7
             // 
@@ -190,8 +187,7 @@ namespace Filtec.Formula.Calculator.Productos
             numericUpDown_impuesto.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numericUpDown_impuesto.Name = "numericUpDown_impuesto";
             numericUpDown_impuesto.Size = new Size(130, 39);
-            numericUpDown_impuesto.TabIndex = 35;
-            numericUpDown_impuesto.TabStop = false;
+            numericUpDown_impuesto.TabIndex = 6;
             numericUpDown_impuesto.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label3
@@ -262,9 +258,7 @@ namespace Filtec.Formula.Calculator.Productos
             txt_ganancia.Location = new Point(31, 105);
             txt_ganancia.Name = "txt_ganancia";
             txt_ganancia.Size = new Size(238, 39);
-            txt_ganancia.TabIndex = 30;
-            txt_ganancia.TabStop = false;
-            txt_ganancia.Text = "10";
+            txt_ganancia.TabIndex = 5;
             // 
             // radioButton_Procentaje
             // 
@@ -274,7 +268,6 @@ namespace Filtec.Formula.Calculator.Productos
             radioButton_Procentaje.Name = "radioButton_Procentaje";
             radioButton_Procentaje.Size = new Size(150, 36);
             radioButton_Procentaje.TabIndex = 28;
-            radioButton_Procentaje.TabStop = true;
             radioButton_Procentaje.Text = "Porcentaje";
             radioButton_Procentaje.UseVisualStyleBackColor = true;
             // 
@@ -303,8 +296,7 @@ namespace Filtec.Formula.Calculator.Productos
             numericUpDown_redondeo.Maximum = new decimal(new int[] { 2, 0, 0, 0 });
             numericUpDown_redondeo.Name = "numericUpDown_redondeo";
             numericUpDown_redondeo.Size = new Size(130, 39);
-            numericUpDown_redondeo.TabIndex = 26;
-            numericUpDown_redondeo.TabStop = false;
+            numericUpDown_redondeo.TabIndex = 7;
             // 
             // btn_Close
             // 
@@ -379,8 +371,7 @@ namespace Filtec.Formula.Calculator.Productos
             txt_Name.MaxLength = 255;
             txt_Name.Name = "txt_Name";
             txt_Name.Size = new Size(495, 39);
-            txt_Name.TabIndex = 23;
-            txt_Name.TabStop = false;
+            txt_Name.TabIndex = 1;
             // 
             // tabControl1
             // 
@@ -393,6 +384,7 @@ namespace Filtec.Formula.Calculator.Productos
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(1525, 1053);
             tabControl1.TabIndex = 1;
+            tabControl1.TabStop = false;
             // 
             // tabPage2
             // 
@@ -413,6 +405,7 @@ namespace Filtec.Formula.Calculator.Productos
             volumeDiscountComponent1.Name = "volumeDiscountComponent1";
             volumeDiscountComponent1.Size = new Size(1511, 988);
             volumeDiscountComponent1.TabIndex = 0;
+            volumeDiscountComponent1.TabStop = false;
             // 
             // tabPage1
             // 

@@ -18,9 +18,9 @@ internal class FormulasHandler(IApplicationDbContext applicationDbContext, ILogg
     internal override string SqlSelectSingle => $"SELECT * FROM Formulas WHERE Id = @Id;{SelectSubTables}";
 
     private string SelectSubTables = @"
-SELECT * FROM Formula_Materials where FormulaId = @Id;
-SELECT * FROM Formula_Discounts where FormulaId = @Id;
-SELECT SearchTagId FROM Formula_SearchTags where FormulaId = @Id
+SELECT * FROM Formulas_Materials where FormulaId = @Id;
+SELECT * FROM Formulas_Discounts where FormulaId = @Id;
+SELECT SearchTagId FROM Formulas_SearchTags where FormulaId = @Id
 ";
 
     internal override string SqlAdd => @"INSERT INTO Formulas 
@@ -65,12 +65,12 @@ WHERE Id = @Id;";
     internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Formulas WHERE Id=@Id;";
 
     internal override string SqlDeleteDiscountsAndSearchTags => @"
-DELETE FROM Formula_Materials WHERE FormulaId = @Id;
-DELETE FROM Formula_Discounts WHERE FormulaId = @Id;
-DELETE FROM Formula_SearchTags WHERE FormulaId = @Id;";
+DELETE FROM Formulas_Materials WHERE FormulaId = @Id;
+DELETE FROM Formulas_Discounts WHERE FormulaId = @Id;
+DELETE FROM Formulas_SearchTags WHERE FormulaId = @Id;";
 
-    internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids ORDER BY p.Name";
+    internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Formulas_SearchTags AS pst ON st.Id = pst.SearchTagId";
+    internal override string SqlGetAllFilterByTags => "SELECT f.* FROM  Formulas_SearchTags AS fst INNER JOIN Formulas AS f ON fst.FormulaId = f.Id WHERE fst.SearchTagId in @ids ORDER BY f.Name";
 
     public override List<Formula> GetList()
     {

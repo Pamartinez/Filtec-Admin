@@ -1,6 +1,7 @@
 ﻿using Library;
 using System.ComponentModel;
 using System.Globalization;
+using static System.Double;
 
 namespace CustomControllers.WindowsForm.TextBoxs;
 
@@ -13,13 +14,13 @@ public class NumericTextBox : TextBox
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public virtual double Value
     {
-        get => Text.ToType<double>();
-        set => Text = Math.Round(value).ToString(CultureInfo.InvariantCulture);
+        get => Text.ToDouble();
+        set => Text = value.ToString();
     }
 
     protected override void OnKeyPress(KeyPressEventArgs e)
     {
-        char decimalSeparator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
+        var decimalSeparator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
       
         if (e.KeyChar == '\b')
         {
@@ -57,12 +58,13 @@ public class NumericTextBox : TextBox
         base.OnKeyPress(e);
     }
 
-    
-    public decimal GetDecimalValue()
+    protected override void OnLeave(EventArgs e)
     {
-        return Value.ToType<decimal>();
-    }
+        var ok = TryParse(Text, NumberStyles.Number, CultureInfo.CurrentCulture.NumberFormat, out var amount);
 
+        Text = ok ? amount.ToNumberFormat() : 0.ToNumberFormat();
+        //base.OnLeave(e);
+    }
 
     public int GetInt32Value()
     {
@@ -100,5 +102,13 @@ public class CurrencyNumericTextBox : NumericTextBox
             SelectionStart = Text.Length;
         }
         base.OnTextChanged(e);
+    }
+
+    protected override void OnLeave(EventArgs e)
+    {
+        var ok = TryParse(Text, NumberStyles.Currency,  CultureInfo.CurrentCulture.NumberFormat, out var amount);
+
+        Text = ok ? amount.ToCurrency() : 0.ToCurrency();
+        //base.OnLeave(e);
     }
 }

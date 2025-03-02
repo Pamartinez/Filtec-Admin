@@ -71,15 +71,15 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             // 
             // btn_Add
             // 
-            btn_Add.BackColor = SystemColors.Highlight;
-            btn_Add.BackgroundColor = SystemColors.Highlight;
+            btn_Add.BackColor = Color.DeepSkyBlue;
+            btn_Add.BackgroundColor = Color.DeepSkyBlue;
             btn_Add.BorderColor = Color.PaleVioletRed;
             btn_Add.BorderRadius = 10;
             btn_Add.BorderSize = 0;
             btn_Add.Cursor = Cursors.Hand;
             btn_Add.FlatStyle = FlatStyle.Flat;
             btn_Add.ForeColor = Color.White;
-            btn_Add.Image = Properties.Resources.save_icon;
+            btn_Add.Image = Properties.Resources.add_icon;
             btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Add.Location = new Point(86, 236);
             btn_Add.Margin = new Padding(5);
@@ -88,7 +88,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             btn_Add.Size = new Size(261, 77);
             btn_Add.TabIndex = 25;
             btn_Add.TabStop = false;
-            btn_Add.Text = "Salvar";
+            btn_Add.Text = "Agregar";
             btn_Add.TextColor = Color.White;
             btn_Add.UseVisualStyleBackColor = false;
             btn_Add.Click += btn_save_Click;
@@ -110,7 +110,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             txt_desde.Location = new Point(189, 32);
             txt_desde.Name = "txt_desde";
             txt_desde.Size = new Size(186, 39);
-            txt_desde.TabIndex = 27;
+            txt_desde.TabIndex = 1;
             txt_desde.Text = "1";
             // 
             // txt_hasta
@@ -119,7 +119,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             txt_hasta.Location = new Point(189, 94);
             txt_hasta.Name = "txt_hasta";
             txt_hasta.Size = new Size(186, 39);
-            txt_hasta.TabIndex = 27;
+            txt_hasta.TabIndex = 2;
             txt_hasta.Text = "10";
             // 
             // label3
@@ -138,7 +138,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             txt_descuento.Location = new Point(189, 149);
             txt_descuento.Name = "txt_descuento";
             txt_descuento.Size = new Size(186, 39);
-            txt_descuento.TabIndex = 27;
+            txt_descuento.TabIndex = 4;
             txt_descuento.Text = "0";
             // 
             // groupBox1
@@ -158,7 +158,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             txt_descuentoAutoAumento.Location = new Point(15, 136);
             txt_descuentoAutoAumento.Name = "txt_descuentoAutoAumento";
             txt_descuentoAutoAumento.Size = new Size(203, 39);
-            txt_descuentoAutoAumento.TabIndex = 0;
+            txt_descuentoAutoAumento.TabIndex = 5;
             txt_descuentoAutoAumento.Text = "1";
             // 
             // txt_hastaAutoAumento
@@ -167,7 +167,7 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             txt_hastaAutoAumento.Location = new Point(15, 82);
             txt_hastaAutoAumento.Name = "txt_hastaAutoAumento";
             txt_hastaAutoAumento.Size = new Size(203, 39);
-            txt_hastaAutoAumento.TabIndex = 0;
+            txt_hastaAutoAumento.TabIndex = 3;
             txt_hastaAutoAumento.Text = "10";
             // 
             // checkBox1

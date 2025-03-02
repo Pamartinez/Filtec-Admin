@@ -46,7 +46,6 @@
             txt_Phone.Name = "txt_Phone";
             txt_Phone.Size = new Size(291, 39);
             txt_Phone.TabIndex = 2;
-            txt_Phone.TabStop = false;
             // 
             // txt_Name
             // 
@@ -55,7 +54,6 @@
             txt_Name.Name = "txt_Name";
             txt_Name.Size = new Size(436, 39);
             txt_Name.TabIndex = 1;
-            txt_Name.TabStop = false;
             // 
             // txt_Email
             // 
@@ -64,7 +62,6 @@
             txt_Email.Name = "txt_Email";
             txt_Email.Size = new Size(436, 39);
             txt_Email.TabIndex = 3;
-            txt_Email.TabStop = false;
             // 
             // label1
             // 
@@ -93,7 +90,7 @@
             label3.TabIndex = 4;
             label3.Text = "Correo:";
             // 
-            // btn_save
+            // btn_Add
             // 
             btn_Add.BackColor = SystemColors.Highlight;
             btn_Add.BackgroundColor = SystemColors.Highlight;

@@ -31,11 +31,11 @@ namespace Filtec.Formula.Calculator.Suppliers
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Supplier));
             panel1 = new Panel();
             comboBox_Hasta = new ComboBox();
@@ -111,7 +111,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             comboBox_Hasta.Location = new Point(395, 110);
             comboBox_Hasta.Name = "comboBox_Hasta";
             comboBox_Hasta.Size = new Size(92, 40);
-            comboBox_Hasta.TabIndex = 23;
+            comboBox_Hasta.TabIndex = 7;
             comboBox_Hasta.Text = "PM";
             // 
             // comboBox_Desde
@@ -121,7 +121,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             comboBox_Desde.Location = new Point(395, 59);
             comboBox_Desde.Name = "comboBox_Desde";
             comboBox_Desde.Size = new Size(92, 40);
-            comboBox_Desde.TabIndex = 23;
+            comboBox_Desde.TabIndex = 4;
             comboBox_Desde.Text = "AM";
             // 
             // label7
@@ -149,7 +149,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             customNumericUpDown_Hasta.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
             customNumericUpDown_Hasta.Name = "customNumericUpDown_Hasta";
             customNumericUpDown_Hasta.Size = new Size(77, 39);
-            customNumericUpDown_Hasta.TabIndex = 21;
+            customNumericUpDown_Hasta.TabIndex = 6;
             // 
             // customNumericUpDown_Desde
             // 
@@ -158,7 +158,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             customNumericUpDown_Desde.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
             customNumericUpDown_Desde.Name = "customNumericUpDown_Desde";
             customNumericUpDown_Desde.Size = new Size(77, 39);
-            customNumericUpDown_Desde.TabIndex = 21;
+            customNumericUpDown_Desde.TabIndex = 3;
             // 
             // numericUpDown_Hasta
             // 
@@ -167,7 +167,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             numericUpDown_Hasta.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numericUpDown_Hasta.Name = "numericUpDown_Hasta";
             numericUpDown_Hasta.Size = new Size(77, 39);
-            numericUpDown_Hasta.TabIndex = 20;
+            numericUpDown_Hasta.TabIndex = 5;
             numericUpDown_Hasta.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // numericUpDown_Desde
@@ -177,7 +177,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             numericUpDown_Desde.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numericUpDown_Desde.Name = "numericUpDown_Desde";
             numericUpDown_Desde.Size = new Size(77, 39);
-            numericUpDown_Desde.TabIndex = 20;
+            numericUpDown_Desde.TabIndex = 2;
             numericUpDown_Desde.Value = new decimal(new int[] { 8, 0, 0, 0 });
             // 
             // label6
@@ -198,19 +198,18 @@ namespace Filtec.Formula.Calculator.Suppliers
             txt_Name.MaxLength = 255;
             txt_Name.Name = "txt_Name";
             txt_Name.Size = new Size(488, 39);
-            txt_Name.TabIndex = 11;
-            txt_Name.TabStop = false;
+            txt_Name.TabIndex = 1;
             // 
             // txt_Description
             // 
             txt_Description.Location = new Point(184, 161);
             txt_Description.Margin = new Padding(3, 5, 3, 5);
-            txt_Description.MaxLength = 2000;
+            txt_Description.MaxLength = 3000;
             txt_Description.Multiline = true;
             txt_Description.Name = "txt_Description";
+            txt_Description.ScrollBars = ScrollBars.Vertical;
             txt_Description.Size = new Size(625, 146);
-            txt_Description.TabIndex = 17;
-            txt_Description.TabStop = false;
+            txt_Description.TabIndex = 8;
             // 
             // label3
             // 
@@ -318,34 +317,34 @@ namespace Filtec.Formula.Calculator.Suppliers
             // 
             dgw_Contacts.AllowUserToAddRows = false;
             dgw_Contacts.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle11.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Contacts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle12.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle12.ForeColor = Color.White;
-            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
-            dgw_Contacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Contacts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgw_Contacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Contacts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Contacts.Columns.AddRange(new DataGridViewColumn[] { SuppliersName, Email, Phone, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle14.BackColor = Color.White;
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle14.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
-            dgw_Contacts.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgw_Contacts.DefaultCellStyle = dataGridViewCellStyle4;
             dgw_Contacts.EnableHeadersVisualStyles = false;
             dgw_Contacts.Location = new Point(15, 181);
             dgw_Contacts.MultiSelect = false;
             dgw_Contacts.Name = "dgw_Contacts";
             dgw_Contacts.ReadOnly = true;
             dgw_Contacts.RowHeadersWidth = 72;
-            dataGridViewCellStyle15.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Contacts.RowsDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Contacts.RowsDefaultCellStyle = dataGridViewCellStyle5;
             dgw_Contacts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Contacts.Size = new Size(1472, 603);
             dgw_Contacts.TabIndex = 5;
@@ -354,8 +353,8 @@ namespace Filtec.Formula.Calculator.Suppliers
             // SuppliersName
             // 
             SuppliersName.DataPropertyName = "Name";
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            SuppliersName.DefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle3;
             SuppliersName.HeaderText = "Name";
             SuppliersName.MinimumWidth = 9;
             SuppliersName.Name = "SuppliersName";
@@ -502,7 +501,6 @@ namespace Filtec.Formula.Calculator.Suppliers
             tags_list.Margin = new Padding(0);
             tags_list.Multiline = true;
             tags_list.Name = "tags_list";
-            tags_list.SearchTagsServices = null;
             tags_list.ShowClearButton = true;
             tags_list.Size = new Size(1483, 780);
             tags_list.TabIndex = 0;

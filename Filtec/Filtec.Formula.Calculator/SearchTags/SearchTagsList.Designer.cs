@@ -36,6 +36,7 @@ namespace Filtec.Formula.Calculator.SearchTags
             btn_Remove = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Edit = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
+            UpdateDateTime = new DataGridViewDateTimeColumn();
             dgw_Items = new CustomDataGridView();
             ColumnName = new DataGridViewTextBoxColumn();
             CreateDateTime = new DataGridViewDateTimeColumn();
@@ -168,7 +169,7 @@ namespace Filtec.Formula.Calculator.SearchTags
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime });
+            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ColumnName, CreateDateTime, UpdateDateTime });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 12F);
@@ -194,6 +195,7 @@ namespace Filtec.Formula.Calculator.SearchTags
             // ColumnName
             // 
             ColumnName.DataPropertyName = "Name";
+            ColumnName.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ColumnName.HeaderText = "Nombre";
             ColumnName.MinimumWidth = 8;
             ColumnName.Name = "ColumnName";
@@ -208,6 +210,13 @@ namespace Filtec.Formula.Calculator.SearchTags
             CreateDateTime.Name = "CreateDateTime";
             CreateDateTime.ReadOnly = true;
             CreateDateTime.Width = 133;
+
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            UpdateDateTime.HeaderText = "Actualizado";
+            UpdateDateTime.MinimumWidth = 8;
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 173;
             // 
             // waitControl1
             // 
@@ -242,5 +251,6 @@ namespace Filtec.Formula.Calculator.SearchTags
         private DataGridViewTextBoxColumn ColumnName;
         private DataGridViewDateTimeColumn CreateDateTime;
         private SplitContainer splitContainer2;
+        private DataGridViewDateTimeColumn UpdateDateTime;
     }
 }

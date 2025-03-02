@@ -59,12 +59,13 @@ public partial class Material : BaseForm
                 tags_list.Text += tags_list.Delimiter;
             }
 
-            supplierComponent1.SetData(item.Suppliers);
+            supplierComponent1.SetData([..item.Suppliers]);
         }
         else
         {
             supplierComponent1.SetData(new List<Guid>());
         }
+        txt_Name.Focus();
     }
 
     private void cb_Type_SelectedIndexChanged(object sender, EventArgs e)
@@ -104,6 +105,7 @@ public partial class Material : BaseForm
 
             if (MaterialItem is not null)
             {
+                model.LogicalIdNumber = MaterialItem.LogicalIdNumber;
                 var result = materialesService.Update(model);
                 if (result)
                 {

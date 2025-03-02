@@ -10,7 +10,7 @@ public partial class MainForm : Form
 {
     private readonly IExportServices _exportServices;
     private readonly IFormDependencyInjectionInvoker _dependencyInjectionInvoker;
-    public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices) 
+    public MainForm(IFormDependencyInjectionInvoker dependencyInjectionInvoker, IExportServices exportServices)
     {
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
         _exportServices = exportServices;

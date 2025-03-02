@@ -138,7 +138,7 @@ public partial class ProductosList : BaseForm
         waitControl1.Visible = true;
         Task.Run(() =>
         {
-            btn_Add.Invoke(() =>
+            Invoke(() =>
             {
                 LoadData();
                 waitControl1.Visible = false;

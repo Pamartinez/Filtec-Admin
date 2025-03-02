@@ -3,6 +3,7 @@ using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
 using Filtec.Services.Interface;
+using Library;
 using Telerik.WinControls.Data;
 
 namespace Filtec.Formula.Calculator.Materials;
@@ -42,7 +43,7 @@ public partial class MaterialsList : BaseForm
     {
         if (arg is not Models.Material item) return null;
 
-        return $"{item.Amount} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
+        return $"{item.Amount.ToNumberFormat()} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
     }
 
     private object? UnitOfOnDoWork(object arg)
@@ -136,7 +137,7 @@ public partial class MaterialsList : BaseForm
         waitControl1.Visible = true;
         Task.Run(() =>
         {
-            btn_Add.Invoke(() =>
+            Invoke(() =>
             {
                 LoadData();
                 waitControl1.Visible = false;

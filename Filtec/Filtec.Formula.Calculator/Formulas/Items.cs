@@ -72,7 +72,7 @@ public partial class Items : BaseForm
         waitControl1.Visible = true;
         Task.Run(() =>
         {
-            btn_search.Invoke(() =>
+            Invoke(() =>
             {
                 LoadData();
                 waitControl1.Visible = false;

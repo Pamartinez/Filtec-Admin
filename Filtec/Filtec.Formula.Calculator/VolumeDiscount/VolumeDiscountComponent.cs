@@ -1,4 +1,5 @@
-﻿using Filtec.Formula.Calculator.Properties;
+﻿using System.ComponentModel;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Filtec.Services;
 using Library;
@@ -16,11 +17,13 @@ public partial class VolumeDiscountComponent : UserControl
         InitializeComponent();
         AutoScaleMode = AutoScaleMode.None; 
         _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>();
+        _dataSourceDescuentoItems.ListChanged +=DataSourceDescuentoItemsOnListChanged;
         HastaColumn.DoWork += HastaColumnOnDoWork;
     }
 
-    public void SetData(List<DiscountItem> discounts)
+    public void SetData(List<DiscountItem> discounts, IProduct item)
     {
+        Item = item;
         _dataSourceDescuentoItems = new SortableBindingList<DiscountItem>(discounts);
         dgw_Discounts.DataSource = _dataSourceDescuentoItems;
         EnableButtons();
@@ -87,6 +90,12 @@ public partial class VolumeDiscountComponent : UserControl
         }
 
         EnableButtons();
+    }
+
+
+    private void DataSourceDescuentoItemsOnListChanged(object? sender, ListChangedEventArgs e)
+    {
+        UpdateDiscounts();
     }
 
     public void UpdateDiscounts(IProduct item)

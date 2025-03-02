@@ -88,8 +88,8 @@ public partial class Formula : BaseForm
             }
 
 
-            _dataSourceMateriales = new BindingList<MaterialItem>(formula.Materials);
-            volumeDiscountComponent1.SetData(formula.Discounts);
+            _dataSourceMateriales = new BindingList<MaterialItem>([.. formula.Materials]);
+            volumeDiscountComponent1.SetData([.. formula.Discounts], FormulaItem);
 
             txt_PriceVenta.Text = FormulaItem.SalePrice.ToCurrency();
             txt_PriceBruto.Text = FormulaItem.GrossPrice.ToCurrency();
@@ -98,7 +98,7 @@ public partial class Formula : BaseForm
         else
         {
             _dataSourceMateriales = new BindingList<MaterialItem>();
-            volumeDiscountComponent1.SetData(new List<DiscountItem>());
+            volumeDiscountComponent1.SetData(new List<DiscountItem>(), null);
         }
 
         _dataSourceMateriales.ListChanged += DataSourceMaterialesOnListChanged;
@@ -276,7 +276,7 @@ public partial class Formula : BaseForm
                         numericUpDown_redondeo.Value = 0;
                         txt_Amount.Text = "";
                         _dataSourceMateriales.Clear();
-                        volumeDiscountComponent1.SetData(new List<DiscountItem>());
+                        volumeDiscountComponent1.SetData(new List<DiscountItem>(), null);
                         tags_list.Clear();
                     }
                     else
