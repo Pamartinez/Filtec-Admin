@@ -1,6 +1,8 @@
 ﻿using Filtec.Formula.Calculator.Properties;
 using Filtec.Services.Interface;
 using Library;
+using System.Globalization;
+using System.Windows.Forms;
 
 namespace Filtec.Formula.Calculator.Suppliers;
 
@@ -23,18 +25,24 @@ public partial class Supplier : BaseForm
     private void Supplier_Load(object sender, EventArgs e)
     {
         tags_list.SetAutoCompleteDataSource();
+
+
+        dasy_OfWeek.DisplayMember = "Name";
+        dasy_OfWeek.ValueMember = "Id";
+
+
         if (Item is not null)
         {
             var supplier = Item;
             txt_Name.Text = supplier.Name;
             txt_Description.Text = supplier.Description;
 
-            SetTimes(supplier.StartWorkingHours, numericUpDown_Desde, customNumericUpDown_Desde, comboBox_Desde);
-            SetTimes(supplier.EndWorkingHours, numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta);
+            SetTimes(supplier.StartWorkingHours, dtp_StartWrokingHours);
+            SetTimes(supplier.EndWorkingHours, dtp_EndWorkingHours);
 
-            btn_Add.Text = Properties.Resources.Update;
-            btn_Add.BackgroundColor = Color.Orange; 
-            btn_Add.Image = Properties.Resources.edit_icon;
+            btn_Add.Text = Resources.Update;
+            btn_Add.BackgroundColor = Color.Orange;
+            btn_Add.Image = Resources.edit_icon;
 
             var tags = searchTagsServices.GetList(Item.SearchTagsIds);
             tags_list.Text = string.Join(tags_list.Delimiter.ToString(), tags.Select(p => p.Name));
@@ -45,14 +53,31 @@ public partial class Supplier : BaseForm
             }
 
             _dataSourceSuppliers = new SortableBindingList<Models.SupplierContact>(Item.SupplierContact);
+            SetWorkingDays(Item.DaysOfWeek.Split(',').Select(d => (DayOfWeek)Enum.Parse(typeof(DayOfWeek), d)).ToList());
         }
         else
         {
+            SetTimes(new TimeSpan(8, 0, 0), dtp_StartWrokingHours);
+            SetTimes(new TimeSpan(17, 0, 0), dtp_EndWorkingHours);
             _dataSourceSuppliers = new SortableBindingList<Models.SupplierContact>();
+            SetWorkingDays([DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday]);
         }
-
+        
         dgw_Contacts.DataSource = _dataSourceSuppliers;
         btn_BorrarSupplierContact.Enabled = btn_ActualizarSupplierContact.Enabled = _dataSourceSuppliers.Any();
+    }
+
+    private void SetWorkingDays(List<DayOfWeek> dayOfWeeks)
+    {
+        foreach (DayOfWeek day in Enum.GetValues(typeof(DayOfWeek)))
+        {
+            var dayName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day));
+            dasy_OfWeek.Items.Add(new
+            {
+                Name = dayName,
+                Id = day
+            }, dayOfWeeks.Contains(day));
+        }
     }
 
     private void btn_Add_Click(object sender, EventArgs e)
@@ -60,21 +85,24 @@ public partial class Supplier : BaseForm
         var valid = true;
         superValidator1.Clear();
         superValidator1.Validate(txt_Name, Resources.Error_Name, ref valid);
+        superValidator1.Validate(dasy_OfWeek,1,"Ingrese los dias de la semana.", ref valid);
 
         if (valid)
         {
+            var selectedDays = dasy_OfWeek.CheckedItems.OfType<dynamic>().Select(itemData => itemData.Id).Select(day => (DayOfWeek)day).ToList();
             var model = new Models.Supplier
             {
                 Id = Item?.Id ?? Guid.Empty,
                 Name = txt_Name.Text,
                 Description = txt_Description.Text,
-                StartWorkingHours = GetTimeSpan(numericUpDown_Desde, customNumericUpDown_Desde, comboBox_Desde),
-                EndWorkingHours = GetTimeSpan(numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta),
+                StartWorkingHours = GetTimeSpan(dtp_StartWrokingHours),
+                EndWorkingHours = GetTimeSpan(dtp_EndWorkingHours),
                 SupplierContact = _dataSourceSuppliers.ToList(),
                 SearchTagsIds = tags_list.GetAllTagsIds(),
-                CreateDateTime = Item?.CreateDateTime ?? DateTime.UtcNow
+                CreateDateTime = Item?.CreateDateTime ?? DateTime.UtcNow,
+                DaysOfWeek = string.Join(',', selectedDays)
             };
-
+       
             if (Item is not null)
             {
                 var result = _suppliersServices.Update(model);
@@ -103,8 +131,8 @@ public partial class Supplier : BaseForm
                         _dataSourceSuppliers.Clear();
                         tags_list.Clear();
 
-                        SetTimes(new TimeSpan(8, 0, 0), numericUpDown_Desde, customNumericUpDown_Desde, comboBox_Desde);
-                        SetTimes(new TimeSpan(17, 0, 0), numericUpDown_Hasta, customNumericUpDown_Hasta, comboBox_Hasta);
+                        SetTimes(new TimeSpan(8, 0, 0), dtp_StartWrokingHours);
+                        SetTimes(new TimeSpan(17, 0, 0), dtp_EndWorkingHours);
                     }
                     else
                     {
@@ -119,21 +147,17 @@ public partial class Supplier : BaseForm
         }
     }
 
-    private TimeSpan GetTimeSpan(NumericUpDown hour, NumericUpDown minutes, ComboBox time)
+ 
+    private TimeSpan GetTimeSpan(DateTimePicker dateTimePicker)
     {
-        var timeSpan = new TimeSpan((time.SelectedItem == "AM" ? 0 : 12) + (int)hour.Value, (int)minutes.Value, 0);
+        var timeSpan = dateTimePicker.Value.TimeOfDay;
         return timeSpan;
     }
 
-    private void SetTimes(TimeSpan timeSpan, NumericUpDown hour, NumericUpDown minutes, ComboBox time)
+    private void SetTimes(TimeSpan timeSpan, DateTimePicker dateTimePicker)
     {
-        var hours = timeSpan.Hours;
-        var period = hours >= 12 ? "PM" : "AM";
-        hours = (hours % 12 == 0) ? 12 : hours % 12;
 
-        hour.Value = hours;
-        minutes.Value = timeSpan.Minutes;
-        time.SelectedItem = period;
+        dateTimePicker.Value = DateTime.Today.Add(timeSpan);
     }
 
     private void btn_AgregarSupplierContact_Click(object sender, EventArgs e)

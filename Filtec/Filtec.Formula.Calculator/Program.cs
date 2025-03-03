@@ -32,14 +32,9 @@ internal static class Program
         Thread.CurrentThread.CurrentCulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
 
-        var isDevelopMachine = Debugger.IsAttached;
-
         var configurationBuilder = new ConfigurationBuilder()
             .AddJsonFile("appsettings.json", true);
-
-        if (isDevelopMachine)
-            configurationBuilder.AddJsonFile("appsettings.local.json");
-
+        
         var configuration = configurationBuilder.Build();
         var servicesCollection = new ServiceCollection();
         servicesCollection.RegistryServices();
@@ -78,5 +73,7 @@ internal static class Program
 
         services.AddTransient<SuppliersList>();
         services.AddTransient<Supplier>();
+
+        services.AddTransient<VolumeDiscount.VolumeDiscount>(); 
     }
 }

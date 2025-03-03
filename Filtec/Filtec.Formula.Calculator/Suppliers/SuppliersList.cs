@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
+using Filtec.Models;
 using Filtec.Services.Interface;
 using Telerik.WinControls.Data;
 
@@ -20,6 +21,7 @@ public partial class SuppliersList : BaseForm
         _exportServices = exportServices;
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
         InitializeComponent();
+        Dias.DoWork +=DiasOnDoWork;
     }
 
     private void SuppliersList_Load(object sender, EventArgs e)
@@ -128,5 +130,16 @@ public partial class SuppliersList : BaseForm
         dgw_Items.DataSource = _dataSource;
         btn_Add.Enabled = true;
         btn_Export.Enabled = btn_Remove.Enabled = btn_Edit.Enabled = _dataSource.Any();
+    }
+
+    private object DiasOnDoWork(object arg, DataGridViewTextBoxCell cell)
+    {
+        if (arg is not Models.Supplier item) return null;
+        
+        var selectedDays = item.DaysOfWeek.Split(',')
+            .Select(d => (DayOfWeek)Enum.Parse(typeof(DayOfWeek), d));
+
+        cell.ToolTipText = string.Join(',', selectedDays);
+        return $"{selectedDays.Count()} dia{(selectedDays.Count() > 1 ? "s" : "")}";
     }
 }

@@ -294,13 +294,13 @@ public partial class Formula : BaseForm
         }
     }
 
-    private object? Unidades_DoWork(object arg)
+    private object? Unidades_DoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not MaterialItem item) return null;
         return _unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol);
     }
 
-    private object? PriceOnDoWork(object arg)
+    private object? PriceOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not MaterialItem item) return null;
         return item.Price.ToRoundUp(item.Round).ToCurrency();

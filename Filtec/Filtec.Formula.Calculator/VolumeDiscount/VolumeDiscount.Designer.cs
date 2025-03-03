@@ -185,7 +185,6 @@ namespace Filtec.Formula.Calculator.VolumeDiscount
             // 
             // VolumeDiscount
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(662, 353);
             Controls.Add(checkBox1);

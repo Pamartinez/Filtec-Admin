@@ -268,7 +268,7 @@ namespace Filtec.Formula.Calculator.Materials
             // splitContainer1
             // 
             splitContainer1.Dock = DockStyle.Fill;
-            splitContainer1.Location = new Point(3, 35);
+            splitContainer1.Location = new Point(3, 27);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -280,7 +280,7 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
-            splitContainer1.Size = new Size(680, 144);
+            splitContainer1.Size = new Size(680, 152);
             splitContainer1.SplitterDistance = 373;
             splitContainer1.TabIndex = 0;
             splitContainer1.TabStop = false;
@@ -296,7 +296,7 @@ namespace Filtec.Formula.Calculator.Materials
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             filter_Tags.ShowClearButton = true;
-            filter_Tags.Size = new Size(353, 122);
+            filter_Tags.Size = new Size(353, 130);
             filter_Tags.TabIndex = 22;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
@@ -332,7 +332,7 @@ namespace Filtec.Formula.Calculator.Materials
             checkBox1.ImeMode = ImeMode.NoControl;
             checkBox1.Location = new Point(29, 11);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(270, 36);
+            checkBox1.Size = new Size(209, 29);
             checkBox1.TabIndex = 0;
             checkBox1.TabStop = false;
             checkBox1.Text = "Búsqueda automática";
@@ -438,11 +438,10 @@ namespace Filtec.Formula.Calculator.Materials
             splitContainer2.Size = new Size(1769, 862);
             splitContainer2.SplitterDistance = 240;
             splitContainer2.TabIndex = 5;
-            btn_Add.Enabled = true;
             // 
             // MaterialsList
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
             Controls.Add(splitContainer2);

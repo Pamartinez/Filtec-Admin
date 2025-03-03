@@ -9,11 +9,11 @@ public class DataGridViewTextBoxCustomColumn : DataGridViewTextBoxColumn
         CellTemplate = new DataGridViewTextBoxCustomCell();
     }
 
-    public event Func<object, object?>? DoWork;
+    public event Func<object, DataGridViewTextBoxCell, object?>? DoWork;
 
-    internal object? OnDoWork(object dataBoundItem)
+    internal object? OnDoWork(object dataBoundItem, DataGridViewTextBoxCell cell)
     {
-        return DoWork?.Invoke(dataBoundItem);
+        return DoWork?.Invoke(dataBoundItem,cell);
     }
 }
 
@@ -26,11 +26,10 @@ internal class DataGridViewTextBoxCustomCell : DataGridViewTextBoxCell
         TypeConverter formattedValueTypeConverter,
         DataGridViewDataErrorContexts context)
     {
-           
         if (OwningColumn is DataGridViewTextBoxCustomColumn customColumn)
         {
             var dataBoundItem = DataGridView?.Rows[rowIndex].DataBoundItem;
-            value = customColumn.OnDoWork(dataBoundItem);
+            value = customColumn.OnDoWork(dataBoundItem, this);
             if (value is not null)
             {
                 return base.GetFormattedValue(value, rowIndex, ref cellStyle, valueTypeConverter,

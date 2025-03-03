@@ -39,14 +39,14 @@ public partial class MaterialsList : BaseForm
         LoadData();
     }
 
-    private object? MontoOnDoWork(object arg)
+    private object? MontoOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not Models.Material item) return null;
 
         return $"{item.Amount.ToNumberFormat()} {this._unitOfTypesService.GetUnitOfSymbolDisplayName(item.UnitOf, item.UnitSymbol)}";
     }
 
-    private object? UnitOfOnDoWork(object arg)
+    private object? UnitOfOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not Models.Material item) return null;
 

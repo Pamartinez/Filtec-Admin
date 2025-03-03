@@ -35,12 +35,6 @@
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             dgw_Items = new CustomControllers.WindowsForm.DataGridView.CustomDataGridView();
-            ProductName = new DataGridViewTextBoxColumn();
-            Contatctos = new DataGridViewTextBoxColumn();
-            StartWorkingHours = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn();
-            EndWorkingHours = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn();
-            CreateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
-            UpdateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
             groupBox2 = new GroupBox();
             btn_Export = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             groupBox_search_by_tag = new GroupBox();
@@ -53,6 +47,13 @@
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             waitControl1 = new CustomControllers.WindowsForm.WaitControl(components);
             splitContainer2 = new SplitContainer();
+            ProductName = new DataGridViewTextBoxColumn();
+            Contatctos = new DataGridViewTextBoxColumn();
+            Dias = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn();
+            StartWorkingHours = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn();
+            EndWorkingHours = new CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn();
+            CreateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
+            UpdateDateTime = new CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgw_Items).BeginInit();
             groupBox2.SuspendLayout();
@@ -83,7 +84,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgw_Items.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgw_Items.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ProductName, Contatctos, StartWorkingHours, EndWorkingHours, CreateDateTime, UpdateDateTime });
+            dgw_Items.Columns.AddRange(new DataGridViewColumn[] { ProductName, Contatctos, Dias, StartWorkingHours, EndWorkingHours, CreateDateTime, UpdateDateTime });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
@@ -106,62 +107,6 @@
             dgw_Items.Size = new Size(1729, 598);
             dgw_Items.TabIndex = 4;
             dgw_Items.TabStop = false;
-            // 
-            // ProductName
-            // 
-            ProductName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            ProductName.DefaultCellStyle = dataGridViewCellStyle3;
-            ProductName.HeaderText = "Nombre";
-            ProductName.MinimumWidth = 9;
-            ProductName.Name = "ProductName";
-            ProductName.ReadOnly = true;
-            ProductName.Width = 150;
-            // 
-            // Contatctos
-            // 
-            Contatctos.DataPropertyName = "ContactsCount";
-            Contatctos.HeaderText = "Contatctos";
-            Contatctos.MinimumWidth = 8;
-            Contatctos.Name = "Contatctos";
-            Contatctos.ReadOnly = true;
-            Contatctos.Width = 150;
-            // 
-            // StartWorkingHours
-            // 
-            StartWorkingHours.DataPropertyName = "StartWorkingHours";
-            StartWorkingHours.HeaderText = "Horario Laboral";
-            StartWorkingHours.MinimumWidth = 8;
-            StartWorkingHours.Name = "StartWorkingHours";
-            StartWorkingHours.ReadOnly = true;
-            StartWorkingHours.Width = 150;
-            // 
-            // EndWorkingHours
-            // 
-            EndWorkingHours.DataPropertyName = "EndWorkingHours";
-            EndWorkingHours.HeaderText = "Horario Laboral";
-            EndWorkingHours.MinimumWidth = 8;
-            EndWorkingHours.Name = "EndWorkingHours";
-            EndWorkingHours.ReadOnly = true;
-            EndWorkingHours.Width = 150;
-            // 
-            // CreateDateTime
-            // 
-            CreateDateTime.DataPropertyName = "CreateDateTime";
-            CreateDateTime.HeaderText = "Creado";
-            CreateDateTime.MinimumWidth = 8;
-            CreateDateTime.Name = "CreateDateTime";
-            CreateDateTime.ReadOnly = true;
-            CreateDateTime.Width = 150;
-            // 
-            // UpdateDateTime
-            // 
-            UpdateDateTime.DataPropertyName = "UpdateDateTime";
-            UpdateDateTime.HeaderText = "Actualizado";
-            UpdateDateTime.MinimumWidth = 8;
-            UpdateDateTime.Name = "UpdateDateTime";
-            UpdateDateTime.ReadOnly = true;
-            UpdateDateTime.Width = 150;
             // 
             // groupBox2
             // 
@@ -386,9 +331,72 @@
             splitContainer2.SplitterDistance = 240;
             splitContainer2.TabIndex = 5;
             // 
+            // ProductName
+            // 
+            ProductName.DataPropertyName = "Name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ProductName.DefaultCellStyle = dataGridViewCellStyle3;
+            ProductName.HeaderText = "Nombre";
+            ProductName.MinimumWidth = 9;
+            ProductName.Name = "ProductName";
+            ProductName.ReadOnly = true;
+            ProductName.Width = 150;
+            // 
+            // Contatctos
+            // 
+            Contatctos.DataPropertyName = "ContactsCount";
+            Contatctos.HeaderText = "Contatctos";
+            Contatctos.MinimumWidth = 8;
+            Contatctos.Name = "Contatctos";
+            Contatctos.ReadOnly = true;
+            Contatctos.Width = 150;
+            // 
+            // Dias
+            // 
+            Dias.HeaderText = "Dias";
+            Dias.MinimumWidth = 8;
+            Dias.Name = "Dias";
+            Dias.ReadOnly = true;
+            Dias.Width = 150;
+            // 
+            // StartWorkingHours
+            // 
+            StartWorkingHours.DataPropertyName = "StartWorkingHours";
+            StartWorkingHours.HeaderText = "De";
+            StartWorkingHours.MinimumWidth = 8;
+            StartWorkingHours.Name = "StartWorkingHours";
+            StartWorkingHours.ReadOnly = true;
+            StartWorkingHours.Width = 150;
+            // 
+            // EndWorkingHours
+            // 
+            EndWorkingHours.DataPropertyName = "EndWorkingHours";
+            EndWorkingHours.HeaderText = "Hasta";
+            EndWorkingHours.MinimumWidth = 8;
+            EndWorkingHours.Name = "EndWorkingHours";
+            EndWorkingHours.ReadOnly = true;
+            EndWorkingHours.Width = 150;
+            // 
+            // CreateDateTime
+            // 
+            CreateDateTime.DataPropertyName = "CreateDateTime";
+            CreateDateTime.HeaderText = "Creado";
+            CreateDateTime.MinimumWidth = 8;
+            CreateDateTime.Name = "CreateDateTime";
+            CreateDateTime.ReadOnly = true;
+            CreateDateTime.Width = 150;
+            // 
+            // UpdateDateTime
+            // 
+            UpdateDateTime.DataPropertyName = "UpdateDateTime";
+            UpdateDateTime.HeaderText = "Actualizado";
+            UpdateDateTime.MinimumWidth = 8;
+            UpdateDateTime.Name = "UpdateDateTime";
+            UpdateDateTime.ReadOnly = true;
+            UpdateDateTime.Width = 200;
+            // 
             // SuppliersList
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
             Controls.Add(splitContainer2);
@@ -426,13 +434,14 @@
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Remove;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Edit;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
+        private CustomControllers.WindowsForm.WaitControl waitControl1;
+        private SplitContainer splitContainer2;
         private DataGridViewTextBoxColumn ProductName;
         private DataGridViewTextBoxColumn Contatctos;
+        private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxCustomColumn.DataGridViewTextBoxCustomColumn Dias;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn StartWorkingHours;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewTextBoxTimeSpanColumn.DataGridViewTextBoxTimeSpanColumn EndWorkingHours;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn CreateDateTime;
         private CustomControllers.WindowsForm.DataGridView.DataGridViewDateTimeColumn.DataGridViewDateTimeColumn UpdateDateTime;
-        private CustomControllers.WindowsForm.WaitControl waitControl1;
-        private SplitContainer splitContainer2;
     }
 }

@@ -225,7 +225,6 @@ namespace Filtec.Formula.Calculator.SearchTags
             // 
             // SearchTagsList
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1765, 852);
             Controls.Add(splitContainer2);

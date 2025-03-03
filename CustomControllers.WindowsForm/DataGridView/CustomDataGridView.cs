@@ -46,5 +46,6 @@ public class CustomDataGridView : System.Windows.Forms.DataGridView
     public void AutoResizeAllColumns()
     {
         AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+        AutoResizeRows(DataGridViewAutoSizeRowsMode.AllCells);
     }
 }

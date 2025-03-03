@@ -31,27 +31,21 @@ namespace Filtec.Formula.Calculator.Suppliers
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Supplier));
             panel1 = new Panel();
-            comboBox_Hasta = new ComboBox();
-            comboBox_Desde = new ComboBox();
-            label7 = new Label();
-            label1 = new Label();
-            customNumericUpDown_Hasta = new CustomControllers.WindowsForm.CustomNumericUpDown.CustomNumericUpDown();
-            customNumericUpDown_Desde = new CustomControllers.WindowsForm.CustomNumericUpDown.CustomNumericUpDown();
-            numericUpDown_Hasta = new NumericUpDown();
-            numericUpDown_Desde = new NumericUpDown();
             label6 = new Label();
             txt_Name = new TextBox();
             txt_Description = new TextBox();
+            label4 = new Label();
+            dtp_EndWorkingHours = new DateTimePicker();
+            dtp_StartWrokingHours = new DateTimePicker();
             label3 = new Label();
             label2 = new Label();
-            label4 = new Label();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             tabControl1 = new TabControl();
@@ -69,124 +63,38 @@ namespace Filtec.Formula.Calculator.Suppliers
             tabPage2 = new TabPage();
             tags_list = new AutoCompleteBox();
             imageList1 = new ImageList(components);
+            groupBox1 = new GroupBox();
+            dasy_OfWeek = new CheckedListBox();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)customNumericUpDown_Hasta).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)customNumericUpDown_Desde).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_Hasta).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_Desde).BeginInit();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgw_Contacts).BeginInit();
             groupBox4.SuspendLayout();
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)tags_list).BeginInit();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
-            panel1.Controls.Add(comboBox_Hasta);
-            panel1.Controls.Add(comboBox_Desde);
-            panel1.Controls.Add(label7);
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(customNumericUpDown_Hasta);
-            panel1.Controls.Add(customNumericUpDown_Desde);
-            panel1.Controls.Add(numericUpDown_Hasta);
-            panel1.Controls.Add(numericUpDown_Desde);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(txt_Name);
             panel1.Controls.Add(txt_Description);
-            panel1.Controls.Add(label3);
-            panel1.Controls.Add(label2);
             panel1.Controls.Add(label4);
             panel1.Location = new Point(26, 17);
             panel1.Name = "panel1";
-            panel1.Size = new Size(848, 318);
+            panel1.Size = new Size(677, 434);
             panel1.TabIndex = 18;
-            // 
-            // comboBox_Hasta
-            // 
-            comboBox_Hasta.FormattingEnabled = true;
-            comboBox_Hasta.Items.AddRange(new object[] { "AM", "PM" });
-            comboBox_Hasta.Location = new Point(395, 110);
-            comboBox_Hasta.Name = "comboBox_Hasta";
-            comboBox_Hasta.Size = new Size(92, 40);
-            comboBox_Hasta.TabIndex = 7;
-            comboBox_Hasta.Text = "PM";
-            // 
-            // comboBox_Desde
-            // 
-            comboBox_Desde.FormattingEnabled = true;
-            comboBox_Desde.Items.AddRange(new object[] { "AM", "PM" });
-            comboBox_Desde.Location = new Point(395, 59);
-            comboBox_Desde.Name = "comboBox_Desde";
-            comboBox_Desde.Size = new Size(92, 40);
-            comboBox_Desde.TabIndex = 4;
-            comboBox_Desde.Text = "AM";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(267, 115);
-            label7.Name = "label7";
-            label7.Size = new Size(19, 32);
-            label7.TabIndex = 22;
-            label7.Text = ":";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(267, 63);
-            label1.Name = "label1";
-            label1.Size = new Size(19, 32);
-            label1.TabIndex = 22;
-            label1.Text = ":";
-            // 
-            // customNumericUpDown_Hasta
-            // 
-            customNumericUpDown_Hasta.DigitCount = 2;
-            customNumericUpDown_Hasta.Location = new Point(294, 111);
-            customNumericUpDown_Hasta.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-            customNumericUpDown_Hasta.Name = "customNumericUpDown_Hasta";
-            customNumericUpDown_Hasta.Size = new Size(77, 39);
-            customNumericUpDown_Hasta.TabIndex = 6;
-            // 
-            // customNumericUpDown_Desde
-            // 
-            customNumericUpDown_Desde.DigitCount = 2;
-            customNumericUpDown_Desde.Location = new Point(294, 60);
-            customNumericUpDown_Desde.Maximum = new decimal(new int[] { 59, 0, 0, 0 });
-            customNumericUpDown_Desde.Name = "customNumericUpDown_Desde";
-            customNumericUpDown_Desde.Size = new Size(77, 39);
-            customNumericUpDown_Desde.TabIndex = 3;
-            // 
-            // numericUpDown_Hasta
-            // 
-            numericUpDown_Hasta.Location = new Point(184, 111);
-            numericUpDown_Hasta.Maximum = new decimal(new int[] { 12, 0, 0, 0 });
-            numericUpDown_Hasta.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_Hasta.Name = "numericUpDown_Hasta";
-            numericUpDown_Hasta.Size = new Size(77, 39);
-            numericUpDown_Hasta.TabIndex = 5;
-            numericUpDown_Hasta.Value = new decimal(new int[] { 5, 0, 0, 0 });
-            // 
-            // numericUpDown_Desde
-            // 
-            numericUpDown_Desde.Location = new Point(184, 60);
-            numericUpDown_Desde.Maximum = new decimal(new int[] { 12, 0, 0, 0 });
-            numericUpDown_Desde.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown_Desde.Name = "numericUpDown_Desde";
-            numericUpDown_Desde.Size = new Size(77, 39);
-            numericUpDown_Desde.TabIndex = 2;
-            numericUpDown_Desde.Value = new decimal(new int[] { 8, 0, 0, 0 });
             // 
             // label6
             // 
+            label6.AutoSize = true;
             label6.ImageAlign = ContentAlignment.MiddleRight;
             label6.ImeMode = ImeMode.NoControl;
             label6.Location = new Point(66, 14);
             label6.Name = "label6";
-            label6.Size = new Size(112, 32);
+            label6.Size = new Size(107, 32);
             label6.TabIndex = 10;
             label6.Text = "Nombre:";
             label6.TextAlign = ContentAlignment.MiddleRight;
@@ -197,49 +105,72 @@ namespace Filtec.Formula.Calculator.Suppliers
             txt_Name.Margin = new Padding(3, 5, 3, 5);
             txt_Name.MaxLength = 255;
             txt_Name.Name = "txt_Name";
-            txt_Name.Size = new Size(488, 39);
+            txt_Name.Size = new Size(446, 39);
             txt_Name.TabIndex = 1;
             // 
             // txt_Description
             // 
-            txt_Description.Location = new Point(184, 161);
+            txt_Description.Location = new Point(184, 64);
             txt_Description.Margin = new Padding(3, 5, 3, 5);
             txt_Description.MaxLength = 3000;
             txt_Description.Multiline = true;
             txt_Description.Name = "txt_Description";
             txt_Description.ScrollBars = ScrollBars.Vertical;
-            txt_Description.Size = new Size(625, 146);
+            txt_Description.Size = new Size(446, 335);
             txt_Description.TabIndex = 8;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.ImeMode = ImeMode.NoControl;
+            label4.Location = new Point(4, 215);
+            label4.Name = "label4";
+            label4.Size = new Size(143, 32);
+            label4.TabIndex = 16;
+            label4.Text = "Descripción:";
+            label4.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // dtp_EndWorkingHours
+            // 
+            dtp_EndWorkingHours.CustomFormat = "hh:mm:ss tt";
+            dtp_EndWorkingHours.Format = DateTimePickerFormat.Custom;
+            dtp_EndWorkingHours.Location = new Point(386, 54);
+            dtp_EndWorkingHours.Name = "dtp_EndWorkingHours";
+            dtp_EndWorkingHours.ShowUpDown = true;
+            dtp_EndWorkingHours.Size = new Size(183, 39);
+            dtp_EndWorkingHours.TabIndex = 20;
+            // 
+            // dtp_StartWrokingHours
+            // 
+            dtp_StartWrokingHours.CustomFormat = "hh:mm:ss tt";
+            dtp_StartWrokingHours.Format = DateTimePickerFormat.Custom;
+            dtp_StartWrokingHours.Location = new Point(73, 54);
+            dtp_StartWrokingHours.Name = "dtp_StartWrokingHours";
+            dtp_StartWrokingHours.ShowUpDown = true;
+            dtp_StartWrokingHours.Size = new Size(183, 39);
+            dtp_StartWrokingHours.TabIndex = 19;
             // 
             // label3
             // 
+            label3.AutoSize = true;
             label3.ImeMode = ImeMode.NoControl;
-            label3.Location = new Point(73, 114);
+            label3.Location = new Point(302, 57);
             label3.Name = "label3";
-            label3.Size = new Size(105, 32);
+            label3.Size = new Size(78, 32);
             label3.TabIndex = 12;
             label3.Text = "Hasta:";
             label3.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label2
             // 
+            label2.AutoSize = true;
             label2.ImeMode = ImeMode.NoControl;
-            label2.Location = new Point(73, 63);
+            label2.Location = new Point(18, 57);
             label2.Name = "label2";
-            label2.Size = new Size(105, 32);
+            label2.Size = new Size(49, 32);
             label2.TabIndex = 12;
             label2.Text = "De:";
             label2.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // label4
-            // 
-            label4.ImeMode = ImeMode.NoControl;
-            label4.Location = new Point(4, 218);
-            label4.Name = "label4";
-            label4.Size = new Size(175, 32);
-            label4.TabIndex = 16;
-            label4.Text = "Descripción:";
-            label4.TextAlign = ContentAlignment.MiddleRight;
             // 
             // btn_Close
             // 
@@ -253,7 +184,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             btn_Close.Image = Properties.Resources.exit_icon;
             btn_Close.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Close.ImeMode = ImeMode.NoControl;
-            btn_Close.Location = new Point(914, 128);
+            btn_Close.Location = new Point(1428, 149);
             btn_Close.Margin = new Padding(6);
             btn_Close.Name = "btn_Close";
             btn_Close.Padding = new Padding(12, 0, 0, 0);
@@ -277,7 +208,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             btn_Add.Image = Properties.Resources.save_icon;
             btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Add.ImeMode = ImeMode.NoControl;
-            btn_Add.Location = new Point(914, 28);
+            btn_Add.Location = new Point(1424, 51);
             btn_Add.Margin = new Padding(6);
             btn_Add.Name = "btn_Add";
             btn_Add.Padding = new Padding(12, 0, 0, 0);
@@ -294,11 +225,12 @@ namespace Filtec.Formula.Calculator.Suppliers
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.ImageList = imageList1;
-            tabControl1.Location = new Point(26, 341);
+            tabControl1.Location = new Point(26, 467);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1511, 861);
+            tabControl1.Size = new Size(1736, 861);
             tabControl1.TabIndex = 17;
+            tabControl1.TabStop = false;
             // 
             // tabPage1
             // 
@@ -308,7 +240,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             tabPage1.Location = new Point(4, 55);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1503, 802);
+            tabPage1.Size = new Size(1728, 802);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Contactos";
             tabPage1.UseVisualStyleBackColor = true;
@@ -317,34 +249,34 @@ namespace Filtec.Formula.Calculator.Suppliers
             // 
             dgw_Contacts.AllowUserToAddRows = false;
             dgw_Contacts.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(184, 204, 242);
-            dgw_Contacts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(79, 129, 189);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgw_Contacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(184, 204, 242);
+            dgw_Contacts.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(79, 129, 189);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgw_Contacts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Contacts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgw_Contacts.Columns.AddRange(new DataGridViewColumn[] { SuppliersName, Email, Phone, CreateDateTime, UpdateDateTime });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 12F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            dgw_Contacts.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 12F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dgw_Contacts.DefaultCellStyle = dataGridViewCellStyle9;
             dgw_Contacts.EnableHeadersVisualStyles = false;
             dgw_Contacts.Location = new Point(15, 181);
             dgw_Contacts.MultiSelect = false;
             dgw_Contacts.Name = "dgw_Contacts";
             dgw_Contacts.ReadOnly = true;
             dgw_Contacts.RowHeadersWidth = 72;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(220, 230, 241);
-            dgw_Contacts.RowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle10.BackColor = Color.FromArgb(220, 230, 241);
+            dgw_Contacts.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgw_Contacts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgw_Contacts.Size = new Size(1472, 603);
             dgw_Contacts.TabIndex = 5;
@@ -353,8 +285,8 @@ namespace Filtec.Formula.Calculator.Suppliers
             // SuppliersName
             // 
             SuppliersName.DataPropertyName = "Name";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            SuppliersName.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            SuppliersName.DefaultCellStyle = dataGridViewCellStyle8;
             SuppliersName.HeaderText = "Name";
             SuppliersName.MinimumWidth = 9;
             SuppliersName.Name = "SuppliersName";
@@ -486,7 +418,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             tabPage2.Location = new Point(4, 55);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(10, 11, 10, 11);
-            tabPage2.Size = new Size(1503, 802);
+            tabPage2.Size = new Size(1728, 802);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Etiquetas de Busqueda";
             tabPage2.UseVisualStyleBackColor = true;
@@ -502,7 +434,7 @@ namespace Filtec.Formula.Calculator.Suppliers
             tags_list.Multiline = true;
             tags_list.Name = "tags_list";
             tags_list.ShowClearButton = true;
-            tags_list.Size = new Size(1483, 780);
+            tags_list.Size = new Size(1708, 780);
             tags_list.TabIndex = 0;
             tags_list.TabStop = false;
             tags_list.ThemeName = "Fluent";
@@ -515,11 +447,35 @@ namespace Filtec.Formula.Calculator.Suppliers
             imageList1.Images.SetKeyName(0, "search.png");
             imageList1.Images.SetKeyName(1, "communicate.png");
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(dasy_OfWeek);
+            groupBox1.Controls.Add(label2);
+            groupBox1.Controls.Add(dtp_EndWorkingHours);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(dtp_StartWrokingHours);
+            groupBox1.Location = new Point(729, 17);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(605, 434);
+            groupBox1.TabIndex = 21;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Horario";
+            // 
+            // dasy_OfWeek
+            // 
+            dasy_OfWeek.CheckOnClick = true;
+            dasy_OfWeek.FormattingEnabled = true;
+            dasy_OfWeek.Location = new Point(30, 132);
+            dasy_OfWeek.Name = "dasy_OfWeek";
+            dasy_OfWeek.Size = new Size(539, 256);
+            dasy_OfWeek.TabIndex = 22;
+            dasy_OfWeek.ThreeDCheckBoxes = true;
+            // 
             // Supplier
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1563, 1210);
+            ClientSize = new Size(1787, 1340);
+            Controls.Add(groupBox1);
             Controls.Add(panel1);
             Controls.Add(tabControl1);
             Controls.Add(btn_Add);
@@ -530,16 +486,14 @@ namespace Filtec.Formula.Calculator.Suppliers
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)customNumericUpDown_Hasta).EndInit();
-            ((System.ComponentModel.ISupportInitialize)customNumericUpDown_Desde).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_Hasta).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown_Desde).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgw_Contacts).EndInit();
             groupBox4.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)tags_list).EndInit();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -562,14 +516,6 @@ namespace Filtec.Formula.Calculator.Suppliers
         private TabPage tabPage2;
         private AutoCompleteBox tags_list;
         private ImageList imageList1;
-        private NumericUpDown numericUpDown_Desde;
-        private ComboBox comboBox_Desde;
-        private Label label1;
-        private CustomControllers.WindowsForm.CustomNumericUpDown.CustomNumericUpDown customNumericUpDown_Desde;
-        private ComboBox comboBox_Hasta;
-        private Label label7;
-        private CustomControllers.WindowsForm.CustomNumericUpDown.CustomNumericUpDown customNumericUpDown_Hasta;
-        private NumericUpDown numericUpDown_Hasta;
         private Label label3;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_BorrarSupplierContact;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_ActualizarSupplierContact;
@@ -577,5 +523,9 @@ namespace Filtec.Formula.Calculator.Suppliers
         private DataGridViewTextBoxColumn SuppliersName;
         private DataGridViewTextBoxColumn Email;
         private DataGridViewTextBoxColumn Phone;
+        private DateTimePicker dtp_EndWorkingHours;
+        private DateTimePicker dtp_StartWrokingHours;
+        private GroupBox groupBox1;
+        private CheckedListBox dasy_OfWeek;
     }
 }

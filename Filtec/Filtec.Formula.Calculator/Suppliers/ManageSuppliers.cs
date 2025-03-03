@@ -16,20 +16,19 @@ public partial class ManageSuppliers : BaseForm
     private void ManageSuppliers_Load(object sender, EventArgs e)
     {
         var items = _suppliersServices.GetList();
+        checkedListBox.DisplayMember = "Name";
+        checkedListBox.ValueMember = "Id";
+
         foreach (var item in items)
         {
-            var node = new TreeNode(item.Name)
-            {
-                Tag = item,
-                Checked = SuppliersId.Contains(item.Id)
-            };
-            treeView1.Nodes.Add(node);
+            checkedListBox.Items.Add(item, SuppliersId.Contains(item.Id));
         }
+
     }
 
     private void btn_Add_Click(object sender, EventArgs e)
     {
-        var results = (from TreeNode node in treeView1.Nodes where node.Checked select (Models.Supplier)node.Tag).ToList();
+        var results = checkedListBox.CheckedItems.OfType<Models.Supplier>().ToList();
         OnInformationChange.Invoke(this, results); 
         Close();
     }

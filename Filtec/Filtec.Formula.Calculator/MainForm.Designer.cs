@@ -39,10 +39,13 @@
             btn_Formulas = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             btn_Materials = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter();
             tabPage4 = new TabPage();
+            lblSampleText = new Label();
+            button1 = new Button();
             groupBox2 = new GroupBox();
             MdiChild = new RadioButton();
             radioButton3 = new RadioButton();
             tabPage1 = new TabPage();
+            fontDialog = new FontDialog();
             panel2.SuspendLayout();
             tabControl2.SuspendLayout();
             tabPage3.SuspendLayout();
@@ -63,11 +66,11 @@
             btn_Products.ForeColor = Color.White;
             btn_Products.Image = Properties.Resources.products;
             btn_Products.ImeMode = ImeMode.NoControl;
-            btn_Products.Location = new Point(248, 28);
+            btn_Products.Location = new Point(273, 31);
             btn_Products.Margin = new Padding(4);
             btn_Products.Name = "btn_Products";
-            btn_Products.Padding = new Padding(11, 0, 0, 0);
-            btn_Products.Size = new Size(181, 181);
+            btn_Products.Padding = new Padding(12, 0, 0, 0);
+            btn_Products.Size = new Size(199, 203);
             btn_Products.TabIndex = 3;
             btn_Products.TabStop = false;
             btn_Products.Text = "Productos";
@@ -89,11 +92,11 @@
             btn_Export.ForeColor = Color.White;
             btn_Export.Image = Properties.Resources.excel2;
             btn_Export.ImeMode = ImeMode.NoControl;
-            btn_Export.Location = new Point(1574, 28);
-            btn_Export.Margin = new Padding(5);
+            btn_Export.Location = new Point(1731, 31);
+            btn_Export.Margin = new Padding(6);
             btn_Export.Name = "btn_Export";
-            btn_Export.Padding = new Padding(11, 0, 0, 0);
-            btn_Export.Size = new Size(181, 181);
+            btn_Export.Padding = new Padding(12, 0, 0, 0);
+            btn_Export.Size = new Size(199, 203);
             btn_Export.TabIndex = 4;
             btn_Export.TabStop = false;
             btn_Export.Text = "Exportar";
@@ -115,11 +118,11 @@
             btn_Suppliers.ForeColor = Color.White;
             btn_Suppliers.Image = Properties.Resources.Suppliers;
             btn_Suppliers.ImeMode = ImeMode.NoControl;
-            btn_Suppliers.Location = new Point(707, 28);
+            btn_Suppliers.Location = new Point(778, 31);
             btn_Suppliers.Margin = new Padding(4);
             btn_Suppliers.Name = "btn_Suppliers";
-            btn_Suppliers.Padding = new Padding(11, 0, 0, 0);
-            btn_Suppliers.Size = new Size(181, 181);
+            btn_Suppliers.Padding = new Padding(12, 0, 0, 0);
+            btn_Suppliers.Size = new Size(199, 203);
             btn_Suppliers.TabIndex = 5;
             btn_Suppliers.TabStop = false;
             btn_Suppliers.Text = "Proveedores";
@@ -135,7 +138,7 @@
             panel2.Location = new Point(0, 0);
             panel2.Margin = new Padding(2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1798, 279);
+            panel2.Size = new Size(1978, 312);
             panel2.TabIndex = 2;
             // 
             // tabControl2
@@ -147,7 +150,7 @@
             tabControl2.Margin = new Padding(2);
             tabControl2.Name = "tabControl2";
             tabControl2.SelectedIndex = 0;
-            tabControl2.Size = new Size(1798, 279);
+            tabControl2.Size = new Size(1978, 312);
             tabControl2.TabIndex = 0;
             // 
             // tabPage3
@@ -158,11 +161,11 @@
             tabPage3.Controls.Add(btn_Suppliers);
             tabPage3.Controls.Add(btn_Products);
             tabPage3.Controls.Add(btn_Export);
-            tabPage3.Location = new Point(4, 34);
+            tabPage3.Location = new Point(4, 37);
             tabPage3.Margin = new Padding(2);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(2);
-            tabPage3.Size = new Size(1790, 241);
+            tabPage3.Size = new Size(1970, 271);
             tabPage3.TabIndex = 0;
             tabPage3.Text = "Formularios";
             tabPage3.UseVisualStyleBackColor = true;
@@ -180,11 +183,11 @@
             btn_SearchTags.ForeColor = Color.White;
             btn_SearchTags.Image = Properties.Resources.search;
             btn_SearchTags.ImeMode = ImeMode.NoControl;
-            btn_SearchTags.Location = new Point(937, 27);
-            btn_SearchTags.Margin = new Padding(5);
+            btn_SearchTags.Location = new Point(1031, 30);
+            btn_SearchTags.Margin = new Padding(6);
             btn_SearchTags.Name = "btn_SearchTags";
-            btn_SearchTags.Padding = new Padding(11, 0, 0, 0);
-            btn_SearchTags.Size = new Size(181, 181);
+            btn_SearchTags.Padding = new Padding(12, 0, 0, 0);
+            btn_SearchTags.Size = new Size(199, 203);
             btn_SearchTags.TabIndex = 7;
             btn_SearchTags.TabStop = false;
             btn_SearchTags.Text = "Search Tags";
@@ -206,11 +209,11 @@
             btn_Formulas.ForeColor = Color.White;
             btn_Formulas.Image = Properties.Resources.formula;
             btn_Formulas.ImeMode = ImeMode.NoControl;
-            btn_Formulas.Location = new Point(477, 28);
-            btn_Formulas.Margin = new Padding(5);
+            btn_Formulas.Location = new Point(525, 31);
+            btn_Formulas.Margin = new Padding(6);
             btn_Formulas.Name = "btn_Formulas";
-            btn_Formulas.Padding = new Padding(11, 0, 0, 0);
-            btn_Formulas.Size = new Size(181, 181);
+            btn_Formulas.Padding = new Padding(12, 0, 0, 0);
+            btn_Formulas.Size = new Size(199, 203);
             btn_Formulas.TabIndex = 6;
             btn_Formulas.TabStop = false;
             btn_Formulas.Text = "Formulas";
@@ -232,11 +235,11 @@
             btn_Materials.ForeColor = Color.White;
             btn_Materials.Image = Properties.Resources.products1;
             btn_Materials.ImeMode = ImeMode.NoControl;
-            btn_Materials.Location = new Point(18, 28);
-            btn_Materials.Margin = new Padding(5);
+            btn_Materials.Location = new Point(20, 31);
+            btn_Materials.Margin = new Padding(6);
             btn_Materials.Name = "btn_Materials";
-            btn_Materials.Padding = new Padding(11, 0, 0, 0);
-            btn_Materials.Size = new Size(181, 181);
+            btn_Materials.Padding = new Padding(12, 0, 0, 0);
+            btn_Materials.Size = new Size(199, 203);
             btn_Materials.TabIndex = 0;
             btn_Materials.TabStop = false;
             btn_Materials.Text = "Materiales";
@@ -247,25 +250,46 @@
             // 
             // tabPage4
             // 
+            tabPage4.Controls.Add(lblSampleText);
+            tabPage4.Controls.Add(button1);
             tabPage4.Controls.Add(groupBox2);
             tabPage4.Location = new Point(4, 34);
             tabPage4.Margin = new Padding(2);
             tabPage4.Name = "tabPage4";
             tabPage4.Padding = new Padding(2);
-            tabPage4.Size = new Size(1790, 241);
+            tabPage4.Size = new Size(1970, 274);
             tabPage4.TabIndex = 1;
             tabPage4.Text = "Configuración";
             tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // lblSampleText
+            // 
+            lblSampleText.AutoSize = true;
+            lblSampleText.Location = new Point(330, 102);
+            lblSampleText.Name = "lblSampleText";
+            lblSampleText.Size = new Size(65, 28);
+            lblSampleText.TabIndex = 3;
+            lblSampleText.Text = "label1";
+            // 
+            // button1
+            // 
+            button1.Location = new Point(323, 44);
+            button1.Name = "button1";
+            button1.Size = new Size(199, 38);
+            button1.TabIndex = 2;
+            button1.Text = "Change Font";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // groupBox2
             // 
             groupBox2.Controls.Add(MdiChild);
             groupBox2.Controls.Add(radioButton3);
-            groupBox2.Location = new Point(28, 25);
+            groupBox2.Location = new Point(31, 28);
             groupBox2.Margin = new Padding(2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(2);
-            groupBox2.Size = new Size(232, 182);
+            groupBox2.Size = new Size(255, 204);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Ventanas";
@@ -275,10 +299,10 @@
             MdiChild.AutoSize = true;
             MdiChild.Checked = true;
             MdiChild.ImeMode = ImeMode.NoControl;
-            MdiChild.Location = new Point(29, 41);
+            MdiChild.Location = new Point(32, 46);
             MdiChild.Margin = new Padding(2);
             MdiChild.Name = "MdiChild";
-            MdiChild.Size = new Size(118, 29);
+            MdiChild.Size = new Size(125, 32);
             MdiChild.TabIndex = 0;
             MdiChild.TabStop = true;
             MdiChild.Text = "Insertadas";
@@ -289,10 +313,10 @@
             // 
             radioButton3.AutoSize = true;
             radioButton3.ImeMode = ImeMode.NoControl;
-            radioButton3.Location = new Point(29, 88);
+            radioButton3.Location = new Point(32, 99);
             radioButton3.Margin = new Padding(2);
             radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(139, 29);
+            radioButton3.Size = new Size(148, 32);
             radioButton3.TabIndex = 0;
             radioButton3.Text = "Desplegadas";
             radioButton3.UseVisualStyleBackColor = true;
@@ -306,14 +330,15 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1798, 1214);
+            ClientSize = new Size(1978, 1360);
             Controls.Add(panel2);
+            Font = new Font("Segoe UI", 10F);
             Icon = (Icon)resources.GetObject("$this.Icon");
             IsMdiContainer = true;
             Margin = new Padding(4);
-            MinimumSize = new Size(1820, 1270);
+            MinimumSize = new Size(2000, 1416);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Formulario principal";
@@ -321,6 +346,7 @@
             tabControl2.ResumeLayout(false);
             tabPage3.ResumeLayout(false);
             tabPage4.ResumeLayout(false);
+            tabPage4.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             ResumeLayout(false);
@@ -342,5 +368,8 @@
         private RadioButton radioButton3;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_SearchTags;
         public CustomControllers.WindowsForm.Buttons.ImageButtonMiddleCenter btn_Formulas;
+        private Button button1;
+        private FontDialog fontDialog;
+        private Label lblSampleText;
     }
 }

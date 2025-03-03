@@ -35,6 +35,7 @@ CREATE TABLE Suppliers(
     Name NVARCHAR(255) NOT NULL,
     StartWorkingHours TIME NOT NULL,
     EndWorkingHours TIME NOT NULL,
+    DaysOfWeek NVARCHAR(255) NOT NULL,
     Description NVARCHAR(3000) NULL,
     CreateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
     UpdateDateTime DATETIME2 NOT NULL DEFAULT GETUTCDATE()
@@ -135,7 +136,7 @@ CREATE TABLE Formulas_Discounts (
     FormulaId UNIQUEIDENTIFIER NOT NULL,
     [From] INT,
     [To] INT,
-    Discount INT,
+    Discount FLOAT,
     FOREIGN KEY (FormulaId) REFERENCES Formulas(Id)
 );
 GO

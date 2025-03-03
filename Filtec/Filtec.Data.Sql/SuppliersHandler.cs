@@ -25,6 +25,7 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
            ,Name
            ,StartWorkingHours
            ,EndWorkingHours
+           ,DaysOfWeek
            ,Description
            ,CreateDateTime
            ,UpdateDateTime)
@@ -33,6 +34,7 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
            ,@Name
            ,@StartWorkingHours
            ,@EndWorkingHours
+           ,@DaysOfWeek
            ,@Description
            ,@CreateDateTime
            ,@UpdateDateTime);";
@@ -41,6 +43,7 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
    SET Name=@Name
       ,StartWorkingHours=@StartWorkingHours
       ,EndWorkingHours=@EndWorkingHours
+      ,DaysOfWeek=@DaysOfWeek
       ,Description=@Description
       ,UpdateDateTime=@UpdateDateTime
  WHERE Id =@Id";

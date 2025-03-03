@@ -14,7 +14,8 @@ public partial class MainForm : Form
     {
         _dependencyInjectionInvoker = dependencyInjectionInvoker;
         _exportServices = exportServices;
-        InitializeComponent();
+        InitializeComponent(); 
+        lblSampleText.Text = $"Font: {fontDialog.Font.Name}, {fontDialog.Font.Size}pt, {fontDialog.Font.Style}";
     }
 
     public void btn_Materials_Click(object sender, EventArgs e)
@@ -132,5 +133,21 @@ public partial class MainForm : Form
     public void ButtonEnable(bool enable)
     {
         btn_SearchTags.Enabled = btn_Formulas.Enabled = btn_Materials.Enabled = btn_Suppliers.Enabled = btn_Products.Enabled = btn_Export.Enabled = enable;
+    }
+
+    private void button1_Click(object sender, EventArgs e)
+    {
+        fontDialog.Font = Font;
+        if (fontDialog.ShowDialog() == DialogResult.OK)
+        {
+            Font = fontDialog.Font;
+
+            foreach (var form in MdiChildren)
+            {
+                form.Font = fontDialog.Font; 
+            }
+
+            lblSampleText.Text = $"Font: {fontDialog.Font.Name}, {fontDialog.Font.Size}pt, {fontDialog.Font.Style}";
+        }
     }
 }

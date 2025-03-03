@@ -140,7 +140,6 @@
             // 
             // Contacts
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(664, 338);
             Controls.Add(btn_Add);

@@ -69,7 +69,6 @@
             // 
             // UnionList
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(672, 566);
             Controls.Add(btn_Close);

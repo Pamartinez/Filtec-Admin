@@ -35,7 +35,6 @@ internal class ExportServices(
         Supplier
     }
 
-
     protected class ExportSheet<T> 
     {
         public string Name { get; set; }
@@ -82,7 +81,7 @@ internal class ExportServices(
                     var savePath = Path.Combine(path, validFileName + ".xlsx");
                     Export(savePath, workbook =>
                     {
-                        CreateWorkSheetForProducts(formula, workbook);
+                        CreateWorkSheetForFormulas(formula, workbook);
                     });
                 }
 
@@ -186,7 +185,8 @@ internal class ExportServices(
         });
     }
 
-    protected void CreateWorkSheetForProducts(Models.Formula formula, XLWorkbook workbook)
+    #region Formulas
+    protected void CreateWorkSheetForFormulas(Models.Formula formula, XLWorkbook workbook)
     {
         var worksheet = workbook.Worksheets.Add(formula.Name);
         var rowIndex = 1;
@@ -218,7 +218,8 @@ internal class ExportServices(
 
         AddStyleToSheet(worksheet);
     }
-
+    #endregion
+    
     #region IProducts
     protected void CreateWorkSheetForIProducts<TP>(ExportSheet<TP> configuration, XLWorkbook workbook) where TP: IProduct
     {
@@ -280,7 +281,7 @@ internal class ExportServices(
                         worksheet.CreateCell(rowIndex, 3, discount.To.Value);
                     }
 
-                    worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount);
+                    worksheet.CreateCellPercentage(rowIndex, 4, discount.Discount.ToType<decimal>());
                     worksheet.CreateCellCurrency(rowIndex, 5, discount.Price, row.Round, ActionCurrency);
                 }
 
@@ -310,17 +311,22 @@ internal class ExportServices(
         worksheet.CreateCell(rowIndex, 1, "Nombre", ActionHeader);
         worksheet.CreateCell(rowIndex, 2, "Desde", ActionHeader);
         worksheet.CreateCell(rowIndex, 3, "Hasta", ActionHeader);
-        worksheet.CreateCell(rowIndex, 4, "Descripción", ActionHeader);
+        worksheet.CreateCell(rowIndex, 4, "Dias de las Semana", ActionHeader);
+        worksheet.CreateCell(rowIndex, 5, "Descripción", ActionHeader);
         worksheet.SheetView.FreezeRows(1);
 
         foreach (var row in exportConfiguration.Items)
         {
             rowIndex += 1;
+
+            var selectedDays = row.DaysOfWeek.Split(',').Select(d => (DayOfWeek)Enum.Parse(typeof(DayOfWeek), d));
+
             var rowStart = rowIndex;
             worksheet.CreateCell(rowIndex, 1, row.Name, ActionTop);
             worksheet.CreateCell(rowIndex, 2, row.StartWorkingHours.FormatTimeSpan(), ActionTop);
             worksheet.CreateCell(rowIndex, 3, row.EndWorkingHours.FormatTimeSpan(), ActionTop);
-            worksheet.CreateCell(rowIndex, 4, row.Description, ActionTop);
+            worksheet.CreateCell(rowIndex, 4, string.Join(',', selectedDays), ActionTop);
+            worksheet.CreateCell(rowIndex, 5, row.Description, ActionTop);
 
             if (row.SupplierContact.Any())
             {

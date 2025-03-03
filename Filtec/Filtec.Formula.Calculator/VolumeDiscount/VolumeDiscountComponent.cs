@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using Filtec.Formula.Calculator.Properties;
+using Filtec.Formula.Calculator.Services;
 using Filtec.Models;
 using Filtec.Services;
 using Library;
@@ -10,6 +11,11 @@ namespace Filtec.Formula.Calculator.VolumeDiscount;
 public partial class VolumeDiscountComponent : UserControl
 {
     private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
+    [Browsable(false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public IFormDependencyInjectionInvoker DependencyInjectionInvoker { get; set; }
+
     private IProduct Item { get; set; }
 
     public VolumeDiscountComponent()
@@ -36,7 +42,7 @@ public partial class VolumeDiscountComponent : UserControl
 
     private void btn_AgregarDescuento_Click(object sender, EventArgs e)
     {
-        var form = new VolumeDiscount();
+        var form = DependencyInjectionInvoker.GetForm<VolumeDiscount>();
         var last = _dataSourceDescuentoItems.LastOrDefault();
         if (last is not null)
         {
@@ -60,7 +66,7 @@ public partial class VolumeDiscountComponent : UserControl
         {
             var rowIndex = selectedRow.Index;
 
-            var form = new VolumeDiscount();
+            var form = DependencyInjectionInvoker.GetForm<VolumeDiscount>();
             var result = _dataSourceDescuentoItems[rowIndex];
             form.Descuento = result;
 
@@ -122,7 +128,7 @@ public partial class VolumeDiscountComponent : UserControl
         btn_ActualizarDescuento.Enabled = btn_BorrarDescuento.Enabled = _dataSourceDescuentoItems.Any();
     }
 
-    private object? HastaColumnOnDoWork(object arg)
+    private object? HastaColumnOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not DiscountItem item) return null;
         return item.To == null ? "∞" : item.To.ToString();

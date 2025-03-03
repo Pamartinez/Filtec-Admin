@@ -86,6 +86,43 @@ public class RJButton : Button
         Cursor = Cursors.Hand;
     }
 
+    private Image image;
+    [Localizable(true)]
+    public new Image? Image
+    {
+        get => image;
+        set
+        {
+            image = value;
+            base.Image = value;
+        }
+    }
+
+    private Size size;
+    public new Size Size
+    {
+        get => base.Size;
+        set
+        {
+            size = value;
+            base.Size = value;
+        }
+    }
+
+    protected override void OnFontChanged(EventArgs e)
+    {
+        double percentageDifference = ((Convert.ToDouble(base.Size.Width) - size.Width) / size.Width) * 100;
+        double increasedNumber = image.Width * (1 + (percentageDifference / 100));
+        base.Image = ResizeImage(Image, increasedNumber); // Initial image size
+    }
+
+    private Image ResizeImage(Image img, double newSize)
+    {
+        int size = (int)Math.Max(newSize, image.Width); // Ensure minimum size
+        Bitmap newImage = new Bitmap(img, new Size(size, size));
+        return newImage;
+    }
+
     //Methods
     private GraphicsPath GetFigurePath(Rectangle rect, int radius)
     {

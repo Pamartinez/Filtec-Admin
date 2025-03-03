@@ -42,24 +42,24 @@ public partial class ProductosList : BaseForm
         LoadData();
     }
 
-    private object? CantidadOnDoWork(object arg)
+    private object? CantidadOnDoWork(object arg, DataGridViewTextBoxCell cel)   
     {
         if (arg is not Product item) return null;
 
         return $"{item.Amount} {_unitOfTypesService.GetUnitOfSymbolDisplayName(item)}";
     }
 
-    private object? PriceOnDoWork(object arg)
+    private object? PriceOnDoWork(object arg, DataGridViewTextBoxCell cel)       
     {
         return arg is not Product item ? null : item.GrossPrice.ToCurrency();
     }
 
-    private object? PrecioVenta_DoWork(object arg)
+    private object? PrecioVenta_DoWork(object arg, DataGridViewTextBoxCell cel)
     {
         return arg is not Product item ? null : item.SalePrice.ToCurrency();
     }
 
-    private object? UnitOfOnDoWork(object arg)
+    private object? UnitOfOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not Product item) return null;
 

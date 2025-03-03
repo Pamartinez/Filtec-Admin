@@ -439,7 +439,6 @@ namespace Filtec.Formula.Calculator.Formulas
             // 
             // FormulaList
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1769, 862);
             Controls.Add(splitContainer2);

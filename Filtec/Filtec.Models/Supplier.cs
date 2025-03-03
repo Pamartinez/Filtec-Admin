@@ -10,6 +10,7 @@ public class Supplier : BaseItemWithTags
     public TimeSpan EndWorkingHours { get; set; }
     [JsonIgnore] public int ContactsCount => SupplierContact.Count;
     public List<SupplierContact> SupplierContact { get; set; } = new();
+    public string DaysOfWeek { get; set; }
 }
 
 public class SupplierContact

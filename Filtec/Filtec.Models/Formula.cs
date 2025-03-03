@@ -41,7 +41,7 @@ public class DiscountItem
 {
     public int From { get; set; }
     public int? To { get; set; }
-    public decimal Discount { get; set; }
+    public double Discount { get; set; }
 
     [JsonIgnore]
     public double Price { get; set; }

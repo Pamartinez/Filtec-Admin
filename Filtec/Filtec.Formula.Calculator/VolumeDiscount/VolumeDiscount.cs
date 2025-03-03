@@ -1,6 +1,8 @@
-﻿using Filtec.Formula.Calculator.Properties;
+﻿using Filtec.Formula.Calculator.ConfigurationModel;
+using Filtec.Formula.Calculator.Properties;
 using Filtec.Models;
 using Library;
+using Microsoft.Extensions.Options;
 
 namespace Filtec.Formula.Calculator.VolumeDiscount;
 
@@ -9,10 +11,10 @@ public partial class VolumeDiscount : BaseForm
     public DiscountItem? Descuento { get; set; }
 
     public event EventHandler<DiscountItem> OnInformationChange;
-    public VolumeDiscount()
+    public VolumeDiscount(IOptions<NumberConfiguration> options)
     {
         InitializeComponent();
-        //txt_descuento.DecimalPlaces = options.Value.DecimalPlaces;
+        txt_descuento.DecimalPlaces = options.Value.DecimalPlaces;
     }
 
     private void DescuentoPorVolumen_Load(object sender, EventArgs e)
@@ -21,7 +23,7 @@ public partial class VolumeDiscount : BaseForm
         {
             txt_desde.Text = Descuento.From.ToString();
             txt_hasta.Text = Descuento.To.ToType<string>();
-            txt_descuento.Text = Descuento.Discount.ToString();
+            txt_descuento.Value = Descuento.Discount;
             checkBox1.Checked = Descuento.To is not null;
             btn_Add.Text = Resources.Update;
             btn_Add.BackgroundColor = Color.Orange;
@@ -40,13 +42,14 @@ public partial class VolumeDiscount : BaseForm
         {
             var descuento = new DiscountItem
             {
-                From = txt_desde.GetInt32Value()
+                From = txt_desde.GetInt32Value(),
+                Discount = txt_descuento.Value
             };
+
             if (checkBox1.Checked)
             {
                 descuento.To = txt_hasta.GetInt32Value();
             }
-            descuento.Discount = txt_descuento.GetInt32Value();
 
             OnInformationChange?.Invoke(this, descuento);
 
@@ -79,16 +82,16 @@ public partial class VolumeDiscount : BaseForm
     {
         if (descuento.To is not null)
         {
-            txt_desde.Text = (descuento.To + 1).ToString();
-            txt_hasta.Text = (descuento.To + txt_hastaAutoAumento.Value).ToString();
+            txt_desde.Value = descuento.To.ToType<double>() + 1;
+            txt_hasta.Value = descuento.To.ToType<double>() + txt_hastaAutoAumento.Value;
         }
         else
         {
-            txt_desde.Text = (descuento.From + 1).ToString();
-            txt_hasta.Text = (descuento.From + txt_hastaAutoAumento.Value).ToString();
+            txt_desde.Value = descuento.From.ToType<double>() + 1;
+            txt_hasta.Value = descuento.From.ToType<double>() + txt_hastaAutoAumento.Value;
         }
 
-        txt_descuento.Text = (descuento.Discount.ToType<double>() + txt_descuentoAutoAumento.Value).ToString();
+        txt_descuento.Value = descuento.Discount + txt_descuentoAutoAumento.Value;
     }
 
     private void btn_Close_Click(object sender, EventArgs e)

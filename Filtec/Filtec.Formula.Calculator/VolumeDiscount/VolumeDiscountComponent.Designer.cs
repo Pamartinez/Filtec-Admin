@@ -231,7 +231,6 @@
             // 
             // VolumeDiscountComponent
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(splitContainer1);
             Name = "VolumeDiscountComponent";

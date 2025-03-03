@@ -24,6 +24,10 @@ public partial class SuperValidator
     {
         ShowError(txtbox, message, () => string.IsNullOrEmpty(txtbox.Text.Trim()), ref enter);
     }
+    public void Validate(NumericTextBox txtbox, double minValue, string message, ref bool enter)
+    {
+        ShowError(txtbox, message, () => txtbox.Value < minValue, ref enter);
+    }
 
     public void Validate(NumericTextBox txtbox, int minValue, string message, ref bool enter)
     {
@@ -33,6 +37,11 @@ public partial class SuperValidator
     public void Validate(CurrencyNumericTextBox txtbox, int minValue, string message, ref bool enter)
     {
         ShowError(txtbox, message, () => txtbox.Value < minValue, ref enter);
+    }
+
+    public void Validate(CheckedListBox checkedListBox, int minValue, string message, ref bool enter)
+    {
+        ShowError(checkedListBox, message, () => checkedListBox.CheckedItems.Count < minValue, ref enter);
     }
 
     public void ValidateEmail(TextBox txtbox, string message, ref bool enter)

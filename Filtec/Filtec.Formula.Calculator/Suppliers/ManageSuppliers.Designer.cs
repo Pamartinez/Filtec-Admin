@@ -28,19 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            treeView1 = new TreeView();
+            checkedListBox = new CheckedListBox();
             btn_Close = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             btn_Add = new CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft();
             ((System.ComponentModel.ISupportInitialize)superValidator1).BeginInit();
             SuspendLayout();
             // 
-            // treeView1
+            // checkedListBox
             // 
-            treeView1.CheckBoxes = true;
-            treeView1.Location = new Point(12, 12);
-            treeView1.Name = "treeView1";
-            treeView1.Size = new Size(693, 540);
-            treeView1.TabIndex = 0;
+            checkedListBox.Location = new Point(12, 12);
+            checkedListBox.Name = "checkedListBox";
+            checkedListBox.Size = new Size(693, 544);
+            checkedListBox.TabIndex = 0;
             // 
             // btn_Close
             // 
@@ -92,12 +91,11 @@
             // 
             // ManageSuppliers
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1040, 576);
             Controls.Add(btn_Close);
             Controls.Add(btn_Add);
-            Controls.Add(treeView1);
+            Controls.Add(checkedListBox);
             Margin = new Padding(5);
             Name = "ManageSuppliers";
             Text = "Manego de Proveedores";
@@ -108,7 +106,7 @@
 
         #endregion
 
-        private TreeView treeView1;
+        private CheckedListBox checkedListBox;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Close;
         private CustomControllers.WindowsForm.Buttons.ImageButtonMiddleLeft btn_Add;
     }

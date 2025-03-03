@@ -34,7 +34,7 @@ public partial class FormulaList : BaseForm
         LoadData();
     }
 
-    private object? GananciaOnDoWork(object arg)
+    private object? GananciaOnDoWork(object arg, DataGridViewTextBoxCell cel)
     {
         if (arg is not Models.Formula item) return null;
         return item.IsProfitPercentage ? item.Revenue.ToPercentage() : item.Revenue.ToCurrency();

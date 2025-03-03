@@ -298,7 +298,6 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             // Material
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(999, 1210);
             Controls.Add(panel1);
