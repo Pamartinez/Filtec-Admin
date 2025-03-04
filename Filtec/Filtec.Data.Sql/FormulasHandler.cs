@@ -62,9 +62,9 @@ SET
     UpdateDateTime=@UpdateDateTime
 WHERE Id = @Id;";
 
-    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Formulas WHERE Id=@Id;";
+    internal override string SqlDelete => $"{SqlDeleteSubQueries}\r\nDELETE FROM Formulas WHERE Id=@Id;";
 
-    internal override string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDeleteSubQueries => @"
 DELETE FROM Formulas_Materials WHERE FormulaId = @Id;
 DELETE FROM Formulas_Discounts WHERE FormulaId = @Id;
 DELETE FROM Formulas_SearchTags WHERE FormulaId = @Id;";

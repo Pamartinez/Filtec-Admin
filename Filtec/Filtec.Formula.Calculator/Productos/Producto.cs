@@ -30,7 +30,7 @@ public partial class Producto : BaseForm
 
         supplierComponent1.DependencyInjectionInvoker = dependencyInjectionInvoker;
         supplierComponent1.SuppliersServices = suppliersServices;
-
+        volumeDiscountComponent1.DependencyInjectionInvoker = dependencyInjectionInvoker;
         txt_Amount.DecimalPlaces = txt_PriceBruto.DecimalPlaces = txt_ganancia.DecimalPlaces = options.Value.DecimalPlaces;
         txt_PriceVenta.PlaceholderText = txt_precio_unidad.PlaceholderText = txt_PriceBruto.PlaceholderText = 0.ToCurrency(options.Value.DecimalPlaces);
     }

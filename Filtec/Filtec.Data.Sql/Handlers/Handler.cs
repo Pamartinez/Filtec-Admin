@@ -19,22 +19,31 @@ public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILo
     internal abstract string SqlAdd { get; }
     internal abstract string SqlUpdate{ get; }
     internal abstract string SqlDelete { get; }
-    internal abstract string SqlDeleteDiscountsAndSearchTags { get; }
+    internal abstract string SqlDeleteSubQueries { get; }
 
     public virtual List<T> GetList()
     {
+        if (SqlSelectAll.IsNullOrWhiteSpaceOrEmpty())
+            return null;
+
         var results= Execute(connection => connection.Query<T>(SqlSelectAll).ToList());
         return results;
     }
 
     public virtual T Get(Guid id)
     {
+        if (SqlSelectSingle.IsNullOrWhiteSpaceOrEmpty())
+            return null;
+
         var result = Execute(connection => connection.QuerySingle<T>(SqlSelectSingle, new { Id = id }));
         return result;
     }
 
     public virtual bool Add(T item)
     {
+        if (SqlAdd.IsNullOrWhiteSpaceOrEmpty())
+            return false;
+
         var result = ExecuteTransaction(transaction =>
         {
             item.Id = Guid.NewGuid();
@@ -57,6 +66,9 @@ public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILo
 
     public virtual bool Update(T item)
     {
+        if (SqlUpdate.IsNullOrWhiteSpaceOrEmpty())
+            return false;
+
         var result = ExecuteTransaction(transaction =>
         {
             item.UpdateDateTime = DateTime.UtcNow;
@@ -64,9 +76,9 @@ public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILo
 
             if (affectedRows == 1)
             {
-                if (SqlDeleteDiscountsAndSearchTags.IsNotNullOrWhiteSpaceOrEmpty())
+                if (SqlDeleteSubQueries.IsNotNullOrWhiteSpaceOrEmpty())
                 {
-                    transaction.Execute(SqlDeleteDiscountsAndSearchTags, new { Id = item.Id });
+                    transaction.Execute(SqlDeleteSubQueries, new { Id = item.Id });
                     AddRows(item, transaction);
                 }
             }
@@ -82,6 +94,9 @@ public abstract class Handler<T>(IApplicationDbContext applicationDbContext, ILo
 
     public virtual bool Remove(Guid id)
     {
+        if (SqlDelete.IsNullOrWhiteSpaceOrEmpty())
+            return false;
+
         var result = ExecuteTransaction(transaction =>
         {
             transaction.Execute(SqlDelete, new { Id = id });

@@ -46,8 +46,8 @@ SET
     Price = @Price,
     UpdateDateTime = @UpdateDateTime
 WHERE Id = @Id;";
-    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Materials WHERE Id=@Id;";
-    internal override string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDelete => $"{SqlDeleteSubQueries}\r\nDELETE FROM Materials WHERE Id=@Id;";
+    internal override string SqlDeleteSubQueries => @"
 DELETE FROM Materials_SearchTags WHERE MaterialId = @Id;
 DELETE FROM Materials_Suppliers WHERE MaterialId = @Id;";
     internal string CanDelete => "SELECT COUNT(*) FROM Formula_Materials WHERE MaterialId = @Id";

@@ -12,7 +12,7 @@ public partial class VolumeDiscountComponent : UserControl
 {
     private SortableBindingList<DiscountItem> _dataSourceDescuentoItems;
     [Browsable(false)]
-    [EditorBrowsable(EditorBrowsableState.Never)]
+    //[EditorBrowsable(EditorBrowsableState.Never)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public IFormDependencyInjectionInvoker DependencyInjectionInvoker { get; set; }
 

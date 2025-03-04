@@ -34,5 +34,5 @@ DELETE FROM Products_SearchTags WHERE SearchTagId= @Id;
 DELETE FROM SearchTags WHERE Id= @Id;
 ";
 
-    internal override string SqlDeleteDiscountsAndSearchTags { get; }
+    internal override string SqlDeleteSubQueries { get; }
 }

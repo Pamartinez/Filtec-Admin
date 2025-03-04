@@ -11,12 +11,12 @@ public partial class SupplierComponent : UserControl
     private SortableBindingList<Models.Supplier> _dataSourceSuppliers;
 
     [Browsable(false)] 
-    [EditorBrowsable(EditorBrowsableState.Never)]
+    //EditorBrowsable(EditorBrowsableState.Never)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public ISuppliersServices SuppliersServices { get; set; }
 
     [Browsable(false)]
-    [EditorBrowsable(EditorBrowsableState.Never)]
+    //[EditorBrowsable(EditorBrowsableState.Never)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public IFormDependencyInjectionInvoker DependencyInjectionInvoker { get; set; }
     public SupplierComponent()

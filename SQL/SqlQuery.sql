@@ -207,3 +207,15 @@ CREATE TABLE Products_SearchTags (
     FOREIGN KEY (ProductId) REFERENCES Products(Id)
 );
 GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Configuration] (
+    Id UNIQUEIDENTIFIER NOT NULL,
+    MdiChild bit NOT NULL,
+    Font VARCHAR(1000)
+);
+GO
+

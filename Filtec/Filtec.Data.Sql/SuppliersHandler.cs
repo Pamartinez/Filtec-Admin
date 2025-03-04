@@ -1,6 +1,5 @@
 ﻿using Dapper;
 using Dapper.Transaction;
-using DocumentFormat.OpenXml.Spreadsheet;
 using Filtec.Data.Interface;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Data.Sql.Handlers;
@@ -47,11 +46,11 @@ SELECT SearchTagId FROM Suppliers_SearchTags where SupplierId = @Id;";
       ,Description=@Description
       ,UpdateDateTime=@UpdateDateTime
  WHERE Id =@Id";
-    internal override string SqlDelete => $@"{SqlDeleteDiscountsAndSearchTags}DELETE FROM Suppliers WHERE Id= @Id;
+    internal override string SqlDelete => $@"{SqlDeleteSubQueries}DELETE FROM Suppliers WHERE Id= @Id;
 DELETE FROM Materials_Suppliers where SupplierId = @Id;
 DELETE FROM Products_Suppliers where SupplierId = @Id;";
 
-    internal override string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDeleteSubQueries => @"
 DELETE FROM Suppliers_SearchTags WHERE SupplierId = @Id;
 DELETE FROM Suppliers_Contact WHERE SupplierId = @Id;
 ";

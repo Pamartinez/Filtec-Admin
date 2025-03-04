@@ -2,6 +2,7 @@
 using Filtec.Formula.Calculator.ConfigurationModel;
 using Filtec.Formula.Calculator.Properties;
 using Filtec.Formula.Calculator.Services;
+using Filtec.Formula.Calculator.VolumeDiscount;
 using Filtec.Models;
 using Filtec.Services;
 using Filtec.Services.Interface;
@@ -36,7 +37,7 @@ public partial class Formula : BaseForm
         _typeSymbols = unitOfTypesService.GetUnitTypesSymbols();
         Unidades.DoWork += Unidades_DoWork;
         Price.DoWork += PriceOnDoWork;
-
+        volumeDiscountComponent1.DependencyInjectionInvoker = dependencyInjectionInvoker;
         tags_list.SearchTagsServices = searchTagsServices;
 
         txt_Amount.DecimalPlaces = txt_ganancia.DecimalPlaces = options.Value.DecimalPlaces;

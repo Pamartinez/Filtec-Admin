@@ -65,8 +65,8 @@ VALUES
       ,UpdateDateTime = @UpdateDateTime
  WHERE Id = @Id";
 
-    internal override string SqlDelete => $"{SqlDeleteDiscountsAndSearchTags}\r\nDELETE FROM Products WHERE Id=@Id;";
-    internal override string SqlDeleteDiscountsAndSearchTags => @"
+    internal override string SqlDelete => $"{SqlDeleteSubQueries}\r\nDELETE FROM Products WHERE Id=@Id;";
+    internal override string SqlDeleteSubQueries => @"
 DELETE FROM Products_Discounts WHERE ProductId = @Id;
 DELETE FROM Products_SearchTags WHERE ProductId = @Id;
 DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
