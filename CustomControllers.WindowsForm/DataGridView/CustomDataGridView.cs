@@ -12,10 +12,7 @@ public class CustomDataGridView : System.Windows.Forms.DataGridView
         AllowUserToOrderColumns = false;
         TabStop = false;
         MultiSelect = false;
-
-
-        EnableHeadersVisualStyles = false;
-            
+        
         var dataGridViewCellStyle = new DataGridViewCellStyle
         {
             Alignment = DataGridViewContentAlignment.MiddleCenter,
@@ -29,6 +26,9 @@ public class CustomDataGridView : System.Windows.Forms.DataGridView
 
         ColumnHeadersDefaultCellStyle = dataGridViewCellStyle;
 
+        EnableHeadersVisualStyles = false;
+
+        RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
 
         // Row styles
         DefaultCellStyle.BackColor = Color.White;

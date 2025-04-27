@@ -28,7 +28,7 @@ public partial class SupplierComponent : UserControl
 
     public void SetData(List<Guid> suppliersIds)
     {
-        var suppliers = (suppliersIds?.Any()?? false) ? SuppliersServices.GeList(suppliersIds) : new List<Models.Supplier>();
+        var suppliers = suppliersIds?.Any()?? false ? SuppliersServices.GeList(suppliersIds) : new List<Models.Supplier>();
         SetDataSource(suppliers);
     }
 

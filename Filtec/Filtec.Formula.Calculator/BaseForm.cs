@@ -43,4 +43,9 @@ public partial class BaseForm : Form
             }
         }
     }
+
+    private void BaseForm_Load(object sender, EventArgs e)
+    {
+        SetFont(this.Controls);
+    }
 }

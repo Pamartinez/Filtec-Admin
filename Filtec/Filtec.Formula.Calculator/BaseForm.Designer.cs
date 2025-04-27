@@ -38,16 +38,17 @@ namespace Filtec.Formula.Calculator
             // 
             // BaseForm
             // 
-
-            Font = new Font("Segoe UI", 10f);
+            AutoScaleDimensions = new SizeF(12F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(769, 445);
+            ClientSize = new Size(839, 445);
+            Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
             MinimizeBox = false;
             Name = "BaseForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "BaseForm";
+            Load += BaseForm_Load;
             FontChanged += BaseForm_FontChanged;
             ((System.ComponentModel.ISupportInitialize)superValidator1).EndInit();
             ResumeLayout(false);

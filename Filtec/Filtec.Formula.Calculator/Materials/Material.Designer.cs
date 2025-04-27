@@ -145,7 +145,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Price.Location = new Point(147, 221);
             txt_Price.Margin = new Padding(3, 5, 3, 5);
             txt_Price.Name = "txt_Price";
-            txt_Price.Size = new Size(301, 39);
+            txt_Price.Size = new Size(301, 34);
             txt_Price.TabIndex = 5;
             // 
             // txt_Amount
@@ -154,7 +154,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Amount.Location = new Point(147, 169);
             txt_Amount.Margin = new Padding(3, 5, 3, 5);
             txt_Amount.Name = "txt_Amount";
-            txt_Amount.Size = new Size(301, 39);
+            txt_Amount.Size = new Size(301, 34);
             txt_Amount.TabIndex = 4;
             // 
             // label4
@@ -197,7 +197,7 @@ namespace Filtec.Formula.Calculator.Materials
             cb_Units.Location = new Point(147, 119);
             cb_Units.Margin = new Padding(3, 5, 3, 5);
             cb_Units.Name = "cb_Units";
-            cb_Units.Size = new Size(301, 40);
+            cb_Units.Size = new Size(301, 36);
             cb_Units.TabIndex = 3;
             cb_Units.ValueMember = "Key";
             // 
@@ -242,7 +242,7 @@ namespace Filtec.Formula.Calculator.Materials
             cb_Type.Location = new Point(147, 66);
             cb_Type.Margin = new Padding(3, 5, 3, 5);
             cb_Type.Name = "cb_Type";
-            cb_Type.Size = new Size(301, 40);
+            cb_Type.Size = new Size(301, 36);
             cb_Type.TabIndex = 2;
             cb_Type.ValueMember = "Key";
             cb_Type.SelectedIndexChanged += cb_Type_SelectedIndexChanged;
@@ -263,7 +263,7 @@ namespace Filtec.Formula.Calculator.Materials
             txt_Name.Margin = new Padding(3, 5, 3, 5);
             txt_Name.MaxLength = 255;
             txt_Name.Name = "txt_Name";
-            txt_Name.Size = new Size(650, 39);
+            txt_Name.Size = new Size(650, 34);
             txt_Name.TabIndex = 1;
             // 
             // label6
@@ -298,6 +298,7 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             // Material
             // 
+            AutoScaleDimensions = new SizeF(12F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(999, 1210);
             Controls.Add(panel1);

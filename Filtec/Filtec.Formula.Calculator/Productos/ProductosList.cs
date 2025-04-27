@@ -135,13 +135,13 @@ public partial class ProductosList : BaseForm
 
     private void NewMethod()
     {
-        waitControl1.Visible = true;
+        dgw_Items.UseWaitCursor = waitControl1.Visible = true;
         Task.Run(() =>
         {
             Invoke(() =>
             {
                 LoadData();
-                waitControl1.Visible = false;
+                dgw_Items.UseWaitCursor = waitControl1.Visible = false;
             });
         });
     }

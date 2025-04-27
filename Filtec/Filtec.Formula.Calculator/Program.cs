@@ -3,7 +3,6 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
 using Filtec.Formula.Calculator.Productos;
 using Filtec.Services.Dependency;
-using System.Diagnostics;
 using Filtec.Data.Sql.Dependency;
 using Filtec.Formula.Calculator.Materials;
 using Filtec.Formula.Calculator.Suppliers;
@@ -23,7 +22,11 @@ internal static class Program
     static void Main()
     {
 
-        ApplicationConfiguration.Initialize();
+        //ApplicationConfiguration.Initialize();
+
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
 
         var culture = new CultureInfo("es-CR");
         culture.NumberFormat.CurrencyGroupSeparator = ".";
@@ -37,22 +40,28 @@ internal static class Program
         
         var configuration = configurationBuilder.Build();
         var servicesCollection = new ServiceCollection();
+
         servicesCollection.RegistryServices();
         servicesCollection.RegistryHandlers(configuration);
         RegisterForms(servicesCollection, configuration);
 
         var service = servicesCollection.BuildServiceProvider();
-        servicesCollection.AddSingleton(_ => service);
+        servicesCollection.AddSingleton(service);
+        //servicesCollection.AddSingleton(configuration);
 
         var form = service.GetRequiredService<MainForm>();
         Application.Run(form);
 
     }
 
-    private static void RegisterForms(IServiceCollection services, IConfiguration configuration)
+    private static void RegisterForms(IServiceCollection services, IConfigurationRoot configuration)
     {
+
         services.Configure<NumberConfiguration>(configuration.GetSection("NumberConfiguration"));
+
         services.AddSingleton<IFormDependencyInjectionInvoker, FormDependencyInjectionInvoker>();
+        services.AddSingleton(configuration);
+
         services.AddSingleton<IExportServices, ExportServices>();
         services.AddTransient<MainForm>();
 

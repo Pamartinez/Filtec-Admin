@@ -101,15 +101,15 @@ namespace Filtec.Formula.Calculator.Materials
             dgw_Items.DefaultCellStyle = dataGridViewCellStyle6;
             dgw_Items.Dock = DockStyle.Fill;
             dgw_Items.EnableHeadersVisualStyles = false;
-            dgw_Items.Location = new Point(20, 0);
+            dgw_Items.Location = new Point(24, 0);
+            dgw_Items.Margin = new Padding(4, 3, 4, 3);
             dgw_Items.MultiSelect = false;
             dgw_Items.Name = "dgw_Items";
             dgw_Items.ReadOnly = true;
-            dgw_Items.RowHeadersWidth = 62;
             dataGridViewCellStyle7.BackColor = Color.FromArgb(220, 230, 241);
             dgw_Items.RowsDefaultCellStyle = dataGridViewCellStyle7;
             dgw_Items.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgw_Items.Size = new Size(1729, 598);
+            dgw_Items.Size = new Size(2075, 670);
             dgw_Items.TabIndex = 4;
             dgw_Items.TabStop = false;
             // 
@@ -199,9 +199,11 @@ namespace Filtec.Formula.Calculator.Materials
             groupBox2.Controls.Add(btn_Remove);
             groupBox2.Controls.Add(btn_Edit);
             groupBox2.Controls.Add(btn_Add);
-            groupBox2.Location = new Point(10, 11);
+            groupBox2.Location = new Point(12, 12);
+            groupBox2.Margin = new Padding(4, 3, 4, 3);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(1731, 221);
+            groupBox2.Padding = new Padding(4, 3, 4, 3);
+            groupBox2.Size = new Size(2077, 248);
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             // 
@@ -218,11 +220,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Export.Image = Properties.Resources.excel;
             btn_Export.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Export.ImeMode = ImeMode.NoControl;
-            btn_Export.Location = new Point(10, 127);
-            btn_Export.Margin = new Padding(4);
+            btn_Export.Location = new Point(12, 142);
+            btn_Export.Margin = new Padding(5, 4, 5, 4);
             btn_Export.Name = "btn_Export";
-            btn_Export.Padding = new Padding(12, 0, 0, 0);
-            btn_Export.Size = new Size(240, 77);
+            btn_Export.Padding = new Padding(14, 0, 0, 0);
+            btn_Export.Size = new Size(288, 86);
             btn_Export.TabIndex = 26;
             btn_Export.TabStop = false;
             btn_Export.Text = "Exportar";
@@ -243,11 +245,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Union.Image = Properties.Resources.formula_small;
             btn_Union.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Union.ImeMode = ImeMode.NoControl;
-            btn_Union.Location = new Point(265, 127);
-            btn_Union.Margin = new Padding(4);
+            btn_Union.Location = new Point(318, 142);
+            btn_Union.Margin = new Padding(5, 4, 5, 4);
             btn_Union.Name = "btn_Union";
-            btn_Union.Padding = new Padding(12, 0, 0, 0);
-            btn_Union.Size = new Size(240, 77);
+            btn_Union.Padding = new Padding(14, 0, 0, 0);
+            btn_Union.Size = new Size(288, 86);
             btn_Union.TabIndex = 24;
             btn_Union.TabStop = false;
             btn_Union.Text = "Formulas";
@@ -258,9 +260,11 @@ namespace Filtec.Formula.Calculator.Materials
             // groupBox_search_by_tag
             // 
             groupBox_search_by_tag.Controls.Add(splitContainer1);
-            groupBox_search_by_tag.Location = new Point(1033, 24);
+            groupBox_search_by_tag.Location = new Point(1240, 27);
+            groupBox_search_by_tag.Margin = new Padding(4, 3, 4, 3);
             groupBox_search_by_tag.Name = "groupBox_search_by_tag";
-            groupBox_search_by_tag.Size = new Size(686, 182);
+            groupBox_search_by_tag.Padding = new Padding(4, 3, 4, 3);
+            groupBox_search_by_tag.Size = new Size(823, 204);
             groupBox_search_by_tag.TabIndex = 2;
             groupBox_search_by_tag.TabStop = false;
             groupBox_search_by_tag.Text = "Etiquetas de busqueda";
@@ -268,20 +272,22 @@ namespace Filtec.Formula.Calculator.Materials
             // splitContainer1
             // 
             splitContainer1.Dock = DockStyle.Fill;
-            splitContainer1.Location = new Point(3, 27);
+            splitContainer1.Location = new Point(4, 30);
+            splitContainer1.Margin = new Padding(4, 3, 4, 3);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
             // 
             splitContainer1.Panel1.Controls.Add(filter_Tags);
-            splitContainer1.Panel1.Padding = new Padding(10, 11, 10, 11);
+            splitContainer1.Panel1.Padding = new Padding(12);
             // 
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(btn_search);
             splitContainer1.Panel2.Controls.Add(checkBox1);
-            splitContainer1.Size = new Size(680, 152);
-            splitContainer1.SplitterDistance = 373;
+            splitContainer1.Size = new Size(815, 171);
+            splitContainer1.SplitterDistance = 447;
+            splitContainer1.SplitterWidth = 5;
             splitContainer1.TabIndex = 0;
             splitContainer1.TabStop = false;
             // 
@@ -291,12 +297,12 @@ namespace Filtec.Formula.Calculator.Materials
             filter_Tags.AutoCompleteOnly = true;
             filter_Tags.AutoCompleteValueMember = "Id";
             filter_Tags.Dock = DockStyle.Fill;
-            filter_Tags.Location = new Point(10, 11);
+            filter_Tags.Location = new Point(12, 12);
             filter_Tags.Margin = new Padding(0);
             filter_Tags.Multiline = true;
             filter_Tags.Name = "filter_Tags";
             filter_Tags.ShowClearButton = true;
-            filter_Tags.Size = new Size(353, 130);
+            filter_Tags.Size = new Size(423, 147);
             filter_Tags.TabIndex = 22;
             filter_Tags.TabStop = false;
             filter_Tags.ThemeName = "Fluent";
@@ -314,11 +320,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_search.Image = Properties.Resources.search_icon;
             btn_search.ImageAlign = ContentAlignment.MiddleLeft;
             btn_search.ImeMode = ImeMode.NoControl;
-            btn_search.Location = new Point(29, 54);
-            btn_search.Margin = new Padding(4);
+            btn_search.Location = new Point(35, 60);
+            btn_search.Margin = new Padding(5, 4, 5, 4);
             btn_search.Name = "btn_search";
-            btn_search.Padding = new Padding(12, 0, 0, 0);
-            btn_search.Size = new Size(261, 77);
+            btn_search.Padding = new Padding(14, 0, 0, 0);
+            btn_search.Size = new Size(313, 86);
             btn_search.TabIndex = 21;
             btn_search.TabStop = false;
             btn_search.Text = "Buscar";
@@ -330,9 +336,10 @@ namespace Filtec.Formula.Calculator.Materials
             // 
             checkBox1.AutoSize = true;
             checkBox1.ImeMode = ImeMode.NoControl;
-            checkBox1.Location = new Point(29, 11);
+            checkBox1.Location = new Point(35, 12);
+            checkBox1.Margin = new Padding(4, 3, 4, 3);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(209, 29);
+            checkBox1.Size = new Size(243, 32);
             checkBox1.TabIndex = 0;
             checkBox1.TabStop = false;
             checkBox1.Text = "Búsqueda automática";
@@ -352,11 +359,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Remove.Image = Properties.Resources.delete_icon;
             btn_Remove.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Remove.ImeMode = ImeMode.NoControl;
-            btn_Remove.Location = new Point(520, 30);
-            btn_Remove.Margin = new Padding(4);
+            btn_Remove.Location = new Point(624, 34);
+            btn_Remove.Margin = new Padding(5, 4, 5, 4);
             btn_Remove.Name = "btn_Remove";
-            btn_Remove.Padding = new Padding(12, 0, 0, 0);
-            btn_Remove.Size = new Size(240, 77);
+            btn_Remove.Padding = new Padding(14, 0, 0, 0);
+            btn_Remove.Size = new Size(288, 86);
             btn_Remove.TabIndex = 23;
             btn_Remove.TabStop = false;
             btn_Remove.Text = "Borrar";
@@ -377,11 +384,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Edit.Image = Properties.Resources.edit_icon;
             btn_Edit.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Edit.ImeMode = ImeMode.NoControl;
-            btn_Edit.Location = new Point(265, 30);
-            btn_Edit.Margin = new Padding(4);
+            btn_Edit.Location = new Point(318, 34);
+            btn_Edit.Margin = new Padding(5, 4, 5, 4);
             btn_Edit.Name = "btn_Edit";
-            btn_Edit.Padding = new Padding(12, 0, 0, 0);
-            btn_Edit.Size = new Size(231, 77);
+            btn_Edit.Padding = new Padding(14, 0, 0, 0);
+            btn_Edit.Size = new Size(277, 86);
             btn_Edit.TabIndex = 22;
             btn_Edit.TabStop = false;
             btn_Edit.Text = "Actualizar";
@@ -401,11 +408,11 @@ namespace Filtec.Formula.Calculator.Materials
             btn_Add.Image = Properties.Resources.add_icon;
             btn_Add.ImageAlign = ContentAlignment.MiddleLeft;
             btn_Add.ImeMode = ImeMode.NoControl;
-            btn_Add.Location = new Point(10, 30);
-            btn_Add.Margin = new Padding(4);
+            btn_Add.Location = new Point(12, 34);
+            btn_Add.Margin = new Padding(5, 4, 5, 4);
             btn_Add.Name = "btn_Add";
-            btn_Add.Padding = new Padding(12, 0, 0, 0);
-            btn_Add.Size = new Size(240, 77);
+            btn_Add.Padding = new Padding(14, 0, 0, 0);
+            btn_Add.Size = new Size(288, 86);
             btn_Add.TabIndex = 21;
             btn_Add.TabStop = false;
             btn_Add.Text = "Agregar";
@@ -424,6 +431,7 @@ namespace Filtec.Formula.Calculator.Materials
             splitContainer2.FixedPanel = FixedPanel.Panel1;
             splitContainer2.IsSplitterFixed = true;
             splitContainer2.Location = new Point(0, 0);
+            splitContainer2.Margin = new Padding(4, 3, 4, 3);
             splitContainer2.Name = "splitContainer2";
             splitContainer2.Orientation = Orientation.Horizontal;
             // 
@@ -434,17 +442,18 @@ namespace Filtec.Formula.Calculator.Materials
             // splitContainer2.Panel2
             // 
             splitContainer2.Panel2.Controls.Add(dgw_Items);
-            splitContainer2.Panel2.Padding = new Padding(20, 0, 20, 20);
-            splitContainer2.Size = new Size(1769, 862);
-            splitContainer2.SplitterDistance = 240;
+            splitContainer2.Panel2.Padding = new Padding(24, 0, 24, 22);
+            splitContainer2.Size = new Size(2123, 965);
+            splitContainer2.SplitterDistance = 269;
             splitContainer2.TabIndex = 5;
             // 
             // MaterialsList
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(12F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1769, 862);
+            ClientSize = new Size(2123, 965);
             Controls.Add(splitContainer2);
+            Margin = new Padding(4, 3, 4, 3);
             Name = "MaterialsList";
             Text = "Materiales";
             Load += MaterialesLista_Load;

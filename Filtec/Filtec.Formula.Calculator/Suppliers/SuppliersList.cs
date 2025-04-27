@@ -102,13 +102,13 @@ public partial class SuppliersList : BaseForm
 
     private void NewMethod()
     {
-        waitControl1.Visible = true;
+        dgw_Items.UseWaitCursor = waitControl1.Visible = true;
         Task.Run(() =>
         {
             btn_Add.Invoke(() =>
             {
                 LoadData();
-                waitControl1.Visible = false;
+                dgw_Items.UseWaitCursor = waitControl1.Visible = false;
             });
         });
     }
