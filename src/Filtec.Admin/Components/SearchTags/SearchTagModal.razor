@@ -1,0 +1,64 @@
+@inherits ModalBase<SearchTag, SearchTagFormModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Tags"
+           Title="@(_editing is null ? "Agregar Etiqueta" : "Actualizar Etiqueta")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm">
+
+    <Form Model="_model" @ref="_form">
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+    </Form>
+
+</BaseModal>
+
+@code {
+    [Inject] private ISearchTagsServices _service { get; set; } = default!;
+
+    [Parameter] public EventCallback<SearchTag> OnAdded   { get; set; }
+    [Parameter] public EventCallback<SearchTag> OnUpdated { get; set; }
+
+    private BaseInput? _nameInput;
+
+    protected override void OnOpenEdit(SearchTag tag)
+    {
+        _model = new() { Name = tag.Name };
+    }
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        return (_nameInput?.Errors ?? []).ToList();
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        base.ResetForm();
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var item = new SearchTag
+        {
+            Id             = _editing?.Id ?? Guid.Empty,
+            Name           = _model.Name,
+            CreateDateTime = _editing?.CreateDateTime ?? default
+        };
+
+        if (_editing is null)
+        {
+            var result = await _service.AddAsync(item);
+            if (result.Success) await OnAdded.InvokeAsync(item);
+            return result;
+        }
+        else
+        {
+            var result = await _service.UpdateAsync(item);
+            if (result.Success) await OnUpdated.InvokeAsync(item);
+            return result;
+        }
+    }
+}

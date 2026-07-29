@@ -1,0 +1,28 @@
+<MenuItem Key="@Key">
+    <IconTemplate>
+        <AppIcon Src="@Icon" Class="menu-icon" />
+    </IconTemplate>
+    <ChildContent>
+        @if (TopLevel)
+        {
+            <span data-menu-key="@Key">@Label</span>
+        }
+        else
+        {
+            @Label
+        }
+    </ChildContent>
+</MenuItem>
+
+@code {
+    [Parameter, EditorRequired] public string Key { get; set; } = "";
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    /// <summary>
+    /// Menu-bar items only. Emits the data-menu-key marker nav.js:21 checks first;
+    /// putting it on a submenu leaf would highlight the hidden leaf instead of its
+    /// submenu title. Leaves are matched by nav.js's module -> submenu map instead.
+    /// </summary>
+    [Parameter] public bool TopLevel { get; set; }
+}

@@ -1,0 +1,134 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Empaques</h2></div>
+
+    <BaseTable TItem="Packing"
+               Id="Empaques"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(p => p.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(p => _modal!.OpenEdit(p))"
+               OnDelete="HandleDelete"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               OnExport="HandleExport"
+               LoadingExport="@_loadingExport"
+               DeleteLabel="@(p => p.Name)">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="LoadData" />
+        </FilterContent>
+    </BaseTable>
+
+    <EmpaqueModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+
+</div>
+
+@code {
+    [Inject] private IPackingServices    _service       { get; set; } = default!;
+    [Inject] private SearchTagsState     _state         { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitTypes     { get; set; } = default!;
+    [Inject] private MessageService      _message       { get; set; } = default!;
+    [Inject] private IExportService      _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime          _js            { get; set; } = default!;
+
+    private List<Packing> _items    = [];
+    private Packing?      _selected;
+    private bool          _loading       = true;
+    private bool          _loadingExport = false;
+    private EmpaqueModal? _modal;
+
+    private List<BaseTableColumn<Packing>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Title = "Nombre",        Property = p => p.Name,            Fixed = "left", Width = "200px" },
+            new() { Title = "Tipo",      GetValue = p => _unitTypes.GetUnitTypes().GetValueOrDefault(p.UnitOf, p.UnitOf), Width = "110px" },
+            // Bound to the numeric property so AntDesign has a real field to sort on, with the
+            // unit rendered via CustomCell. Declared as GetValue it became an AntDesign `Column`
+            // with no field value, so clicking the header produced an arbitrary order while still
+            // showing a sort arrow (Sortable defaults to true).
+            new() { Title = "Capacidad", Property = p => p.Capacidad, Type = ColumnType.Number, Width = "140px",
+                    CustomCell = p => b => b.AddContent(0, $"{p.Capacidad.ToNumberFormat()} {_unitTypes.GetUnitOfSymbolDisplayName(p.UnitOf, p.UnitSymbol)}") },
+            new() { Title = "Precio",        Property = p => p.Price,           Type = ColumnType.Currency, Width = "120px" },
+            new() { Title = "Proveedoras",   Property = p => p.SupplierCount,   Type = ColumnType.Number, Width = "110px" },
+            new() { Title = "Creado",        Property = p => p.CreateDateTime,  Type = ColumnType.DateTime, Width = "170px" },
+            new() { Title = "Actualización", Property = p => p.UpdateDateTime,  Type = ColumnType.DateTime, Width = "170px" },
+        ];
+
+        await LoadData([]);
+    }
+
+    // The tag filter currently in effect. Refrescar reuses it: passing [] instead silently threw the
+    // user's filter away and reloaded the whole list.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items    = await _service.GetListAsync(tagIds);
+            _selected = _items.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar los empaques.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(Packing item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _items.Remove(item);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar el empaque.");
+        return false;
+    }
+
+    private async Task HandleExport()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportPackingsAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Empaques.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private void OnItemAdded(Packing item)
+    {
+        _items.Add(item);
+    }
+
+    private void OnItemUpdated(Packing updated)
+    {
+        var idx = _items.FindIndex(p => p.Id == updated.Id);
+        if (idx >= 0) _items[idx] = updated;
+        if (_selected?.Id == updated.Id) _selected = updated;
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,25 @@
+<NumberInput TValue="decimal"
+             Mode="NumericMode.Decimal"
+             Value="@Value"
+             ValueChanged="@ValueChanged"
+             ValueExpression="@ValueExpression"
+             Label="@Label"
+             Required="@Required"
+             DecimalPlaces="@DecimalPlaces"
+             @ref="_inner" />
+
+@code {
+    [Parameter] public decimal                    Value           { get; set; }
+    [Parameter] public EventCallback<decimal>     ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<decimal>>? ValueExpression { get; set; }
+    [Parameter] public string                     Label           { get; set; } = string.Empty;
+    [Parameter] public bool                       Required        { get; set; }
+    [Parameter] public int?                       DecimalPlaces   { get; set; }
+
+    private NumberInput<decimal>? _inner;
+
+    public bool                  IsDecimal => true;
+    public IReadOnlyList<string> Errors    => _inner?.Errors ?? [];
+    public void Validate() => _inner?.Validate();
+    public void Reset()    => _inner?.Reset();
+}

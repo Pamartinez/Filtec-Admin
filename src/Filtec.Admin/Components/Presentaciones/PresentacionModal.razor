@@ -1,0 +1,527 @@
+@inherits ModalBase<Presentacion, PresentacionFormModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Presentaciones"
+           Title="@(_editing is null ? "Agregar Presentación" : "Actualizar Presentación")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="760">
+
+    <Form Model="_model" @ref="_form">
+
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+
+        <FormItem Label="Descripción">
+            <TextArea @bind-Value="_model.Description" AutoSize="true" MinRows="2" MaxLength="3000" />
+        </FormItem>
+
+        <p class="pres-section-label">Fórmula y Empaque</p>
+
+        <div class="pres-selects-row">
+            <FormItem Label="Fórmula" Required>
+                <div class="@(_formulaError ? "select-field-error" : "select-field")">
+                    <Select TItem="PresSelectItem"
+                            TItemValue="Guid"
+                            DataSource="_formulaOptions"
+                            LabelName="Label"
+                            ValueName="Id"
+                            @bind-Value="_model.FormulaId"
+                            OnSelectedItemChanged="OnFormulaChanged"
+                            Placeholder="Seleccionar fórmula...">
+                        <ItemTemplate Context="opt">@OptionRow(opt)</ItemTemplate>
+                    </Select>
+                </div>
+            </FormItem>
+            <FormItem Label="Empaque" Required>
+                <div class="@(_empaqueError ? "select-field-error" : "select-field")">
+                    <Select @key="_empaqueSelectKey"
+                            TItem="PresSelectItem"
+                            TItemValue="Guid"
+                            DataSource="_empaqueOptions"
+                            LabelName="Label"
+                            ValueName="Id"
+                            Disabled="@(_selectedFormula is null)"
+                            @bind-Value="_model.PackingId"
+                            OnSelectedItemChanged="OnEmpaqueChanged"
+                            Placeholder="@(_selectedFormula is null ? "Elija una fórmula..." : "Seleccionar empaque...")">
+                        <ItemTemplate Context="opt">@OptionRow(opt)</ItemTemplate>
+                    </Select>
+                </div>
+                @if (_empaqueHint is not null)
+                {
+                    <p class="pres-select-hint @_empaqueHintKind">@_empaqueHint</p>
+                }
+            </FormItem>
+        </div>
+
+        <div class="cost-panel">
+            <PriceStat Label="Costo Fórmula" Value="@_costoFormula.AsCRC()" />
+            <PriceStat Label="Costo Empaque" Value="@_costoEmpaque.AsCRC()" />
+            <PriceStat Label="Costo Total"   Value="@((_costoFormula + _costoEmpaque).AsCRC())" Modifier="cost-total" />
+            <PriceStat Label="Precio Venta"  Value="@_salePrice.AsCRC()" Modifier="precio-venta" />
+        </div>
+
+        <p class="pres-section-label">Precios</p>
+
+        <div class="ganancia-row">
+            <div class="revenue-wrap">
+                @if (_model.IsProfitPercentage)
+                {
+                    <PercentageInput Label="Ganancia"
+                                     Value="@_model.Revenue"
+                                     ValueChanged="@(v => { _model.Revenue = v; RecalculatePrices(); })" />
+                }
+                else
+                {
+                    <CurrencyInput TValue="double"
+                                   Label="Ganancia"
+                                   Value="@_model.Revenue"
+                                   ValueChanged="@(v => { _model.Revenue = v; RecalculatePrices(); })" />
+                }
+            </div>
+            <div class="radio-wrap">
+                <FormItem Label="Tipo">
+                    <RadioGroup TValue="bool"
+                                Value="_model.IsProfitPercentage"
+                                ValueChanged="@(v => { _model.IsProfitPercentage = v; _model.Revenue = 0; RecalculatePrices(); })"
+                                Direction="RadioGroupDirection.Horizontal">
+                        <Radio TValue="bool" Value="true">Porcentaje</Radio>
+                        <Radio TValue="bool" Value="false">Neto</Radio>
+                    </RadioGroup>
+                </FormItem>
+            </div>
+            <div class="param-field">
+                <IntegerInput Label="Impuesto (%)"
+                              Value="@_model.Tax"
+                              ValueChanged="@(v => { _model.Tax = v; RecalculatePrices(); })" />
+            </div>
+            <div class="param-field">
+                <IntegerInput Label="Redondeo"
+                              Value="@_model.Round"
+                              ValueChanged="@(v => { _model.Round = v; RecalculatePrices(); })" />
+            </div>
+        </div>
+
+        <AppTabs>
+            <TabPane Key="descuentos" Tab="Descuento por volumen">
+                <DiscountTable @ref="_discountTable"
+                               Discounts="_discounts"
+                               Product="_productForDiscount"
+                               OnChanged="OnDiscountChanged" />
+            </TabPane>
+            <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
+                <TagSelector @ref="_tagSelector"
+                             @bind-SelectedIds="_selectedTagIds"
+                             @bind-NewNames="_newTagNames"
+                             AllTags="_allTags" />
+            </TabPane>
+        </AppTabs>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+
+    [Inject] private IPresentacionesService _service      { get; set; } = default!;
+    [Inject] private IFormulasService       _formulasSvc  { get; set; } = default!;
+    [Inject] private IPackingServices       _packingSvc   { get; set; } = default!;
+    [Inject] private IConverterService      _converterSvc { get; set; } = default!;
+    [Inject] private IUnitOfTypesService    _unitTypes    { get; set; } = default!;
+    [Inject] private SearchTagsState        _tagsState    { get; set; } = default!;
+
+    [Parameter] public EventCallback<Presentacion> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Presentacion> OnUpdated { get; set; }
+
+    private BaseInput? _nameInput;
+    private bool _formulaError;
+    private bool _empaqueError;
+
+    // Select option. Label is what the closed Select and the type-ahead search use; Name/Meta feed
+    // OptionRow so a long name wraps onto its own line instead of being cut off.
+    private sealed record PresSelectItem(Guid Id, string Label, string Name, string Meta, string UnitOf);
+
+    private RenderFragment OptionRow(PresSelectItem item) =>
+        @<div class="sel-option">
+            <span class="sel-option-name">@item.Name</span>
+            <span class="sel-option-meta">@item.Meta</span>
+         </div>;
+
+    // Loaded once on init
+    private List<Formula>       _formulas       = [];
+    private List<Packing>       _empaques       = [];
+    private List<PresSelectItem> _formulaOptions = [];
+    private List<PresSelectItem> _empaqueOptions = [];
+
+    // Empaques indexed by unit family. A fórmula can only be packed in a container of its own
+    // family: ConverterService picks its converter from the fórmula's UnitOf and then converts into
+    // the empaque's symbol, and mass<->volume needs a density the model does not carry — so a
+    // cross-family pair produces a plausible-looking but meaningless cost. Filtering the dropdown
+    // is what prevents it; Validate() then rejects anything not in _empaqueOptions.
+    private Dictionary<string, List<PresSelectItem>> _empaquesByUnit = [];
+    private Dictionary<string, string>               _unitLabels     = [];
+
+    private string? _empaqueHint;
+    private string  _empaqueHintKind = "";
+
+    // Remounting is the only reliable way to re-seat the Empaque Select from the model: AntDesign
+    // re-evaluates a bind-Value set from outside only when the new value matches one of its options,
+    // and Guid.Empty matches none — a cleared packing would leave its old label on screen. Keyed on
+    // a counter rather than on the unit family, because the two are NOT the same: a grandfathered
+    // cross-family record needs clearing when the fórmula changes *within* one family.
+    private int _empaqueSelectKey;
+
+    // Modal state
+    private Formula?      _selectedFormula;
+    private Packing?      _selectedEmpaque;
+    private double        _costoFormula      = 0;
+    private double        _costoEmpaque      = 0;
+    private double        _salePrice         = 0;
+    private List<DiscountItem> _discounts     = [];
+    private IProduct?     _productForDiscount;
+    private List<Guid>    _selectedTagIds    = [];
+    private List<string>  _newTagNames       = [];
+    private List<SearchTag> _allTags         = [];
+    private TagSelector?  _tagSelector;
+    private DiscountTable? _discountTable;
+
+    protected override async Task OnInitializedAsync() => await LoadOptionsAsync();
+
+    private async Task LoadOptionsAsync()
+    {
+        var formulasTask = _formulasSvc.GetListAsync([]);
+        var empaquesTask = _packingSvc.GetListAsync([]);
+        await Task.WhenAll(formulasTask, empaquesTask);
+        _formulas = formulasTask.Result;
+        _empaques = empaquesTask.Result;
+        BuildOptions();
+    }
+
+    private async Task LoadForOpenAsync(Guid keepPackingId)
+    {
+        await LoadOptionsAsync();
+        _selectedFormula = _formulas.FirstOrDefault(f => f.Id == _model.FormulaId);
+        _selectedEmpaque = _empaques.FirstOrDefault(e => e.Id == _model.PackingId);
+        ApplyEmpaqueFilter(keepPackingId);
+        RecalculateCostoFormula();
+        RecalculatePrices();
+        StateHasChanged();
+    }
+
+    private void BuildOptions()
+    {
+        _unitLabels = _unitTypes.GetUnitTypes();
+
+        _formulaOptions = _formulas
+            .Select(f => Option(f.Id, f.Name,
+                $"{f.Amount.ToNumberFormat()} {f.UnitSymbol} · {f.Cost.AsCRC()}", f.UnitOf))
+            .ToList();
+
+        _empaquesByUnit = _empaques
+            .Select(ToOption)
+            .GroupBy(o => o.UnitOf)
+            .ToDictionary(g => g.Key, g => g.ToList());
+    }
+
+    private static PresSelectItem Option(Guid id, string name, string meta, string unitOf)
+        => new(id, $"{name} — {meta}", name, meta, unitOf);
+
+    private static PresSelectItem ToOption(Packing e)
+        => Option(e.Id, e.Name, $"{e.Capacidad.ToNumberFormat()} {e.UnitSymbol} · {e.Price.AsCRC()}", e.UnitOf);
+
+    private string UnitLabel(string unitOf)
+        => _unitLabels.TryGetValue(unitOf, out var label) ? label : unitOf;
+
+    /// <summary>
+    /// Narrows the Empaque dropdown to the selected fórmula's unit family.
+    /// <paramref name="keepPackingId"/> is the packing already stored on the record being edited:
+    /// a presentación saved before this filter existed can hold a cross-family packing, and
+    /// dropping it silently during an unrelated edit would rewrite data the user never touched.
+    /// It stays selectable, with a warning.
+    /// </summary>
+    private void ApplyEmpaqueFilter(Guid keepPackingId)
+    {
+        var unitOf = _selectedFormula?.UnitOf;
+
+        _empaqueOptions = unitOf is not null && _empaquesByUnit.TryGetValue(unitOf, out var matches)
+            ? [.. matches]
+            : [];
+
+        var mismatched = keepPackingId != Guid.Empty && _empaqueOptions.All(o => o.Id != keepPackingId)
+            ? _empaques.FirstOrDefault(e => e.Id == keepPackingId)
+            : null;
+
+        if (mismatched is not null) _empaqueOptions.Insert(0, ToOption(mismatched));
+
+        if (unitOf is null)
+            SetEmpaqueHint("Elija una fórmula para ver los empaques compatibles.", false);
+        else if (mismatched is not null)
+            SetEmpaqueHint($"El empaque guardado es de tipo {UnitLabel(mismatched.UnitOf)} y la fórmula "
+                           + $"es de tipo {UnitLabel(unitOf)}; el costo puede ser incorrecto.", true);
+        else if (_empaqueOptions.Count == 0)
+            SetEmpaqueHint($"No hay empaques de tipo {UnitLabel(unitOf)}. Cree uno en Empaques.", true);
+        else
+            SetEmpaqueHint($"Empaques de tipo {UnitLabel(unitOf)}.", false);
+
+        // Every caller has just changed the option set, so re-seat the Select from the model.
+        _empaqueSelectKey++;
+    }
+
+    private void SetEmpaqueHint(string text, bool warning)
+    {
+        _empaqueHint     = text;
+        _empaqueHintKind = warning ? "is-warning" : "";
+    }
+
+    /// <summary>Drops the chosen packing and forces the Select to show its placeholder again.</summary>
+    private void ClearEmpaqueSelection()
+    {
+        _model.PackingId  = Guid.Empty;
+        _selectedEmpaque  = null;
+        _costoEmpaque     = 0;
+        _empaqueSelectKey++;
+    }
+
+    // ── Open Add ──────────────────────────────────────────────────────────────
+
+    public override void OpenAdd()
+    {
+        _editing            = null;
+        _model              = new PresentacionFormModel();
+        _selectedFormula    = null;
+        _selectedEmpaque    = null;
+        _costoFormula       = 0;
+        _costoEmpaque       = 0;
+        _salePrice          = 0;
+        _productForDiscount = null;
+        _discounts          = [];
+        _selectedTagIds     = [];
+        _newTagNames        = [];
+        _allTags            = _tagsState.Tags;
+        ApplyEmpaqueFilter(Guid.Empty);
+        StateHasChanged();
+        _baseModal!.Open();
+        _ = LoadForOpenAsync(Guid.Empty);
+    }
+
+    // ── Open Edit ─────────────────────────────────────────────────────────────
+
+    public override void OpenEdit(Presentacion p)
+    {
+        _editing                   = p;
+        _model                     = new PresentacionFormModel
+        {
+            Name               = p.Name,
+            Description        = p.Description,
+            FormulaId          = p.FormulaId,
+            PackingId          = p.PackingId,
+            Revenue            = p.Revenue,
+            IsProfitPercentage = p.IsProfitPercentage,
+            Tax                = (int)(p.Tax * 100),
+            Round              = p.Round,
+        };
+        _selectedFormula           = _formulas.FirstOrDefault(f => f.Id == p.FormulaId);
+        _selectedEmpaque           = _empaques.FirstOrDefault(e => e.Id == p.PackingId);
+        _costoEmpaque              = _selectedEmpaque?.Price ?? 0;
+        ApplyEmpaqueFilter(p.PackingId);
+        RecalculateCostoFormula();
+        _discounts                 = p.Discounts.ToList();
+        _selectedTagIds            = p.SearchTagsIds.ToList();
+        _newTagNames               = [];
+        _allTags                   = _tagsState.Tags;
+        RecalculatePrices();
+        StateHasChanged();
+        _baseModal!.Open();
+        _ = LoadForOpenAsync(p.PackingId);
+    }
+
+    // ── Validate ──────────────────────────────────────────────────────────────
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();   // sets the field's own error styling
+        var errors = (_nameInput?.Errors ?? []).ToList();
+
+        // Ganancia, Impuesto and Redondeo have no @ref, so per-input reflection never sees them.
+        // Whole-object validation is what makes their [Range] attributes real — the same approach
+        // ProductoModal takes.
+        var results = new List<ValidationResult>();
+        Validator.TryValidateObject(_model, new ValidationContext(_model), results, validateAllProperties: true);
+        errors.AddRange(results.Select(r => r.ErrorMessage ?? ""));
+
+        // Invalid = empty GUID or GUID that no longer exists in the available options
+        _formulaError = _model.FormulaId == Guid.Empty || !_formulaOptions.Any(f => f.Id == _model.FormulaId);
+        _empaqueError = _model.PackingId == Guid.Empty || !_empaqueOptions.Any(e => e.Id == _model.PackingId);
+        if (_formulaError) errors.Add("La fórmula es requerida.");
+        if (_empaqueError) errors.Add("El empaque es requerido.");
+
+        StateHasChanged(); // force re-render so Status="error" applies to the Select immediately
+        return errors.Distinct().ToList();
+    }
+
+    // ── Save ──────────────────────────────────────────────────────────────────
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var allTagIds = await _tagSelector!.ResolveAsync();
+
+        var presentacion = new Presentacion
+        {
+            Id                 = _editing?.Id ?? Guid.Empty,
+            Name               = _model.Name,
+            Description        = _model.Description,
+            FormulaId          = _model.FormulaId,
+            PackingId          = _model.PackingId,
+            Revenue            = _model.Revenue,
+            IsProfitPercentage = _model.IsProfitPercentage,
+            Tax                = _model.Tax / 100.0,
+            Round              = _model.Round,
+            Discounts          = _discounts,
+            SearchTagsIds      = allTagIds,
+            CreateDateTime     = _editing?.CreateDateTime ?? default,
+            // Enrich computed display fields so the list updates immediately
+            CostoFormula       = _costoFormula,
+            CostoEmpaque       = _costoEmpaque,
+            SalePrice          = _salePrice,
+            FormulaNombre      = _selectedFormula?.Name ?? "",
+            PackingDisplay     = _selectedEmpaque is not null
+                                 ? $"{_selectedEmpaque.Name} {_selectedEmpaque.Capacidad.ToNumberFormat()} {_selectedEmpaque.UnitSymbol}"
+                                 : "",
+        };
+
+        if (_editing is null)
+        {
+            var result = await _service.AddAsync(presentacion);
+            if (result.Success) await OnAdded.InvokeAsync(presentacion);
+            return result;
+        }
+        else
+        {
+            var result = await _service.UpdateAsync(presentacion);
+            if (result.Success) await OnUpdated.InvokeAsync(presentacion);
+            return result;
+        }
+    }
+
+    // ── Reset ─────────────────────────────────────────────────────────────────
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        _formulaError       = false;
+        _empaqueError       = false;
+        _model              = new PresentacionFormModel();
+        _selectedFormula    = null;
+        _selectedEmpaque    = null;
+        _costoFormula       = 0;
+        _costoEmpaque       = 0;
+        _salePrice          = 0;
+        _productForDiscount = null;
+        _discounts          = [];
+        _selectedTagIds     = [];
+        _newTagNames        = [];
+        ApplyEmpaqueFilter(Guid.Empty);
+        _form!.Reset();
+    }
+
+    // ── Selectors ─────────────────────────────────────────────────────────────
+
+    private void OnFormulaChanged(PresSelectItem item)
+    {
+        _formulaError = false;
+
+        // AntDesign raises this while resolving a programmatically-set Value too, not only on a real
+        // user pick — so OpenEdit triggers it. A no-op has to stay a no-op: otherwise opening a
+        // grandfathered cross-family record would instantly "drop" the packing it exists to preserve.
+        if (_selectedFormula?.Id == item.Id) return;
+
+        _selectedFormula = _formulas.FirstOrDefault(f => f.Id == item.Id);
+
+        // A packing from the previous fórmula's family can no longer be costed, so it goes.
+        var dropped = _selectedEmpaque is not null
+                      && _selectedFormula is not null
+                      && _selectedEmpaque.UnitOf != _selectedFormula.UnitOf;
+
+        ApplyEmpaqueFilter(Guid.Empty);
+
+        if (dropped)
+        {
+            ClearEmpaqueSelection();
+            SetEmpaqueHint($"Se quitó el empaque anterior porque no es de tipo "
+                           + $"{UnitLabel(_selectedFormula!.UnitOf)}.", true);
+        }
+
+        RecalculateCostoFormula();
+        RecalculatePrices();
+    }
+
+    private void OnEmpaqueChanged(PresSelectItem? item)
+    {
+        _empaqueError = false;
+
+        if (item is null)
+        {
+            // Clear the model too, not just the display — otherwise Validate() passes on a stale
+            // PackingId and SaveAsync persists CostoEmpaque = 0 with a blank PackingDisplay.
+            //
+            // But only when the stored packing is genuinely unselectable: as above, AntDesign also
+            // raises this while re-resolving a programmatically-set Value, and wiping a still-valid
+            // selection there would lose it silently. Nothing to clear also means no key bump, so a
+            // remount cannot loop through here.
+            if (_model.PackingId == Guid.Empty || _empaqueOptions.Any(o => o.Id == _model.PackingId)) return;
+            ClearEmpaqueSelection();
+        }
+        else
+        {
+            _selectedEmpaque = _empaques.FirstOrDefault(e => e.Id == item.Id);
+            _costoEmpaque    = _selectedEmpaque?.Price ?? 0;
+        }
+
+        RecalculateCostoFormula();
+        RecalculatePrices();
+    }
+
+    // ── Cost formula with unit conversion ─────────────────────────────────────
+
+    private void RecalculateCostoFormula()
+    {
+        if (_selectedFormula is null || _selectedEmpaque is null) { _costoFormula = 0; return; }
+
+        var virtualMaterial = new Material
+        {
+            UnitOf     = _selectedFormula.UnitOf,
+            UnitSymbol = _selectedFormula.UnitSymbol,
+            Price      = _selectedFormula.Cost,
+            Amount     = _selectedFormula.Amount,
+        };
+        _costoFormula = _converterSvc.GetPriceOfIngredient(
+            virtualMaterial, _selectedEmpaque.UnitSymbol, _selectedEmpaque.Capacidad) ?? 0;
+    }
+
+    // ── Price calculation (uses temp Product since Presentacion no longer implements IProduct) ──
+
+    private void RecalculatePrices()
+    {
+        var costoTotal = _costoFormula + _costoEmpaque;
+        if (costoTotal == 0) { _salePrice = 0; _productForDiscount = null; return; }
+
+        var temp = new Product
+        {
+            GrossPrice         = costoTotal,
+            Revenue            = _model.Revenue,
+            IsProfitPercentage = _model.IsProfitPercentage,
+            Tax                = _model.Tax / 100.0,
+            Round              = _model.Round,
+            Amount             = 1,
+            Discounts          = _discounts,
+        };
+        temp.SetCalculatePrices();
+
+        _salePrice          = temp.SalePrice;
+        _productForDiscount = temp;
+    }
+
+    private void OnDiscountChanged() => RecalculatePrices();
+}

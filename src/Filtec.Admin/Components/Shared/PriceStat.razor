@@ -1,0 +1,15 @@
+@* Base styles are global in app.css; layout modifiers scoped to a parent need ::deep. *@
+
+<div class="price-stat @Modifier">
+    <span class="price-stat-label">@Label</span>
+    <span class="price-stat-value">@Value</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    /// <summary>Pre-formatted — call .AsCRC() / .AsPercentage() at the call site.</summary>
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+
+    [Parameter] public string Modifier { get; set; } = "";
+}

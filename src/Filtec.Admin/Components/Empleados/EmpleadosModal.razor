@@ -1,0 +1,302 @@
+@inherits ModalBase<Employee, EmployeeModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Empleados"
+           Title="@(_editing is null ? "Agregar Empleado" : "Actualizar Empleado")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="560">
+
+    <Form Model="_model" @ref="_form">
+
+        <BaseInput @bind-Value="_model.FirstName" Label="Nombre" Required MaxLength="100" @ref="_firstNameInput" />
+        <BaseInput @bind-Value="_model.LastName" Label="Primer Apellido" Required MaxLength="100" @ref="_lastNameInput" />
+        <BaseInput @bind-Value="_model.SecondLastName" Label="Segundo Apellido" Required MaxLength="100" @ref="_secondLastNameInput" />
+        <CedulaInput @bind-Value="_model.Cedula" Label="Cédula" Required Placeholder="1-0479-0037" @ref="_cedulaInput" />
+        <BaseInput @bind-Value="_model.Celular" Label="Celular" Required MaxLength="20" @ref="_celularInput" />
+        <CurrencyInput TValue="decimal" @bind-Value="_model.Salary" Label="Salario" Required @ref="_salaryInput" />
+
+        <FormItem Label="Estado">
+            <Select TItem="EstadoOption"
+                    TItemValue="bool"
+                    DataSource="_estadoOptions"
+                    LabelName="@nameof(EstadoOption.Label)"
+                    ValueName="@nameof(EstadoOption.Value)"
+                    Value="_model.IsActive"
+                    ValueChanged="OnEstadoChanged" />
+        </FormItem>
+
+        <FormItem Label="Fecha de ingreso" Required>
+            <DatePicker TValue="DateTime?"
+                        @bind-Value="_model.HireDate"
+                        Format="dd/MM/yyyy"
+                        Class="emp-datepicker" />
+        </FormItem>
+
+        <FormItem Label="Fecha de salida" Required="@(!_model.IsActive)">
+            <DatePicker TValue="DateTime?"
+                        @bind-Value="_model.ExitDate"
+                        Format="dd/MM/yyyy"
+                        Disabled="@_model.IsActive"
+                        Class="@($"emp-datepicker {(_model.IsActive ? "is-disabled" : "")}")" />
+        </FormItem>
+
+        <div class="emp-ccss-toggle">
+            <Checkbox @bind-Checked="_model.ReducedCcss">
+                CCSS reducida (6.5%)
+            </Checkbox>
+        </div>
+
+        <Divider Class="emp-divider" />
+
+        <div class="emp-access-toggle">
+            <Checkbox @bind-Checked="_model.HasAdminAccess">
+                Habilitar acceso a Filtec Admin
+            </Checkbox>
+        </div>
+
+        <div class="emp-access @(_model.HasAdminAccess ? "" : "is-disabled")">
+            <BaseInput @bind-Value="_model.UserName" Label="Usuario" Required="_model.HasAdminAccess"
+                       MaxLength="100" Disabled="@(!_model.HasAdminAccess)" @ref="_userNameInput" />
+
+            <BaseInput @bind-Value="_model.Password" Label="Contraseña" Type="password"
+                       Required="_model.HasAdminAccess"
+                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" @ref="_passwordInput" />
+
+            <BaseInput @bind-Value="_model.Confirm" Label="Confirmar contraseña" Type="password"
+                       Required="_model.HasAdminAccess"
+                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" @ref="_confirmInput" />
+
+            <FormItem Label="Acceso" Required="_model.HasAdminAccess">
+                <div class="emp-access-select @(_accessHasError ? "has-error" : "")">
+                    <Select TItem="AccessOption"
+                            TItemValue="AccessLevel?"
+                            DataSource="_accessOptions"
+                            LabelName="@nameof(AccessOption.Label)"
+                            ValueName="@nameof(AccessOption.Value)"
+                            @bind-Value="_model.Access"
+                            Placeholder="Seleccione un acceso"
+                            Disabled="@(!_model.HasAdminAccess)" />
+                </div>
+                @if (_model.HasAdminAccess && _model.Access is not null)
+                {
+                    <div class="emp-access-hint">@_accessHints[_model.Access.Value]</div>
+                }
+            </FormItem>
+        </div>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+    [Inject] private IEmpleadosService _service { get; set; } = default!;
+
+    [Parameter] public EventCallback<Employee> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Employee> OnUpdated { get; set; }
+
+    private BaseInput?             _firstNameInput;
+    private BaseInput?             _lastNameInput;
+    private BaseInput?             _secondLastNameInput;
+    private CedulaInput?           _cedulaInput;
+    private BaseInput?             _celularInput;
+    private BaseInput?             _userNameInput;
+    private BaseInput?             _passwordInput;
+    private BaseInput?             _confirmInput;
+    private CurrencyInput<decimal>? _salaryInput;
+    private bool                   _accessHasError;
+
+    /// <summary>Estado change: keep IsActive in sync and clear the exit date when going active.</summary>
+    private void OnEstadoChanged(bool isActive)
+    {
+        _model.IsActive = isActive;
+        if (isActive)
+            _model.ExitDate = null;
+    }
+
+    private sealed record AccessOption(AccessLevel? Value, string Label);
+    private sealed record EstadoOption(bool Value, string Label);
+
+    private static readonly List<EstadoOption> _estadoOptions =
+    [
+        new(true,  "Activo"),
+        new(false, "Inactivo"),
+    ];
+
+    private static readonly List<AccessOption> _accessOptions =
+    [
+        new(AccessLevel.Admin,    "Admin"),
+        new(AccessLevel.Editor,   "Editor"),
+        new(AccessLevel.Viewer,   "Viewer"),
+        new(AccessLevel.Catalogo, "Catálogo"),
+    ];
+
+    private static readonly Dictionary<AccessLevel, string> _accessHints = new()
+    {
+        [AccessLevel.Admin]    = "Acceso total, incluida Administración.",
+        [AccessLevel.Editor]   = "Todo excepto el módulo Administración.",
+        [AccessLevel.Viewer]   = "Solo lectura, sin Administración.",
+        [AccessLevel.Catalogo] = "Solo el módulo Catálogo.",
+    };
+
+    protected override void OnOpenAdd() => _accessHasError = false;
+
+    protected override void OnOpenEdit(Employee e)
+    {
+        _model = new()
+        {
+            FirstName      = e.FirstName,
+            LastName       = e.LastName,
+            SecondLastName = e.SecondLastName ?? "",
+            Cedula         = e.Cedula ?? "",
+            Celular        = e.Celular ?? "",
+            Salary         = e.Salary,
+            IsActive       = e.IsActive,
+            HireDate       = e.HireDate,
+            ExitDate       = e.ExitDate,
+            ReducedCcss    = e.ReducedCcss,
+            HasAdminAccess = e.Account is not null,
+            UserName       = e.Account?.UserName ?? "",
+            Access         = e.Account?.Access,
+            // Pre-filled with the stored plaintext so the eye toggle can reveal it.
+            Password       = e.Account?.Password ?? "",
+            Confirm        = e.Account?.Password ?? ""
+        };
+        _accessHasError = false;
+    }
+
+    protected override List<string> Validate()
+    {
+        _firstNameInput?.Validate();
+        _lastNameInput?.Validate();
+        _secondLastNameInput?.Validate();
+        _cedulaInput?.Validate();
+        _celularInput?.Validate();
+        _salaryInput?.Validate();
+
+        var errors = (_firstNameInput?.Errors ?? [])
+            .Concat(_lastNameInput?.Errors ?? [])
+            .Concat(_secondLastNameInput?.Errors ?? [])
+            .Concat(_cedulaInput?.Errors ?? [])
+            .Concat(_celularInput?.Errors ?? [])
+            .Concat(_salaryInput?.Errors ?? [])
+            .ToList();
+
+        // Cédula format (only when a value was entered — the [Required] check above covers empty).
+        if (!string.IsNullOrWhiteSpace(_model.Cedula) && !Library.CedulaHelper.IsValidCedula(_model.Cedula))
+        {
+            var msg = "La cédula no tiene un formato válido (ej. 1-0479-0037 o 155-815958029).";
+            _cedulaInput?.SetErrors([msg]);
+            errors.Add(msg);
+        }
+
+        if (_model.HireDate is null)
+            errors.Add("La fecha de ingreso es requerida.");
+
+        if (!_model.IsActive && _model.ExitDate is null)
+            errors.Add("La fecha de salida es requerida para empleados inactivos.");
+
+        if (_model.HasAdminAccess)
+        {
+            _userNameInput?.SetErrors([]);
+            _passwordInput?.SetErrors([]);
+            _confirmInput?.SetErrors([]);
+
+            if (string.IsNullOrWhiteSpace(_model.UserName))
+            {
+                _userNameInput?.SetErrors(["El usuario es requerido."]);
+                errors.Add("El usuario es requerido.");
+            }
+
+            if (string.IsNullOrWhiteSpace(_model.Password))
+            {
+                _passwordInput?.SetErrors(["La contraseña es requerida."]);
+                errors.Add("La contraseña es requerida.");
+            }
+            else if (_model.Password != _model.Confirm)
+            {
+                _confirmInput?.SetErrors(["Las contraseñas no coinciden."]);
+                errors.Add("Las contraseñas no coinciden.");
+            }
+
+            _accessHasError = _model.Access is null;
+            if (_accessHasError)
+                errors.Add("El acceso es requerido.");
+        }
+        else
+        {
+            _userNameInput?.SetErrors([]);
+            _passwordInput?.SetErrors([]);
+            _confirmInput?.SetErrors([]);
+            _accessHasError = false;
+        }
+
+        return errors;
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var employee = new Employee
+        {
+            Id             = _editing?.Id ?? Guid.Empty,
+            FirstName      = _model.FirstName.Trim(),
+            LastName       = _model.LastName.Trim(),
+            SecondLastName = string.IsNullOrWhiteSpace(_model.SecondLastName) ? null : _model.SecondLastName.Trim(),
+            Cedula         = string.IsNullOrWhiteSpace(_model.Cedula)  ? null : _model.Cedula.Trim(),
+            Celular        = string.IsNullOrWhiteSpace(_model.Celular) ? null : _model.Celular.Trim(),
+            Salary         = _model.Salary,
+            IsActive       = _model.IsActive,
+            HireDate       = _model.HireDate,
+            // Active employees never carry an exit date.
+            ExitDate       = _model.IsActive ? null : _model.ExitDate,
+            ReducedCcss    = _model.ReducedCcss,
+            CreateDateTime = _editing?.CreateDateTime ?? default
+        };
+        employee.ComposeName();
+
+        UserAccount? account = _model.HasAdminAccess
+            ? new UserAccount { UserName = _model.UserName.Trim(), Access = _model.Access!.Value }
+            : null;
+
+        var plainPassword = _model.HasAdminAccess ? _model.Password : null;
+
+        ServiceResult result;
+        if (_editing is null)
+        {
+            result = await _service.AddAsync(employee, account, plainPassword);
+            if (result.Success)
+            {
+                employee.Account = account;
+                await OnAdded.InvokeAsync(employee);
+            }
+        }
+        else
+        {
+            result = await _service.UpdateAsync(employee, account, plainPassword);
+            if (result.Success)
+            {
+                employee.Account = account;
+                await OnUpdated.InvokeAsync(employee);
+            }
+        }
+
+        return result;
+    }
+
+    protected override void ResetForm()
+    {
+        _firstNameInput?.Reset();
+        _lastNameInput?.Reset();
+        _secondLastNameInput?.Reset();
+        _cedulaInput?.Reset();
+        _celularInput?.Reset();
+        _userNameInput?.Reset();
+        _passwordInput?.Reset();
+        _confirmInput?.Reset();
+        _salaryInput?.Reset();
+        _accessHasError = false;
+        base.ResetForm();
+    }
+}

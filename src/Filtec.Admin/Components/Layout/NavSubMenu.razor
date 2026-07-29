@@ -1,0 +1,18 @@
+<SubMenu Key="@Key">
+    <TitleTemplate>
+        <AppIcon Src="@Icon" Class="menu-icon" />
+        <span data-submenu-key="@Key">@Label</span>
+    </TitleTemplate>
+    <ChildContent>
+        @ChildContent
+    </ChildContent>
+</SubMenu>
+
+@code {
+    /// <summary>Must match nav.js's module -> submenu map (nav.js:30-35).</summary>
+    [Parameter, EditorRequired] public string Key { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

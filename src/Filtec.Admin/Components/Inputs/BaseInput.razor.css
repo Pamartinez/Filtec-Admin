@@ -1,0 +1,46 @@
+/* Icon rendered via AntBlazor Suffix — no absolute positioning needed */
+/* ::deep — the <img> is now rendered by <AppIcon>, a child component, and
+   Blazor scoped styles do not cross component boundaries. */
+::deep .input-error-icon {
+    width: 18px;
+    height: 18px;
+    background: #ff4d4f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    font-style: italic;
+    cursor: default;
+    user-select: none;
+}
+
+.base-input ::deep div:has(> .ant-form-item-explain > .ant-form-item-explain-error) {
+    display: none !important;
+}
+
+.base-input ::deep .ant-form-item-has-error .ant-form-item-margin-offset {
+    margin-bottom: 0 !important;
+}
+
+/* Rounded corners on all four corners (text + password/affix inputs) */
+.base-input ::deep .ant-input,
+.base-input ::deep .ant-input-affix-wrapper {
+    border-radius: 8px;
+}
+
+/* Red border — no glow/shadow */
+.base-input.has-error ::deep .ant-input,
+.base-input.has-error ::deep .ant-input-affix-wrapper {
+    border-color: #ff4d4f !important;
+}
+
+.base-input.has-error ::deep .ant-input:hover,
+.base-input.has-error ::deep .ant-input:focus,
+.base-input.has-error ::deep .ant-input-affix-wrapper:hover,
+.base-input.has-error ::deep .ant-input-affix-wrapper-focused {
+    border-color: #ff4d4f !important;
+    box-shadow: none !important;
+}

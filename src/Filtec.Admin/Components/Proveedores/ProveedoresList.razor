@@ -1,0 +1,129 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Proveedores</h2></div>
+
+    <BaseTable TItem="Supplier"
+               Id="Proveedores"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(s => s.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(s => _modal!.OpenEdit(s))"
+               OnDelete="HandleDelete"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               OnExport="HandleExport"
+               LoadingExport="@_loadingExport"
+               DeleteLabel="@(s => s.Name)">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="@(tagIds => LoadData(tagIds))" />
+        </FilterContent>
+    </BaseTable>
+
+    <ProveedorModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+
+</div>
+
+@code {
+    [Inject] private ISuppliersServices _service       { get; set; } = default!;
+    [Inject] private MessageService     _message       { get; set; } = default!;
+    [Inject] private SearchTagsState    _state         { get; set; } = default!;
+    [Inject] private IExportService     _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime         _js            { get; set; } = default!;
+
+    private List<Supplier>  _items         = [];
+    private Supplier?       _selected;
+    private bool            _loading       = true;
+    private bool            _loadingExport = false;
+    private ProveedorModal? _modal;
+
+    private readonly List<BaseTableColumn<Supplier>> _columns =
+        [
+        new() { Title = "Nombre",      Property = s => s.Name, Fixed = "left" , Width="200"},
+        new() { Title = "Contactos",   Property = s => s.ContactsCount, Type = ColumnType.Number  , Width="100"},
+        // Bound to the underlying value so these sort by day count and by time of day. As GetValue
+        // columns they sorted the rendered strings ("3 dias", "7:00 AM"), i.e. arbitrarily.
+        new() { Title = "Dias",        Property = s => s.DaysOfWeek.Split(',', StringSplitOptions.RemoveEmptyEntries).Length,
+                Type = ColumnType.Number, Width="100",
+                CustomCell = s => b => b.AddContent(0, s.DaysOfWeek.FormatDays()) },
+        new() { Title = "De",          Property = s => s.StartWorkingHours, Width="100",
+                CustomCell = s => b => b.AddContent(0, s.StartWorkingHours.AsTime()) },
+        new() { Title = "Hasta",       Property = s => s.EndWorkingHours, Width="100",
+                CustomCell = s => b => b.AddContent(0, s.EndWorkingHours.AsTime()) },
+        new() { Title = "Creado",        Property = s => s.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        new() { Title = "Actualización", Property = s => s.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData([]);
+    }
+
+    // The tag filter currently in effect. Refrescar reuses it: the parameterless overload this
+    // replaced always reloaded with [], silently throwing the user's filter away.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items    = await _service.GetListAsync(tagIds);
+            _selected = _items.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar los proveedores.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(Supplier item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _items.Remove(item);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar el proveedor.");
+        return false;
+    }
+
+    private async Task HandleExport()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportSuppliersAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Proveedores.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private void OnItemAdded(Supplier item)   => _items.Add(item);
+
+    private void OnItemUpdated(Supplier updated)
+    {
+        var idx = _items.FindIndex(s => s.Id == updated.Id);
+        if (idx >= 0) _items[idx] = updated;
+        if (_selected?.Id == updated.Id) _selected = updated;
+        StateHasChanged();
+    }
+}

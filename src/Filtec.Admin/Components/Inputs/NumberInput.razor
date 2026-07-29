@@ -1,0 +1,138 @@
+@typeparam TValue where TValue : struct, IConvertible
+@using System.Globalization
+
+<div data-numeric-input
+     data-decimal-sep="@(_effectivePlaces > 0 ? _decimalSep.ToString() : null)"
+     data-decimal-places="@(_effectivePlaces > 0 ? _effectivePlaces.ToString() : null)">
+    <BaseInput Value="@_displayValue"
+               ValueChanged="@HandleValueChanged"
+               OuterExpression="@ValueExpression"
+               OuterValue="@((object?)Value)"
+               Label="@Label"
+               Required="@Required"
+               Prefix="@Prefix"
+               Disabled="@Disabled"
+               OnBlur="@HandleBlur"
+               OnFocus="@HandleFocus"
+               @ref="_baseInput" />
+</div>
+
+@code {
+    [Parameter] public TValue                    Value           { get; set; } = default!;
+    [Parameter] public EventCallback<TValue>     ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<TValue>>? ValueExpression { get; set; }
+    [Parameter] public string                    Label           { get; set; } = string.Empty;
+    [Parameter] public bool                      Required        { get; set; }
+    [Parameter] public NumericMode               Mode            { get; set; } = NumericMode.Integer;
+    [Parameter] public int?                      DecimalPlaces   { get; set; }
+    [Parameter] public RenderFragment?           Prefix          { get; set; }
+    [Parameter] public bool                       Disabled        { get; set; }
+    [Parameter] public EventCallback<FocusEventArgs>? OnBlur     { get; set; }
+    [Parameter] public EventCallback<FocusEventArgs>? OnFocus    { get; set; }
+
+    [Inject] private IOptions<NumberConfiguration> _numberConfig  { get; set; } = default!;
+
+    private BaseInput?   _baseInput;
+    private string       _displayValue    = string.Empty;
+    private TValue       _prevValue       = default!;
+    private bool         _prevSet;
+
+    private int  _effectivePlaces => Mode == NumericMode.Integer ? 0
+                                   : DecimalPlaces ?? (_numberConfig.Value.DecimalPlaces > 0 ? _numberConfig.Value.DecimalPlaces : 2);
+    private char _decimalSep      => CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
+
+    public bool                  IsDecimal => Mode == NumericMode.Decimal;
+    public IReadOnlyList<string> Errors    => _baseInput?.Errors ?? [];
+
+    protected override void OnParametersSet()
+    {
+        if (_prevSet && EqualityComparer<TValue>.Default.Equals(Value, _prevValue)) return;
+        _prevSet      = true;
+        _prevValue    = Value;
+        _displayValue = EqualityComparer<TValue>.Default.Equals(Value, default!)
+            ? string.Empty
+            : FormatValue(Value);
+    }
+
+    private string FormatValue(TValue value)
+    {
+        if (_effectivePlaces == 0)
+            return Convert.ToInt64(value).ToString("N0", CultureInfo.CurrentCulture);
+
+        return Convert.ToDecimal(value, CultureInfo.CurrentCulture)
+                      .ToNumberFormat(_effectivePlaces);
+    }
+
+    // Sanitiser fallback — strips any non-numeric character that slips past inputs.js (e.g. paste)
+    private async Task HandleValueChanged(string raw)
+    {
+        _displayValue = Sanitize(raw);
+        _prevValue    = ParseValue(_displayValue);
+        await ValueChanged.InvokeAsync(_prevValue);
+    }
+
+    private string Sanitize(string raw)
+    {
+        if (_effectivePlaces == 0)
+            return new string(raw.Where(char.IsDigit).ToArray());
+
+        var  sep      = _decimalSep;
+        bool sepSeen  = false;
+        int  decimals = 0;
+        var  sb       = new System.Text.StringBuilder();
+        foreach (var c in raw)
+        {
+            if (char.IsDigit(c))
+            {
+                if (sepSeen && decimals >= _effectivePlaces) continue;
+                sb.Append(c);
+                if (sepSeen) decimals++;
+            }
+            else if (c == sep && !sepSeen)
+            {
+                sb.Append(c);
+                sepSeen = true;
+            }
+        }
+        return sb.ToString();
+    }
+
+    private TValue ParseValue(string s)
+    {
+        if (string.IsNullOrEmpty(s) || s == _decimalSep.ToString()) return default!;
+        try { return (TValue)Convert.ChangeType(s, typeof(TValue), CultureInfo.CurrentCulture); }
+        catch { return default!; }
+    }
+
+    public void Validate() => _baseInput?.Validate();
+
+    public void Reset()
+    {
+        _displayValue = string.Empty;
+        _prevValue    = default!;
+        _prevSet      = false;
+        _baseInput?.Reset();
+        StateHasChanged();
+    }
+
+    private async Task HandleBlur(FocusEventArgs args)
+    {
+        // Parse from _displayValue (not Value) — Value lags and would misclassify "5," as empty
+        var parsed = ParseValue(_displayValue);
+        _displayValue = EqualityComparer<TValue>.Default.Equals(parsed, default!)
+            ? string.Empty
+            : FormatValue(parsed);
+        StateHasChanged();
+        if (OnBlur.HasValue)
+            await OnBlur.Value.InvokeAsync(args);
+    }
+
+    private async Task HandleFocus(FocusEventArgs args)
+    {
+        _displayValue = Sanitize(_displayValue);
+        StateHasChanged();
+        if (OnFocus.HasValue)
+            await OnFocus.Value.InvokeAsync(args);
+    }
+
+}

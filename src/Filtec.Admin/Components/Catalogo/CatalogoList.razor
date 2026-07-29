@@ -1,0 +1,75 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Catálogo</h2></div>
+
+    <BaseTable TItem="CatalogItem"
+               Id="Catalogo"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(i => i.Id.ToString())"
+               @bind-Selected="_selected"
+               OnView="@(i => _modal!.OpenView(i))"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               DeleteLabel="@(i => i.Nombre)">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="LoadData" />
+        </FilterContent>
+    </BaseTable>
+
+    <CatalogoModal @ref="_modal" />
+
+</div>
+
+@code {
+    [Inject] private ICatalogoService _service  { get; set; } = default!;
+    [Inject] private SearchTagsState  _state    { get; set; } = default!;
+    [Inject] private MessageService   _message  { get; set; } = default!;
+
+    private List<CatalogItem>               _items   = [];
+    private bool                             _loading = true;
+    private CatalogItem?                     _selected;
+    private CatalogoModal?                   _modal;
+    private List<BaseTableColumn<CatalogItem>> _columns = [];
+
+    protected override void OnInitialized()
+    {
+        _columns =
+        [
+            new() { Title = "Tipo",         GetValue = i => i.Tipo,        Fixed = "left",  Width = "130px" },
+            new() { Title = "Nombre",       Property = i => i.Nombre,      Fixed = "left",  Width = "200px", Sortable = true },
+            new() { Title = "Precio Com.",  Property = i => i.PrecioCom,   Type = ColumnType.Currency, Width = "130px" },
+            new() { Title = "Precio Venta", Property = i => i.PrecioVenta, Type = ColumnType.Currency, Width = "130px" },
+            new() { Title = "Descuentos",   Property = i => i.Descuentos,  Type = ColumnType.Number, Width = "110px" },
+        ];
+    }
+
+    protected override async Task OnInitializedAsync()
+        => await LoadData([]);
+
+    // The tag filter currently in effect. Refrescar reuses it: passing [] instead silently threw the
+    // user's filter away and reloaded the whole list.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items = await _service.GetListAsync(tagIds);
+        }
+        catch
+        {
+            // Catálogo is the landing module, so a silent failure here looked like an empty catalogue
+            // — indistinguishable from a working app with nothing in it.
+            _items = [];
+            await _message.Error("Error al cargar el catálogo.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

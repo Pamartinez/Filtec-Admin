@@ -1,0 +1,20 @@
+::deep .ant-select { width: 100%; }
+
+::deep .ant-form-item {
+    margin-bottom: 12px;
+}
+
+.ing-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Base .price-stat / -label / -value come from the global base in app.css.
+   Modifier: shrink to content + align to the bottom-right of its grid cell
+   instead of stretching across the full 1fr column. */
+.price-stat {
+    justify-self: end;
+    align-self: end;
+}
+

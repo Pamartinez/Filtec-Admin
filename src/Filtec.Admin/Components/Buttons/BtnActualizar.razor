@@ -1,0 +1,10 @@
+<ActionButton CssClass="btn-edit" Id="@Id" Disabled="@Disabled" Loading="@Loading" ImageSrc="@Images.Edit" OnClick="OnClick">
+    Actualizar
+</ActionButton>
+
+@code {
+    [Parameter] public EventCallback OnClick  { get; set; }
+    [Parameter] public bool          Disabled { get; set; }
+    [Parameter] public bool          Loading  { get; set; }
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+}

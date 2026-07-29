@@ -1,0 +1,25 @@
+/* Custom From/To date-range filter panel shown inside the Fecha column filter dropdown. */
+.ausencia-date-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    min-width: 220px;
+}
+
+.ausencia-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ausencia-date-field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.65);
+}
+
+.ausencia-date-actions {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -1,0 +1,13 @@
+<Tabs Size="@TabSize.Large"
+      Class="app-nav-tabs"
+      Type="TabType.Card"
+      HideAdd="true"
+      @attributes="AdditionalAttributes">
+    @ChildContent
+</Tabs>
+
+@code {
+    [Parameter] public RenderFragment?            ChildContent          { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)]
+    public         Dictionary<string, object>?    AdditionalAttributes  { get; set; }
+}

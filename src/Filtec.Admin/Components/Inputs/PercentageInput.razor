@@ -1,0 +1,116 @@
+@using System.Globalization
+@implements IDisposable
+
+<div data-numeric-input
+     data-decimal-sep="@(_decimalSep.ToString())"
+     data-decimal-places="@DecimalPlaces.ToString()">
+    <BaseInput Value="@_displayValue"
+               ValueChanged="@HandleValueChanged"
+               OuterExpression="@ValueExpression"
+               OuterValue="@((object?)Value)"
+               Label="@Label"
+               Required="@Required"
+               Suffix="@_suffix"
+               @ref="_baseInput" />
+</div>
+
+@code {
+    [Parameter] public double                    Value           { get; set; }
+    [Parameter] public EventCallback<double>     ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<double>>? ValueExpression { get; set; }
+    [Parameter] public string                    Label           { get; set; } = string.Empty;
+    [Parameter] public bool                      Required        { get; set; }
+    [Parameter] public int                       DecimalPlaces   { get; set; } = 2;
+
+    [CascadingParameter] private EditContext? _editContext { get; set; }
+
+    private BaseInput?   _baseInput;
+    private string       _displayValue = string.Empty;
+    private double       _prevValue;
+    private bool         _prevSet;
+    private EditContext? _prevEditContext;
+
+    private char _decimalSep => CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
+
+    private static readonly RenderFragment _suffix = b => b.AddContent(0, "%");
+
+    public IReadOnlyList<string> Errors => _baseInput?.Errors ?? [];
+
+    protected override void OnParametersSet()
+    {
+        if (_prevSet && Value == _prevValue) return;
+        _prevSet      = true;
+        _prevValue    = Value;
+        _displayValue = Value == 0
+            ? "0"
+            : Math.Round(Value * 100, DecimalPlaces).ToNumberFormat();
+
+        if (_prevEditContext == _editContext) return;
+
+        if (_prevEditContext is not null)
+            _prevEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
+
+        if (_editContext is not null)
+            _editContext.OnValidationStateChanged += HandleValidationStateChanged;
+
+        _prevEditContext = _editContext;
+    }
+
+    private void HandleValidationStateChanged(object? sender, ValidationStateChangedEventArgs _)
+        => _baseInput?.Validate();
+
+    private async Task HandleValueChanged(string raw)
+    {
+        _displayValue = Sanitize(raw);
+        var display   = ParseDisplay(_displayValue);
+        _prevValue    = display == 0 ? 0 : Math.Round(display / 100, DecimalPlaces + 2);
+        await ValueChanged.InvokeAsync(_prevValue);
+    }
+
+    private string Sanitize(string raw)
+    {
+        var  sep      = _decimalSep;
+        bool sepSeen  = false;
+        int  decimals = 0;
+        var  sb       = new System.Text.StringBuilder();
+        foreach (var c in raw)
+        {
+            if (char.IsDigit(c))
+            {
+                if (sepSeen && decimals >= DecimalPlaces) continue;
+                sb.Append(c);
+                if (sepSeen) decimals++;
+            }
+            else if (c == sep && !sepSeen)
+            {
+                sb.Append(c);
+                sepSeen = true;
+            }
+        }
+        return sb.ToString();
+    }
+
+    private double ParseDisplay(string s)
+    {
+        if (string.IsNullOrEmpty(s) || s == _decimalSep.ToString()) return 0;
+        try { return double.Parse(s, CultureInfo.CurrentCulture); }
+        catch { return 0; }
+    }
+
+    public void Validate() => _baseInput?.Validate();
+
+    public void Reset()
+    {
+        _displayValue = string.Empty;
+        _prevValue    = 0;
+        _prevSet      = false;
+        _baseInput?.Reset();
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        if (_editContext is not null)
+            _editContext.OnValidationStateChanged -= HandleValidationStateChanged;
+    }
+}

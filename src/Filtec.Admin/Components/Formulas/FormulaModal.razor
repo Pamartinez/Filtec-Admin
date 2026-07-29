@@ -1,0 +1,328 @@
+@inherits ModalBase<Formula, FormulaFormModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Formulas"
+           Title="@(_editing is null ? "Agregar Fórmula" : "Actualizar Fórmula")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="860">
+
+    <Form Model="_model" @ref="_form" Layout="@FormLayout.Vertical">
+
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+
+        <FormItem Label="Descripción">
+            <TextArea @bind-Value="_model.Description" AutoSize="true" MinRows="2" MaxLength="3000" />
+        </FormItem>
+
+        <p class="row-label">Cantidad de salida</p>
+        <div class="formula-row">
+            <div class="cantidad-col">
+                <DoubleInput Value="_model.Amount"
+                             ValueChanged="@(v => { _model.Amount = v; RecalculatePrices(); })"
+                             ValueExpression="@(() => _model.Amount)"
+                             Label="Cantidad:"
+                             Required
+                             @ref="_amountInput" />
+            </div>
+            <FormItem Label="Tipo:">
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitTypesList"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitOf"
+                        OnSelectedItemChanged="OnUnitTypeChanged" />
+            </FormItem>
+            <FormItem Label="Medida:">
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitSymbols"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitSymbol" />
+            </FormItem>
+            <PriceStat Label="Costo" Value="@_cost.AsCRC()" Modifier="costo-inline" />
+            <span class="formula-row-spacer"></span>
+        </div>
+
+        <AppTabs>
+
+            <TabPane Key="articulos" Tab="Materiales">
+                <div class="@("ingredients-group" + (_ingredientsHasError ? " has-error" : ""))">
+                    <BaseTable TItem="MaterialItem"
+                               Id="Ingrediente"
+                               @key="_ingredientTableKey"
+                               @ref="_ingredientTable"
+                               Columns="_ingredientColumns"
+                               Data="_ingredients"
+                               Loading="@(_baseModal?.IsSaving ?? false)"
+                               AutoHeight="false"
+                               RowKey="@(i => i.MaterialId.ToString() + i.UnitSymbol)"
+                               @bind-Selected="_selectedIngredient"
+                               OnNew="OpenIngredientAdd"
+                               OnEdit="OpenIngredientEdit"
+                               OnDelete="HandleIngredientDelete"
+                               DeleteLabel="@(i => i.Name ?? i.MaterialId.ToString())" />
+                </div>
+            </TabPane>
+
+            <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
+                <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
+                             @bind-NewNames="_newTagNames"
+                             AllTags="_allTags" />
+            </TabPane>
+
+        </AppTabs>
+
+    </Form>
+
+    <IngredientModal @ref="_ingredientModal" OnSaved="HandleIngredientSaved" />
+
+</BaseModal>
+
+@code {
+
+    [Inject] private IFormulasService    _formulasService   { get; set; } = default!;
+    [Inject] private IMaterialesService  _materialesService { get; set; } = default!;
+    [Inject] private ISearchTagsServices _searchTagService  { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitOfTypes       { get; set; } = default!;
+    [Inject] private SearchTagsState     _tagsState         { get; set; } = default!;
+
+    [Parameter] public EventCallback<Formula> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Formula> OnUpdated { get; set; }
+
+    private bool _ingredientsHasError;
+
+    private BaseInput?  _nameInput;
+    private DoubleInput? _amountInput;
+
+    private List<MaterialItem>  _ingredients       = [];
+    private MaterialItem?       _selectedIngredient;
+    private MaterialItem?       _editingIngredient;
+    private int                 _ingredientTableKey;
+    private BaseTable<MaterialItem>? _ingredientTable;
+    private IngredientModal?         _ingredientModal;
+
+    private TagSelector?     _tagSelector;
+    private List<SearchTag>  _allTags        = [];
+    private List<Guid>       _selectedTagIds = [];
+    private List<string>     _newTagNames    = [];
+
+    private List<Material>   _allMaterials = [];
+    private List<SearchTag>  _materialTags = [];
+
+    private List<UnitItem> _unitTypesList = [];
+    private List<UnitItem> _unitSymbols   = [];
+
+    private double _cost;
+
+    private List<BaseTableColumn<MaterialItem>> _ingredientColumns = [];
+
+    protected override void OnInitialized()
+    {
+        _unitTypesList = _unitOfTypes.GetUnitTypes().ToUnitItems();
+
+        _ingredientColumns =
+        [
+            new() { Title = "Nombre",   Property = i => i.Name,       Width = "200px", Sortable = false },
+            new() { Title = "Medida",   GetValue = i => _unitOfTypes.GetUnitOfSymbolDisplayName(i.UnitOf ?? "", i.UnitSymbol ?? ""), Width = "110px", Sortable = false },
+            new() { Title = "Cantidad", Property = i => i.Amount,      Type = ColumnType.Number, Width = "110px", Sortable = false },
+            new() { Title = "Precio",   GetValue = i => i.Price.ToRoundUp(i.Round).AsCRC(), Type = ColumnType.Text, Width = "130px", Sortable = false },
+        ];
+    }
+
+    public override void OpenAdd()
+    {
+        _editing             = null;
+        _model               = new FormulaFormModel();
+        _ingredients         = [];
+        _selectedTagIds      = [];
+        _newTagNames         = [];
+        _selectedIngredient  = null;
+        _editingIngredient   = null;
+        _ingredientsHasError = false;
+        _allTags             = _tagsState.Tags;
+        _cost                = 0;
+        InitUnitType();
+        StateHasChanged();
+        _baseModal!.Open();
+        _ = LoadForOpenAsync();
+    }
+
+    public override void OpenEdit(Formula formula)
+    {
+        _editing             = formula;
+        _model               = FormulaFormModel.From(formula);
+        _ingredients         = formula.Materials.ToList();
+        _selectedTagIds      = formula.SearchTagsIds.ToList();
+        _newTagNames         = [];
+        _selectedIngredient  = null;
+        _editingIngredient   = null;
+        _ingredientsHasError = false;
+        _allTags             = _tagsState.Tags;
+        _unitSymbols         = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(formula.UnitOf) ?? []).ToUnitItems();
+        _cost                = formula.Cost;
+        StateHasChanged();
+        _baseModal!.Open();
+        _ = LoadForOpenAsync();
+    }
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        _amountInput?.Validate();
+        var errors           = (_nameInput?.Errors ?? [])
+                               .Concat(_amountInput?.Errors ?? [])
+                               .ToList();
+        _ingredientsHasError = !_ingredients.Any();
+        if (_ingredientsHasError)
+            errors.Add("Debe agregar al menos un ingrediente.");
+        return errors;
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var allTagIds = await _tagSelector!.ResolveAsync();
+
+        var formula = new Formula
+        {
+            Id             = _editing?.Id ?? Guid.Empty,
+            Name           = _model.Name,
+            Description    = _model.Description,
+            Amount         = _model.Amount,
+            UnitOf         = _model.UnitOf,
+            UnitSymbol     = _model.UnitSymbol,
+            Cost           = _cost,
+            Materials      = _ingredients,
+            SearchTagsIds  = allTagIds,
+            CreateDateTime = _editing?.CreateDateTime ?? default
+        };
+
+        if (_editing is null)
+        {
+            var result = await _formulasService.AddAsync(formula);
+            if (result.Success) await OnAdded.InvokeAsync(formula);
+            return result;
+        }
+        else
+        {
+            var result = await _formulasService.UpdateAsync(formula);
+            if (result.Success) await OnUpdated.InvokeAsync(formula);
+            return result;
+        }
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        _model               = new FormulaFormModel { UnitOf = _model.UnitOf, UnitSymbol = _model.UnitSymbol };
+        _ingredients         = [];
+        _selectedTagIds      = [];
+        _newTagNames         = [];
+        _selectedIngredient  = null;
+        _editingIngredient   = null;
+        _ingredientsHasError = false;
+        _ingredientTableKey++;
+        _cost                = 0;
+        _form!.Reset();
+    }
+
+    private async Task LoadForOpenAsync()
+    {
+        await LoadMaterialsAsync();
+        RecalculatePrices();
+        StateHasChanged();
+        await Task.Delay(400);
+        if (_ingredientTable is not null)
+            await _ingredientTable.RecalculateAsync();
+    }
+
+    private async Task LoadMaterialsAsync()
+    {
+        var materialsTask = _materialesService.GetListAsync();
+        var tagIdsTask    = _materialesService.GetAllTagsAsync();
+        await Task.WhenAll(materialsTask, tagIdsTask);
+        _allMaterials = materialsTask.Result;
+        var tagIds    = tagIdsTask.Result;
+        _materialTags = tagIds.Count == 0 ? [] : await _searchTagService.GetListAsync(tagIds);
+    }
+
+    private void InitUnitType()
+    {
+        if (_unitTypesList.Count == 0) return;
+        var first         = _unitTypesList.First();
+        _model.UnitOf     = first.Key;
+        _unitSymbols      = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(first.Key) ?? []).ToUnitItems();
+        _model.UnitSymbol = _unitSymbols.FirstOrDefault()?.Key ?? "";
+    }
+
+    private void OnUnitTypeChanged(UnitItem selected)
+    {
+        _unitSymbols      = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(selected.Key) ?? []).ToUnitItems();
+        _model.UnitSymbol = _unitSymbols.FirstOrDefault()?.Key ?? "";
+    }
+
+
+    private void RecalculatePrices()
+    {
+        _cost = _ingredients.Sum(i => i.Price);
+    }
+
+    private void OpenIngredientAdd()
+    {
+        _editingIngredient = null;
+        _ingredientModal!.OpenAdd(_allMaterials, _materialTags);
+    }
+
+    private void OpenIngredientEdit(MaterialItem ingredient)
+    {
+        _editingIngredient = ingredient;
+        _ingredientModal!.OpenEdit(ingredient, _allMaterials);
+    }
+
+    private void HandleIngredientSaved(MaterialItem ingredient)
+    {
+        if (_editingIngredient is null)
+        {
+            var existing = _ingredients.FirstOrDefault(
+                i => i.MaterialId == ingredient.MaterialId && i.UnitSymbol == ingredient.UnitSymbol);
+
+            if (existing is not null)
+            {
+                existing.Amount += ingredient.Amount;
+                existing.Price  += ingredient.Price;
+                existing.Round   = ingredient.Round;
+            }
+            else
+            {
+                _ingredients.Add(ingredient);
+            }
+        }
+        else
+        {
+            var idx = _ingredients.IndexOf(_editingIngredient);
+            if (idx >= 0) _ingredients[idx] = ingredient;
+            _editingIngredient = null;
+        }
+
+        if (_ingredientsHasError && _ingredients.Any())
+            _ingredientsHasError = false;
+
+        _ingredientTableKey++;
+        RecalculatePrices();
+        StateHasChanged();
+    }
+
+    private Task<bool> HandleIngredientDelete(MaterialItem item)
+    {
+        _ingredients.Remove(item);
+        if (ReferenceEquals(_selectedIngredient, item)) _selectedIngredient = null;
+        _ingredientTableKey++;
+        RecalculatePrices();
+        StateHasChanged();
+        return Task.FromResult(true);
+    }
+}

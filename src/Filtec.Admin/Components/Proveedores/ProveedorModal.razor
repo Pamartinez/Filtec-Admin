@@ -1,0 +1,275 @@
+@inherits ModalBase<Supplier, SupplierFormModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Proveedores"
+           Title="@(_editing is null ? "Agregar Proveedor" : "Actualizar Proveedor")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="700">
+
+    <Form Model="_model" @ref="_form">
+
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+
+        <FormItem Label="Descripción">
+            <TextArea @bind-Value="_model.Description" AutoSize="true" MinRows="3" MaxLength="3000" />
+        </FormItem>
+
+        <div class="horario-row @(_hoursHasError ? "has-error" : "")">
+            <FormItem Label="De">
+                <TimepickerUI.Blazor.TimePicker @bind-Value="StartTimeStr"
+                                                ClockType="TimepickerUI.Blazor.TimePickerClockType.TwelveHour" />
+            </FormItem>
+            <FormItem Label="Hasta">
+                <TimepickerUI.Blazor.TimePicker @bind-Value="EndTimeStr"
+                                                ClockType="TimepickerUI.Blazor.TimePickerClockType.TwelveHour" />
+            </FormItem>
+        </div>
+
+        <FormItem Label="Días de semana" Required>
+            <div class="days-group @(_daysHasError ? "has-error" : "")">
+                @foreach (var opt in _dayOptions)
+                {
+                    <Checkbox Value="@_selectedDays.Contains(opt.Value)"
+                              ValueChanged="@(v => ToggleDay(opt.Value, v))">@opt.Label</Checkbox>
+                }
+            </div>
+        </FormItem>
+
+    </Form>
+
+    <AppTabs>
+        <TabPane Key="contactos" Tab="Contactos">
+            <div class="contacts-group @(_contactsHasError ? "has-error" : "")">
+                <BaseTable TItem="SupplierContact" Id="Contacto" @key="_contactTableKey" @ref="_contactTable"
+                           Columns="_contactColumns"
+                           Data="_contacts"
+                           Loading="@(_baseModal?.IsSaving ?? false)"
+                           AutoHeight="false"
+                           RowKey="ContactKey"
+                           OnNew="@(() => _contactModal!.OpenAdd())"
+                           OnEdit="@(c => _contactModal!.OpenEdit(c))"
+                           OnDelete="@HandleContactDelete"
+                           DeleteLabel="@(c => c.Name)" />
+            </div>
+        </TabPane>
+
+        <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
+            <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
+                         @bind-NewNames="_newTagNames"
+                         AllTags="_state.Tags" />
+        </TabPane>
+    </AppTabs>
+
+    <ContactModal @ref="_contactModal" OnSave="HandleContactSave" />
+
+</BaseModal>
+
+@code {
+    [Inject] private ISuppliersServices  _service { get; set; } = default!;
+    [Inject] private SearchTagsState     _state   { get; set; } = default!;
+
+    [Parameter] public EventCallback<Supplier> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Supplier> OnUpdated { get; set; }
+
+    private bool _daysHasError;
+    private bool _contactsHasError;
+    private bool _hoursHasError;
+
+    private BaseInput? _nameInput;
+    private DateTime   _startTime;
+    private DateTime   _endTime;
+
+    private HashSet<string> _selectedDays = [];
+
+    private List<SupplierContact>       _contacts        = [];
+    private ContactModal?               _contactModal;
+    private int                         _contactTableKey;
+    private BaseTable<SupplierContact>? _contactTable;
+
+    private TagSelector?  _tagSelector;
+    private List<Guid>   _selectedTagIds = [];
+    private List<string> _newTagNames    = [];
+
+    private record DayOption(string Value, string Label);
+    private static readonly DayOption[] _dayOptions =
+        Enum.GetValues<DayOfWeek>()
+            .OrderBy(d => d == DayOfWeek.Sunday ? 7 : (int)d)
+            .Select(d => { var n = CultureInfo.DefaultThreadCurrentCulture.DateTimeFormat.GetDayName(d); return new DayOption(d.ToString(), char.ToUpper(n[0]) + n[1..]); })
+            .ToArray();
+
+    private static readonly List<BaseTableColumn<SupplierContact>> _contactColumns =
+    [
+        new() { Title = "Nombre",   Property = c => c.Name  },
+        new() { Title = "Teléfono", Property = c => c.Phone },
+        new() { Title = "Correo",   Property = c => c.Email },
+    ];
+
+    /// <summary>
+    /// Row key for the contacts grid. Deliberately NOT <c>SupplierId</c>: every contact of one
+    /// supplier carries the same value, so AntDesign saw N rows under a single key and rendered only
+    /// the last — a saved contact was invisible while another appeared twice. <c>SupplierContact</c>
+    /// has no per-row id, so the row's own values are the key.
+    /// </summary>
+    private static string ContactKey(SupplierContact c) => $"{c.Name}|{c.Phone}|{c.Email}";
+
+    protected override void OnOpenAdd()
+    {
+        _contacts         = [];
+        _contactTableKey++;
+        _selectedTagIds   = [];
+        _newTagNames      = [];
+        _startTime        = DateTime.Today.AddHours(8);
+        _endTime          = DateTime.Today.AddHours(17);
+        _selectedDays     = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+        _daysHasError     = false;
+        _contactsHasError = false;
+        _hoursHasError    = false;
+        _ = RecalculateContactTableAsync();
+    }
+
+    protected override void OnOpenEdit(Supplier supplier)
+    {
+        _model = new() { Name = supplier.Name, Description = supplier.Description };
+        _contacts         = supplier.SupplierContact?.ToList() ?? [];
+        _contactTableKey++;
+        _startTime        = DateTime.Today.Add(supplier.StartWorkingHours);
+        _endTime          = DateTime.Today.Add(supplier.EndWorkingHours);
+        _selectedDays     = string.IsNullOrWhiteSpace(supplier.DaysOfWeek)
+            ? []
+            : supplier.DaysOfWeek.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                      .Select(d => d.Trim())
+                      .ToHashSet();
+        _selectedTagIds   = supplier.SearchTagsIds?.ToList() ?? [];
+        _newTagNames      = [];
+        _daysHasError     = false;
+        _contactsHasError = false;
+        _hoursHasError    = false;
+        _ = RecalculateContactTableAsync();
+    }
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        var errors        = (_nameInput?.Errors ?? []).ToList();
+        _daysHasError     = !_selectedDays.Any();
+        _contactsHasError = !_contacts.Any();
+        _hoursHasError    = _startTime.TimeOfDay >= _endTime.TimeOfDay;
+        if (_hoursHasError)    errors.Add("La hora De debe ser menor que la hora Hasta.");
+        if (_daysHasError)     errors.Add("Debe seleccionar al menos un día.");
+        if (_contactsHasError) errors.Add("Debe agregar al menos un contacto.");
+        return errors;
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var allTagIds = await _tagSelector!.ResolveAsync();
+
+        var item = new Supplier
+        {
+            Id                = _editing?.Id ?? Guid.Empty,
+            Name              = _model.Name,
+            Description       = _model.Description,
+            StartWorkingHours = _startTime.TimeOfDay,
+            EndWorkingHours   = _endTime.TimeOfDay,
+            DaysOfWeek        = string.Join(',', _selectedDays),
+            SupplierContact   = _contacts.ToList(),
+            SearchTagsIds     = allTagIds,
+            CreateDateTime    = _editing?.CreateDateTime ?? default
+        };
+
+        if (_editing is null)
+        {
+            var result = await _service.AddAsync(item);
+            if (result.Success) await OnAdded.InvokeAsync(item);
+            return result;
+        }
+        else
+        {
+            var result = await _service.UpdateAsync(item);
+            if (result.Success) await OnUpdated.InvokeAsync(item);
+            return result;
+        }
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        _model          = new();
+        _contacts       = [];
+        _selectedTagIds = [];
+        _newTagNames    = [];
+        _startTime      = DateTime.Today.AddHours(8);
+        _endTime        = DateTime.Today.AddHours(17);
+        // _selectedDays intentionally NOT reset — the day selection persists between records by design
+        _daysHasError     = false;
+        _contactsHasError = false;
+        _hoursHasError    = false;
+        _form!.Reset();
+    }
+
+    private async Task RecalculateContactTableAsync()
+    {
+        await Task.Delay(400);
+        if (_contactTable is not null)
+            await _contactTable.RecalculateAsync();
+    }
+
+    private void HandleContactSave(SupplierContact contact)
+    {
+        if (!_contacts.Contains(contact))
+            _contacts.Add(contact);
+        if (_contactsHasError && _contacts.Any())
+            _contactsHasError = false;
+        StateHasChanged();
+    }
+
+    private Task<bool> HandleContactDelete(SupplierContact contact)
+    {
+        _contacts.Remove(contact);
+        StateHasChanged();
+        return Task.FromResult(true);
+    }
+
+    // String bridge for TimepickerUI.Blazor.TimePicker (binds "hh:mm tt", e.g. "08:00 AM").
+    // Backing DateTime fields keep the existing validation + Supplier TimeOfDay mapping.
+    private string StartTimeStr
+    {
+        get => _startTime.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+        set => SetTime(value, ref _startTime);
+    }
+
+    private string EndTimeStr
+    {
+        get => _endTime.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+        set => SetTime(value, ref _endTime);
+    }
+
+    private void SetTime(string value, ref DateTime target)
+    {
+        if (DateTime.TryParseExact(value, "hh:mm tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+        {
+            target = DateTime.Today.Add(dt.TimeOfDay);
+            ClearHoursErrorIfValid();
+        }
+    }
+
+    // Mirror the days/contacts pattern: the hours error is only *set* on Save
+    // (Validate); changing a time merely *clears* it once the range is valid.
+    private void ClearHoursErrorIfValid()
+    {
+        if (_hoursHasError && _startTime.TimeOfDay < _endTime.TimeOfDay)
+            _hoursHasError = false;
+    }
+
+    private void ToggleDay(string day, bool isChecked)
+    {
+        if (isChecked) _selectedDays.Add(day);
+        else           _selectedDays.Remove(day);
+
+        if (_daysHasError && _selectedDays.Any())
+            _daysHasError = false;
+    }
+}

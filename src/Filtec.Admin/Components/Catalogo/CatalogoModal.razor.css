@@ -1,0 +1,175 @@
+/* ── Design tokens (scoped) ───────────────────────────────────────────── */
+.cd {
+    --cd-text:    #0f172a;
+    --cd-muted:   #64748b;
+    --cd-border:  #eef0f4;
+    --cd-surface: #f8fafc;
+    --cd-accent:  #1890ff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--cd-text);
+}
+
+.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.cd-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cd-name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cd-text);
+}
+
+.cd-tag {
+    flex: none;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.cd-tag-prod {
+    color: #1890ff;
+    background: #e6f4ff;
+}
+
+.cd-tag-pres {
+    color: #389e0d;
+    background: #f6ffed;
+}
+
+.cd-desc {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--cd-muted);
+}
+
+/* ── KPI stat cards ───────────────────────────────────────────────────────
+   Cards use the shared global .price-stat (featured one carries .is-info).
+   Only the grid layout is owned here. */
+.cd-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* ── Detail rows ──────────────────────────────────────────────────────── */
+.cd-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 2px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--cd-border);
+}
+
+.cd-row:last-child {
+    border-bottom: none;
+}
+
+.cd-row-label {
+    color: var(--cd-muted);
+}
+
+.cd-row-value {
+    font-weight: 500;
+    text-align: right;
+    color: var(--cd-text);
+}
+
+/* ── Discounts ────────────────────────────────────────────────────────── */
+.cd-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cd-text);
+}
+
+.cd-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--cd-surface);
+    border: 1px solid var(--cd-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cd-muted);
+}
+
+.cd-disc {
+    border: 1px solid var(--cd-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cd-disc-head,
+.cd-disc-row {
+    display: grid;
+    grid-template-columns: 1fr 110px 120px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+.cd-disc-head {
+    background: var(--cd-surface);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cd-muted);
+}
+
+.cd-disc-row {
+    font-size: 14px;
+    border-top: 1px solid var(--cd-border);
+    transition: background 0.15s ease;
+}
+
+.cd-disc-row:hover {
+    background: #fafcff;
+}
+
+.cd-disc-qty {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.cd-ta-c { text-align: center; }
+.cd-ta-r { text-align: right; }
+
+.cd-pill {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: #f0f5ff;
+    color: #2f54eb;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}

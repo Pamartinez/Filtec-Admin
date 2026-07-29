@@ -1,0 +1,14 @@
+@* Sizing classes live in global app.css — scoped parent styles need ::deep to reach here. *@
+
+<img src="@Src" class="@Class" alt="@Alt" @attributes="Extra" />
+
+@code {
+    [Parameter, EditorRequired] public string Src { get; set; } = "";
+    [Parameter] public string Class { get; set; } = "";
+
+    /// <summary>Empty = decorative. Set only when the icon adds meaning.</summary>
+    [Parameter] public string Alt { get; set; } = "";
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? Extra { get; set; }
+}

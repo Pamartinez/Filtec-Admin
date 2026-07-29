@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Filtec.Services\Filtec.Services.csproj" />
+    <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
+    <ProjectReference Include="..\Filtec.Converters\Filtec.Converters.csproj" />
+    <!-- The JSON backend is what the QA environment runs on, and it diverged from SQL in ways only a
+         direct test catches (update/delete return values, login casing). -->
+    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
+  </ItemGroup>
+</Project>

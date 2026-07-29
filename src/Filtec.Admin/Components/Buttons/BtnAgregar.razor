@@ -1,0 +1,11 @@
+<ActionButton CssClass="btn-add" Id="@Id" Disabled="@Disabled" Loading="@Loading" Size="@Size" ImageSrc="@Images.Add" OnClick="OnClick">
+    Agregar
+</ActionButton>
+
+@code {
+    [Parameter] public EventCallback OnClick  { get; set; }
+    [Parameter] public bool          Disabled { get; set; }
+    [Parameter] public bool          Loading  { get; set; }
+    [Parameter] public string        Size     { get; set; } = ButtonSize.Large;
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+}

@@ -1,0 +1,33 @@
+.planilla-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.planilla-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.planilla-label {
+    font-weight: 500;
+}
+
+.planilla-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Text needs 4.5:1, so this is the darker red — #ff4d4f is only 3.27:1 and
+   stays in use for borders and fills, where 3:1 is enough. */
+.planilla-error {
+    color: #cf1322;
+    font-size: 13px;
+}
+
+/* AntDesign DatePicker renders its own markup — reach it with ::deep. */
+.planilla-modal ::deep .planilla-datepicker {
+    width: 100%;
+}

@@ -1,0 +1,19 @@
+::deep .btn-exit  { background-color: var(--btn-danger) !important; }
+
+.modal-close-icon { width: 28px; height: 28px; }
+
+.ask-another-text {
+    margin-right: 12px;
+    font-size:    14px;
+    line-height:  32px;
+}
+
+::deep .btn-exit .btn-icon,
+::deep .btn-add  .btn-icon,
+::deep .btn-edit .btn-icon {
+    width:          24px;
+    height:         24px;
+    vertical-align: middle;
+    margin-right:   4px;
+}
+

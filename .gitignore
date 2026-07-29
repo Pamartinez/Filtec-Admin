@@ -3,3 +3,12 @@
 .vs/
 *.msi
 [Dd]ebug/
+node_modules/
+qa-screenshots/
+qa/test-results/
+qa/qa-report/
+qa/.run/
+/DataBase/
+
+# Machine-specific VS per-user project settings
+*.csproj.user

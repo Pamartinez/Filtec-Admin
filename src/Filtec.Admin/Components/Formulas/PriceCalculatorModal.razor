@@ -1,0 +1,66 @@
+<BaseModal @ref="_baseModal"
+           Id="FormulaPrecio"
+           Title="Calcular Precio"
+           ReadOnly="true"
+           Width="480">
+
+    <div class="calc-formula">
+        <span class="calc-formula-name">@_name</span>
+        <div class="calc-base-cost">
+            <span class="calc-base-cost-label">Costo base</span>
+            <span class="calc-base-cost-value">@_cost.AsCRC()</span>
+        </div>
+    </div>
+
+    <Form Model="_model">
+        <div class="calc-row">
+            <DoubleInput Value="_model.Factor"
+                         ValueChanged="@((double v) => _model.Factor = v)"
+                         ValueExpression="@(() => _model.Factor)"
+                         Label="Factor"/>
+
+            <div class="calc-btn-wrap">
+                <ActionButton CssClass="btn-calc"
+                              Id="FormulaPrecio-calcular"
+                              ImageSrc="@Images.Calculator"
+                              OnClick="Calculate">
+                    Calcular
+                </ActionButton>
+            </div>
+        </div>
+
+        <div class="calc-result">
+            <PriceStat Label="Nuevo Precio" Value="@_newPrice.AsCRC()" Modifier="price-stat--bar" />
+        </div>
+    </Form>
+
+</BaseModal>
+
+@code {
+
+    private BaseModal? _baseModal;
+
+    private string _name = string.Empty;
+    private double _cost;
+    private double _newPrice;
+
+    private readonly CalcModel _model = new();
+
+    public void Open(Formula formula)
+    {
+        _name         = formula.Name;
+        _cost         = formula.Cost;
+        _model.Factor = 1;
+        _newPrice     = formula.Cost;
+        StateHasChanged();
+        _baseModal!.Open();
+    }
+
+    private void Calculate()
+        => _newPrice = FormulaHelper.ApplyFactor(_cost, _model.Factor);
+
+    private sealed class CalcModel
+    {
+        public double Factor { get; set; } = 1;
+    }
+}

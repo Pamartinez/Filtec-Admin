@@ -1,0 +1,104 @@
+@inject ICatalogoService _service
+
+<BaseModal @ref="_baseModal"
+           ReadOnly="true"
+           Id="Catalogo"
+           Title="Detalle del catálogo"
+           Width="600">
+
+    @if (_loading)
+    {
+        <Skeleton Active="true" Paragraph="true" Title="false" />
+    }
+    else if (_detail is not null)
+    {
+        <div class="cd">
+
+            @* ── Hero ───────────────────────────────────────────── *@
+            <div class="cd-hero">
+                <div class="cd-hero-top">
+                    <h3 class="cd-name">@_detail.Nombre</h3>
+                    <span class="cd-tag @(_detail.EsProducto ? "cd-tag-prod" : "cd-tag-pres")">@_detail.Tipo</span>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(_detail.Descripcion))
+                {
+                    <p class="cd-desc">@_detail.Descripcion</p>
+                }
+            </div>
+
+            @* ── Key metrics ───────────────────────────────────── *@
+            <div class="cd-stats">
+                <PriceStat Label="Precio de venta" Value="@_detail.PrecioVenta.AsCRC()" Modifier="is-info" />
+                <PriceStat Label=@(_detail.EsProducto ? "Precio de compra" : "Costo total")
+                           Value="@((_detail.EsProducto ? _detail.PrecioCompra : _detail.CostoTotal).AsCRC())" />
+                <PriceStat Label="Utilidad"
+                           Value="@(_detail.IsProfitPercentage ? _detail.Revenue.AsPercentage() : _detail.Revenue.AsCRC())" />
+                <PriceStat Label="Impuesto" Value="@_detail.Tax.AsPercentage()" />
+            </div>
+
+            @* ── Detail rows ───────────────────────────────────── *@
+            <div class="cd-info">
+                @if (_detail.EsProducto)
+                {
+                    <div class="cd-row"><span class="cd-row-label">Unidad</span><span class="cd-row-value">@Dash(_detail.Unidad)</span></div>
+                    <div class="cd-row"><span class="cd-row-label">Proveedores</span><span class="cd-row-value">@_detail.Proveedores.ToString()</span></div>
+                }
+                else
+                {
+                    <div class="cd-row"><span class="cd-row-label">Fórmula</span><span class="cd-row-value">@Dash(_detail.FormulaNombre)</span></div>
+                    <div class="cd-row"><span class="cd-row-label">Empaque</span><span class="cd-row-value">@Dash(_detail.PackingDisplay)</span></div>
+                    <div class="cd-row"><span class="cd-row-label">Costo fórmula</span><span class="cd-row-value num">@_detail.CostoFormula.AsCRC()</span></div>
+                    <div class="cd-row"><span class="cd-row-label">Costo empaque</span><span class="cd-row-value num">@_detail.CostoEmpaque.AsCRC()</span></div>
+                }
+            </div>
+
+            @* ── Discounts ─────────────────────────────────────── *@
+            @if (_detail.Descuentos.Count > 0)
+            {
+                <div class="cd-section">
+                    <p class="cd-section-title">Descuentos<span class="cd-count">@_detail.Descuentos.Count</span></p>
+                    <div class="cd-disc">
+                        <div class="cd-disc-head">
+                            <span>Cantidad</span>
+                            <span class="cd-ta-c">Descuento</span>
+                            <span class="cd-ta-r">Precio</span>
+                        </div>
+                        @foreach (var d in _detail.Descuentos)
+                        {
+                            <div class="cd-disc-row">
+                                <span class="cd-disc-qty">@FormatRange(d)</span>
+                                <span class="cd-ta-c"><span class="cd-pill">@d.Discount.AsPercentage()</span></span>
+                                <span class="cd-ta-r num">@d.Price.AsCRC()</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+
+</BaseModal>
+
+@code {
+    private BaseModal?     _baseModal;
+    private CatalogDetail? _detail;
+    private bool           _loading;
+
+    public async Task OpenView(CatalogItem item)
+    {
+        _detail  = null;
+        _loading = true;
+        _baseModal!.Open();
+        StateHasChanged();
+
+        _detail  = await _service.GetDetailAsync(item);
+        _loading = false;
+        StateHasChanged();
+    }
+
+    private static string Dash(string? value) => string.IsNullOrWhiteSpace(value) ? "—" : value;
+
+    private static string FormatRange(DiscountItem d) =>
+        d.ToQuantity is null ? $"{d.FromQuantity} +" : $"{d.FromQuantity} – {d.ToQuantity}";
+}

@@ -1,0 +1,343 @@
+@using System.Linq.Expressions
+@typeparam TItem where TItem : class
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject CurrentAccessState Access
+
+<div class="base-table-container" @ref="_container">
+
+    <ListToolbar TItem="TItem"
+                 Id="@Id"
+                 SelectedRow="@_selectedRow"
+                 HasData="@(Data?.Any() == true)"
+                 Loading="@Loading"
+                 OnNew="@OnNew"
+                 OnView="@(OnView.HasDelegate ? EventCallback.Factory.Create(this, () => OnView.InvokeAsync(_selectedRow!)) : default)"
+                 OnEdit="@(OnEdit.HasDelegate ? EventCallback.Factory.Create(this, () => OnEdit.InvokeAsync(_selectedRow!)) : default)"
+                 OnDelete="@(OnDelete is null ? null : DeleteAndClear)"
+                 OnRefresh="@OnRefresh"
+                 DeleteLabel="@DeleteLabel"
+                 OnExport="@OnExport"
+                 LoadingExport="@LoadingExport"
+                 ExtraButtons="@ExtraButtons"
+                 FilterContent="@FilterContent"
+                 CanCreate="@AccessPolicy.CanCreate(Access.Current)"
+                 CanEdit="@AccessPolicy.CanEdit(Access.Current)"
+                 CanDelete="@AccessPolicy.CanDelete(Access.Current)"
+                 CanExport="@AccessPolicy.CanExport(Access.Current)" />
+
+    @if (Loading)
+    {
+        <div class="table-skeleton-wrapper" style="height: @_scrollY;">
+            <Skeleton Active="true" Paragraph="true" Title="false" />
+        </div>
+    }
+    else
+    {
+        <div class="table">
+        <Table TItem="TItem"
+               DataSource="@Data"
+               HidePagination="true"
+               RowKey="@RowKey"
+               ScrollX="@EffectiveScrollX"
+               ScrollY="@_scrollY"
+               OnRow="@OnRow"
+               RowClassName="@GetRowClass">
+
+            @foreach (var col in Columns)
+            {
+                var c = col;
+
+                @if (!c.Hidden)
+                {
+                    @if (c.Property is not null)
+                    {
+                        <PropertyColumn TItem="TItem" TProp="object"
+                                        Property="@c.Property"
+                                        Title="@c.Title"
+                                        Width="@c.Width"
+                                        Fixed="@c.Fixed"
+                                        Align="@c.Align"
+                                        Ellipsis="@c.Ellipsis"
+                                        Sortable="@c.Sortable"
+                                        SorterCompare="@c.SorterCompare"
+                                        @attributes="FilterAttrs(c)"
+                                        ShowSorterTooltip="false">
+                            <CellRender Context="cell">
+                                @if (c.CustomCell is not null)
+                                {
+                                    @c.CustomCell(GetItem(cell.RowData))
+                                }
+                                else
+                                {
+                                    @FormatHelper.Format(cell.FieldValue, c.Type)
+                                }
+                            </CellRender>
+                        </PropertyColumn>
+                    }
+                    else
+                    {
+                        <Column TData="object"
+                                Title="@c.Title"
+                                Width="@c.Width"
+                                Fixed="@c.Fixed"
+                                Align="@c.Align"
+                                Ellipsis="@c.Ellipsis"
+                                Sortable="@c.Sortable"
+                                SorterCompare="@(c.SorterCompare ?? GetDefaultSorter(c.Type))"
+                                @attributes="FilterAttrs(c)"
+                                ShowSorterTooltip="false">
+                            <CellRender Context="cell">
+                                @if (c.CustomCell is not null)
+                                {
+                                    @c.CustomCell(GetItem(cell.RowData))
+                                }
+                                else
+                                {
+                                    @FormatHelper.Format(c.GetValue?.Invoke(GetItem(cell.RowData)), c.Type)
+                                }
+                            </CellRender>
+                        </Column>
+                    }
+                }
+            }
+
+            @if (RowActions is not null)
+            {
+                <ActionColumn Title="" Width="@($"{ActionColumnWidth}px")" Fixed="right">
+                    <CellRender Context="cell">
+                        @RowActions(((RowData<TItem>)cell.RowData).Data)
+                    </CellRender>
+                </ActionColumn>
+            }
+
+            @if (ShowFooter && Data?.Any() == true)
+            {
+                <SummaryRow>
+                    @foreach (var col in Columns.Where(c => !c.Hidden))
+                    {
+                        var c = col;
+                        <SummaryCell>
+                            @if (c.FooterValue is not null && Data is not null)
+                            {
+                                @FormatHelper.Format(c.FooterValue(Data), c.Type)
+                            }
+                        </SummaryCell>
+                    }
+                    @if (RowActions is not null)
+                    {
+                        <SummaryCell></SummaryCell>
+                    }
+                </SummaryRow>
+            }
+        </Table>
+        </div>
+    }
+
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string                        Id             { get; set; } = "";
+    [Parameter, EditorRequired] public List<BaseTableColumn<TItem>> Columns        { get; set; } = [];
+    [Parameter]                 public IEnumerable<TItem>?          Data           { get; set; }
+    [Parameter]                 public bool                         Loading        { get; set; }
+    [Parameter]                 public Func<TItem, string>?         RowKey         { get; set; }
+    [Parameter]                 public bool                         ShowFooter     { get; set; }
+    /// <summary>Explicit scroll width. Leave unset to derive it from the column widths.</summary>
+    [Parameter]                 public string?                      ScrollX        { get; set; }
+    [Parameter]                 public bool                         AutoHeight     { get; set; } = true;
+    [Parameter]                 public TItem?                       Selected       { get; set; }
+    [Parameter]                 public EventCallback<TItem?>        SelectedChanged { get; set; }
+    [Parameter]                 public bool                         LoadingExport  { get; set; }
+    [Parameter]                 public RenderFragment?              ExtraButtons       { get; set; }
+    [Parameter]                 public RenderFragment?              FilterContent      { get; set; }
+    [Parameter]                 public RenderFragment<TItem>?       RowActions         { get; set; }
+
+    [Parameter] public EventCallback              OnNew        { get; set; }
+    [Parameter] public EventCallback<TItem>      OnView       { get; set; }
+    [Parameter] public EventCallback<TItem>      OnEdit       { get; set; }
+    [Parameter] public Func<TItem, Task<bool>>?  OnDelete     { get; set; }
+    [Parameter] public EventCallback             OnRefresh    { get; set; }
+    [Parameter] public Func<Task>?               OnExport     { get; set; }
+    [Parameter] public Func<TItem, string>?      DeleteLabel  { get; set; }
+
+    private TItem?           _selectedRow;
+    private ElementReference _container;
+    // Non-null from the first render so AntDesign takes its fixed-header branch
+    // (@if (ScrollY != null)) immediately and binds the header/body scroll sync.
+    // AutoHeight replaces it with a px value once measured.
+    private string           _scrollY = "100%";
+    private bool             _prevLoading = true;
+    private int              _handleId    = -1;
+    private DotNetObjectReference<BaseTable<TItem>>? _dotNetRef;
+
+    /// <summary>
+    /// The header and body render as two separate tables, so both need the same explicit
+    /// width or their columns drift apart — their intrinsic content widths differ, since
+    /// headers hold short labels and cells hold long values. Summing the declared widths
+    /// gives each table exactly what it needs, instead of one shared number that makes
+    /// narrow tables scroll needlessly and goes stale when a column is added.
+    /// Falls back to fluid if any visible column has no width, because the sum would
+    /// then be short and would squeeze the columns that do have one.
+    /// </summary>
+    private string EffectiveScrollX
+    {
+        get
+        {
+            if (ScrollX is not null) return ScrollX;
+
+            var total = 0;
+            foreach (var c in Columns.Where(c => !c.Hidden))
+            {
+                if (c.Width is null ||
+                    !int.TryParse(c.Width.Replace("px", "", StringComparison.OrdinalIgnoreCase), out var w))
+                    return "100%";
+                total += w;
+            }
+
+            if (total == 0) return "100%";
+            if (RowActions is not null) total += ActionColumnWidth;
+            return $"{total}px";
+        }
+    }
+
+    private const int ActionColumnWidth = 80;
+
+    protected override void OnInitialized() => Access.OnChange += OnAccessChanged;
+
+    private void OnAccessChanged() => InvokeAsync(StateHasChanged);
+
+    protected override void OnParametersSet()
+    {
+        if (!EqualityComparer<TItem?>.Default.Equals(_selectedRow, Selected))
+            _selectedRow = Selected;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!AutoHeight) return;
+
+        if (firstRender)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            _handleId  = await JS.InvokeAsync<int>("tableHeight.setup", _container, _dotNetRef);
+        }
+        else if (_prevLoading && !Loading && _handleId >= 0)
+        {
+            await JS.InvokeVoidAsync("tableHeight.recalculate", _handleId);
+        }
+
+        _prevLoading = Loading;
+    }
+
+    [JSInvokable]
+    public void UpdateScrollHeight(string height)
+    {
+        _scrollY = height;
+        StateHasChanged();
+    }
+
+    public async Task RecalculateAsync()
+    {
+        if (AutoHeight && _handleId >= 0)
+            await JS.InvokeVoidAsync("tableHeight.recalculate", _handleId);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Access.OnChange -= OnAccessChanged;
+
+        try
+        {
+            if (_handleId >= 0)
+                await JS.InvokeVoidAsync("tableHeight.dispose", _handleId);
+        }
+        catch (JSDisconnectedException) { }
+
+        _dotNetRef?.Dispose();
+    }
+
+    private async Task DeleteAndClear(TItem item)
+    {
+        var success = await OnDelete!(item);
+        if (success) _selectedRow = null;
+    }
+
+    // Only splat filter parameters onto columns that actually define a filter. AntDesign's
+    // Filters setter flags a column as filterable even when set to null, so passing it
+    // unconditionally would put a stray (empty) filter icon on every column.
+    private static Dictionary<string, object>? FilterAttrs(BaseTableColumn<TItem> c)
+    {
+        if (c.Filters is null && c.FilterDropdown is null) return null;
+
+        var attrs = new Dictionary<string, object>();
+        if (c.Filters is not null)
+        {
+            attrs["Filters"] = c.Filters;
+            attrs["FilterMultiple"] = c.FilterMultiple;
+            if (c.OnFilter is not null) attrs["OnFilter"] = c.OnFilter;
+        }
+        if (c.FilterDropdown is not null)
+            attrs["FilterDropdown"] = c.FilterDropdown;
+
+        return attrs;
+    }
+
+    private static TItem GetItem(RowData rowData) => ((RowData<TItem>)rowData).Data;
+
+    private Dictionary<string, object> OnRow(RowData<TItem> row) => new()
+    {
+        ["onclick"] = EventCallback.Factory.Create(this, async () =>
+        {
+            _selectedRow = _selectedRow is not null &&
+                           EqualityComparer<TItem>.Default.Equals(_selectedRow, row.Data)
+                ? null
+                : row.Data;
+            await SelectedChanged.InvokeAsync(_selectedRow);
+            StateHasChanged();
+        }),
+
+        // Double-click selects the row and opens its edit modal (same as selecting then
+        // clicking Actualizar), and falls back to the view action when there is no edit one
+        // (e.g. Catálogo). Gated on AccessPolicy.CanEdit exactly as the toolbar button is:
+        // without that check a Viewer could double-click a row and reach a fully editable
+        // modal with a working save, even though Actualizar is hidden from them. The two
+        // preceding click events toggle selection, so _selectedRow is set explicitly here.
+        ["ondblclick"] = EventCallback.Factory.Create(this, async () =>
+        {
+            var action = OnEdit.HasDelegate && AccessPolicy.CanEdit(Access.Current) ? OnEdit
+                       : OnView.HasDelegate ? OnView
+                       : default;
+            if (!action.HasDelegate) return;
+            _selectedRow = row.Data;
+            await SelectedChanged.InvokeAsync(_selectedRow);
+            await action.InvokeAsync(row.Data);
+            StateHasChanged();
+        }),
+    };
+
+    private string GetRowClass(RowData<TItem> row) =>
+        _selectedRow is not null && EqualityComparer<TItem>.Default.Equals(_selectedRow, row.Data)
+            ? "row-selected" : "";
+
+    private static Func<object?, object?, int>? GetDefaultSorter(ColumnType type) => type switch
+    {
+        ColumnType.Number or ColumnType.Currency or ColumnType.Percent
+            => (a, b) =>
+            {
+                if (a is null && b is null) return 0;
+                if (a is null) return -1;
+                if (b is null) return 1;
+                return Convert.ToDouble(a).CompareTo(Convert.ToDouble(b));
+            },
+        ColumnType.Date or ColumnType.DateTime
+            => (a, b) =>
+            {
+                if (a is null && b is null) return 0;
+                if (a is null) return -1;
+                if (b is null) return 1;
+                return DateTime.Compare(Convert.ToDateTime(a), Convert.ToDateTime(b));
+            },
+        _ => null
+    };
+}

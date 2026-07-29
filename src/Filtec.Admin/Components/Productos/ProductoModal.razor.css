@@ -1,0 +1,89 @@
+::deep textarea { resize: none; }
+
+/* Red border on the Proveedores tab content when no supplier is added —
+   matches the ingredients-group / contacts-group error highlight. */
+.supplier-group {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.supplier-group.has-error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+}
+
+/* ── Section label ──────────────────────────────────────────────────────────── */
+.row-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 4px 0;
+}
+
+/* ── PRECIO Y UNIDADES row ──────────────────────────────────────────────────── */
+.precio-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.precio-row .gross-price-wrap {
+    flex: 0 0 160px;
+}
+
+.precio-row .cantidad-wrap {
+    flex: 0 0 130px;
+}
+
+.precio-row :global(.ant-form-item) {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* ── Ganancia row (4-column grid) ───────────────────────────────────────────── */
+.producto-midrow {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ganancia-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 1fr 1fr;
+    align-items: end;
+    gap: 16px;
+}
+
+/* Remove any residual bottom margins on AntBlazor form items inside ganancia-row */
+.ganancia-row :global(.ant-form-item) {
+    margin-bottom: 0;
+}
+
+/* Radios horizontal */
+.radio-wrap :global(.ant-radio-group) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.radio-wrap :global(.ant-radio-wrapper) {
+    display: inline-flex !important;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* ── Price stats ────────────────────────────────────────────────────────────── */
+.prices-block {
+    display: flex;
+    gap: 12px;
+}
+
+/* .price-stat / -label / -value come from the global base in app.css. */

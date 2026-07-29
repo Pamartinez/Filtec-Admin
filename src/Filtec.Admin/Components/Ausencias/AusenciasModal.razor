@@ -1,0 +1,128 @@
+@inherits ModalBase<Ausencia, AusenciaModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Ausencias"
+           Title="@(_editing is null ? "Agregar Ausencia" : "Actualizar Ausencia")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="480">
+
+    <Form Model="_model" @ref="_form">
+
+        @if (_editing is null)
+        {
+            <FormItem Label="Empleado" Required>
+                <Select TItem="Employee"
+                        TItemValue="Guid"
+                        DataSource="@_employees"
+                        LabelName="@nameof(Employee.Name)"
+                        ValueName="@nameof(Employee.Id)"
+                        @bind-Value="_model.EmployeeId"
+                        Placeholder="Seleccione un empleado..." />
+            </FormItem>
+        }
+        else
+        {
+            <FormItem Label="Empleado">
+                <div class="ausencia-employee-label">@_editing.EmployeeName</div>
+            </FormItem>
+        }
+
+        <FormItem Label="Tipo" Required>
+            <RadioGroup @bind-Value="_model.Days" Direction="RadioGroupDirection.Horizontal">
+                <Radio TValue="decimal" Value="1m">Día completo</Radio>
+                <Radio TValue="decimal" Value="0.5m">Medio día</Radio>
+            </RadioGroup>
+        </FormItem>
+
+        <FormItem Label="Fecha" Required>
+            <DatePicker TValue="DateTime?"
+                        @bind-Value="_model.Date"
+                        Format="dd/MM/yyyy"
+                        Class="ausencia-datepicker" />
+        </FormItem>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+    [Inject] private IAusenciasService _service          { get; set; } = default!;
+    [Inject] private IEmpleadosService _empleadosService { get; set; } = default!;
+
+    [Parameter] public EventCallback<Ausencia> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Ausencia> OnUpdated { get; set; }
+
+    private List<Employee> _employees = [];
+
+    protected override async Task OnInitializedAsync() => await LoadEmployeesAsync();
+
+    // MainLayout keeps every module pane mounted for the whole session, so a modal that loads its
+    // dropdown once in OnInitializedAsync never sees an employee hired afterwards. Reload on open —
+    // fire-and-forget because the ModalBase open hooks are synchronous, the same way
+    // PresentacionModal refreshes its Fórmula and Empaque lists.
+    private async Task LoadEmployeesAsync()
+    {
+        _employees = await _empleadosService.GetListAsync();
+        StateHasChanged();
+    }
+
+    protected override void OnOpenAdd() => _ = LoadEmployeesAsync();
+
+    protected override void OnOpenEdit(Ausencia a)
+    {
+        _model = new()
+        {
+            EmployeeId = a.EmployeeId,
+            Days       = a.Days == 0.5m ? 0.5m : 1m,
+            Date       = a.Date
+        };
+        _ = LoadEmployeesAsync();
+    }
+
+    protected override List<string> Validate()
+    {
+        var errors = new List<string>();
+
+        if (_editing is null && _model.EmployeeId == Guid.Empty)
+            errors.Add("El empleado es requerido.");
+
+        if (_model.Date is null)
+            errors.Add("La fecha es requerida.");
+
+        return errors;
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var ausencia = new Ausencia
+        {
+            Id         = _editing?.Id ?? Guid.Empty,
+            EmployeeId = _editing?.EmployeeId ?? _model.EmployeeId,
+            Days       = _model.Days,
+            Date       = _model.Date!.Value,
+            CreateDateTime = _editing?.CreateDateTime ?? default
+        };
+
+        var result = _editing is null
+            ? await _service.AddAsync(ausencia)
+            : await _service.UpdateAsync(ausencia);
+
+        if (result.Success)
+        {
+            if (_editing is null)
+                await OnAdded.InvokeAsync(ausencia);
+            else
+                await OnUpdated.InvokeAsync(ausencia);
+        }
+
+        return result;
+    }
+
+    protected override void ResetForm()
+    {
+        base.ResetForm();
+    }
+}

@@ -1,0 +1,67 @@
+@inherits ListBase<Employee>
+
+<div class="module-page">
+
+    <div class="module-header"><h2>Empleados</h2></div>
+
+    <BaseTable TItem="Employee"
+               Id="Empleados"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(e => e.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(e => _modal!.OpenEdit(e))"
+               OnDelete="HandleDelete"
+               OnRefresh="LoadDataAsync"
+               DeleteLabel="@(e => e.Name)">
+        <ExtraButtons>
+            <ActionButton CssClass="btn-union"
+                          Id="Empleados-list-planilla"
+                          ImageSrc="@Images.Excel"
+                          OnClick="OpenPlanilla"
+                          Loading="_loading">
+                Planilla
+            </ActionButton>
+        </ExtraButtons>
+    </BaseTable>
+
+    <EmpleadosModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+    <PlanillaModal @ref="_planillaModal" />
+
+</div>
+
+@code {
+    [Inject] private IEmpleadosService _service { get; set; } = default!;
+
+    private EmpleadosModal? _modal;
+    private PlanillaModal?  _planillaModal;
+
+    private void OpenPlanilla() => _planillaModal!.Open();
+
+    protected override Task<List<Employee>> LoadItemsAsync() => _service.GetListAsync();
+    protected override Task<ServiceResult> DeleteItemAsync(Employee item) => _service.RemoveAsync(item.Id);
+
+    protected override string LoadErrorMessage   => "Error al cargar los empleados.";
+    protected override string DeleteErrorMessage => "No se pudo eliminar el empleado.";
+
+    private readonly List<BaseTableColumn<Employee>> _columns = new()
+    {
+        new() { Title = "Nombre",           Property = e => e.Name,           Type = ColumnType.Text, Fixed = "left", Width = "220px" },
+        new() { Title = "Cédula",           Property = e => e.Cedula,         Type = ColumnType.Text, Width = "140px" },
+        new() { Title = "Celular",          Property = e => e.Celular,        Type = ColumnType.Text, Width = "120px" },
+        new() { Title = "Salario",          Property = e => e.Salary,         Type = ColumnType.Currency, Width = "130px" },
+        new() { Title = "Estado",           GetValue = e => e.IsActive ? "Activo" : "Inactivo", Width = "100px" },
+        new() { Title = "Fecha de ingreso", Property = e => e.HireDate,       Type = ColumnType.Date, Width = "150px" },
+        new() { Title = "Fecha de salida",  Property = e => e.ExitDate,       Type = ColumnType.Date, Width = "150px" },
+        new() { Title = "Acceso",           GetValue = e => e.Account is not null ? "Sí" : "No", Width = "90px" },
+        new() { Title = "Usuario",          GetValue = e => e.Account?.UserName ?? "—", Width = "150px" },
+        new() { Title = "Nivel",            GetValue = e => e.Account is null ? "—" : AccessLabel(e.Account.Access), Width = "120px" },
+        new() { Title = "Creado",           Property = e => e.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        new() { Title = "Actualización",    Property = e => e.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+    };
+
+    private static string AccessLabel(AccessLevel access) =>
+        access == AccessLevel.Catalogo ? "Catálogo" : access.ToString();
+}

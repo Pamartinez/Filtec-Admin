@@ -1,0 +1,11 @@
+<ActionButton CssClass="btn-export" Id="@Id" Disabled="@Disabled" Loading="@Loading" ImageSrc="@Images.Excel" OnClick="OnClick">
+    @Text
+</ActionButton>
+
+@code {
+    [Parameter] public EventCallback OnClick  { get; set; }
+    [Parameter] public bool          Disabled { get; set; }
+    [Parameter] public bool          Loading  { get; set; }
+    [Parameter] public string        Text     { get; set; } = "Exportar";
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+}

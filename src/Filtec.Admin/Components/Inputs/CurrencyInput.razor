@@ -1,0 +1,35 @@
+@typeparam TValue where TValue : struct, IConvertible
+@using System.Globalization
+
+<NumberInput TValue="TValue"
+             Mode="@Mode"
+             Value="@Value"
+             ValueChanged="@ValueChanged"
+             ValueExpression="@ValueExpression"
+             Label="@Label"
+             Required="@Required"
+             DecimalPlaces="@DecimalPlaces"
+             Prefix="@_prefix"
+             @ref="_inner" />
+
+@code {
+    [Parameter] public TValue                    Value           { get; set; } = default!;
+    [Parameter] public EventCallback<TValue>     ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<TValue>>? ValueExpression { get; set; }
+    [Parameter] public string                    Label           { get; set; } = string.Empty;
+    [Parameter] public bool                      Required        { get; set; }
+    [Parameter] public NumericMode               Mode            { get; set; } = NumericMode.Decimal;
+    [Parameter] public int?                      DecimalPlaces   { get; set; }
+    [Parameter] public string?                   Symbol          { get; set; }
+
+    private NumberInput<TValue>? _inner;
+
+    private string _effectiveSymbol => Symbol ?? CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol;
+
+    private RenderFragment _prefix => builder => builder.AddContent(0, _effectiveSymbol);
+
+    public bool                  IsDecimal => Mode == NumericMode.Decimal;
+    public IReadOnlyList<string> Errors    => _inner?.Errors ?? [];
+    public void Validate() => _inner?.Validate();
+    public void Reset()    => _inner?.Reset();
+}

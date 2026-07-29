@@ -1,0 +1,60 @@
+@using System.Linq.Expressions
+@using Filtec.Library
+
+@* Masked Costa Rica ID input. Stores the value already formatted with dashes; the mask
+   re-flows as the user types (nacional 1-4-4 ≤9 digits, DIMEX 3-rest ≥10). Delegates
+   validation/errors to the inner BaseInput, mirroring CurrencyInput. *@
+<div data-cedula-input>
+    <BaseInput Value="@_displayValue"
+               ValueChanged="@HandleValueChanged"
+               OuterExpression="@ValueExpression"
+               OuterValue="@((object?)Value)"
+               Label="@Label"
+               Required="@Required"
+               MaxLength="20"
+               Placeholder="@Placeholder"
+               Disabled="@Disabled"
+               @ref="_baseInput" />
+</div>
+
+@code {
+    [Parameter] public string                    Value           { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string>     ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
+    [Parameter] public string                    Label           { get; set; } = string.Empty;
+    [Parameter] public bool                      Required        { get; set; }
+    [Parameter] public string?                   Placeholder     { get; set; }
+    [Parameter] public bool                      Disabled        { get; set; }
+
+    private BaseInput? _baseInput;
+    private string     _displayValue = string.Empty;
+    private string?    _prevValue;
+
+    public IReadOnlyList<string> Errors => _baseInput?.Errors ?? [];
+
+    protected override void OnParametersSet()
+    {
+        if (_prevValue == Value) return;
+        _prevValue    = Value;
+        _displayValue = CedulaHelper.FormatCedula(Value);
+    }
+
+    private async Task HandleValueChanged(string raw)
+    {
+        _displayValue = CedulaHelper.FormatCedula(raw);
+        _prevValue    = _displayValue;
+        await ValueChanged.InvokeAsync(_displayValue);
+    }
+
+    public void Validate() => _baseInput?.Validate();
+
+    public void SetErrors(List<string> errors) => _baseInput?.SetErrors(errors);
+
+    public void Reset()
+    {
+        _displayValue = string.Empty;
+        _prevValue    = null;
+        _baseInput?.Reset();
+        StateHasChanged();
+    }
+}

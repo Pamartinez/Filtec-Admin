@@ -1,0 +1,119 @@
+<div class="supplier-linker">
+
+    <div class="supplier-linker-toolbar">
+        <BtnAgregar Id="supplier-linker-add" OnClick="OpenPicker" />
+        <BtnBorrar  Id="supplier-linker-delete" Disabled="@(_selectedSupplier is null)" OnClick="RemoveSelected" />
+        <ActionButton CssClass="btn-cancel" Disabled="@(_selectedSupplier is null)" ImageSrc="@Images.InfoNote" OnClick="OpenDetails">
+            Detalles
+        </ActionButton>
+    </div>
+
+    <Table TItem="Supplier"
+           DataSource="_linkedSuppliers"
+           HidePagination="true"
+           RowKey="@(s => s.Id.ToString())"
+           Size="@TableSize.Small"
+           OnRow="@GetRowAttrs"
+           RowClassName="@GetSupplierRowClass">
+        <PropertyColumn TItem="Supplier" TProp="string" Property="@(s => s.Name)" Title="Nombre" />
+    </Table>
+
+</div>
+
+<Modal Title="Seleccionar Proveedores"
+       @bind-Visible="_pickerVisible"
+       OnOk="ApplySelection"
+       OkText="@("Agregar")"
+       CancelText="@("Cancelar")"
+       Width="480">
+    <Select TItem="Supplier"
+            TItemValue="Guid"
+            Mode="multiple"
+            Placeholder="Seleccionar proveedores..."
+            DataSource="_allSuppliers"
+            LabelName="@nameof(Supplier.Name)"
+            ValueName="@nameof(Supplier.Id)"
+            Values="_pickerSelection"
+            ValuesChanged="OnPickerChanged"
+            Style="width:100%;" />
+</Modal>
+
+<ProveedorModal @ref="_proveedorModal" OnUpdated="HandleSupplierUpdated" />
+
+@code {
+    [Inject] private ISuppliersServices _suppliersService { get; set; } = default!;
+
+    [Parameter] public List<Guid>                  SelectedIds        { get; set; } = [];
+    [Parameter] public EventCallback<List<Guid>>   SelectedIdsChanged { get; set; }
+
+    private List<Supplier>      _allSuppliers     = [];
+    private List<Supplier>      _linkedSuppliers  = [];
+    private Supplier?           _selectedSupplier;
+    private bool                _pickerVisible;
+    private IEnumerable<Guid>   _pickerSelection  = [];
+    private ProveedorModal?     _proveedorModal;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _allSuppliers = await _suppliersService.GetListAsync();
+    }
+
+    protected override void OnParametersSet()
+    {
+        _linkedSuppliers = SelectedIds.Count > 0 ?  _allSuppliers.Where(s => SelectedIds.Contains(s.Id)).ToList(): [] ;
+        _selectedSupplier = _linkedSuppliers.FirstOrDefault(s => s.Id == _selectedSupplier?.Id);
+    }
+
+    private void OpenPicker()
+    {
+        _pickerSelection = _linkedSuppliers.Select(s => s.Id).ToList();
+        _pickerVisible   = true;
+    }
+
+    private void OnPickerChanged(IEnumerable<Guid> values)
+    {
+        _pickerSelection = values;
+    }
+
+    private async Task ApplySelection()
+    {
+        var ids           = _pickerSelection.ToList();
+        _linkedSuppliers  = await _suppliersService.GetByIdsAsync(ids);
+        _selectedSupplier = null;
+        _pickerVisible    = false;
+        await SelectedIdsChanged.InvokeAsync(_linkedSuppliers.Select(s => s.Id).ToList());
+    }
+
+    private async Task RemoveSelected()
+    {
+        if (_selectedSupplier is null) return;
+        _linkedSuppliers.Remove(_selectedSupplier);
+        _selectedSupplier = null;
+        await SelectedIdsChanged.InvokeAsync(_linkedSuppliers.Select(s => s.Id).ToList());
+    }
+
+    private void OpenDetails()
+    {
+        if (_selectedSupplier is not null)
+            _proveedorModal!.OpenEdit(_selectedSupplier);
+    }
+
+    private void HandleSupplierUpdated(Supplier updated)
+    {
+        var idx = _linkedSuppliers.FindIndex(s => s.Id == updated.Id);
+        if (idx >= 0) _linkedSuppliers[idx] = updated;
+        if (_selectedSupplier?.Id == updated.Id) _selectedSupplier = updated;
+    }
+
+    private string GetSupplierRowClass(RowData<Supplier> row) =>
+        _selectedSupplier?.Id == row.Data.Id ? "row-selected" : "";
+
+    private Dictionary<string, object> GetRowAttrs(RowData<Supplier> row) => new()
+    {
+        ["onclick"] = EventCallback.Factory.Create(this, () =>
+        {
+            _selectedSupplier = _selectedSupplier?.Id == row.Data.Id ? null : row.Data;
+            StateHasChanged();
+        })
+    };
+}

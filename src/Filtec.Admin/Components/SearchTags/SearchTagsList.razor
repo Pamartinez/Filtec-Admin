@@ -1,0 +1,89 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Search Tags</h2></div>
+
+    <BaseTable TItem="SearchTag"
+               Id="Tags"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(t => t.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(t => _modal!.OpenEdit(t))"
+               OnDelete="HandleDelete"
+               OnRefresh="LoadData"
+               DeleteLabel="@(t => t.Name)" />
+
+    <SearchTagModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+
+</div>
+
+@code {
+    [Inject] private ISearchTagsServices _service { get; set; } = default!;
+    [Inject] private MessageService      _message { get; set; } = default!;
+    [Inject] private SearchTagsState     _state   { get; set; } = default!;
+    private List<SearchTag> _items = [];
+
+    private SearchTag?      _selected;
+    private bool            _loading = true;
+    private SearchTagModal? _modal;
+
+    private readonly List<BaseTableColumn<SearchTag>> _columns = new()
+    {
+        new() { Title = "Nombre",        Property = t => t.Name,           Type = ColumnType.Text, Fixed = "left",  Width = "200px" },
+        new() { Title = "Creado",        Property = t => t.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        new() { Title = "Actualización", Property = t => t.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+    };
+
+    protected override void OnInitialized()
+    {
+        _items = _state.Tags;
+        _state.OnChange += () =>
+        {            
+            _items = _state.Tags;
+            StateHasChanged();
+        };
+        _selected = _state.Tags.FirstOrDefault();
+        _loading = false;
+    }
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            // Re-read from the service, don't just re-select. SearchTagsState is scoped per circuit
+            // and seeded once by MainLayout, so without this Refrescar could never surface a tag
+            // another session created — it only spun the skeleton.
+            _state.SetTags(await _service.GetListAsync());
+            _selected = _state.Tags.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar las etiquetas.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(SearchTag item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _state.RemoveTag(item.Id);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar la etiqueta.");
+        return false;
+    }
+
+    private void OnItemAdded(SearchTag item)   => _state.AddTag(item);
+    private void OnItemUpdated(SearchTag item) => _state.UpdateTag(item);
+}

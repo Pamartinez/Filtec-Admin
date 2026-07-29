@@ -1,0 +1,190 @@
+@implements IDisposable
+
+<Modal Title="@Title"
+       Visible="@_visible"
+       VisibleChanged="HandleVisibleChanged"
+       OnCancel="HandleCancel"
+       MaskClosable="false"
+       Footer="@(FooterContent ?? _footer)"
+       CloseIcon="@_closeIcon"
+       Width="@Width"
+       Centered="true">
+
+    <div>
+        @ChildContent
+    </div>
+
+</Modal>
+
+@code {
+    [Inject] private NotificationService _notification     { get; set; } = default!;
+    [Inject] private IMessageService     _message          { get; set; } = default!;
+    [Inject] private ModalCoordinator    _modalCoordinator { get; set; } = default!;
+
+    private IDisposable? _navRegistration;
+
+    protected override void OnInitialized()
+        => _navRegistration = _modalCoordinator.Register(CloseFromNav);
+
+    // Called when the user navigates away (module switch). A modal must not survive
+    // navigation: AntDesign portals it to <body>, so it would otherwise stay open over
+    // the next module along with its sticky validation notification.
+    private void CloseFromNav()
+    {
+        if (!_visible) return;
+        _visible    = false;
+        _askAnother = false;
+        _ = _notification.Close(NotificationHelper.ErrorKey);
+        StateHasChanged();
+    }
+
+    public void Dispose() => _navRegistration?.Dispose();
+
+    [Parameter, EditorRequired] public string   Id                   { get; set; } = "";
+    [Parameter] public string          Title                        { get; set; } = "";
+    [Parameter] public bool IsAdding { get; set; }
+    [Parameter]
+    public string SalvarText { get; set; } = "Salvar";
+    [Parameter]
+    public string ActualizarText { get; set; } = "Actualizar";
+    [Parameter] public bool            ReadOnly                     { get; set; }
+    [Parameter] public bool            AutoReset                    { get; set; }
+    [Parameter] public bool            ShowSuccessFailsNotification { get; set; } = true;
+    [Parameter] public int             Width                        { get; set; } = 400;
+    [Parameter] public RenderFragment? ChildContent                 { get; set; }
+    /// <summary>
+    /// Optional custom footer. When set, it fully replaces the default CRUD footer
+    /// (Salvar/Actualizar + Cancelar) and its OnValidate/OnSave pipeline — the host
+    /// supplies its own action buttons. Used by non-CRUD modals such as login.
+    /// </summary>
+    [Parameter] public RenderFragment? FooterContent                { get; set; }
+
+    [Parameter] public Func<List<string>>?         OnValidate  { get; set; }
+    [Parameter] public Func<Task<ServiceResult?>>? OnSave      { get; set; }
+    [Parameter] public EventCallback               OnCancel    { get; set; }
+    [Parameter] public EventCallback               OnResetForm { get; set; }
+
+    private string GetId(string action) => $"{Id}-modal-{action}";
+
+    private bool _visible;
+    private bool _saving;
+    private bool _askAnother;
+
+    public bool IsSaving => _saving;
+
+    private RenderFragment _closeIcon => __builder =>
+    {
+        <img src="@Images.Cancel" alt="close" class="modal-close-icon" />
+    };
+
+    private RenderFragment _footer => __builder =>
+    {
+        if (ReadOnly)
+        {
+            <ActionButton Type="@ButtonType.Default"
+                          CssClass="btn-close"
+                          Id="@GetId("close")"
+                          ImageSrc="@Images.Exit"
+                          OnClick="HandleCancel">
+                Cerrar
+            </ActionButton>
+        }
+        else if (_askAnother)
+        {
+            <span class="ask-another-text">¿Desea agregar otro?</span>
+            <Button id="@GetId("si")"   Type="@ButtonType.Primary" OnClick="HandleAddAnotherYes">Sí</Button>
+            <Button id="@GetId("no")"   OnClick="HandleAddAnotherNo">No</Button>
+        }
+        else
+        {
+            <ActionButton Id="@GetId("save")"
+                          Loading="@_saving"
+                          CssClass="@(IsAdding ? "btn-add" : "btn-edit")"
+                          ImageSrc="@Images.Save"
+                          OnClick="HandleSave">
+                @(IsAdding ? SalvarText : ActualizarText)
+            </ActionButton>
+            <BtnCancelar Id="@GetId("cancel")" Loading="@_saving" OnClick="HandleCancel" />
+        }
+    };
+
+    public void Open()
+    {
+        _visible    = true;
+        _askAnother = false;
+        StateHasChanged();
+    }
+
+    public void Close()
+    {
+        _visible = false;
+        StateHasChanged();
+    }
+
+    private void HandleVisibleChanged(bool v) => _visible = v;
+
+    private async Task HandleCancel()
+    {
+        _visible = false;
+        await Task.WhenAll(
+            _notification.Close(NotificationHelper.ErrorKey),
+            OnCancel.InvokeAsync());
+    }
+
+    private async Task HandleSave()
+    {
+        var errors = OnValidate?.Invoke() ?? [];
+        if (errors.Any())
+        {
+            await _notification.ShowErrorsAsync("Errores de validación", errors);
+            return;
+        }
+
+        await _notification.Close(NotificationHelper.ErrorKey);
+        _saving = true;
+        StateHasChanged();
+        try
+        {
+            var result = await (OnSave?.Invoke() ?? Task.FromResult<ServiceResult?>(null));
+
+            if (result is { Success: false })
+            {
+                if (ShowSuccessFailsNotification)
+                    _ = _message.Error(result.Error ?? (IsAdding ? "No se pudo guardar." : "No se pudo actualizar."));
+                return;
+            }
+
+            if (ShowSuccessFailsNotification)
+                _ = _message.Success(IsAdding ? "Guardado exitosamente." : "Actualizado exitosamente.");
+
+            if (IsAdding)
+            {
+                if (AutoReset)
+                    await OnResetForm.InvokeAsync();
+                else
+                    _askAnother = true;
+            }
+            else
+            {
+                _visible = false;
+            }
+        }
+        finally
+        {
+            await _notification.Close(NotificationHelper.ErrorKey);
+            _saving = false;
+        }
+    }
+
+    private async Task HandleAddAnotherYes()
+    {
+        _askAnother = false;
+        await OnResetForm.InvokeAsync();
+    }
+
+    private void HandleAddAnotherNo()
+    {
+        _askAnother = false;
+        Close();
+    }
+}

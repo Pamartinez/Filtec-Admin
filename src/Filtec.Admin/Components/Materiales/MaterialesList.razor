@@ -1,0 +1,157 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Materiales</h2></div>
+
+    <BaseTable TItem="Material"
+               Id="Materiales"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(m => m.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(m => _modal!.OpenEdit(m))"
+               OnDelete="HandleDelete"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               OnExport="HandleExport"
+               LoadingExport="@_loadingExport"
+               DeleteLabel="@(m => m.Name)">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="LoadData" />
+        </FilterContent>
+        <ExtraButtons>
+            <ActionButton CssClass="btn-union"
+                          Id="Materiales-list-formulas"
+                          Disabled="@(_selected is null)"
+                          ImageSrc="@Images.Formulas"
+                          OnClick="OpenUnionList"
+                          Loading="_loading">
+                Fórmulas
+            </ActionButton>
+        </ExtraButtons>
+    </BaseTable>
+
+    <MaterialModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+    <UnionListModal @ref="_unionModal" OnFormulaEdit="HandleFormulaEditFromUnion" />
+    <FormulaModal @ref="_formulaModal" OnUpdated="OnFormulaUpdatedFromUnion" />
+
+</div>
+
+@code {
+    [Inject] private IMaterialesService  _service       { get; set; } = default!;
+    [Inject] private SearchTagsState     _state         { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitTypes     { get; set; } = default!;
+    [Inject] private MessageService      _message       { get; set; } = default!;
+    [Inject] private IExportService      _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime          _js            { get; set; } = default!;
+
+    private List<Material> _items    = [];
+    private Material?      _selected;
+    private bool                        _loading       = true;
+    private bool                        _loadingExport = false;
+    private MaterialModal?              _modal;
+    private UnionListModal?             _unionModal;
+    private FormulaModal?               _formulaModal;
+
+    private List<BaseTableColumn<Material>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Title = "Nombre",        Property = m => m.Name,            Fixed = "left",  Width = "200px" },
+            new() { Title = "Unidades",      GetValue = m => _unitTypes.GetUnitTypes().GetValueOrDefault(m.UnitOf, m.UnitOf), Width = "110px" },
+            // Bound to the numeric property so AntDesign has a real field to sort on, with the
+            // unit rendered via CustomCell. Declared as GetValue it became an AntDesign `Column`
+            // with no field value, so clicking the header produced an arbitrary order while still
+            // showing a sort arrow (Sortable defaults to true).
+            new() { Title = "Cantidad",      Property = m => m.Amount, Type = ColumnType.Number, Width = "140px",
+                    CustomCell = m => b => b.AddContent(0, $"{m.Amount.ToNumberFormat()} {_unitTypes.GetUnitOfSymbolDisplayName(m.UnitOf, m.UnitSymbol)}") },
+            new() { Title = "Precio",        Property = m => m.Price,           Type = ColumnType.Currency, Width = "120px" },
+            new() { Title = "Proveedoras",   Property = m => m.SupplierCount,   Type = ColumnType.Number, Width = "110px" },
+            new() { Title = "Creado",        Property = m => m.CreateDateTime,  Type = ColumnType.DateTime, Width = "170px" },
+            new() { Title = "Actualización", Property = m => m.UpdateDateTime,  Type = ColumnType.DateTime, Width = "170px" },
+        ];
+
+        await LoadData([]);
+    }
+
+    // The tag filter currently in effect. Refrescar reuses it: passing [] instead silently threw the
+    // user's filter away and reloaded the whole list.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items    = await _service.GetListAsync(tagIds);
+            _selected = _items.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar los materiales.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(Material item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _items.Remove(item);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar el material.");
+        return false;
+    }
+
+    private async Task HandleExport()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportMaterialsAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Materiales.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task OpenUnionList()
+    {
+        if (_selected is not null)
+            await _unionModal!.Open(_selected);
+    }
+
+    private void HandleFormulaEditFromUnion(Formula formula)
+        => _formulaModal!.OpenEdit(formula);
+
+    private void OnFormulaUpdatedFromUnion(Formula formula)
+        => _unionModal!.RemoveFormula(formula.Id);
+
+    private void OnItemAdded(Material item)   => _items.Add(item);
+
+    private void OnItemUpdated(Material updated)
+    {
+        var idx = _items.FindIndex(m => m.Id == updated.Id);
+        if (idx >= 0) _items[idx] = updated;
+        if (_selected?.Id == updated.Id) _selected = updated;
+        StateHasChanged();
+    }
+}

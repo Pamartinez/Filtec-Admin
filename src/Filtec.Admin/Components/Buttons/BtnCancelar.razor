@@ -1,0 +1,9 @@
+<ActionButton Type="@ButtonType.Default" CssClass="btn-cancel" Id="@Id" Loading="@Loading" ImageSrc="@Images.Exit" OnClick="OnClick">
+    Cancelar
+</ActionButton>
+
+@code {
+    [Parameter] public EventCallback OnClick  { get; set; }
+    [Parameter] public bool          Loading  { get; set; }
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+}

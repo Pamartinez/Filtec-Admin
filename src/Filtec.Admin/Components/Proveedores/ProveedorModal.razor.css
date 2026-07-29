@@ -1,0 +1,55 @@
+.horario-row {
+    display: flex;
+    gap:     24px;
+}
+
+.horario-row ::deep .ant-form-item {
+    flex: 1;
+}
+
+/* Red rounded border on the De/Hasta pickers when the hours range is invalid —
+   matches the BaseInput error style (solid red border, no glow) and wins over
+   the picker's own focus/hover border so the focused field stays red. */
+.horario-row.has-error ::deep .ant-picker {
+    border-color: #ff4d4f !important;
+}
+
+.horario-row.has-error ::deep .ant-picker:hover,
+.horario-row.has-error ::deep .ant-picker-focused,
+.horario-row.has-error ::deep .ant-picker:focus {
+    border-color: #ff4d4f !important;
+    box-shadow:   none !important;
+}
+
+
+::deep textarea { resize: none; }
+
+.days-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.days-group.has-error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+}
+
+.contacts-group {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contacts-group.has-error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+}
+
+::deep .ant-checkbox-wrapper + .ant-checkbox-wrapper {
+    margin-left: 0px !important;
+}

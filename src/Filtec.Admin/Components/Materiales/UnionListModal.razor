@@ -1,0 +1,55 @@
+<Modal Title="@_title"
+       @bind-Visible="_visible"
+       Footer="@((RenderFragment?)null)"
+       Width="520">
+
+    @if (_loading)
+    {
+        <Spin />
+    }
+    else if (_formulas.Count == 0)
+    {
+        <Empty><DescriptionTemplate>Sin fórmulas</DescriptionTemplate></Empty>
+    }
+    else
+    {
+        <div class="union-list-buttons">
+            @foreach (var f in _formulas)
+            {
+                var formula = f;
+                <ActionButton CssClass="btn-edit" Icon="edit" OnClick="@(() => OnFormulaEdit.InvokeAsync(formula))">@formula.Name</ActionButton>
+            }
+        </div>
+    }
+
+</Modal>
+
+@code {
+    [Inject] private IFormulasService _formulasService { get; set; } = default!;
+
+    [Parameter] public EventCallback<Formula> OnFormulaEdit { get; set; }
+
+    private bool          _visible;
+    private bool          _loading;
+    private string        _title    = "Fórmulas";
+    private List<Formula> _formulas = [];
+
+    // Task, not void: an exception in an async void handler is unobserved and takes down the circuit.
+    public async Task Open(Material material)
+    {
+        _title   = $"Fórmulas que usan: {material.Name}";
+        _loading = true;
+        _visible = true;
+        StateHasChanged();
+
+        _formulas = await _formulasService.GetByMaterialIdAsync(material.Id);
+        _loading  = false;
+        StateHasChanged();
+    }
+
+    public void RemoveFormula(Guid formulaId)
+    {
+        _formulas.RemoveAll(f => f.Id == formulaId);
+        StateHasChanged();
+    }
+}

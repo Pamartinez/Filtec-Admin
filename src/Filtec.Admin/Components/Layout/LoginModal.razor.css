@@ -1,0 +1,11 @@
+/* Inline auth error shown above the form fields. The modal chrome, inputs, and
+   footer buttons come from BaseModal / BaseInput / ActionButton. */
+.login-error {
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #a8071a;
+    background: #fff1f0;
+    border: 1px solid #ffccc7;
+    border-radius: 6px;
+}

@@ -1,0 +1,93 @@
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<BaseModal @ref="_baseModal" Id="login" Title="Ingresar" Width="420">
+
+    <ChildContent>
+        @* Enter-to-submit needs BOTH of these, for different reasons:
+             * OnFinish makes AntDesign attach its own submit handler, which suppresses the browser's
+               implicit submission. Without it, Enter natively submitted this method="get" form and
+               reloaded the page, throwing away the sign-in attempt.
+             * OnKeyDown is what actually signs in — AntDesign never invokes OnFinish here (the form
+               carries no submit button), so DoLogin would otherwise never run. *@
+        <Form Model="_model" OnFinish="DoLogin">
+            @if (!string.IsNullOrEmpty(_error))
+            {
+                <div class="login-error" role="alert">@_error</div>
+            }
+
+            <BaseInput @bind-Value="_model.UserName"
+                       Label="Usuario"
+                       MaxLength="100"
+                       OnKeyDown="HandleKeyDown" />
+
+            <BaseInput @bind-Value="_model.Password"
+                       Label="Contraseña"
+                       Type="password"
+                       MaxLength="50"
+                       OnKeyDown="HandleKeyDown" />
+        </Form>
+    </ChildContent>
+
+    <FooterContent>
+        <ActionButton Id="login-submit"
+                      CssClass="btn-login"
+                      Loading="_loading"
+                      ImageSrc="@Images.Login"
+                      OnClick="DoLogin">
+            Ingresar
+        </ActionButton>
+        <BtnCancelar Id="login-cancel" Loading="_loading" OnClick="Close" />
+    </FooterContent>
+
+</BaseModal>
+
+@code {
+    private BaseModal? _baseModal;
+    private bool       _loading;
+    private string?    _error;
+    private LoginForm  _model = new();
+
+    private sealed class LoginForm
+    {
+        public string UserName { get; set; } = "";
+        public string Password { get; set; } = "";
+    }
+
+    public void Open()
+    {
+        _model   = new();
+        _error   = null;
+        _loading = false;
+        _baseModal?.Open();
+    }
+
+    public void Close() => _baseModal?.Close();
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            await DoLogin();
+    }
+
+    private async Task DoLogin()
+    {
+        if (_loading) return;
+
+        _error   = null;
+        _loading = true;
+        StateHasChanged();
+
+        var ok = await JS.InvokeAsync<bool>("filtecLogin", _model.UserName, _model.Password);
+        if (ok)
+        {
+            // Full reload so the circuit re-authenticates from the freshly-set cookie.
+            Nav.Refresh(forceReload: true);
+            return;
+        }
+
+        _error   = "Usuario o contraseña inválidos.";
+        _loading = false;
+        StateHasChanged();
+    }
+}

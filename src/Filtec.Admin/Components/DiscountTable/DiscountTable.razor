@@ -1,0 +1,270 @@
+<div class="discount-table">
+
+    <BaseTable TItem="DiscountItem"
+               Id="Discount"
+               Columns="_columns"
+               Data="@Discounts"
+               AutoHeight="false"
+               RowKey="TierKey"
+               @bind-Selected="_selected"
+               OnNew="OpenAdd"
+               OnEdit="OpenEdit"
+               OnDelete="HandleDelete"
+               DeleteLabel="@(d => $"Descuento desde {d.FromQuantity}")" />
+
+</div>
+
+<BaseModal @ref="_discountModal"
+           Id="Discount"
+           Title="@_modalTitle"
+           IsAdding="@(_editingDiscount is null)"
+           AutoReset="false"
+           OnValidate="ValidateDiscount"
+           OnSave="SaveDiscountAsync"
+           OnResetForm="ResetDiscountForm"
+           SalvarText="Agregar"
+           Width="600">
+
+    <Form Model="_discountModel" @ref="_discountForm" Layout="@FormLayout.Vertical">
+
+        <div class="discount-3col">
+            <IntegerInput @bind-Value="_discountModel.FromQuantity"
+                          Label="Desde"
+                          Required
+                          @ref="_fromInput" />
+            <div>
+                <IntegerInput @bind-Value="_discountModel.ToQuantity"
+                              Label="Hasta"
+                              Required="@_hasUpperLimit"
+                              Disabled="@(!_hasUpperLimit)"
+                              @ref="_toInput" />
+                <FormItem Class="discount-checkbox-row">
+                    <Checkbox @bind-Value="_hasUpperLimit">Tiene límite superior</Checkbox>
+                </FormItem>
+            </div>
+            <PercentageInput @bind-Value="_discountModel.Discount"
+                             Label="% Descuento"
+                             Required
+                             @ref="_discountInput" />
+        </div>
+
+        <div class="discount-auto-section">
+            <span class="discount-auto-label">Aumento automático</span>
+            <div class="discount-2col">
+                <IntegerInput @bind-Value="_autoStepHasta"
+                              Label="Incremento Hasta"
+                              Disabled="@(!_hasUpperLimit)" />
+                <PercentageInput @bind-Value="_autoStepDiscount"
+                                 Label="Incremento %" />
+            </div>
+        </div>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+    // Every field here has to be a property on this model, not a component field: BaseInput resolves
+    // validation attributes off the bound member expression and short-circuits when it is not a
+    // PropertyInfo. "Hasta" used to bind to a plain field, so its Required mark — and every attribute
+    // this class might have carried — validated nothing at all.
+    private class DiscountModel
+    {
+        [Required(ErrorMessage = "La cantidad \"Desde\" es requerida.")]
+        [Range(1, int.MaxValue, ErrorMessage = "\"Desde\" debe ser mayor o igual a 1.")]
+        public int FromQuantity { get; set; } = 1;
+
+        [Range(1, int.MaxValue, ErrorMessage = "\"Hasta\" debe ser mayor o igual a 1.")]
+        public int ToQuantity { get; set; } = 10;
+
+        // Stored as a fraction (PercentageInput multiplies by 100 for display), so 1 is 100 %.
+        // 0 % is deliberately allowed: the first tier is normally the undiscounted base band — the
+        // seeded Guantes product ships 1–10 at 0 %, then 11–50 at 5 %.
+        [Range(0, 1, ErrorMessage = "El descuento debe estar entre 0 % y 100 %.")]
+        public double Discount { get; set; }
+    }
+
+    [Parameter] public List<DiscountItem> Discounts { get; set; } = [];
+    [Parameter] public IProduct?          Product   { get; set; }
+    [Parameter] public EventCallback      OnChanged { get; set; }
+
+    private DiscountItem?        _selected;
+    private DiscountItem?        _editingDiscount;
+    private string               _modalTitle    = "Agregar Descuento";
+    private DiscountModel        _discountModel = new();
+    private bool                 _hasUpperLimit;
+    private Form<DiscountModel>? _discountForm;
+    private BaseModal?           _discountModal;
+    private IntegerInput?        _fromInput;
+    private IntegerInput?        _toInput;
+    private PercentageInput?     _discountInput;
+    private int                  _autoStepHasta    = 10;
+    private double               _autoStepDiscount = 0.01;
+
+    private List<BaseTableColumn<DiscountItem>> _columns = [];
+
+    // Keyed on the whole range, not just FromQuantity: two tiers sharing a start used to collide and
+    // make selection in this grid pick the wrong row. Declared here rather than inline in the RowKey
+    // attribute because nested quotes inside a quoted Razor attribute compile clean and then fail at
+    // runtime.
+    private static string TierKey(DiscountItem tier)
+        => $"{tier.FromQuantity}-{tier.ToQuantity?.ToString() ?? "max"}";
+
+    protected override void OnInitialized()
+    {
+        _columns =
+        [
+            new() { Title = "Desde",     Property = d => d.FromQuantity,              Type = ColumnType.Number, Width = "80px",  Sortable = false },
+            new() { Title = "Hasta",     GetValue = d => d.ToQuantity?.ToString() ?? "∞",                       Width = "80px",  Sortable = false },
+            new() { Title = "Descuento", GetValue = d => d.Discount.AsPercentage(), Width = "110px", Sortable = false },
+            new() { Title = "Precio",    GetValue = d => d.Price.AsCRC(),           Width = "130px", Sortable = false, Align = ColumnAlign.Right },
+        ];
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (Product is null) return;
+        foreach (var d in Discounts)
+            d.CalculatePriceDiscount(Product);
+    }
+
+    private void OpenAdd()
+    {
+        _editingDiscount = null;
+        _modalTitle      = "Agregar Descuento";
+        _discountModel   = new();
+        _hasUpperLimit   = true;
+        if (Discounts.Count > 0) Incrementar(Discounts.Last());
+        _discountModal!.Open();
+    }
+
+    private void OpenEdit(DiscountItem item)
+    {
+        _editingDiscount = item;
+        _modalTitle      = "Actualizar Descuento";
+        _discountModel   = new()
+        {
+            FromQuantity = item.FromQuantity,
+            ToQuantity   = item.ToQuantity ?? item.FromQuantity + 10,
+            Discount     = item.Discount
+        };
+        _hasUpperLimit   = item.ToQuantity.HasValue;
+        _discountModal!.Open();
+    }
+
+    private List<string> ValidateDiscount()
+    {
+        _discountForm!.Validate();
+        _fromInput?.Validate();
+        _discountInput?.Validate();
+
+        var errors = new List<string>();
+        errors.AddRange(_fromInput?.Errors     ?? []);
+        errors.AddRange(_discountInput?.Errors ?? []);
+
+        if (_hasUpperLimit)
+        {
+            _toInput?.Validate();
+            errors.AddRange(_toInput?.Errors ?? []);
+
+            if (_discountModel.FromQuantity >= 1 && _discountModel.ToQuantity <= _discountModel.FromQuantity)
+                errors.Add("\"Hasta\" debe ser mayor que \"Desde\".");
+        }
+        else
+        {
+            // Disabled and its value unused, so leave no stale error decorating it. Reset only clears
+            // the error state — it does not touch the value.
+            _toInput?.Reset();
+        }
+
+        errors.AddRange(OverlappingTierErrors());
+
+        return errors.Distinct().ToList();
+    }
+
+    /// <summary>
+    /// Two tiers covering the same quantity have no defined answer: nothing in the app resolves
+    /// "for an order of N, which tier applies", so overlapping ranges are just silently ambiguous.
+    /// </summary>
+    private IEnumerable<string> OverlappingTierErrors()
+    {
+        var from = _discountModel.FromQuantity;
+        var to   = _hasUpperLimit ? _discountModel.ToQuantity : int.MaxValue;
+
+        foreach (var other in Discounts)
+        {
+            if (ReferenceEquals(other, _editingDiscount)) continue;
+
+            var otherTo = other.ToQuantity ?? int.MaxValue;
+            if (from <= otherTo && other.FromQuantity <= to)
+                yield return $"El rango se traslapa con el descuento que inicia en {other.FromQuantity}.";
+        }
+    }
+
+    private Task<ServiceResult?> SaveDiscountAsync()
+    {
+        if (_editingDiscount is null)
+        {
+            var item = new DiscountItem
+            {
+                FromQuantity = _discountModel.FromQuantity,
+                ToQuantity   = _hasUpperLimit ? _discountModel.ToQuantity : null,
+                Discount     = _discountModel.Discount
+            };
+            if (Product is not null) item.CalculatePriceDiscount(Product);
+            Discounts.Add(item);
+            SortInPlace();
+            _ = OnChanged.InvokeAsync();
+
+            // no upper limit → close immediately, skip "¿Desea agregar otro?"
+            if (!_hasUpperLimit)
+                _discountModal?.Close();
+        }
+        else
+        {
+            _editingDiscount.FromQuantity = _discountModel.FromQuantity;
+            _editingDiscount.ToQuantity   = _hasUpperLimit ? _discountModel.ToQuantity : null;
+            _editingDiscount.Discount     = _discountModel.Discount;
+            if (Product is not null) _editingDiscount.CalculatePriceDiscount(Product);
+            SortInPlace();
+            _selected = null;
+            _ = OnChanged.InvokeAsync();
+        }
+        return Task.FromResult<ServiceResult?>(ServiceResult.Ok());
+    }
+
+    // Called when user clicks "Sí" in "¿Desea agregar otro?" (adding + hasUpperLimit only)
+    private void ResetDiscountForm()
+    {
+        _editingDiscount = null;
+        _discountForm?.Reset();
+        if (Discounts.Count > 0)
+            Incrementar(Discounts.Last());
+    }
+
+    private Task<bool> HandleDelete(DiscountItem item)
+    {
+        Discounts.Remove(item);
+        _ = OnChanged.InvokeAsync();
+        return Task.FromResult(true);
+    }
+
+    private void Incrementar(DiscountItem last)
+    {
+        var nextFrom   = (last.ToQuantity ?? last.FromQuantity) + 1;
+        _discountModel = new DiscountModel
+        {
+            FromQuantity = nextFrom,
+            ToQuantity   = nextFrom + _autoStepHasta,
+            Discount     = last.Discount + _autoStepDiscount
+        };
+        _hasUpperLimit = true;
+    }
+
+    private void SortInPlace()
+    {
+        var sorted = Discounts.OrderBy(d => d.FromQuantity).ToList();
+        Discounts.Clear();
+        Discounts.AddRange(sorted);
+    }
+}

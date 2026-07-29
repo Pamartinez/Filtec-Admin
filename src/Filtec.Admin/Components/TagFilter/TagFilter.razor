@@ -1,0 +1,45 @@
+<div class="tag-filter">
+    <label class="tag-filter-label">@UiStrings.SearchTags</label>
+    <div class="tag-filter-input-row">
+        <div class="tag-filter-select-wrapper">
+            <Select TItemValue="Guid" TItem="SearchTag"
+                    Mode="multiple"
+                    Placeholder="Filtrar por etiquetas..."
+                    DataSource="@AllTags"
+                    LabelName="@nameof(SearchTag.Name)"
+                    ValueName="@nameof(SearchTag.Id)"
+                    @bind-Values="_selectedTagIds"
+                    OnSelectedItemsChanged="OnTagsChanged"
+                    FilterExpression="@((opt, search) => opt.Label.Contains(search, StringComparison.OrdinalIgnoreCase))"
+                    EnableSearch="true"
+                    AllowClear="true"
+                    Class="tag-filter-select" />
+        </div>
+        <div class="tag-filter-controls">
+            @if (!_autoSearch)
+            {
+                <ActionButton CssClass="btn-search" ImageSrc="@Images.Search" OnClick="Search">
+                    Buscar
+                </ActionButton>
+            }
+            <Checkbox @bind-Value="_autoSearch">@UiStrings.AutoSearch</Checkbox>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public List<SearchTag>             AllTags  { get; set; } = [];
+    [Parameter]                 public EventCallback<List<Guid>>   OnSearch { get; set; }
+
+    private IEnumerable<Guid> _selectedTagIds = [];
+    private bool _autoSearch;
+
+    private async Task OnTagsChanged(IEnumerable<SearchTag> selected)
+    {
+        _selectedTagIds = selected?.Select(t => t.Id).ToList() ?? [];
+        if (_autoSearch) await Search();
+    }
+
+    private async Task Search() =>
+        await OnSearch.InvokeAsync(_selectedTagIds.ToList());
+}

@@ -1,0 +1,58 @@
+.row-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 4px 0;
+}
+
+.formula-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.formula-row > :global(.ant-form-item) {
+    flex: none;
+    width: 145px;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+
+.cantidad-col {
+    flex: none;
+    width: 120px;
+}
+
+.cantidad-col :global(.ant-form-item) {
+    margin-bottom: 0;
+}
+
+/* .price-stat / -label / -value come from the global base in app.css. */
+
+/* Modifier: pin the Costo chip to the bottom-right of its flex row.
+   ::deep — the chip is rendered by <PriceStat>. */
+::deep .costo-inline {
+    flex: none;
+    align-self: flex-end;
+}
+
+.formula-row-spacer {
+    flex: 1;
+}
+
+.ingredients-group {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ingredients-group.has-error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+}
+
+::deep textarea { resize: none; }

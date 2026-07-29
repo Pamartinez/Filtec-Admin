@@ -1,0 +1,13 @@
+.ausencia-employee-label {
+    padding: 6px 12px;
+    background: #f5f5f5;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+/* AntDesign DatePicker root is a child component element — reach it via ::deep. */
+::deep .ausencia-datepicker {
+    width: 100%;
+}

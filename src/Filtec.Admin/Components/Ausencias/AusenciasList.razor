@@ -1,0 +1,98 @@
+@inherits ListBase<Ausencia>
+
+<div class="module-page">
+
+    <div class="module-header"><h2>Ausencias</h2></div>
+
+    <BaseTable TItem="Ausencia"
+               Id="Ausencias"
+               Columns="_columns"
+               Data="FilteredItems"
+               Loading="_loading"
+               RowKey="@(a => a.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(a => _modal!.OpenEdit(a))"
+               OnDelete="HandleDelete"
+               OnRefresh="LoadDataAsync"
+               DeleteLabel="@(a => a.EmployeeName ?? "")" />
+
+    <AusenciasModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+
+</div>
+
+@code {
+    [Inject] private IAusenciasService _service          { get; set; } = default!;
+    [Inject] private IEmpleadosService _empleadosService { get; set; } = default!;
+
+    private AusenciasModal? _modal;
+    private List<Employee>  _employees = [];
+
+    // Date-range filter state, applied in C# via FilteredItems (the employee filter is a
+    // built-in AntDesign column filter on top of this).
+    private DateTime? _from;
+    private DateTime? _to;
+
+    private List<BaseTableColumn<Ausencia>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _employees = await _empleadosService.GetListAsync();
+        BuildColumns();
+        await base.OnInitializedAsync();
+    }
+
+    protected override Task<List<Ausencia>> LoadItemsAsync() => _service.GetListAsync();
+    protected override Task<ServiceResult> DeleteItemAsync(Ausencia item) => _service.RemoveAsync(item.Id);
+
+    protected override string LoadErrorMessage   => "Error al cargar las ausencias.";
+    protected override string DeleteErrorMessage => "No se pudo eliminar la ausencia.";
+
+    private IEnumerable<Ausencia> FilteredItems =>
+        _items.Where(a => (_from is null || a.Date.Date >= _from.Value.Date)
+                       && (_to   is null || a.Date.Date <= _to.Value.Date));
+
+    private void BuildColumns() => _columns =
+    [
+        new()
+        {
+            Title = "Empleado", Property = a => a.EmployeeName, Type = ColumnType.Text,
+            Fixed = "left", Width = "240px",
+            // Materialized (not a deferred Select): AntDesign stores these instances and mutates
+            // their .Selected — a deferred query would regenerate them and lose the selection.
+            Filters = _employees.Select(e => new TableFilter<object> { Text = e.Name, Value = e.Name }).ToList(),
+            OnFilter = (filter, value) => filter.Equals(value),
+            FilterMultiple = true
+        },
+        new() { Title = "Días", GetValue = a => a.Days == 0.5m ? "Medio día" : "Día completo", Width = "130px" },
+        new()
+        {
+            Title = "Fecha", Property = a => a.Date, Type = ColumnType.Date, Width = "150px",
+            FilterDropdown = DateFilterDropdown
+        },
+        new() { Title = "Creado",        Property = a => a.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        new() { Title = "Actualización", Property = a => a.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+    ];
+
+    // Custom column-header filter panel: a From/To calendar range. Picking a date filters live;
+    // "Limpiar" clears the range.
+    private RenderFragment DateFilterDropdown => @<div class="ausencia-date-filter">
+        <div class="ausencia-date-field">
+            <label>Desde</label>
+            <DatePicker TValue="DateTime?" @bind-Value="_from" Format="dd/MM/yyyy" />
+        </div>
+        <div class="ausencia-date-field">
+            <label>Hasta</label>
+            <DatePicker TValue="DateTime?" @bind-Value="_to" Format="dd/MM/yyyy" />
+        </div>
+        <div class="ausencia-date-actions">
+            <Button Size="ButtonSize.Small" OnClick="ClearDateRange">Limpiar</Button>
+        </div>
+    </div>;
+
+    private void ClearDateRange()
+    {
+        _from = null;
+        _to   = null;
+    }
+}

@@ -1,0 +1,166 @@
+@using System.Reflection
+@implements IDisposable
+
+@{
+    RenderFragment? activeSuffix;
+    if (_errors.Any())
+    {
+        activeSuffix = @<Tooltip Title="@_errorsText">  <AppIcon Src="@Images.Info" Class="input-error-icon" Alt="Error de validación" /></Tooltip>;
+    }
+    else
+    {
+        activeSuffix = Suffix;
+    }
+}
+
+<div class="base-input @(_errors.Any() ? "has-error" : "")">
+<FormItem Label="@Label" Required="@Required">
+    @if (Type == "password")
+    {
+        <InputPassword Value="@Value"
+                       ValueChanged="@ValueChanged"
+                       ValueExpression="@ValueExpression"
+                       Placeholder="@Placeholder"
+                       MaxLength="@(MaxLength ?? Unlimited)"
+                       Disabled="@Disabled"
+                       OnKeyDown="OnKeyDown"
+                       OnBlur="OnBlur"
+                       OnFocus="OnFocus" />
+    }
+    else
+    {
+        <Input Value="@Value"
+               ValueChanged="@ValueChanged"
+               ValueExpression="@ValueExpression"
+               Prefix="@Prefix"
+               Suffix="@activeSuffix"
+               Placeholder="@Placeholder"
+               MaxLength="@(MaxLength ?? Unlimited)"
+               Disabled="@Disabled"
+               OnKeyDown="OnKeyDown"
+               OnBlur="OnBlur"
+               OnFocus="OnFocus" />
+    }
+</FormItem>
+</div>
+
+@code {
+    [Parameter] public string                     Value           { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string>      ValueChanged    { get; set; }
+    [Parameter] public Expression<Func<string>>?  ValueExpression { get; set; }
+    [Parameter] public string                     Label           { get; set; } = string.Empty;
+    [Parameter] public bool                        Required        { get; set; }
+    [Parameter] public EventCallback<KeyboardEventArgs> OnKeyDown       { get; set; }
+    [Parameter] public RenderFragment?                 Prefix          { get; set; }
+    [Parameter] public RenderFragment?                 Suffix          { get; set; }
+    [Parameter] public string?                         Placeholder     { get; set; }
+    /// <summary>
+    /// Matches the DB column length — see CODE_STANDARDS. Unset means no limit; it used to mean 10,
+    /// which silently truncated every input that did not declare one. The numeric wrappers
+    /// (NumberInput, PercentageInput) are the ones that were biting: a currency like
+    /// <c>1.234.567,89</c> is 12 characters and lost its last two.
+    /// </summary>
+    [Parameter] public int?                            MaxLength       { get; set; }
+
+    /// <summary>AntBlazor's "no limit" sentinel; also invalid as an HTML maxlength, so browsers ignore it.</summary>
+    private const int Unlimited = -1;
+    [Parameter] public bool                            Disabled        { get; set; }
+    /// <summary>"text" (default) or "password" — password renders an InputPassword with a visibility toggle.</summary>
+    [Parameter] public string                          Type            { get; set; } = "text";
+    [Parameter] public LambdaExpression?               OuterExpression { get; set; }
+    [Parameter] public object?                         OuterValue      { get; set; }
+    [Parameter]
+    public EventCallback<FocusEventArgs> OnBlur { get; set; }
+    [Parameter]
+    public EventCallback<FocusEventArgs> OnFocus { get; set; }
+    [CascadingParameter] private EditContext?     _editContext    { get; set; }
+
+    private EditContext?          _prevEditContext;
+    private bool                  _submitted  = false;
+    private List<string>          _errors     = [];
+    private string                _errorsText => string.Join(" | ", _errors);
+
+    public IReadOnlyList<string>  Errors      => _errors;
+
+    protected override void OnParametersSet()
+    {
+        if (_prevEditContext == _editContext) return;
+
+        if (_prevEditContext is not null)
+            _prevEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
+
+        if (_editContext is not null)
+            _editContext.OnValidationStateChanged += HandleValidationStateChanged;
+
+        _prevEditContext = _editContext;
+    }
+
+    private void HandleValidationStateChanged(object? sender, ValidationStateChangedEventArgs _)
+    {
+        if (!_submitted) return;
+        var expr = OuterExpression ?? (LambdaExpression?)ValueExpression;
+        if (expr?.Body is not MemberExpression memberExpr) return;
+        var targetValue = OuterExpression is not null ? OuterValue : (object?)Value;
+        _errors = GetReflectionErrors(memberExpr, targetValue);
+        StateHasChanged();
+    }
+
+    public void Validate()
+    {
+        _submitted = true;
+        var expr = OuterExpression ?? (LambdaExpression?)ValueExpression;
+        if (expr?.Body is not MemberExpression memberExpr) return;
+        var targetValue = OuterExpression is not null ? OuterValue : (object?)Value;
+        _errors = GetReflectionErrors(memberExpr, targetValue);
+        StateHasChanged();
+    }
+
+    private static List<string> GetReflectionErrors(MemberExpression memberExpr, object? value)
+    {
+        if (memberExpr.Member is not PropertyInfo propInfo) return [];
+        var model = Expression.Lambda(memberExpr.Expression!).Compile().DynamicInvoke();
+        if (model is null) return [];
+
+        // [Required] on non-nullable value types (int, decimal, etc.) always passes in .NET
+        // because 0 is not null. Force it to fail when the value is the type's default (0).
+        var propType        = propInfo.PropertyType;
+        var isValueDefault  = propType.IsValueType
+                           && !(propType.IsGenericType && propType.GetGenericTypeDefinition() == typeof(Nullable<>))
+                           && value is not null
+                           && value.Equals(Activator.CreateInstance(propType));
+
+        var ctx   = new ValidationContext(model) { MemberName = propInfo.Name };
+        var attrs = propInfo.GetCustomAttributes(typeof(ValidationAttribute), inherit: true)
+                            .Cast<ValidationAttribute>();
+
+        return attrs
+            .Select(a =>
+            {
+                if (a is RequiredAttribute req && isValueDefault)
+                    return new ValidationResult(req.ErrorMessage);
+                return a.GetValidationResult(value, ctx);
+            })
+            .Where(r => r is not null && r != ValidationResult.Success)
+            .Select(r => r!.ErrorMessage ?? "")
+            .ToList();
+    }
+
+    public void Reset()
+    {
+        _submitted = false;
+        _errors = [];
+        StateHasChanged();
+    }
+
+    public void SetErrors(List<string> errors)
+    {
+        _errors = errors;
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        if (_editContext is not null)
+            _editContext.OnValidationStateChanged -= HandleValidationStateChanged;
+    }
+}

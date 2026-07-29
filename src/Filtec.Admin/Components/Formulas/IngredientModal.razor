@@ -1,0 +1,178 @@
+<BaseModal @ref="_baseModal"
+           Id="Ingrediente"
+           Title="@(_editingIngredient is null ? "Agregar Ingrediente" : "Actualizar Ingrediente")"
+           IsAdding="@(_editingIngredient is null)"
+           AutoReset="true"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="680"
+           ShowSuccessFailsNotification="false">
+
+    @if (_editingIngredient is null)
+    {
+        <TagFilter AllTags="_materialTags" OnSearch="FilterMaterials" />
+    }
+
+    <Form Model="_ingModel" @ref="_ingForm">
+
+        <FormItem Label="Material" Required>
+            <Select TItem="Material"
+                    TItemValue="Guid"
+                    DataSource="@_filteredMaterials"
+                    LabelName="@nameof(Material.Name)"
+                    ValueName="@nameof(Material.Id)"
+                    @bind-Value="_ingModel.MaterialId"
+                    Disabled="@(_editingIngredient is not null)"
+                    OnSelectedItemChanged="OnMaterialSelected"
+                    Placeholder="Seleccione un material..." />
+        </FormItem>
+
+        <div class="ing-row">
+            <NumberInput TValue="double"
+                         Value="_ingModel.Amount"
+                         ValueChanged="@((double v) => { _ingModel.Amount = v; RecalculatePrice(); })"
+                         Label="Cantidad"
+                         Required
+                         Mode="NumericMode.Decimal"
+                         DecimalPlaces="3" />
+
+            <FormItem Label="Unidad">
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="@_unitSymbols"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_ingModel.UnitSymbol"
+                        OnSelectedItemChanged="@((UnitItem _) => RecalculatePrice())" />
+            </FormItem>
+        </div>
+
+        <div class="ing-row">
+            <IntegerInput @bind-Value="_ingModel.Round" Label="Redondeo" />
+
+            <PriceStat Label="Precio" Value="@_computedPrice.AsCRC()" />
+        </div>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+
+    [Inject] private IConverterService   _converterService { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitOfTypes      { get; set; } = default!;
+
+    [Parameter] public EventCallback<MaterialItem> OnSaved { get; set; }
+
+    private BaseModal?              _baseModal;
+    private MaterialItem?           _editingIngredient;
+    private IngredientFormModel        _ingModel = new();
+    private Form<IngredientFormModel>? _ingForm;
+
+    private List<Material>  _allMaterials      = [];
+    private List<Material>  _filteredMaterials = [];
+    private List<SearchTag> _materialTags      = [];
+    private Material?       _selectedMaterial;
+    private List<UnitItem>  _unitSymbols       = [];
+    private double          _computedPrice;
+
+    public void OpenAdd(List<Material> materials, List<SearchTag> materialTags)
+    {
+        _editingIngredient = null;
+        _ingModel          = new();
+        _allMaterials      = materials;
+        _filteredMaterials = materials;
+        _materialTags      = materialTags;
+        _selectedMaterial  = null;
+        _unitSymbols       = [];
+        _computedPrice     = 0;
+        StateHasChanged();
+        _baseModal!.Open();
+    }
+
+    public void OpenEdit(MaterialItem ingredient, List<Material> materials)
+    {
+        _editingIngredient = ingredient;
+        _ingModel          = new() { MaterialId = ingredient.MaterialId, Amount = ingredient.Amount, UnitSymbol = ingredient.UnitSymbol, Round = ingredient.Round };
+        _allMaterials      = materials;
+        _filteredMaterials = materials;
+        _materialTags      = [];
+        _selectedMaterial  = materials.FirstOrDefault(m => m.Id == ingredient.MaterialId);
+        _unitSymbols       = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(_selectedMaterial?.UnitOf ?? string.Empty) ?? []).ToUnitItems();
+        _computedPrice     = ingredient.Price.ToRoundUp(ingredient.Round);
+        StateHasChanged();
+        _baseModal!.Open();
+    }
+
+    private List<string> Validate()
+    {
+        var errors = new List<string>();
+
+        // Existence, not just emptiness — the same defensive check PresentacionModal makes for its
+        // Fórmula and Empaque. The tag filter can drop the chosen material out of the list, leaving
+        // MaterialId set while _selectedMaterial is stale or null, and SaveAsync dereferences it.
+        if (_ingModel.MaterialId == Guid.Empty || _allMaterials.All(m => m.Id != _ingModel.MaterialId))
+            errors.Add("El material es requerido.");
+
+        if (_ingModel.Amount <= 0) errors.Add("La cantidad debe ser mayor a 0.");
+        return errors;
+    }
+
+    private async Task<ServiceResult?> SaveAsync()
+    {
+        var material = _selectedMaterial ?? _allMaterials.FirstOrDefault(m => m.Id == _ingModel.MaterialId);
+        if (material is null)
+            return ServiceResult.Fail("El material seleccionado ya no está disponible.");
+
+        var ingredient = new MaterialItem
+        {
+            MaterialId = _ingModel.MaterialId,
+            Name       = material.Name,
+            UnitOf     = material.UnitOf,
+            UnitSymbol = _ingModel.UnitSymbol,
+            Amount     = _ingModel.Amount,
+            Price      = _computedPrice,
+            Round      = _ingModel.Round
+        };
+        await OnSaved.InvokeAsync(ingredient);
+        return null;
+    }
+
+    private void ResetForm()
+    {
+        _ingModel         = new();
+        _selectedMaterial = null;
+        _unitSymbols      = [];
+        _computedPrice    = 0;
+        _ingForm?.Reset();
+    }
+
+    private void FilterMaterials(List<Guid> tagIds)
+    {
+        _filteredMaterials = tagIds.Count == 0
+            ? _allMaterials
+            : _allMaterials.Where(m => m.SearchTagsIds.Any(id => tagIds.Contains(id))).ToList();
+        StateHasChanged();
+    }
+
+    private void OnMaterialSelected(Material? m)
+    {
+        _selectedMaterial = m;
+        if (m is null) return;
+        _unitSymbols         = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(_selectedMaterial?.UnitOf ?? string.Empty) ?? []).ToUnitItems();
+        _ingModel.UnitSymbol = _unitSymbols.FirstOrDefault()?.Key ?? "";
+        RecalculatePrice();
+    }
+
+    private void RecalculatePrice()
+    {
+        if (_selectedMaterial is null || _ingModel.Amount <= 0 || string.IsNullOrEmpty(_ingModel.UnitSymbol))
+        {
+            _computedPrice = 0;
+            return;
+        }
+        _computedPrice = _converterService.GetPriceOfIngredient(_selectedMaterial, _ingModel.UnitSymbol, _ingModel.Amount) ?? 0;
+    }
+
+}

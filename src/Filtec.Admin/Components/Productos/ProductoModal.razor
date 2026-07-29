@@ -1,0 +1,317 @@
+@inherits ModalBase<Product, ProductFormModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Productos"
+           Title="@(_editing is null ? "Agregar Producto" : "Actualizar Producto")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="780">
+
+    <Form Model="_model" @ref="_form" Layout="@FormLayout.Vertical">
+
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+
+        <FormItem Label="Descripción">
+            <TextArea @bind-Value="_model.Description" AutoSize="true" MinRows="2" MaxLength="3000" />
+        </FormItem>
+
+        <p class="row-label">Precio y unidades</p>
+        <div class="precio-row">
+            <div class="gross-price-wrap">
+                <CurrencyInput TValue="double"
+                               Label="Precio Bruto:"
+                               Symbol="₡"
+                               Required="true"
+                               Value="@_model.GrossPrice"
+                               ValueChanged="@(v => { _model.GrossPrice = v; RecalculatePrices(); })"
+                               @ref="_grossPriceInput" />
+            </div>
+            <div class="cantidad-wrap">
+                <DoubleInput Label="Cantidad:"
+                             Value="@_model.Amount"
+                             ValueChanged="@(v => { _model.Amount = v; RecalculatePrices(); })" />
+            </div>
+            <FormItem Label="Tipo:">
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitTypesList"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitOf"
+                        OnSelectedItemChanged="OnUnitTypeChanged" />
+            </FormItem>
+            <FormItem Label="Medida:">
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitSymbols"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitSymbol" />
+            </FormItem>
+        </div>
+
+        <div class="producto-midrow">
+
+            <div class="ganancia-row">
+                <div class="revenue-wrap">
+                    @if (_model.IsProfitPercentage)
+                    {
+                        <PercentageInput Label="Ganancia:"
+                                         Value="@(_model.Revenue ?? 0)"
+                                         ValueChanged="@(v => { _model.Revenue = v; RecalculatePrices(); })" />
+                    }
+                    else
+                    {
+                        <CurrencyInput TValue="double"
+                                       Label="Ganancia:"
+                                       Value="@(_model.Revenue ?? 0)"
+                                       ValueChanged="@(v => { _model.Revenue = v; RecalculatePrices(); })" />
+                    }
+                </div>
+                <div class="radio-wrap">
+                    <FormItem Label="Tipo:">
+                        <RadioGroup TValue="bool"
+                                    Value="_model.IsProfitPercentage"
+                                    ValueChanged="@(v => { _model.IsProfitPercentage = v; _model.Revenue = null; RecalculatePrices(); })"
+                                    Direction="RadioGroupDirection.Horizontal">
+                            <Radio TValue="bool" Value="true">Porcentaje</Radio>
+                            <Radio TValue="bool" Value="false">Neto</Radio>
+                        </RadioGroup>
+                    </FormItem>
+                </div>
+                <div class="param-field">
+                    <IntegerInput Label="Impuesto (%):"
+                                  Value="@_model.Tax"
+                                  ValueChanged="@(v => { _model.Tax = v; RecalculatePrices(); })" />
+                </div>
+                <div class="param-field">
+                    <IntegerInput Label="Redondeo:"
+                                  Value="@_model.Round"
+                                  ValueChanged="@(v => { _model.Round = v; RecalculatePrices(); })" />
+                </div>
+            </div>
+
+            <div class="prices-block">
+                <PriceStat Label="Precio de venta"  Value="@_salePrice.AsCRC()" />
+                <PriceStat Label="Precio unitario" Value="@_unitPrice.AsCRC()" />
+            </div>
+
+        </div>
+
+        <AppTabs DefaultActiveKey="descuentos">
+            <TabPane Key="descuentos" Tab="Descuento por volumen">
+                <DiscountTable @ref="_discountTable"
+                               Discounts="_discounts"
+                               Product="_productForDiscount"
+                               OnChanged="OnDiscountChanged" />
+            </TabPane>
+            <TabPane Key="proveedores" Tab="Proveedores">
+                <div class="supplier-group @(_suppliersHasError ? "has-error" : "")">
+                    <SupplierLinker @bind-SelectedIds="_supplierIds" />
+                </div>
+            </TabPane>
+            <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
+                <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
+                             @bind-NewNames="_newTagNames"
+                             AllTags="_allTags" />
+            </TabPane>
+        </AppTabs>
+
+    </Form>
+
+</BaseModal>
+
+@code {
+
+    [Inject] private IProductosService   _productosService  { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitOfTypes       { get; set; } = default!;
+    [Inject] private SearchTagsState     _tagsState         { get; set; } = default!;
+
+    [Parameter] public EventCallback<Product> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Product> OnUpdated { get; set; }
+
+    private BaseInput?             _nameInput;
+    private CurrencyInput<double>? _grossPriceInput;
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        _grossPriceInput?.Validate();
+        var results = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
+        System.ComponentModel.DataAnnotations.Validator.TryValidateObject(
+            _model,
+            new System.ComponentModel.DataAnnotations.ValidationContext(_model),
+            results,
+            validateAllProperties: true);
+        var errors = results.Select(r => r.ErrorMessage ?? "").ToList();
+        _suppliersHasError = _supplierIds.Count == 0;
+        if (_suppliersHasError)
+            errors.Add("Debe agregar al menos un proveedor.");
+        return errors;
+    }
+
+    private List<DiscountItem>      _discounts          = [];
+    private List<Guid>              _supplierIds        = [];
+    private bool                    _suppliersHasError;
+    private List<Guid>              _selectedTagIds     = [];
+    private List<string>            _newTagNames        = [];
+    private TagSelector?            _tagSelector;
+    private List<SearchTag>         _allTags            = [];
+    private DiscountTable?          _discountTable;
+    private IProduct?               _productForDiscount;
+
+    private double _salePrice;
+    private double _unitPrice;
+
+    private List<UnitItem> _unitTypesList = [];
+    private List<UnitItem> _unitSymbols   = [];
+
+    protected override void OnInitialized()
+    {
+        _unitTypesList = _unitOfTypes.GetUnitTypes().ToUnitItems();
+    }
+
+    public override void OpenAdd()
+    {
+        _editing            = null;
+        _model              = new ProductFormModel();
+        _discounts          = [];
+        _supplierIds        = [];
+        _suppliersHasError  = false;
+        _selectedTagIds     = [];
+        _newTagNames        = [];
+        _allTags            = _tagsState.Tags;
+        _salePrice          = 0;
+        _unitPrice          = 0;
+        _productForDiscount = null;
+        InitUnitType();
+        StateHasChanged();
+        _baseModal!.Open();
+    }
+
+    public override void OpenEdit(Product product)
+    {
+        _editing            = product;
+        _model              = ProductFormModel.From(product);
+        _discounts          = product.Discounts.ToList();
+        _supplierIds        = product.Suppliers.ToList();
+        _suppliersHasError  = false;
+        _selectedTagIds     = product.SearchTagsIds.ToList();
+        _newTagNames        = [];
+        _allTags            = _tagsState.Tags;
+        _unitSymbols        = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(product.UnitOf) ?? []).ToUnitItems();
+        _salePrice          = product.SalePrice;
+        _unitPrice          = product.UnitPrice;
+        _productForDiscount = product;
+        StateHasChanged();
+        _baseModal!.Open();
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var allTagIds = await _tagSelector!.ResolveAsync();
+
+        var product = new Product
+        {
+            Id                 = _editing?.Id ?? Guid.Empty,
+            Name               = _model.Name,
+            Description        = _model.Description,
+            GrossPrice         = _model.GrossPrice,
+            Revenue            = _model.Revenue ?? 0,
+            IsProfitPercentage = _model.IsProfitPercentage,
+            Tax                = _model.Tax / 100.0,
+            Round              = _model.Round,
+            Amount             = _model.Amount,
+            UnitOf             = _model.UnitOf,
+            UnitSymbol         = _model.UnitSymbol,
+            Discounts          = _discounts,
+            Suppliers          = _supplierIds,
+            SearchTagsIds      = allTagIds,
+            CreateDateTime     = _editing?.CreateDateTime ?? default,
+        };
+
+        product.SetCalculatePrices();
+
+        if (_editing is null)
+        {
+            var result = await _productosService.AddAsync(product);
+            if (result.Success) await OnAdded.InvokeAsync(product);
+            return result;
+        }
+        else
+        {
+            product.LogicalIdNumber = _editing.LogicalIdNumber;
+            var result = await _productosService.UpdateAsync(product);
+            if (result.Success) await OnUpdated.InvokeAsync(product);
+            return result;
+        }
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        _grossPriceInput?.Reset();
+        _model = new ProductFormModel
+        {
+            UnitOf     = _model.UnitOf,
+            UnitSymbol = _model.UnitSymbol,
+        };
+        _discounts          = [];
+        _supplierIds        = [];
+        _suppliersHasError  = false;
+        _selectedTagIds     = [];
+        _newTagNames        = [];
+        _salePrice          = 0;
+        _unitPrice          = 0;
+        _productForDiscount = null;
+        _form!.Reset();
+    }
+
+    private void RecalculatePrices()
+    {
+        if (_model.GrossPrice == 0 || _model.Amount == 0)
+        {
+            _salePrice          = 0;
+            _unitPrice          = 0;
+            _productForDiscount = null;
+            return;
+        }
+
+        var temp = new Product
+        {
+            GrossPrice         = _model.GrossPrice,
+            Revenue            = _model.Revenue ?? 0,
+            IsProfitPercentage = _model.IsProfitPercentage,
+            Tax                = _model.Tax / 100.0,
+            Round              = _model.Round,
+            Amount             = _model.Amount,
+            Discounts          = _discounts,
+        };
+
+        temp.SetCalculatePrices();
+
+        _salePrice          = temp.SalePrice;
+        _unitPrice          = temp.UnitPrice;
+        _productForDiscount = temp;
+    }
+
+    private void OnDiscountChanged() => RecalculatePrices();
+
+    private void InitUnitType()
+    {
+        if (_unitTypesList.Count == 0) return;
+        var first          = _unitTypesList.First();
+        _model.UnitOf      = first.Key;
+        _unitSymbols       = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(first.Key) ?? []).ToUnitItems();
+        _model.UnitSymbol  = _unitSymbols.FirstOrDefault()?.Key ?? "";
+    }
+
+    private void OnUnitTypeChanged(UnitItem selected)
+    {
+        _unitSymbols       = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(selected.Key) ?? []).ToUnitItems();
+        _model.UnitSymbol  = _unitSymbols.FirstOrDefault()?.Key ?? "";
+    }
+
+}

@@ -1,0 +1,11 @@
+.module-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.cost-unavailable {
+    color: #ad4e00;
+    font-weight: 600;
+    cursor: help;
+}

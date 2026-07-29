@@ -1,0 +1,71 @@
+/* ── Section labels ─────────────────────────────────────────────────────────── */
+.pres-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #888;
+    padding: 4px 0 10px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 14px;
+    margin-top: 4px;
+}
+
+/* ── Fórmula + Empaque selects ──────────────────────────────────────────────── */
+
+.select-field, .select-field-error { display: contents; }
+
+.select-field-error ::deep .ant-select-selector {
+    border-color: #ff4d4f !important;
+    box-shadow: 0 0 0 2px rgba(255,77,79,.2) !important;
+}
+
+.pres-selects-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    margin-bottom: 12px;
+}
+
+/* Why the Empaque list is shorter than the Empaques module, or why the saved one is suspect.
+   ApplyEmpaqueFilter() decides the text; is-warning is #ad4e00 for 4.5:1 on white. */
+.pres-select-hint {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #757575;
+    margin: 2px 0 0;
+}
+
+.pres-select-hint.is-warning { color: #ad4e00; }
+
+/* ── Cost panel ───────────────────────────────────────────────────────────────
+   Four shared .price-stat cards in a row; look comes from the global card. */
+.cost-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Semantic accents — the stripe + value follow --stat-color.
+   ::deep — the chips are rendered by <PriceStat>. */
+::deep .cost-total   { --stat-color: #FA8C16; }
+::deep .precio-venta { --stat-color: #52C41A; }
+
+/* ── Pricing row  (2×2 grid matching mockup) ───────────────────────────────── */
+.ganancia-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    margin-bottom: 8px;
+}
+
+/* ── Narrow viewports ─────────────────────────────────────────────────────────
+   AntDesign caps a modal at the viewport width, so below ~1000px the 760px body
+   shrinks and two selects side by side truncate even their own placeholder.
+   Stack them and drop the cost panel to 2×2 rather than squeezing four cards. */
+@media (max-width: 1000px) {
+    .pres-selects-row,
+    .ganancia-row { grid-template-columns: 1fr; }
+    .cost-panel   { grid-template-columns: repeat(2, 1fr); }
+}

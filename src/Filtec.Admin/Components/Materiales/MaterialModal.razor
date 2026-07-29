@@ -1,0 +1,187 @@
+@inherits ModalBase<Material, MaterialModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Materiales"
+           Title="@(_editing is null ? "Agregar Material" : "Actualizar Material")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="560">
+
+    <Form Model="_model" @ref="_form">
+
+        <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />
+
+        <div class="mat-row-2col">
+            <FormItem Label="Tipo" Required>
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitTypesList"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitOf"
+                        OnSelectedItemChanged="OnTypeChanged" />
+            </FormItem>
+            <FormItem Label="Medida" Required>
+                <Select TItem="UnitItem"
+                        TItemValue="string"
+                        DataSource="_unitSymbols"
+                        LabelName="@nameof(UnitItem.Value)"
+                        ValueName="@nameof(UnitItem.Key)"
+                        @bind-Value="_model.UnitSymbol" />
+            </FormItem>
+        </div>
+
+        <div class="mat-row-2col">
+            <NumberInput TValue="double" @bind-Value="_model.Amount" Label="Cantidad" Required Mode="NumericMode.Decimal" @ref="_amountInput" />
+            <CurrencyInput TValue="double" @bind-Value="_model.Price" Label="Precio" Required @ref="_priceInput" />
+        </div>
+
+    </Form>
+
+    <AppTabs>
+        <TabPane Key="proveedores" Tab="Proveedores">
+            <div class="supplier-group @(_suppliersHasError ? "has-error" : "")">
+                <SupplierLinker @bind-SelectedIds="_supplierIds" />
+            </div>
+        </TabPane>
+        <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
+            <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
+                         @bind-NewNames="_newTagNames"
+                         AllTags="_allTags" />
+        </TabPane>
+    </AppTabs>
+
+</BaseModal>
+
+@code {
+
+    [Inject] private IMaterialesService   _service            { get; set; } = default!;
+    [Inject] private IUnitOfTypesService  _unitOfTypesService { get; set; } = default!;
+    [Inject] private SearchTagsState      _tagsState          { get; set; } = default!;
+
+    [Parameter] public EventCallback<Material> OnAdded   { get; set; }
+    [Parameter] public EventCallback<Material> OnUpdated { get; set; }
+
+    private BaseInput?             _nameInput;
+    private NumberInput<double>?   _amountInput;
+    private CurrencyInput<double>? _priceInput;
+
+    private List<UnitItem>   _unitTypesList  = [];
+    private List<UnitItem>   _unitSymbols    = [];
+    private TagSelector?     _tagSelector;
+    private List<SearchTag>  _allTags        = [];
+    private List<Guid>       _supplierIds    = [];
+    private bool             _suppliersHasError;
+    private List<Guid>       _selectedTagIds = [];
+    private List<string>     _newTagNames    = [];
+
+    protected override void OnInitialized()
+    {
+        _unitTypesList = _unitOfTypesService.GetUnitTypes().ToUnitItems();
+    }
+
+    protected override void OnOpenAdd()
+    {
+        InitUnitType();
+        _supplierIds    = [];
+        _suppliersHasError = false;
+        _selectedTagIds = [];
+        _newTagNames    = [];
+        _allTags        = _tagsState.Tags;
+    }
+
+    protected override void OnOpenEdit(Material material)
+    {
+        _model = new()
+        {
+            Name       = material.Name,
+            UnitOf     = material.UnitOf,
+            UnitSymbol = material.UnitSymbol,
+            Amount     = material.Amount,
+            Price      = material.Price
+        };
+        _unitSymbols    = _unitOfTypesService.GetUnitTypesSymbols()[material.UnitOf].ToUnitItems();
+        _supplierIds    = material.Suppliers.ToList();
+        _suppliersHasError = false;
+        _selectedTagIds = material.SearchTagsIds?.ToList() ?? [];
+        _newTagNames    = [];
+        _allTags        = _tagsState.Tags;
+    }
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        _amountInput?.Validate();
+        _priceInput?.Validate();
+        var errors = (_nameInput?.Errors  ?? [])
+            .Concat(_amountInput?.Errors ?? [])
+            .Concat(_priceInput?.Errors  ?? [])
+            .ToList();
+        _suppliersHasError = _supplierIds.Count == 0;
+        if (_suppliersHasError)
+            errors.Add("Debe agregar al menos un proveedor.");
+        return errors;
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        var allTagIds = await _tagSelector!.ResolveAsync();
+
+        var item = new Material
+        {
+            Id              = _editing?.Id ?? Guid.Empty,
+            Name            = _model.Name,
+            UnitOf          = _model.UnitOf,
+            UnitSymbol      = _model.UnitSymbol,
+            Amount          = _model.Amount,
+            Price           = _model.Price,
+            SearchTagsIds   = allTagIds,
+            Suppliers       = _supplierIds,
+            CreateDateTime  = _editing?.CreateDateTime ?? default,
+            LogicalIdNumber = _editing?.LogicalIdNumber ?? 0
+        };
+
+        if (_editing is null)
+        {
+            var result = await _service.AddAsync(item);
+            if (result.Success) await OnAdded.InvokeAsync(item);
+            return result;
+        }
+        else
+        {
+            var result = await _service.UpdateAsync(item);
+            if (result.Success) await OnUpdated.InvokeAsync(item);
+            return result;
+        }
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        _amountInput?.Reset();
+        _priceInput?.Reset();
+        _supplierIds    = [];
+        _suppliersHasError = false;
+        _selectedTagIds = [];
+        _newTagNames    = [];
+        InitUnitType();
+        _form!.Reset();
+    }
+
+    private void InitUnitType()
+    {
+        var first         = _unitTypesList.First();
+        _model.UnitOf     = first.Key;
+        _unitSymbols      = _unitOfTypesService.GetUnitTypesSymbols()[first.Key].ToUnitItems();
+        _model.UnitSymbol = _unitSymbols.First().Key;
+    }
+
+    private void OnTypeChanged(UnitItem selected)
+    {
+        _unitSymbols      = _unitOfTypesService.GetUnitTypesSymbols()[selected.Key].ToUnitItems();
+        _model.UnitSymbol = _unitSymbols.First().Key;
+    }
+
+}

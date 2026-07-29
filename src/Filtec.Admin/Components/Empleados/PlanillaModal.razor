@@ -1,0 +1,118 @@
+<BaseModal @ref="_baseModal"
+           Id="Planilla"
+           Title="Generar Planilla"
+           Width="440">
+
+    <ChildContent>
+    <div class="planilla-modal">
+
+        <div class="planilla-field">
+            <label class="planilla-label" for="Planilla-desde">Desde</label>
+            <DatePicker TValue="DateTime?"
+                        @bind-Value="_from"
+                        Format="dd/MM/yyyy"
+                        Class="planilla-datepicker"
+                        Id="Planilla-desde" />
+        </div>
+
+        <div class="planilla-field">
+            <label class="planilla-label" for="Planilla-hasta">Hasta</label>
+            <DatePicker TValue="DateTime?"
+                        @bind-Value="_to"
+                        Format="dd/MM/yyyy"
+                        Class="planilla-datepicker"
+                        Id="Planilla-hasta" />
+        </div>
+
+        <div class="planilla-hint">
+            Se generará la planilla de los empleados activos para el rango seleccionado.
+        </div>
+
+        @if (_error is not null)
+        {
+            <div class="planilla-error" role="alert" aria-live="polite">@_error</div>
+        }
+
+    </div>
+    </ChildContent>
+
+    <FooterContent>
+        <ActionButton Id="Planilla-modal-generar"
+                      CssClass="btn-add"
+                      Loading="_generating"
+                      ImageSrc="@Images.Excel"
+                      OnClick="Generate">
+            Generar
+        </ActionButton>
+        <BtnCancelar Id="Planilla-modal-cancel" Loading="_generating" OnClick="Cancel" />
+    </FooterContent>
+
+</BaseModal>
+
+@code {
+    private const string ExcelMime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+    [Inject] private IExportService _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime     _js            { get; set; } = default!;
+
+    private BaseModal? _baseModal;
+    private DateTime?  _from;
+    private DateTime?  _to;
+    private string?    _error;
+    private bool       _generating;
+
+    /// <summary>
+    /// Opens the modal, defaulting to the current fortnight: the 1st–15th when today is on or before
+    /// the 15th, otherwise the 16th–end of month.
+    /// </summary>
+    public void Open()
+    {
+        var today = DateTime.Today;
+        if (today.Day <= 15)
+        {
+            _from = new DateTime(today.Year, today.Month, 1);
+            _to   = new DateTime(today.Year, today.Month, 15);
+        }
+        else
+        {
+            _from = new DateTime(today.Year, today.Month, 16);
+            _to   = new DateTime(today.Year, today.Month, DateTime.DaysInMonth(today.Year, today.Month));
+        }
+        _error = null;
+        _baseModal!.Open();
+    }
+
+    private void Cancel() => _baseModal!.Close();
+
+    private async Task Generate()
+    {
+        _error = null;
+
+        if (_from is null || _to is null)
+        {
+            _error = "Seleccione ambas fechas.";
+            return;
+        }
+        if (_from > _to)
+        {
+            _error = "La fecha 'Desde' no puede ser posterior a 'Hasta'.";
+            return;
+        }
+
+        _generating = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportPlanillaAsync(_from.Value, _to.Value);
+            var name  = $"Planilla_{_from:yyyy-MM-dd}_{_to:yyyy-MM-dd}.xlsx";
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes), name, ExcelMime);
+            _baseModal!.Close();
+        }
+        finally
+        {
+            _generating = false;
+            StateHasChanged();
+        }
+    }
+}

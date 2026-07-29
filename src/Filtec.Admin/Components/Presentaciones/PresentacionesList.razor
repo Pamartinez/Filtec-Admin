@@ -1,0 +1,147 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Presentaciones</h2></div>
+
+    <BaseTable TItem="Presentacion"
+               Id="Presentaciones"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(p => p.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(p => _modal!.OpenEdit(p))"
+               OnDelete="HandleDelete"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               OnExport="HandleExport"
+               LoadingExport="@_loadingExport"
+               DeleteLabel="@(p => p.Name)">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="LoadData" />
+        </FilterContent>
+    </BaseTable>
+
+    <PresentacionModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+
+</div>
+
+@code {
+    [Inject] private IPresentacionesService _service       { get; set; } = default!;
+    [Inject] private SearchTagsState        _state         { get; set; } = default!;
+    [Inject] private MessageService         _message       { get; set; } = default!;
+    [Inject] private IExportService         _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime             _js            { get; set; } = default!;
+
+    private List<Presentacion> _items         = [];
+    private Presentacion?      _selected;
+    private bool               _loading       = true;
+    private bool               _loadingExport = false;
+    private PresentacionModal? _modal;
+
+    private List<BaseTableColumn<Presentacion>> _columns = [];
+
+    private static RenderFragment MoneyOrWarning(Presentacion p, double value) => builder =>
+    {
+        if (p.CanBeCosted)
+        {
+            builder.AddContent(0, value.AsCRC());
+            return;
+        }
+
+        builder.OpenElement(1, "span");
+        builder.AddAttribute(2, "class", "cost-unavailable");
+        builder.AddAttribute(3, "title", p.CostingError);
+        builder.AddContent(4, "No calculable");
+        builder.CloseElement();
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Title = "Nombre",        Property = p => p.Name,           Fixed = "left",  Width = "200px" },
+            new() { Title = "Fórmula",       Property = p => p.FormulaNombre,                   Width = "200px" },
+            new() { Title = "Empaque",       Property = p => p.PackingDisplay,                  Width = "180px" },
+            new() { Title = "Costo Total",   Property = p => p.CostoTotal,     Type = ColumnType.Currency, Width = "130px",
+                    CustomCell = p => b => b.AddContent(0, MoneyOrWarning(p, p.CostoTotal)) },
+            new() { Title = "Precio Venta",  Property = p => p.SalePrice,      Type = ColumnType.Currency, Width = "130px",
+                    CustomCell = p => b => b.AddContent(0, MoneyOrWarning(p, p.SalePrice)) },
+            new() { Title = "Creado",        Property = p => p.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+            new() { Title = "Actualización", Property = p => p.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        ];
+
+        await LoadData([]);
+    }
+
+    // The tag filter currently in effect. Refrescar reuses it: passing [] instead silently threw the
+    // user's filter away and reloaded the whole list.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items    = await _service.GetListAsync(tagIds);
+            _selected = _items.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar las presentaciones.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(Presentacion item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _items.Remove(item);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar la presentación.");
+        return false;
+    }
+
+    private async Task HandleExport()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportPresentacionesAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Presentaciones.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private void OnItemAdded(Presentacion item)
+    {
+        _items.Add(item);
+        _ = LoadData([]);   // reload to get enriched prices from service
+    }
+
+    private void OnItemUpdated(Presentacion updated)
+    {
+        // Replace inline with the enriched object from the modal (immediate feedback)
+        var idx = _items.FindIndex(p => p.Id == updated.Id);
+        if (idx >= 0) _items[idx] = updated;
+        if (_selected?.Id == updated.Id) _selected = updated;
+        StateHasChanged();
+    }
+}

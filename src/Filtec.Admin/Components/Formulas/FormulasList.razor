@@ -1,0 +1,168 @@
+<div class="module-page">
+
+    <div class="module-header"><h2>Fórmulas</h2></div>
+
+    <BaseTable TItem="Formula"
+               Id="Formulas"
+               Columns="_columns"
+               Data="_items"
+               Loading="_loading"
+               RowKey="@(f => f.Id.ToString())"
+               @bind-Selected="_selected"
+               OnNew="@(() => _modal!.OpenAdd())"
+               OnEdit="@(f => _modal!.OpenEdit(f))"
+               OnDelete="HandleDelete"
+               OnRefresh="@(() => LoadData(_activeTags))"
+               DeleteLabel="@(f => f.Name)"
+               OnExport="ExportAll"
+               LoadingExport="@_loadingExport">
+        <FilterContent>
+            <TagFilter AllTags="_state.Tags" OnSearch="LoadData" />
+        </FilterContent>
+        <ExtraButtons>
+            <ActionButton CssClass="btn-calc"
+                          Id="Formulas-list-calc-price"
+                          ImageSrc="@Images.Calculator"
+                          Disabled="@(_selected is null)"
+                          OnClick="OpenPriceCalculator">
+                Calcular Precio
+            </ActionButton>
+            <BtnExportar Text="Exportar Detalle"
+                         Id="Formulas-list-export-detail"
+                         Loading="@(_loadingExport || _loading)"
+                         OnClick="ExportSeparate" />
+        </ExtraButtons>
+    </BaseTable>
+
+    <FormulaModal @ref="_modal" OnAdded="OnItemAdded" OnUpdated="OnItemUpdated" />
+    <PriceCalculatorModal @ref="_priceModal" />
+
+</div>
+
+@code {
+    [Inject] private IFormulasService    _service       { get; set; } = default!;
+    [Inject] private IExportService      _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime          _js            { get; set; } = default!;
+    [Inject] private SearchTagsState     _state         { get; set; } = default!;
+    [Inject] private MessageService      _message       { get; set; } = default!;
+    [Inject] private IUnitOfTypesService _unitTypes     { get; set; } = default!;
+
+    private List<Formula> _items         = [];
+    private Formula?      _selected;
+    private bool          _loading        = true;
+    private bool          _loadingExport;
+    private FormulaModal? _modal;
+    private PriceCalculatorModal? _priceModal;
+
+    private List<BaseTableColumn<Formula>> _columns = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _columns =
+        [
+            new() { Title = "Nombre",        Property = f => f.Name,           Fixed = "left", Width = "180px" },
+            // Bound to the numeric property so AntDesign has a real field to sort on, with the
+            // unit rendered via CustomCell. Declared as GetValue it became an AntDesign `Column`
+            // with no field value, so clicking the header produced an arbitrary order while still
+            // showing a sort arrow (Sortable defaults to true).
+            new() { Title = "Cantidad",      Property = f => f.Amount, Type = ColumnType.Number, Width = "150px",
+                    CustomCell = f => b => b.AddContent(0, $"{f.Amount.ToNumberFormat()} {_unitTypes.GetUnitOfSymbolDisplayName(f.UnitOf, f.UnitSymbol)}") },
+            new() { Title = "Costo",         Property = f => f.Cost,           Type = ColumnType.Currency, Width = "140px" },
+            new() { Title = "Creado",        Property = f => f.CreateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+            new() { Title = "Actualización", Property = f => f.UpdateDateTime, Type = ColumnType.DateTime, Width = "170px" },
+        ];
+
+        await LoadData([]);
+    }
+
+    // The tag filter currently in effect. Refrescar reuses it: passing [] instead silently threw the
+    // user's filter away and reloaded the whole list.
+    private List<Guid> _activeTags = [];
+
+    private async Task LoadData(List<Guid> tagIds)
+    {
+        _activeTags = tagIds;
+        _loading = true;
+        StateHasChanged();
+        try
+        {
+            _items    = await _service.GetListAsync(tagIds);
+            _selected = _items.FirstOrDefault();
+        }
+        catch
+        {
+            await _message.Error("Error al cargar las fórmulas.");
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task<bool> HandleDelete(Formula item)
+    {
+        var result = await _service.RemoveAsync(item.Id);
+        if (result.Success)
+        {
+            _items.Remove(item);
+            if (_selected?.Id == item.Id) _selected = null;
+            StateHasChanged();
+            return true;
+        }
+        await _message.Error(result.Error ?? "No se pudo eliminar la fórmula.");
+        return false;
+    }
+
+    private async Task ExportAll()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportFormulasAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Formulas.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task ExportSeparate()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportFormulasDetailAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Formulas_Detalle.zip",
+                "application/zip");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    private void OpenPriceCalculator()
+    {
+        if (_selected is not null) _priceModal!.Open(_selected);
+    }
+
+    private void OnItemAdded(Formula item)   => _items.Add(item);
+
+    private void OnItemUpdated(Formula updated)
+    {
+        var idx = _items.FindIndex(f => f.Id == updated.Id);
+        if (idx >= 0) _items[idx] = updated;
+        if (_selected?.Id == updated.Id) _selected = updated;
+        StateHasChanged();
+    }
+}

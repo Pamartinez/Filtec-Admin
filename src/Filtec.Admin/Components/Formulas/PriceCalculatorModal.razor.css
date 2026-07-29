@@ -1,0 +1,60 @@
+.calc-formula {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.calc-formula-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.calc-base-cost {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.calc-base-cost-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.calc-base-cost-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.calc-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+}
+
+/* AntDesign FormItem adds a bottom margin for validation/label spacing that makes
+   the input column taller than its visible field, dropping the button below it.
+   Kill it here so the button lines up with the input. */
+.calc-row ::deep .ant-form-item {
+    margin-bottom: 0;
+}
+
+.calc-btn-wrap {
+    align-self: center;
+}
+
+.calc-result {
+    margin-top: 20px;
+}
+
+/* The result uses the shared .price-stat card + .price-stat--bar variant
+   (full-width, caption left / value right). Look and color come from app.css. */

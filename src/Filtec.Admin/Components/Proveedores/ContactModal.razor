@@ -1,0 +1,75 @@
+@inherits ModalBase<SupplierContact, ContactModel>
+
+<BaseModal @ref="_baseModal"
+           Id="Contacto"
+           Title="@(_editing is null ? "Agregar Contacto" : "Actualizar Contacto")"
+           IsAdding="@(_editing is null)"
+           OnValidate="Validate"
+           OnSave="SaveAsync"
+           OnResetForm="ResetForm"
+           Width="440">
+
+    <Form Model="_model" @ref="_form">
+        <BaseInput @bind-Value="_model.Name"  Label="Nombre"   Required MaxLength="255" @ref="_nameInput" />
+        <BaseInput @bind-Value="_model.Phone" Label="Teléfono" Placeholder="0000-0000" MaxLength="20" />
+        <BaseInput @bind-Value="_model.Email" Label="Correo"   Placeholder="correo@ejemplo.com" MaxLength="255" />
+    </Form>
+
+</BaseModal>
+
+@code {
+    [Parameter] public EventCallback<SupplierContact> OnSave { get; set; }
+
+    private BaseInput? _nameInput;
+
+    protected override void OnOpenEdit(SupplierContact contact)
+    {
+        _model = new() { Name = contact.Name, Phone = contact.Phone, Email = contact.Email };
+    }
+
+    protected override List<string> Validate()
+    {
+        _nameInput?.Validate();
+        var errors = (_nameInput?.Errors ?? []).ToList();
+        if (string.IsNullOrWhiteSpace(_model.Phone) && string.IsNullOrWhiteSpace(_model.Email))
+            errors.Add("Ingrese un teléfono o correo electrónico.");
+        if (!string.IsNullOrWhiteSpace(_model.Email) && !IsValidEmail(_model.Email))
+            errors.Add("El correo no tiene el formato correcto.");
+        return errors;
+    }
+
+    private static bool IsValidEmail(string email)
+    {
+        try { return new System.Net.Mail.MailAddress(email).Address == email; }
+        catch { return false; }
+    }
+
+    protected override void ResetForm()
+    {
+        _nameInput?.Reset();
+        base.ResetForm();
+    }
+
+    protected override async Task<ServiceResult?> SaveAsync()
+    {
+        if (_editing is null)
+        {
+            var contact = new SupplierContact
+            {
+                SupplierId = Guid.NewGuid(),
+                Name       = _model.Name,
+                Phone      = _model.Phone,
+                Email      = _model.Email
+            };
+            await OnSave.InvokeAsync(contact);
+        }
+        else
+        {
+            _editing.Name  = _model.Name;
+            _editing.Phone = _model.Phone;
+            _editing.Email = _model.Email;
+            await OnSave.InvokeAsync(_editing);
+        }
+        return null;
+    }
+}

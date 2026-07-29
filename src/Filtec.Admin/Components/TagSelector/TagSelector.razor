@@ -1,0 +1,194 @@
+<div>
+    <div class="tag-input-wrap">
+        <Input @bind-Value="_input"
+               @oninput="OnInputChanged"
+               @onkeydown="OnKeyDown"
+               @onfocus="OnFocus"
+               @onblur="OnBlur"
+               class="tag-input"
+               Placeholder="Agregar etiqueta..." />
+
+    @if (_showDropdown && _suggestions.Count > 0)
+    {
+        <div class="tag-dropdown">
+            @foreach (var name in _suggestions)
+            {
+                <div class="tag-dropdown-item" @onmousedown="@(() => PickSuggestion(name))">
+                    @name
+                </div>
+            }
+        </div>
+        }
+        <Tooltip Title="Si la etiqueta no existe, presione Enter para agregarla">
+            <AppIcon Src="@Images.Info" Class="tag-info-icon" Alt="Información" />
+        </Tooltip>
+</div>
+<div class="tag-selector" @onclick:stopPropagation="true">
+
+    @foreach (var tag in _selected)
+    {
+        <Tag Closable="true"
+             Color="@(tag.IsNew ? "purple" : "blue")"
+             OnClose="@(() => Remove(tag))">
+            @tag.Display
+        </Tag>
+    }
+
+ 
+
+</div>
+</div>
+@code {
+    [Inject] private ISearchTagsServices _searchTagService { get; set; } = default!;
+    [Inject] private SearchTagsState     _tagsState        { get; set; } = default!;
+
+    [Parameter] public List<Guid>                  SelectedIds        { get; set; } = [];
+    [Parameter] public EventCallback<List<Guid>>   SelectedIdsChanged { get; set; }
+    [Parameter] public List<string>                NewNames           { get; set; } = [];
+    [Parameter] public EventCallback<List<string>> NewNamesChanged    { get; set; }
+    [Parameter] public List<SearchTag>             AllTags            { get; set; } = [];
+
+    /// <summary>
+    /// Resolves selected IDs + new names into a final tag ID list.
+    /// Creates any new tags, then refreshes SearchTagsState so TagFilter updates immediately.
+    /// Call this from the modal's SaveAsync instead of ResolveTagsAsync directly.
+    /// </summary>
+    public async Task<List<Guid>> ResolveAsync()
+    {
+        if (_selected.Any(s => s.IsNew))
+        {
+
+            var allTagIds = await _searchTagService.ResolveTagsAsync(_selected.Where(s => !s.IsNew).Select(s => s.ExistingId!.Value).ToList(),
+                                                                      _selected.Where(s => s.IsNew).Select(s => s.Display).ToList());
+
+            _tagsState.SetTags(await _searchTagService.GetListAsync());
+            return allTagIds;
+        }
+        else
+        {
+            return _selected.Select(s => s.ExistingId!.Value).ToList();
+        }
+    }
+
+    private record SelectedTag(string Display, Guid? ExistingId = null)
+    {
+        public bool IsNew => !ExistingId.HasValue;
+    }
+
+    private List<SelectedTag> _selected      = [];
+    private List<string>      _suggestions   = [];
+    private string            _input         = "";
+    private bool              _showDropdown;
+
+    // What _selected was last built from, so a re-render does not rebuild it needlessly.
+    private List<Guid>   _syncedIds   = [];
+    private List<string> _syncedNames = [];
+
+    /// <remarks>
+    /// Re-syncs on every change of the bound values, NOT just when <c>_selected</c> is empty.
+    /// BaseModal renders its ChildContent unconditionally (AntDesign only toggles Visible), so this
+    /// component is never disposed between opens: keeping the old <c>_selected</c> meant a reopened
+    /// modal showed the previously edited record's chips — and saved them, since SaveAsync takes its
+    /// ids from <see cref="ResolveAsync"/>. Rebuilding is lossless because every modal two-way binds
+    /// both <see cref="SelectedIds"/> and <see cref="NewNames"/>.
+    /// </remarks>
+    protected override void OnParametersSet()
+    {
+        if (SelectedIds.SequenceEqual(_syncedIds) && NewNames.SequenceEqual(_syncedNames)) return;
+
+        _syncedIds   = [..SelectedIds];
+        _syncedNames = [..NewNames];
+
+        _selected =
+        [
+            ..SelectedIds.Select(Resolve).Where(s => s is not null).Select(s => s!),
+            ..NewNames.Select(n => new SelectedTag(n))
+        ];
+    }
+
+    /// <summary>
+    /// The chip for a stored tag id: its current name from <see cref="AllTags"/>, or the chip already
+    /// on screen when the snapshot does not know the id — dropping it here would quietly strip the tag
+    /// from the record on the next save.
+    /// </summary>
+    private SelectedTag? Resolve(Guid id)
+    {
+        var tag = AllTags.FirstOrDefault(t => t.Id == id);
+        return tag is not null
+            ? new SelectedTag(tag.Name, tag.Id)
+            : _selected.FirstOrDefault(s => s.ExistingId == id);
+    }
+
+    private void OnFocus()  => _showDropdown = true;
+    private void OnBlur()   { _showDropdown = false; _input = ""; _suggestions = []; }
+
+    private void OnInputChanged(ChangeEventArgs e)
+    {
+        _input = e.Value?.ToString() ?? "";
+        UpdateSuggestions(_input);
+        _showDropdown = true;
+    }
+
+    private void UpdateSuggestions(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) { _suggestions = []; return; }
+
+        var alreadySelected = _selected.Where(s => !s.IsNew)
+                                        .Select(s => s.ExistingId!.Value).ToHashSet();
+
+        _suggestions = AllTags
+            .Where(t => !alreadySelected.Contains(t.Id)
+                     && t.Name.Contains(value, StringComparison.OrdinalIgnoreCase))
+            .Select(t => t.Name)
+            .ToList();
+    }
+
+    private async Task PickSuggestion(string name)
+    {
+        var existing = AllTags.FirstOrDefault(t => t.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (existing is not null && _selected.All(s => s.ExistingId != existing.Id))
+            _selected.Add(new SelectedTag(existing.Name, existing.Id));
+
+        _input = "";
+        _suggestions = [];
+        _showDropdown = false;
+        await NotifyChanged();
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key != "Enter") return;
+
+        var text = _input.Trim();
+        if (string.IsNullOrEmpty(text)) return;
+
+        var existing = AllTags.FirstOrDefault(t => t.Name.Equals(text, StringComparison.OrdinalIgnoreCase));
+        if (existing is not null)
+        {
+            if (_selected.All(s => s.ExistingId != existing.Id))
+                _selected.Add(new SelectedTag(existing.Name, existing.Id));
+        }
+        else
+        {
+            if (_selected.All(s => !s.IsNew || !s.Display.Equals(text, StringComparison.OrdinalIgnoreCase)))
+                _selected.Add(new SelectedTag(text));
+        }
+
+        _input = "";
+        _suggestions = [];
+        _showDropdown = false;
+        await NotifyChanged();
+    }
+
+    private async Task Remove(SelectedTag tag)
+    {
+        _selected.Remove(tag);
+        await NotifyChanged();
+    }
+
+    private async Task NotifyChanged()
+    {
+        await SelectedIdsChanged.InvokeAsync(_selected.Where(s => !s.IsNew).Select(s => s.ExistingId!.Value).ToList());
+        await NewNamesChanged.InvokeAsync(_selected.Where(s => s.IsNew).Select(s => s.Display).ToList());
+    }
+}

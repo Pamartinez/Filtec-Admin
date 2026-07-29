@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="NuGet.Config" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="src/Filtec.Data.Interface/Filtec.Data.Interface.csproj" />
+    <Project Path="src/Filtec.Data.Json/Filtec.Data.Json.csproj" />
+    <Project Path="src/Filtec.Data.Sql/Filtec.Data.Sql.csproj" />
+  </Folder>
+  <Folder Name="/Service/">
+    <Project Path="src/Filtec.Services.Interface/Filtec.Services.Interface.csproj" />
+    <Project Path="src/Filtec.Services/Filtec.Services.csproj" />
+  </Folder>
+  <Folder Name="/Converter/">
+    <Project Path="src/Filtec.Converters/Filtec.Converters.csproj" />
+  </Folder>
+  <Folder Name="/SQL/">
+    <File Path="SQL/SqlQuery.sql" />
+    <File Path="SQL/SqlQueryDestroy.sql" />
+  </Folder>
+  <Project Path="src/Filtec.Admin/Filtec.Admin.csproj" />
+  <Project Path="src/Filtec.Admin.Tests/Filtec.Admin.Tests.csproj" />
+  <Project Path="src/Filtec.Library/Filtec.Library.csproj" />
+  <Project Path="src/Filtec.Models/Filtec.Models.csproj" />
+</Solution>

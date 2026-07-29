@@ -1,0 +1,20 @@
+{
+  "type": "module",
+  "scripts": {
+    "qa": "playwright test",
+    "qa:headed": "cross-env PW_HEADED=1 PW_SLOW_MO=250 playwright test",
+    "qa:ui": "cross-env PW_HEADED=1 playwright test --ui",
+    "qa:security": "playwright test qa/specs/security.spec.mjs",
+    "qa:journeys": "playwright test qa/specs/journeys",
+    "qa:report": "playwright show-report qa/.run/report"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "playwright": "^1.60.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "cross-env": "^10.1.0"
+  }
+}

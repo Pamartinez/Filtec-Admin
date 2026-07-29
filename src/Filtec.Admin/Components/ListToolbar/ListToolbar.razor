@@ -1,0 +1,113 @@
+@typeparam TItem where TItem : class
+
+<div class="list-toolbar">
+
+    @* Filter row — shown only when FilterContent is provided (omitted for Etiquetas) *@
+    @if (FilterContent is not null)
+    {
+        <div class="list-toolbar-filter">
+            @FilterContent
+        </div>
+    }
+
+    @* Row 1 — CRUD actions: always rendered, all 5 modules *@
+    <div class="list-toolbar-row list-toolbar-crud">
+        @if (OnNew.HasDelegate && CanCreate)  { <BtnAgregar    Loading="@Loading" Id="@GetId("add")"    OnClick="OnNew" /> }
+        @if (OnView.HasDelegate) { <BtnVer        Loading="@Loading" Id="@GetId("view")"   Disabled="@(SelectedRow is null)" OnClick="OnView" /> }
+        @if (OnEdit.HasDelegate && CanEdit) { <BtnActualizar Loading="@Loading" Id="@GetId("edit")"   Disabled="@(SelectedRow is null)" OnClick="OnEdit" /> }
+        @if (OnDelete is not null && CanDelete) { <BtnBorrar   Loading="@Loading" Id="@GetId("delete")" Disabled="@(SelectedRow is null)" OnClick="HandleDelete" /> }
+        @if (OnRefresh.HasDelegate)
+        {
+            <ActionButton CssClass="btn-refresh"
+                          Id="@GetId("refresh")"
+                          Loading="@Loading"
+                          ImageSrc="@Images.Refresh"
+                          OnClick="OnRefresh">
+                Refrescar
+            </ActionButton>
+        }
+
+        @if (ExtraButtons is not null)
+        {
+
+        @ExtraButtons
+        }
+
+    @if (OnExport is not null && CanExport)
+    {
+        <BtnExportar Disabled="@(!HasData)"
+                     Id="@GetId("export")"
+                     Loading="@(LoadingExport || Loading)"
+                     OnClick="HandleExport" />
+    }
+    </div>
+</div>
+
+<Modal Title="Confirmar eliminación"
+       @bind-Visible="_confirmVisible"
+       OnCancel="@(() => _confirmVisible = false)"
+       Footer="@((RenderFragment?)null)"
+       Width="400">
+    <p class="confirm-message">
+        @(DeleteLabel is not null && _itemToDelete is not null
+            ? $"¿Eliminar \"{DeleteLabel(_itemToDelete)}\"?"
+            : "¿Está seguro que desea eliminar este elemento?")
+    </p>
+    <div class="confirm-actions">
+        <BtnBorrar   Loading="@_loadingDelete" Id="@GetId("delete-confirm")" OnClick="ConfirmDelete" />
+        <BtnCancelar Id="@GetId("delete-cancel")" OnClick="@(() => _confirmVisible = false)" />
+    </div>
+</Modal>
+
+@code {
+    [Parameter, EditorRequired] public string Id                { get; set; } = "";
+    [Parameter] public TItem?               SelectedRow        { get; set; }
+    [Parameter] public bool                 HasData            { get; set; }
+    [Parameter] public bool                 Loading            { get; set; }
+    [Parameter] public EventCallback         OnNew              { get; set; }
+    [Parameter] public EventCallback         OnView             { get; set; }
+    [Parameter] public EventCallback         OnEdit             { get; set; }
+    [Parameter] public Func<TItem, Task>?   OnDelete           { get; set; }
+    [Parameter] public EventCallback        OnRefresh          { get; set; }
+    [Parameter] public Func<Task>?          OnExport           { get; set; }
+    [Parameter] public bool                 LoadingExport      { get; set; }
+    [Parameter] public RenderFragment?      ExtraButtons       { get; set; }
+    [Parameter] public RenderFragment?      FilterContent      { get; set; }
+    [Parameter] public Func<TItem, string>? DeleteLabel        { get; set; }
+
+    // Access-level gates (default true = allowed). Driven by BaseTable from the current role.
+    [Parameter] public bool                 CanCreate          { get; set; } = true;
+    [Parameter] public bool                 CanEdit            { get; set; } = true;
+    [Parameter] public bool                 CanDelete          { get; set; } = true;
+    [Parameter] public bool                 CanExport          { get; set; } = true;
+
+    private string GetId(string action) => $"{Id}-list-{action}";
+
+    private bool   _loadingDelete;
+    private bool   _confirmVisible;
+    private TItem? _itemToDelete;
+
+    private void HandleDelete()
+    {
+        if (SelectedRow is null) return;
+        _itemToDelete   = SelectedRow;
+        _confirmVisible = true;
+    }
+
+    private async Task ConfirmDelete()
+    {
+        if (OnDelete is null || _itemToDelete is null) return;
+        var item = _itemToDelete;
+        _confirmVisible = false;
+        _itemToDelete   = null;
+        _loadingDelete  = true;
+        await OnDelete(item);
+        _loadingDelete  = false;
+    }
+
+    private async Task HandleExport()
+    {
+        if (OnExport is null) return;
+        await OnExport();
+    }
+}

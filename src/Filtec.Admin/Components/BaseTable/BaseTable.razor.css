@@ -1,0 +1,56 @@
+.base-table-container {
+    display:        flex;
+    flex-direction: column;
+    height:         100%;
+    width:          100%;
+}
+
+.table-skeleton-wrapper {
+    padding:    12px 16px;
+    box-sizing: border-box;
+}
+
+::deep .ant-skeleton                { height: 100%; display: flex; flex-direction: column; }
+::deep .ant-skeleton-content        { flex: 1; display: flex; flex-direction: column; }
+::deep .ant-skeleton-paragraph      { flex: 1; display: flex; flex-direction: column; margin: 0 !important; padding: 0; list-style: none; }
+::deep .ant-skeleton-paragraph > li { flex: 1; width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 8px; }
+
+.table-spacer {
+    height:     24px;
+    flex-shrink: 0;
+}
+
+/* Header */
+::deep .ant-table-thead > tr > th {
+    background-color: #e8e8e8;
+    color:            #262626;
+    font-weight:      600;
+    white-space:      nowrap;
+}
+
+/* Body cells. Tabular figures keep currency and quantity columns aligned down the
+   column instead of shifting width as digits change. Applied to every cell rather
+   than per column: cells render a plain formatted string with no type-specific
+   class to target, and the feature only affects digits, so text is unchanged. */
+::deep .ant-table-tbody > tr > td {
+    vertical-align:       middle;
+    white-space:          nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Hover */
+::deep .ant-table-tbody > tr:hover > td {
+    background-color: #f0edff !important;
+    cursor:           pointer;
+}
+
+/* Selected row */
+::deep .ant-table-tbody > tr.row-selected > td {
+    background-color: #d9d0ff !important;
+}
+
+/* Summary row */
+::deep .ant-table-summary > tr > td {
+    background-color: #fafafa;
+    font-weight:      600;
+}

@@ -1,0 +1,274 @@
+@inherits LayoutComponentBase
+@implements IAsyncDisposable
+
+<div class="app-layout">
+
+    <div class="app-header">
+        <span class="app-title">Filtec</span>
+        <div class="app-header-right">
+            @if (AccessPolicy.CanExport(_access.Current))
+            {
+                <BtnExportar Id="global-export" OnClick="ExportAll" Loading="@_loadingExport" />
+            }
+            <AuthorizeView>
+                <Authorized>
+                    <div class="app-user">
+                        <span class="app-user-name">@_userName</span>
+                        <span class="app-role-label">@RoleLabel(_access.Current)</span>
+                        <form method="post" action="/Account/logout" class="app-logout-form">
+                            <AntiforgeryToken />
+                            <button type="submit" class="app-logout-btn">Salir</button>
+                        </form>
+                    </div>
+                </Authorized>
+                <NotAuthorized>
+                    <ActionButton Id="login"
+                                  CssClass="app-login-btn"
+                                  ImageSrc="@Images.Login"
+                                  OnClick="() => _loginModal?.Open()">
+                        Ingresar
+                    </ActionButton>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </div>
+
+    <Menu Mode="MenuMode.Horizontal"
+          Class="app-nav-menu"
+          OnMenuItemClicked="HandleMenuClick"
+          TriggerSubMenuAction="Trigger.Click"
+          AutoCloseDropdown="true">
+
+        @* TopLevel emits the data-menu-key marker nav.js needs — see NavMenuItem. *@
+        <NavMenuItem Key="catalogo" Icon="@Images.Catalog" Label="Catálogo" TopLevel="true" />
+
+        @if (CanAccessAny("productos", "presentaciones"))
+        {
+            <NavSubMenu Key="precios" Icon="@Images.Productos" Label="Precios">
+                <NavMenuItem Key="productos"      Icon="@Images.Productos" Label="Productos" />
+                <NavMenuItem Key="presentaciones" Icon="@Images.Package"   Label="Presentaciones" />
+            </NavSubMenu>
+        }
+
+        @if (CanAccessAny("materiales", "empaques", "formulas"))
+        {
+            <NavSubMenu Key="produccion" Icon="@Images.Materiales" Label="Producción">
+                <NavMenuItem Key="materiales" Icon="@Images.Materiales" Label="Materiales" />
+                <NavMenuItem Key="empaques"   Icon="@Images.Package"    Label="Empaques" />
+                <NavMenuItem Key="formulas"   Icon="@Images.Formulas"   Label="Fórmulas" />
+            </NavSubMenu>
+        }
+
+        @if (CanAccessAny("proveedores", "etiquetas"))
+        {
+            <NavSubMenu Key="gestion" Icon="@Images.Proveedores" Label="Gestión">
+                <NavMenuItem Key="proveedores" Icon="@Images.Proveedores" Label="Proveedores" />
+                <NavMenuItem Key="etiquetas"   Icon="@Images.Etiquetas"   Label="Search Tags" />
+            </NavSubMenu>
+        }
+
+        @if (CanAccessAny("empleados", "ausencias"))
+        {
+            <NavSubMenu Key="administracion" Icon="@Images.Administracion" Label="Administración">
+                <NavMenuItem Key="empleados" Icon="@Images.Empleados" Label="Empleados" />
+                <NavMenuItem Key="ausencias" Icon="@Images.Ausencias" Label="Ausencias" />
+            </NavSubMenu>
+        }
+
+    </Menu>
+
+    <div class="app-content">
+
+        @Pane("catalogo",       @<CatalogoList />)
+        @Pane("materiales",     @<MaterialesList />)
+        @Pane("empaques",       @<EmpaquesList />)
+        @Pane("formulas",       @<FormulasList />)
+        @Pane("productos",      @<ProductosList />)
+        @Pane("presentaciones", @<PresentacionesList />)
+        @Pane("proveedores",    @<ProveedoresList />)
+        @Pane("etiquetas",      @<SearchTagsList />)
+        @Pane("empleados",      @<EmpleadosList />)
+        @Pane("ausencias",      @<AusenciasList />)
+
+    </div>
+
+    <LoginModal @ref="_loginModal" />
+
+</div>
+
+@code {
+    private LoginModal? _loginModal;
+    [Inject] private NavigationManager   Nav            { get; set; } = default!;
+    [Inject] private ISearchTagsServices _tagSvc        { get; set; } = default!;
+    [Inject] private SearchTagsState     _state         { get; set; } = default!;
+    [Inject] private IExportService      _exportService { get; set; } = default!;
+    [Inject] private IJSRuntime          _js            { get; set; } = default!;
+    [Inject] private ModalCoordinator    _modals        { get; set; } = default!;
+    [Inject] private NotificationService _notification  { get; set; } = default!;
+    [Inject] private CurrentAccessState  _access        { get; set; } = default!;
+
+    [CascadingParameter] private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private string _userName = "";
+
+    private static string RoleLabel(AccessLevel level) => level switch
+    {
+        AccessLevel.Admin    => "Admin",
+        AccessLevel.Editor   => "Editor",
+        AccessLevel.Viewer   => "Viewer",
+        AccessLevel.Catalogo => "Catálogo",
+        _                    => ""
+    };
+
+    private bool CanAccessAny(params string[] keys) =>
+        keys.Any(k => AccessPolicy.CanAccessModule(_access.Current, k));
+
+    // Close any open modal and clear any sticky validation notification when leaving a
+    // module — neither should linger over the next module's page.
+    private void CloseOverlays()
+    {
+        _modals.CloseAll();
+        _ = _notification.Close(NotificationHelper.ErrorKey);
+    }
+
+    private static readonly HashSet<string> _validModules =
+    [
+        "catalogo", "materiales", "empaques", "formulas",
+        "productos", "presentaciones", "proveedores", "etiquetas", "empleados", "ausencias"
+    ];
+
+    private string _activeModule  = "catalogo";
+    private bool   _needsMenuSync = false;
+    private readonly HashSet<string> _loaded = [];
+    private DotNetObjectReference<MainLayout>? _dotNetRef;
+
+    /// <summary>
+    /// Local template, not a component, so it closes over _activeModule/_loaded
+    /// instead of taking both as parameters at 10 call sites. The @if keeps tabs
+    /// lazy: a pane renders nothing until first opened, then stays mounted so its
+    /// state survives switching away and back.
+    /// </summary>
+    private RenderFragment Pane(string key, RenderFragment body) =>
+        @<div class="module-pane @(_activeModule == key ? "module-active" : "")">
+            @if (_loaded.Contains(key))
+            {
+                @body
+            }
+        </div>;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Seed the per-circuit access state: authenticated users get their claim role, anonymous
+        // users get Catálogo-only (read-only). Runs before children render, so the existing
+        // AccessPolicy gating (menu + toolbars) reflects the right level immediately.
+        var user = (await AuthState).User;
+        if (user.Identity?.IsAuthenticated == true)
+        {
+            _userName = user.Identity.Name ?? "";
+            if (Enum.TryParse<AccessLevel>(user.FindFirst("AccessLevel")?.Value, out var level))
+                _access.SetAccess(level);
+        }
+        else
+        {
+            // Anonymous visitors get Catálogo-only (read-only): AccessPolicy hides every other
+            // module and all Create/Edit/Delete/Export actions until they sign in.
+            _access.SetAccess(AccessLevel.Catalogo);
+        }
+
+        ApplyUrl();
+        _state.OnChange += OnTagsChanged;
+        _access.OnChange += OnAccessChanged;
+        _state.SetTags(await _tagSvc.GetListAsync());
+    }
+
+    // When the previewed role changes, hide/show menu items and, if the active module is
+    // no longer permitted, fall back to Catálogo (always allowed). Re-highlight after render.
+    private void OnAccessChanged()
+    {
+        if (!AccessPolicy.CanAccessModule(_access.Current, _activeModule))
+        {
+            _activeModule = "catalogo";
+            _loaded.Add(_activeModule);
+            _ = _js.InvokeVoidAsync("fakeNav.push", "/catalogo");
+        }
+        _needsMenuSync = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            await _js.InvokeVoidAsync("fakeNav.listen", _dotNetRef);
+            await _js.InvokeVoidAsync("fakeNav.selectMenu", _activeModule);
+            _needsMenuSync = false;
+        }
+        else if (_needsMenuSync)
+        {
+            _needsMenuSync = false;
+            await _js.InvokeVoidAsync("fakeNav.selectMenu", _activeModule);
+        }
+    }
+
+    [JSInvokable]
+    public void OnPopState(string path)
+    {
+        CloseOverlays();
+        var segment = path.Trim('/');
+        _activeModule = _validModules.Contains(segment) && AccessPolicy.CanAccessModule(_access.Current, segment) ? segment : "catalogo";
+        _loaded.Add(_activeModule);
+        _needsMenuSync = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void ApplyUrl()
+    {
+        var path = new Uri(Nav.Uri).AbsolutePath.Trim('/');
+        _activeModule = _validModules.Contains(path) && AccessPolicy.CanAccessModule(_access.Current, path) ? path : "catalogo";
+        _loaded.Add(_activeModule);
+        _needsMenuSync = true;
+    }
+
+    private void OnTagsChanged() => InvokeAsync(StateHasChanged);
+
+    private void HandleMenuClick(MenuItem item)
+    {
+        CloseOverlays();
+        var key = item.Key ?? "catalogo";
+        _activeModule = key;
+        _loaded.Add(key);
+        _needsMenuSync = true;
+        _ = _js.InvokeVoidAsync("fakeNav.push", $"/{key}");
+        StateHasChanged();
+    }
+
+    private bool _loadingExport = false;
+
+    private async Task ExportAll()
+    {
+        _loadingExport = true;
+        StateHasChanged();
+        try
+        {
+            var bytes = await _exportService.ExportAllAsync();
+            await _js.InvokeVoidAsync("exportHelpers.downloadBytes",
+                Convert.ToBase64String(bytes),
+                "Filtec.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        }
+        finally
+        {
+            _loadingExport = false;
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _state.OnChange -= OnTagsChanged;
+        _access.OnChange -= OnAccessChanged;
+        _dotNetRef?.Dispose();
+        await ValueTask.CompletedTask;
+    }
+}

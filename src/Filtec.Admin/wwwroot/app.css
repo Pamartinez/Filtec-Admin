@@ -1,0 +1,399 @@
+/* AntBlazor CSS variable theme overrides */
+:root {
+    --ant-primary-color: #6A5ACD;
+    --ant-primary-color-hover: #7B68EE;
+    --ant-primary-color-active: #5a47d0;
+    --ant-primary-1: #f0eeff;
+    --ant-primary-color-outline: rgba(106, 90, 205, 0.2);
+    --ant-font-family: 'Segoe UI', sans-serif;
+    --ant-font-size-base: 14px;
+    --ant-table-header-bg: #e8e8e8;
+    --ant-table-header-color: #262626;
+    --ant-table-header-sort-active-bg: #dcdcdc;
+    --ant-table-header-sort-hover-bg: #e0e0e0;
+    --ant-border-radius-base: 4px;
+    --ant-body-background: #f8f9fa;
+    /* ── Button colours ── */
+    --btn-text: #ffffff;
+    --btn-add: #28A745;
+    --btn-edit: #F7941D;
+    --btn-danger: #F15A24;
+    --btn-refresh: #00AEEF;
+    --btn-cancel: #6B7280;
+    --btn-export: #43A047;
+    --btn-view: #13C2C2;
+    --btn-calc: #6A5ACD;
+    /* Muted label/hint text — 7.0:1 on white. */
+    --text-secondary: rgba(0, 0, 0, 0.65);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Press feedback, matching .ant-modal-close:active below.
+   AntDesign sets `transition: all .3s` on .ant-btn, which would stretch the
+   press to 300ms and feel mushy, so transform gets its own faster entry after
+   `all` — it wins for transform while colours keep AntDesign's timing. */
+.ant-btn:not([disabled]) {
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+                transform 120ms cubic-bezier(.4, 0, .2, 1);
+}
+
+.ant-btn:active:not([disabled]) {
+    transform: scale(0.97);
+}
+
+/* Reduced motion. Targeted, not a blanket `* { transform: none }` — TagFilter's
+   translateY(-50%) is static centering, and a blanket rule would shift it out of
+   place. Colour and opacity transitions are kept: they aid comprehension and
+   don't cause vestibular symptoms. */
+@media (prefers-reduced-motion: reduce) {
+    /* Scaling on press/hover: movement carrying no information. */
+    .ant-btn:active:not([disabled]),
+    .ant-modal-close:hover,
+    .ant-modal-close:active {
+        transform: none;
+    }
+
+    /* 2s infinite pulse behind validation errors. The red border and icon remain,
+       so the error is still unmistakable without the loop. */
+    .ant-notification-notice:has(.ant-notification-notice-icon-error)::after {
+        animation: none;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--ant-body-background);
+    font-family: var(--ant-font-family);
+    overflow: clip !important;
+    padding-right: 0 !important;
+}
+
+/* ── Table cell padding ── */
+.table {
+    padding-left:  12px !important;
+    padding-right: 12px !important;
+}
+
+/* Nav menu icon — global, since AppIcon renders it past MainLayout's scope. */
+.menu-icon {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+    margin-right: 6px;
+    object-fit: contain;
+}
+
+/* ── Common icon inside any button ── */
+.btn-icon {
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+.btn-button {
+    font-size:  18px !important;
+    height:     48px !important;
+    padding:    0 24px !important;
+    color:      var(--btn-text) !important;
+    border:     none !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24),
+                0 3px 6px  rgba(0, 0, 0, 0.16) !important;
+}
+
+.btn-add    { background-color: var(--btn-add)     !important; }
+.btn-edit   { background-color: var(--btn-edit)    !important; }
+.btn-delete { background-color: var(--btn-danger)  !important; }
+.btn-export { background-color: var(--btn-export)  !important; }
+.btn-view   { background-color: var(--btn-view)    !important; }
+.btn-close  { background-color: var(--btn-danger)  !important; }
+.btn-cancel {
+    background-color: var(--btn-cancel) !important;
+}
+.btn-union  { background-color: #2E7D32            !important; }
+.btn-calc   { background-color: var(--btn-calc)    !important; }
+
+.btn-button .btn-icon {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+.btn-button[disabled] {
+    background-color: #bfbfbf !important;
+    cursor:           not-allowed !important;
+    opacity:          0.7 !important;
+    box-shadow:       none !important;
+}
+
+/* Modal max-width guard + max-height with scrollable body */
+.ant-modal {
+    max-width: 95vw !important;
+    top: 20px !important;
+    padding-bottom: 0 !important;
+}
+
+.ant-modal-content {
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+}
+
+.ant-modal-header {
+    flex-shrink: 0;
+}
+
+.ant-modal-body {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    /* isolation: isolate ensures the scroll container doesn't create a
+       compositing layer that accidentally paints above popover portals */
+    isolation: isolate;
+}
+
+/* The copied TimePicker renders a full-screen fixed overlay INSIDE the modal body.
+   Because the body is an isolated stacking context, that overlay's z-index is trapped
+   below the modal's own footer/close chrome. While the picker is open, lift the body
+   (a flex item, so z-index applies) above the chrome so the overlay covers and blocks it. */
+.ant-modal-body:has(.tp-ui-modal) {
+    z-index: 5000;
+}
+
+/* Make the copied TimePicker's trigger input match the app's AntDesign inputs
+   (rounded 8px, light-grey border, purple hover/focus — same as BaseInput). */
+.tp-ui-input {
+    width: 100%;
+    height: 32px;
+    padding: 4px 11px;
+    font-size: 14px;
+    line-height: 1.5715;
+    color: rgba(0, 0, 0, 0.88);
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tp-ui-input:hover {
+    border-color: var(--ant-primary-color, #6a5acd);
+}
+
+.tp-ui-input:focus {
+    border-color: var(--ant-primary-color, #6a5acd);
+    box-shadow: 0 0 0 2px var(--ant-primary-color-outline, rgba(106, 90, 205, 0.2));
+}
+
+/* Ensure popovers/popconfirms always paint above modal scroll containers */
+.ant-popover { z-index: 1200 !important; }
+
+.ant-modal-footer {
+    flex-shrink: 0;
+}
+
+.ant-modal-close {
+    top:        10px;
+    right:      10px;
+    width:      32px;
+    height:     32px;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.ant-modal-close:hover  { transform: scale(1.12); opacity: 0.9; }
+.ant-modal-close:active { transform: scale(0.92); }
+
+/* Clicking/dragging the masked area behind a modal must not start a text
+   selection — selecting the full-height .ant-modal-wrap paints a stray
+   full-height highlight bar down the left edge. Keep the dialog's own
+   content selectable. */
+.ant-modal-mask,
+.ant-modal-wrap { user-select: none; }
+.ant-modal      { user-select: text; }
+
+.ant-modal-close-x {
+    width:       100%;
+    height:      100%;
+    display:     flex;
+    align-items: center;
+    justify-content: center;
+    font-size:   0;
+}
+
+/* ── AppTabs — app-nav-tabs styles ── */
+/* Global CSS required: AppTabs renders no HTML wrapper, so Blazor scoped ::deep has no anchor */
+
+.app-nav-tabs {
+    margin-top: 0;
+}
+
+.app-nav-tabs .ant-tabs-nav {
+    background: #f5f5f5;
+    padding: 8px 12px 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.app-nav-tabs .ant-tabs-tab {
+    padding: 8px 20px !important;
+    border-radius: 8px 8px 0 0 !important;
+    border: 1px solid #c5bef5 !important;
+    border-bottom: none !important;
+}
+
+/* Tab text is 17px normal, under the large-text bar, so white on the fill needs
+   4.5:1 — #7B68EE gave only 4.15:1. The border drops a shade so the tab keeps a
+   visible edge now that the fill matches the old border colour. */
+.app-nav-tabs .ant-tabs-tab-active {
+    background: var(--ant-primary-color) !important;
+    border-color: var(--ant-primary-color-active) !important;
+}
+
+.app-nav-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: #ffffff !important;
+}
+
+.app-nav-tabs .ant-tabs-nav::before {
+    border-bottom: 1px solid #c5bef5 !important;
+}
+
+.app-nav-tabs .ant-tabs-tab-btn {
+    font-size: 17px;
+}
+
+.app-nav-tabs .tab-icon {
+    width:  34px;
+    height: 34px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+
+/* ── Validation error notification — ripple pulse via ::after ───────────────── */
+@keyframes error-pulse {
+    0%   { box-shadow: 0 0 0 0px  rgba(220, 38, 38, 0.6); }
+    70%  { box-shadow: 0 0 0  20px rgba(220, 38, 38, 0);   }
+    100% { box-shadow: 0 0 0 0px  rgba(220, 38, 38, 0);   }
+}
+
+.ant-notification-notice:has(.ant-notification-notice-icon-error) {
+    border: 2px solid #dc2626 !important;
+    border-radius: 8px;
+    overflow: visible !important;
+    position: relative;
+}
+
+.ant-notification-notice:has(.ant-notification-notice-icon-error)::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    pointer-events: none;
+    animation: error-pulse 2s ease-out infinite;
+}
+
+/* ── Module header ─────────────────────────────────────────────────────── */
+.module-header {
+    padding: 8px 16px 4px;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fff;
+}
+
+.module-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #262626;
+}
+
+/* ── Stat card ────────────────────────────────────────────────────────────────
+   One shared read-only KPI card used across every modal: an uppercase caption
+   over a tabular value, on a light surface with a colored left accent stripe.
+   The accent + value color are driven by the --stat-color custom property —
+   override it per instance via a class (no inline styles). Layout containers
+   (grids, rows) live in each module; this owns only the card's look. */
+.price-stat {
+    --stat-color: var(--ant-primary-color);
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid var(--stat-color);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.price-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.price-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--stat-color);
+}
+
+/* Full-width summary variant — caption left, value right (e.g. a calc result). */
+.price-stat--bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+/* Semantic accent colors — set --stat-color; the stripe and value follow. */
+.price-stat.is-total { --stat-color: #FA8C16; }
+.price-stat.is-sale  { --stat-color: #52C41A; }
+.price-stat.is-info  { --stat-color: #1677FF; }
+
+/* ── Inline radio groups (Porcentaje / Neto) ────────────────────────────────── */
+.radio-wrap .ant-radio-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.radio-wrap .ant-radio-wrapper {
+    display: inline-flex !important;
+    align-items: center;
+    white-space: nowrap;
+    margin-right: 0 !important;
+}
+
+/* ── Two-line Select options (opt in via a Select ItemTemplate) ────────────────
+   Global, not scoped: AntDesign portals .ant-select-dropdown to <body>, so it
+   carries no component scope attribute. Ant clamps the option content to one
+   nowrap line with an ellipsis, which cuts long fórmula and empaque names — a
+   name that wraps is worth more than a tidy single line. */
+.sel-option {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px 0;
+    white-space: normal;
+}
+
+.sel-option-name {
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.sel-option-meta {
+    font-size: 12px;
+    line-height: 1.3;
+    color: #757575;
+    font-variant-numeric: tabular-nums;
+}

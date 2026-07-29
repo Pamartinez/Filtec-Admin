@@ -1,0 +1,142 @@
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    flex-shrink: 0;
+}
+
+.app-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #7B68EE;
+}
+
+.app-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-user-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+}
+
+.app-role-label {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.55);
+    padding: 2px 8px;
+    background: #f0eefe;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+/* ── Login button (green) ─────────────────────────────────────── */
+/* ActionButton renders an AntDesign primary button, so reach it via ::deep.
+   Green (#2e7d32) keeps white text at ~5:1 contrast (WCAG AA). */
+::deep .app-login-btn.ant-btn-primary {
+    background: #2e7d32;
+    border-color: #2e7d32;
+}
+
+::deep .app-login-btn.ant-btn-primary:hover,
+::deep .app-login-btn.ant-btn-primary:focus {
+    background: #256b29;
+    border-color: #256b29;
+}
+
+::deep .app-login-btn.ant-btn-primary:active {
+    background: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.app-logout-form {
+    margin: 0;
+}
+
+.app-logout-btn {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    /* Brand purple, not the lighter hover shade: #7B68EE is 4.15:1 on white and
+       4.15:1 behind white text, so both states were under 4.5:1 for 13px. */
+    color: var(--ant-primary-color);
+    background: #ffffff;
+    border: 1px solid var(--ant-primary-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.app-logout-btn:hover {
+    background: var(--ant-primary-color);
+    color: #ffffff;
+}
+
+.app-logout-btn:focus-visible {
+    outline: 2px solid var(--ant-primary-color);
+    outline-offset: 2px;
+}
+
+
+/* ── Horizontal navigation menu ──────────────────────────────── */
+::deep .app-nav-menu {
+    flex-shrink: 0;
+    border-bottom: 1px solid #e8e8e8 !important;
+    padding: 0 12px;
+}
+
+::deep .app-nav-menu.ant-menu-horizontal {
+    border-bottom: none;
+    line-height: 52px;
+}
+
+/* Bigger font on all menu items and submenu titles */
+::deep .app-nav-menu .ant-menu-item,
+::deep .app-nav-menu .ant-menu-submenu-title {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* .menu-icon now lives in the global app.css alongside .btn-icon.
+   It is rendered by <AppIcon> inside <NavMenuItem>/<NavSubMenu>, which is two
+   component boundaries away from this stylesheet — too deep to rely on ::deep,
+   since child components don't inherit this component's scope attribute. */
+
+/* ── Content area ─────────────────────────────────────────────── */
+.app-content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.module-pane {
+    display: none;
+    height: 100%;
+    overflow: hidden;
+}
+
+.module-pane.module-active {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
