@@ -7,7 +7,6 @@ namespace Filtec.Services;
 internal class EmpleadosService(
     IEmployeesHandler employees,
     IUserAccountsHandler accounts,
-    IAusenciasHandler ausencias,
     IAccessContext access) : IEmpleadosService
 {
     // Empleados is Admin-only, and Editor satisfies CanCreate/CanEdit/CanDelete — so both halves of
@@ -109,7 +108,9 @@ internal class EmpleadosService(
 
         // Ausencias FKs to Employees with no cascade, so the delete would fail at the DB — and the
         // old code had already deleted the account by then, leaving the employee unable to sign in.
-        if (await ausencias.IsEmployeeUsedAsync(id))
+        // This service does not derive from BaseService, so the guard is called by hand; the query
+        // itself lives in EmployeesHandler like every other one.
+        if (!await employees.CanBeDeletedAsync(id))
             return ServiceResult.Fail("El empleado no se puede eliminar porque tiene ausencias registradas.");
 
         // The linked account is cascaded inside the handler's delete transaction.
@@ -120,33 +121,46 @@ internal class EmpleadosService(
 
     /// <summary>
     /// Cédula is the identity check for an employee, not the name — two people genuinely share a
-    /// name, but not a cédula. Compared on digits only so "1-0479-0037" and "104790037" clash.
+    /// name, but not a cédula. Compared on digits only so "1-0479-0037" and "104790037" clash, which
+    /// <c>EmployeesHandler.SqlCanAddUpdate</c> does with nested REPLACEs.
+    /// <para>
+    /// This service is not a <c>BaseService</c> — its writes take an account and a password alongside
+    /// the employee — so it calls the handler guard directly instead of overriding
+    /// <c>CanAddUpdateAsync</c>.
+    /// </para>
     /// </summary>
     private async Task<ServiceResult?> DuplicateCedulaAsync(Employee employee)
     {
-        var cedula = Digits(employee.Cedula);
-        if (cedula.Length == 0) return null;
+        // A blank cédula is the form's rule, not this one: the guard's predicate would match every
+        // other employee who also has none and report a clash for a field simply left empty.
+        if (Digits(employee.Cedula).Length == 0) return null;
 
-        var clash = (await employees.GetListAsync() ?? [])
-            .Any(other => other.Id != employee.Id && Digits(other.Cedula) == cedula);
-
-        return clash ? ServiceResult.Fail("Ya existe un empleado con esa cédula.") : null;
+        return await employees.CanAddUpdateAsync(employee)
+            ? null
+            : ServiceResult.Fail("Ya existe un empleado con esa cédula.");
     }
 
     /// <summary>
-    /// UserName has no UNIQUE constraint in either backend, and <c>GetByUserNameAsync</c> returns
-    /// whichever row it finds first — so two employees sharing a login makes sign-in ambiguous.
+    /// UserName has no UNIQUE constraint in the schema, so two employees sharing a login would make
+    /// sign-in ambiguous — <c>doc/30</c> item 14 still owns the constraint itself.
+    /// <para>
+    /// Reuses <c>GetByUserNameAsync</c> rather than scanning every account. On SQL that is a
+    /// <c>QuerySingleOrDefault</c>, so it throws instead of answering if two rows ALREADY share a
+    /// username; <c>BaseModal.HandleSave</c> turns that into a failed save with the exception logged.
+    /// Failing closed is the safe direction, and this guard is what stops the state arising.
+    /// </para>
     /// </summary>
     private async Task<ServiceResult?> DuplicateUserNameAsync(Guid employeeId, UserAccount? account)
     {
         var userName = account?.UserName?.Trim() ?? "";
         if (userName.Length == 0) return null;
 
-        var clash = (await accounts.GetListAsync() ?? [])
-            .Any(other => other.EmployeeId != employeeId
-                && string.Equals(other.UserName?.Trim(), userName, StringComparison.OrdinalIgnoreCase));
+        var existing = await accounts.GetByUserNameAsync(userName);
 
-        return clash ? ServiceResult.Fail("Ese nombre de usuario ya está en uso.") : null;
+        // Its own account is not a clash — an employee keeping their username must still be saveable.
+        return existing is not null && existing.EmployeeId != employeeId
+            ? ServiceResult.Fail("Ese nombre de usuario ya está en uso.")
+            : null;
     }
 
     private static string Digits(string? value)

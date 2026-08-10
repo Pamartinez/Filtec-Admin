@@ -5,9 +5,14 @@
 > and describes what the app **actually does** — every list, modal, tab, validation rule, module
 > connection, and the defects that fell out of reading them.
 >
-> **Read from source at `feature/web-migration`, HEAD `731fcd2`.** Where the code contradicted an
-> existing doc, the code won and the drift is recorded in §16. Every claim carries a `file:line`
-> anchor so it can be re-checked rather than trusted.
+> **Originally read from source at `feature/web-migration`, HEAD `731fcd2`** (that branch is merged and
+> gone; its history is kept on `history/web-migration`). Updated on `pmartinez/sql-bd-migration` when the
+> app moved onto SQL Server — see §15.15. Where the code contradicted an existing doc, the code won and
+> the drift is recorded in §16. Every claim carries a `file:line` anchor so it can be re-checked rather
+> than trusted.
+>
+> **The app runs on SQL Server**, and so does the QA suite — `doc/40-sql-server-docker.md` covers the
+> container and the two databases.
 >
 > **Defect status.** §15 marks each finding `FIXED` or `OPEN`. `FIXED` means a test guards it now.
 > Anything unmarked is still open.
@@ -39,17 +44,16 @@
 
 ## 1. Solution layout
 
-11 projects (`Formula.Calculator.slnx`), all `net10.0` (`Directory.Build.props:3`).
+9 projects (`Formula.Calculator.slnx`), all `net10.0` (`Directory.Build.props:3`), each directly under
+`src/`.
 
 | Project | Purpose | References |
 |---|---|---|
 | `Filtec.Models` | POCO entities. Leaf — zero dependencies. The `.csproj` is literally `<Project Sdk="Microsoft.NET.Sdk" />` | none |
 | `Filtec.Library` | Static helpers: rounding, currency/number format, JSON, cédula, ClosedXML `ExportBase` | none |
-| `UnitOf` | Unit-conversion primitives (`Mass`, `Volume`, `Anything`) | none |
-| `Converters` | Wraps `UnitOf` behind `IConverter` | `UnitOf` |
+| `Filtec.Converters` | Wraps the vendored `UnitOf` primitives (`Mass`, `Volume`, `Anything`) behind `IConverter`. The former standalone `UnitOf` project was merged in as a subfolder — see its `NOTICE.md` for the Apache 2.0 attribution | none |
 | `Filtec.Data.Interface` | Handler (repository) contracts | `Filtec.Models` |
 | `Filtec.Data.Sql` | Dapper + SQL Server | `Filtec.Library`, `…Interface` |
-| `Filtec.Data.Json` | JSON-file backed, in-memory lists | `Filtec.Library`, `…Interface` |
 | `Filtec.Services.Interface` | Service contracts + `ServiceResult` | `Filtec.Models` |
 | `Filtec.Services` | Business logic, `FormulaHelper`, `PlanillaCalculator` | `Converters`, `…Interface`, **`Filtec.Data.Sql`** |
 | `Filtec.Admin` | Blazor Server + AntBlazor; all UI, `ExportService`, `CatalogoService`, `ExportController`, the `/Account` Minimal API endpoints | all of the above |
@@ -58,17 +62,19 @@
 Three reference-graph problems:
 
 - `Filtec.Services.csproj:5` references **`Filtec.Data.Sql`** directly. The service layer should only
-  know `Filtec.Data.Interface`; this leaks the SQL backend into business logic and defeats the
-  SQL/JSON abstraction at compile time.
+  know `Filtec.Data.Interface`. This used to also defeat the SQL/JSON abstraction at compile time; with
+  JSON gone (2026-07-30) the leak costs less, but it is still the wrong direction.
 - `Filtec.Admin.Tests` never references `Filtec.Library` or `Filtec.Models`, yet `CedulaHelperTests`,
   `RoundingHelperTests`, `AccessPolicyTests` and `EmployeeTests` test types in them. They compile
   only via transitive references.
 - `Microsoft.EntityFrameworkCore.SqlServer` is referenced by `Filtec.Data.Sql` and **never used** —
   the data layer is pure Dapper.
 
-### 1.1 The DataSource switch
+### 1.1 The DataSource switch — REMOVED 2026-07-30
 
-`src/Filtec.Admin/Program.cs:24-28`:
+`Program.cs` now registers the SQL handlers unconditionally. There is one backend and no config key.
+
+What was there, and why it went:
 
 ```csharp
 var dataSource = builder.Configuration["DataSource"];
@@ -76,10 +82,15 @@ if (dataSource == "Sql")  Filtec.Data.Sql.Dependency.ServicesRegistry.RegistryHa
 else                      Filtec.Data.Json.Dependency.ServicesRegistry.RegistryHandlers(…);
 ```
 
-Exact string match. **Anything else — a typo, a missing key — silently falls through to JSON.** And
-`appsettings.Development.json:2-3` sets `"Json"` with a hard-coded absolute path
-`D:\My Repo\Formula.Calculator\DataBase`, so `dotnet run` locally **never touches SQL**.
-`appsettings.json:2` is `"Sql"`; `appsettings.QA.json` is `"Json"`.
+Exact string match, with JSON as the fall-through — so a typo or a missing key silently ran the app on a
+different database, and `appsettings.Development.json` shipped set to `"Json"` with a hard-coded absolute
+path, meaning `dotnet run` locally **never touched SQL**. `Filtec.Data.Json` and `JsonHandlerTests` were
+deleted with the switch.
+
+One hazard the removal created and closed: with JSON gone, a missing connection-string override in the QA
+run would have fallen back to the **dev** database, and `resetDatabase()` truncates every table.
+`appsettings.QA.json` now names `Filtec_QA` explicitly, duplicating what `qa/support/app.mjs` passes by
+environment variable, so both layers have to be wrong before the suite can reach `Filtec`.
 
 ---
 
@@ -142,7 +153,7 @@ in the handler). `BaseItemWithTags` adds `List<Guid> SearchTagsIds`.
 | `Material` | `BaseItemWithTags` | `UnitOf`, `UnitSymbol`, `Amount`, `Price`, **`PriceByUnit => Price/Amount`** (no zero guard), `List<Guid> Suppliers` |
 | `Packing` | `BaseItemWithTags` | `UnitOf`, `UnitSymbol`, `Capacidad`, `Price`, `Description?`, `List<Guid> Suppliers` |
 | `Formula` | `BaseItemWithTags` | `Description?`, `Amount`, `UnitOf`, `UnitSymbol`, `Cost`, `List<MaterialItem> Materials` |
-| `MaterialItem` | — | `MaterialId` (FK), `UnitSymbol`, `Amount`, `Round`; `Price`/`Name`/`UnitOf` all `[JsonIgnore]` — **computed at read time** |
+| `MaterialItem` | — | `MaterialId` (FK), `UnitSymbol`, `Amount`, `Round`; `Price`/`Name`/`UnitOf` map to no column — **computed at read time** |
 | `DiscountItem` | — | `FromQuantity`, `ToQuantity?` (null = ∞), `Discount` (fraction); `Price` computed |
 | `Product` | `BaseItemWithTags`, `IProduct` | `GrossPrice`, `Revenue`, `IsProfitPercentage`, `Tax`, `Round`, `Amount`, `UnitOf`, `UnitSymbol`, `List<DiscountItem>`, `List<Guid> Suppliers`; `SalePrice`/`UnitPrice` computed |
 | `Presentacion` | `BaseItemWithTags` | **`FormulaId`**, **`PackingId`**, `Revenue`, `IsProfitPercentage`, `Tax`, `Round`, `List<DiscountItem>`; `CostoFormula`/`CostoEmpaque`/`CostoTotal`/`SalePrice`/`FormulaNombre`/`PackingDisplay` computed |
@@ -323,9 +334,22 @@ formula.Cost      = Σ ingredient.Price
 `Cost` is **also a persisted column**, so the stored value and the recomputed value diverge whenever
 a material's price changes. Reads always overwrite it — the column is a stale cache.
 
-`GetList`/`GetListAsync(tags)` are declared **`new`, not `override`** (`:21`, `:40`). Calling through
-`IBaseServiceWitTags<Formula>` silently bypasses enrichment and returns `Cost = 0`. Safe today only
-because every caller injects `IFormulasService`.
+`GetListAsync(tags)` used to be declared **`new`, not `override`** — **fixed 2026-07-29**, along with
+the same declaration on `PresentacionesService`. `GetListAsync(tags)` is now `virtual` on the tags base
+and both services `override` it, and both gained an enriched `GetAsync(id)` override
+(`FormulasService` had none at all, so a single-fórmula fetch returned blank ingredient names and
+`Cost = 0`).
+
+An earlier version of this section claimed the shadowing was reachable through
+`IBaseServiceWitTags<Formula>`. **That was wrong** — verified by reverting the fix and re-running the
+tests. Because `FormulasService` declares `IFormulasService` (which derives from
+`IBaseServiceWitTags<Formula>`), C# re-maps the interface slot to the most-derived member, so the
+interface path always reached the enriching method. The genuinely broken path was a reference typed as
+the **base class** (`SaveGuardServiceWithTags<Formula, IFormulasHandler>` since 2026-07-30, `BaseServiceWitTags`
+before it), where a non-virtual base member has
+nothing to dispatch to. Guarded now by `GetListAsync_ThroughBaseClassType_StillEnriches` in
+`FormulasServiceTests` and `PresentacionesServiceTests` — both were confirmed to fail when the
+`override` is put back to `new`.
 
 ### 5.2 Producto — `FormulaHelper.SetCalculatePrices`
 
@@ -351,10 +375,10 @@ is systematically ≥ the exact unit price.
 `FromQuantity`/`ToQuantity` are **not used in the math at all** — display metadata only. Nothing in
 the codebase resolves "for order quantity N, which tier applies".
 
-### 5.3 Presentación — a duplicate implementation that diverges
+### 5.3 Presentación — same discount function, different price basis
 
-`src/Filtec.Services/PresentacionesService.cs:76-127` reimplements the same algorithm because
-`Presentacion` doesn't implement `IProduct`:
+`src/Filtec.Services/PresentacionesService.cs:76-127` reimplements the **markup/tax** chain because
+`Presentacion` doesn't implement `IProduct`. The **discount** math is not duplicated — see below.
 
 ```
 formula, packing = lookup(FormulaId), lookup(PackingId)
@@ -373,11 +397,26 @@ SalePrice    = ToRoundUp(finalPrice, Round)
 Discounts.ForEach(d => CalculatePriceDiscount(Round, SalePrice))
 ```
 
-**Two divergences from Producto** — behaviour, not just style:
+**Two differences from Producto, both intentional:**
 
-1. There is **no `UnitPrice`** on a Presentación.
-2. Discounts are computed off **`SalePrice`**, whereas Producto uses **`UnitPrice`**. So "20 % off"
-   means a materially different number on the two entities.
+1. There is **no `UnitPrice`** on a Presentación — the package *is* the sellable unit, so `SalePrice`
+   already is the per-unit price. Nothing to divide by.
+2. Discounts are computed off **`SalePrice`**, whereas Producto uses **`UnitPrice`**.
+
+Point 2 is **not a divergence in the implementation**. There is exactly one piece of discount math in
+the codebase, `FormulaHelper.CalculatePriceDiscount(this DiscountItem, int round, double unitPrice)`
+(`:51`), and both entities call it. It takes a bare price with no entity attached — that is a
+deliberate extension point, so **any caller may supply whatever price basis is correct for it**, and a
+future module doing the same is the design working as intended. The `IProduct` overload at `:46` is
+just a convenience wrapper that happens to pick `UnitPrice`.
+
+Read as "price of one sellable unit, after discount", the two agree: a Producto's tier price is per
+`UnitOf` (e.g. ₡/litro of a 20 L drum), a Presentación's is per package (₡/envase). Neither is stored —
+`DiscountItem.Price` maps to no column, and there is no `Price` column in `Products_Discounts` or
+`Presentaciones_Discounts` — so it is recomputed on every read.
+
+> The parameter is named `unitPrice`, which under-describes what it accepts. `basePrice` would read
+> better for a caller passing something other than a unit price. Naming only; no behaviour involved.
 
 ### 5.4 Unit conventions at the UI edge
 
@@ -1009,13 +1048,15 @@ modal on success. ⚠ The range is **not bounded** — a 10-year span is accepte
 
 | Label | Component | Bound | Notes |
 |---|---|---|---|
-| Empleado | `Select<Employee,Guid>` **add mode only**; edit mode renders a plain read-only `<div>` | `EmployeeId` | ✔ |
+| Empleado | `Select<Employee,Guid>` **add mode only**; edit mode renders a plain read-only `<div>` | `EmployeeId` | **active employees only** |
 | Tipo | `RadioGroup<decimal>` Día completo (1) / Medio día (0.5) | `Days` | default **1m** |
-| Fecha | `DatePicker<DateTime?>` `dd/MM/yyyy` | `Date` | ✔ |
+| Fecha | `DatePicker<DateTime?>` `dd/MM/yyyy` | `Date` | no upper bound — future dates are allowed on purpose |
 
 **The employee cannot be changed once created** — `SaveAsync` uses
-`_editing?.EmployeeId ?? _model.EmployeeId`. Loads all Empleados in `OnInitializedAsync`. Validate is
-**entirely imperative**; `AusenciaModel` has **zero attributes**.
+`_editing?.EmployeeId ?? _model.EmployeeId`. Reloads Empleados on every open (filtered to `IsActive`),
+not once in `OnInitializedAsync`, because `MainLayout` keeps the pane mounted for the whole session.
+Validate is **entirely imperative**; `AusenciaModel` has **zero attributes**. Uniqueness is
+`(EmployeeId, Date)` and lives in `AusenciasHandler.SqlCanAddUpdate`, not the model — see §15.9.
 
 ### 10.16 `CatalogoModal` — `BaseModal ReadOnly`, Width 600
 
@@ -1191,11 +1232,21 @@ Regex validators: `src/Filtec.Library/CedulaHelper.cs:16-17` — nacional `^\d-\
 
 ### 12.5 SQL-level constraints
 
-`SQL/SqlQuery.sql` (SQL Server — the only schema script now; the `.postgresql.sql` pair was deleted
-2026-07-28) — only `NOT NULL`, length caps, PK and *some* FK. **No `CHECK` constraints. The only
-`UNIQUE` is `UserAccounts.EmployeeId`.** Note the junction tables carry **no PK and no index at all**;
-that is deliberate given the delete-then-reinsert write pattern, but it makes every link lookup a
-table scan.
+`SQL/SqlQuery.sql` (SQL Server — the only schema script) — `NOT NULL`, length caps, PK, *some* FK, and
+**still no `CHECK` constraints anywhere.**
+
+**Uniqueness — in C# only, as of 2026-08-03.** `UserAccounts.EmployeeId` is a table-level `UNIQUE` in the
+DDL and stays (it is a 1:1 structural fact, not a business rule). Everything else is enforced solely by
+`BaseService.DuplicateNameAsync` and `EmpleadosService`. SECTION 2c's unique indexes — four from
+2026-07-29 plus six briefly added on 2026-08-03 — were **all dropped**, because the app is single-user so
+the race they backed up cannot happen, and one rule in two layers is two places to keep in step. The rule
+now: **constraints in C#, performance in SQL.** `doc/40-sql-server-docker.md` has the full reasoning and
+the filtered-index / `QUOTED_IDENTIFIER` trap that removal also retired.
+
+**Junction tables** carry no PK and no `UNIQUE`, deliberately — the handlers delete and re-insert every
+child row inside one transaction, so uniqueness would add nothing and a PK would change the physical
+layout. They are **no longer unindexed**, though: SECTION 2b covers both columns in both directions, which
+is what stopped every link lookup being a table scan.
 
 Length mismatches: `Materials.UnitOf/UnitSymbol` is `VARCHAR(10)` while `Packings` uses
 `NVARCHAR(50)` and `Formulas_Materials.UnitSymbol` is `NVARCHAR(50)` — three definitions of one
@@ -1249,36 +1300,36 @@ handler. All values pass through Dapper anonymous objects — no injection issue
 alongside it that called `AddRows` **without** the delete, duplicating every child row; the whole sync
 surface has since been removed (§15.6).
 
-`SqlClientDbContext` is the only registered `IDbContext`. `NpgsqlDbContext` is implemented and **never
-registered** — PostgreSQL is unreachable. The two `.postgresql.sql` scripts were deleted 2026-07-28;
-the `Npgsql` package and the `PostgreSqlConnection` setting still linger (see `doc/30-code-improvements.md` item 13).
+`SqlClientDbContext` is the only `IDbContext` implementation and the only one registered. SQL Server is
+the only supported database.
 
-### 14.2 JSON backend
+### 14.2 JSON backend — DELETED 2026-07-30
 
-`src/Filtec.Data.Json/Handlers/Handler.cs:11` — loads the whole file into `internal List<T> Repo` once at
-construction; a corrupt file is swallowed into an empty list. `Save()` rewrites the entire file.
-**Every async method is `Task.FromResult(sync)` — no real async, and blocking file I/O on the Blazor
-render thread.** All handlers are `AddSingleton`, so **a single shared `Repo` across every SignalR
-circuit, mutated without any lock** — concurrent users can corrupt it. `presentaciones.json` is absent
-from `DataBase/` and created on first save.
+`Filtec.Data.Json` is gone, along with the `DataSource` switch (§1.1) and `JsonHandlerTests` (30 test
+cases). SQL Server is the only backend.
 
-**Consequence for testing:** a JSON edit made while the app is running is invisible to it — the file
-is read once, in the constructor. Seed before start, or restart.
+Kept because it explains the shape of code that is still here: the JSON store loaded a whole file into an
+`internal List<T> Repo` at construction and rewrote it entirely on `Save()`, every handler was
+`AddSingleton`, and **the async surface was `Task.FromResult(sync)` over blocking file I/O on the render
+thread**. Two consequences outlived it:
 
-### 14.3 Parity
+- **Seed before start, never after.** `qa/support/seed.mjs` still enforces that ordering. It was mandatory
+  when the file was read once in a constructor; SQL does not care, but the order is kept so one code path
+  serves both and so a future cache cannot reintroduce the bug quietly.
+- **A shared, unlocked `Repo`** across every SignalR circuit was a real corruption risk, tracked as an open
+  item in `doc/30` §E. Deleting the backend closed it.
 
-| Capability | SQL | JSON | Verdict |
-|---|---|---|---|
-| Interfaces registered | 10 | 10 | at parity |
-| Truly async I/O | yes | **no** | not at parity |
-| Transactions | yes | **none** — a partial `Save()` leaves a half-written file | not at parity |
-| Concurrency safety | per-request connections | **shared unlocked singleton list** | not at parity |
-| `Packing.CanBeDeleted` | real COUNT | **hard-coded `true`** | not at parity (masked by `PackingService`) |
-| `GetByUserNameAsync` casing | **case-sensitive** | **case-insensitive** | **not at parity — login differs per backend** |
-| `Update` with a missing id | 0 rows → `false` | **`ArgumentOutOfRangeException`** | not at parity — JSON crashes |
-| Supplier contact timestamps on add | correct | **inverted** → `default(DateTime)` | not at parity |
-| `LogicalIdNumber` | never written | never assigned | at parity — **dead in both** |
-| Orphan cleanup on supplier/tag delete | partial | **none** | not at parity |
+### 14.3 Parity — no longer applicable
+
+The table here compared the two backends capability by capability, and every "not at parity" row was a
+divergence that could change behaviour when `DataSource` flipped: truly async I/O, transactions, concurrency
+safety, `Packing.CanBeDeleted` hard-coded `true`, login casing, `Update` with a missing id, supplier contact
+timestamps, orphan cleanup. All of it is moot with one backend — the SQL column was the correct one in every
+row.
+
+The lesson is worth keeping, since it is the reason several bugs in §15 existed at all: **a check
+implemented in only one of two backends is a check that disappears silently when the switch moves.** That
+class of bug is now structurally impossible rather than merely watched for.
 
 ### 14.4 `ServiceResult`
 
@@ -1290,7 +1341,7 @@ indistinguishable from an empty table** at the service boundary — components c
 ~~The `string? userId` parameter on all three `IBaseService` writes **is never read by any
 implementation** — it was reserved for the `HistoryHandler` audit trail that was never built.~~
 **Removed.** The writes are now `AddAsync(T)` / `UpdateAsync(T)` / `RemoveAsync(Guid)`, and
-`BaseService.RemoveAsync` runs a `CanByDeletedAsync` guard before calling the handler — see
+`BaseService.RemoveAsync` runs a `CanBeDeletedAsync` guard before calling the handler — see
 `doc/27-service-layer.md` for the per-entity dependency table.
 
 ### 14.5 HTTP endpoints
@@ -1400,34 +1451,36 @@ el registro."), while on JSON — which has no FKs — the row simply vanished a
 Still true and still by design: nothing deletes `Presentaciones` when their Fórmula or Empaque is
 deleted — the service-layer guards in §4.3 are the protection, and both are now correct (§15.1).
 
-The JSON half is covered by the cascade assertions in `qa/specs/searchtags.spec.mjs`, which check the
-persisted files rather than the modals' chips; the SQL text itself is not reachable from the Playwright
-suite because QA runs the JSON backend.
+Both halves are now covered by the cascade assertions in `qa/specs/searchtags.spec.mjs`. **As of
+2026-07-29 the Playwright suite runs against SQL Server by default** (`qa/support/env.mjs`), so the SQL
+cascade text is exercised directly rather than being unreachable as it was when this was written.
+`readTable()` reads whichever backend is live — the JSON files or `Filtec_QA` — so the same assertions
+serve both.
 
-### 15.5 SQL vs JSON divergences that change behaviour — **mostly FIXED**
+### 15.5 SQL vs JSON divergences that change behaviour — **CLOSED by deleting the JSON backend**
 
-**Fixed**, each with a fact in `JsonHandlerTests`:
+Every item in this section was a case of the two backends answering the same call differently, so the
+behaviour depended on `DataSource`. `Filtec.Data.Json` was deleted on 2026-07-30 (§14.2) and the whole class
+is gone. Two of the fixes changed **SQL** code and therefore still matter:
 
-- JSON `Handler.Update` indexed `Repo[-1]` for an unknown id and threw `ArgumentOutOfRangeException`
-  out of a service call. Now returns `false`, as SQL's 0-row UPDATE does.
-- JSON `Handler.Remove` returned `true` unconditionally, so deleting an already-gone record reported
-  success. Now returns whether anything was removed.
-- **Login casing.** JSON compared case-insensitively; SQL used a bare `=`, so the answer depended on
-  the column's collation. The SQL predicate is now `UPPER(UserName) = UPPER(@UserName)`, and
-  `LoginService` trims the typed name once so neither backend has to.
-- **Ambiguous login.** `UserName` has no UNIQUE constraint in either backend. SQL's
-  `QuerySingleOrDefault` already failed closed; JSON's `FirstOrDefault` returned whichever row came
-  first, so the same credentials could sign in as a different person depending on file order. JSON now
-  refuses a multi-row match too — and §15.9's uniqueness guard stops new collisions being created.
-- JSON supplier contacts were stamped only `if (c.IsUpdate)` — the *Update* path's condition, which is
-  false for a new contact — so every contact on a new supplier persisted with `default(DateTime)`.
-  Add now stamps all of them; Update backfills a contact added mid-edit.
-- JSON `RemoveByEmployeeAsync` always returned `true`; now reports what happened.
+- **Login casing.** SQL used a bare `=`, so the answer depended on the column collation while JSON compared
+  case-insensitively. The SQL predicate is now `UPPER(UserName) = UPPER(@UserName)`, and `LoginService`
+  trims the typed name once. Still live, still tested by the login specs.
+- **Ambiguous login.** SQL's `QuerySingleOrDefault` fails closed on a multi-row match, which is the safe
+  direction, and §15.9's uniqueness guard stops new collisions being created. `UX_UserAccounts_UserName`
+  used to back this up in the schema; it was dropped on 2026-08-03 with the rest of SECTION 2c, so the
+  service check plus the fail-closed query are now the whole of it. That is deliberate — see
+  `doc/40-sql-server-docker.md`. Note the failure mode this leaves: a duplicate username created by a
+  direct database write is not rejected at insert time, it surfaces later as a **login that throws**
+  rather than signs anyone in.
 
-**Still open:** JSON `Packing.CanBeDeleted` is hard-coded `true` (masked by `PackingService`, which asks
-the handler for the real answer). `EmpleadosService.GetListAsync` uses `ToDictionary(a => a.EmployeeId)`,
-which throws on a duplicate — SQL has the UNIQUE constraint on `EmployeeId`, JSON does not, so one
-hand-edited JSON file still breaks the whole Empleados list.
+The rest were JSON-only defects and went with the project: `Repo[-1]` throwing on an unknown id, `Remove`
+returning `true` unconditionally, supplier contacts stamped with `default(DateTime)`,
+`RemoveByEmployeeAsync` always reporting success, and `Packing.CanBeDeleted` hard-coded `true`.
+
+Also closed by the deletion: `EmpleadosService.GetListAsync` uses `ToDictionary(a => a.EmployeeId)`, which
+throws on a duplicate. SQL has the UNIQUE constraint on `EmployeeId`; only a hand-edited JSON file could
+produce the duplicate that broke the list.
 
 ### 15.6 Sync `Handler.Update` duplicated every child row — **FIXED**
 
@@ -1474,25 +1527,94 @@ throw.
   apart. `BaseService` now rejects a duplicate name before writing: case-insensitive, whitespace-
   trimmed, and excluding the record being edited. An **empty** name is deliberately left to the form's
   `[Required]` — reporting "already exists" for a field the user simply left blank would be misleading.
-  The comparison runs against the full list rather than a dedicated handler query, so the rule is
-  identical on SQL and JSON; writes are rare and every list view already loads the same rows.
+  The comparison is a single handler query — one `SELECT COUNT(1) … WHERE Name = @Name AND Id <> @Id`. It
+  originally compared against the whole list, which on SQL meant a `SELECT *` plus one child-row query
+  **per row**. `doc/27-service-layer.md` is the source of truth for where the guard lives and why; the
+  placement changed twice while this was being settled, so do not restate it here.
+
+  ⚠ **Presentaciones was silently exempt from this until 2026-07-30.** `Presentacion` declared
+  `public new string Name`, shadowing `BaseItem.Name`. Inside `BaseService<T,H> where T : BaseItem`,
+  `item.Name` binds through the **constraint**, so the service read the base property — always null —
+  short-circuited on "empty name", and never ran the check at all, on either backend. The bullet above
+  claimed otherwise for months. Found by the per-module forwarding test added with the guard refactor;
+  fixed by deleting the shadow and moving the `= ""` default onto `BaseItem.Name`.
 
   For **Empleados** the identity fields are the ones checked, not the name: two people genuinely can be
   called "José Rodríguez", so `EmpleadosService` rejects a duplicate **cédula** (compared on digits
   only, so `1-0479-0037` and `104790037` collide) and a duplicate **UserName** (case-insensitive).
-  `UserAccounts.UserName` still has no UNIQUE constraint in either schema — this closes the way new
-  collisions were created, and §15.5 makes an existing collision fail closed at login rather than
-  signing in as whichever row came first.
-- **No optimistic concurrency.** `UpdateDateTime` is stamped but never compared; every `UPDATE` filters
-  on `Id` only. Two users editing the same row → last write wins silently. Worse,
-  `ModalBase.OpenEdit` stores the **live list instance**, so `ProveedorModal` and `FormulaModal`
-  shallow-copy the lists but share the *element* objects — `HandleIngredientSaved`'s
-  `existing.Amount += …` mutates the object the list page is still displaying **even if the user then
-  hits Cancelar**.
-- **No delete confirmation inside modals.** `ListToolbar` confirms list-level deletes, but nested grids
-  delete immediately: `FormulaModal.HandleIngredientDelete`, `ProveedorModal.HandleContactDelete`,
-  `DiscountTable.HandleDelete`, `SupplierLinker.RemoveSelected`.
-- **No unsaved-changes guard** in any of the 17 modals (§10.21).
+  Neither is backed by the schema any more — `UX_UserAccounts_UserName` and `UX_Employees_Cedula` went
+  with SECTION 2c on 2026-08-03 (constraints in C#, performance in SQL; see
+  `doc/40-sql-server-docker.md`). §15.5 still makes an existing collision fail closed at login rather than
+  signing in as whichever row came first, so the service check is the only thing preventing one and a
+  fail-closed query is what contains it.
+
+  Both were rewritten on 2026-07-31 to stop scanning the whole table. The cédula's digits-only comparison
+  is `EmployeesHandler.SqlCanAddUpdate` (nested `REPLACE`s — non-SARGable, which is fine on a handful of
+  rows), and the UserName check reuses the existing `GetByUserNameAsync` single-row lookup. Note the
+  latter is a `QuerySingleOrDefault`, so if two rows *already* share a username it throws rather than
+  answering; `BaseModal.HandleSave` turns that into a failed save with the exception logged, which is the
+  safe direction. `EmpleadosService` is not a `BaseService` — its writes carry an account and a password —
+  so it calls the handler guard directly instead of overriding `CanAddUpdateAsync`.
+- **No optimistic concurrency** — and that is **not a defect**. `UpdateDateTime` is stamped but never
+  compared; every `UPDATE` filters on `Id` only, so last write wins. The app has exactly one user, so two
+  people cannot race. Do not propose row versioning or fresh-copy-on-open.
+- **`GetAsync` on a missing id returns `null`, and is deliberately untested — FIXED 2026-08-03.** All
+  seven read paths used to throw on a missing row (`Handler.GetAsync` via `QuerySingleAsync`, and the six
+  overrides via `ReadFirstAsync`) while every one of them declares `T?` and every caller is written for
+  `null` — `ProductosService`'s `item?.SetCalculatePrices()`, `FormulasService.GetAsync`'s
+  `if (item is null)`. Now `QuerySingleOrDefaultAsync` / `ReadFirstOrDefaultAsync`, each override
+  returning early before it assigns child collections. More than one row still throws, on purpose: two
+  rows on a primary key means the schema is broken, and §15.5 depends on that failing closed.
+  **No test covers it, and none should.** There is no per-item route — `Home.razor` declares
+  `@page "/{Module?}"` and nothing else — so no URL carries an id, and the only way to ask for an absent
+  one is to delete a row from a second session between the list load and the Actualizar click. That is
+  the concurrency the bullet above says the product does not support. A two-context Playwright spec could
+  force it, but it would be racing a behaviour with no defined outcome, and would put flakiness into a
+  suite that is currently fully green. The existing not-found tests mock the handler, so they never
+  reached this line — which is exactly how it survived.
+- ~~**Shared element objects across the modal boundary.**~~ — **FIXED 2026-07-31.** This was the real half
+  of the bullet above, and it needed no second user: the modals shallow-copied the list (`.ToList()`), so
+  they held the *same* element objects the list page was displaying, and every nested editor writes in
+  place. Three separate mechanisms, all of which survived Cancelar:
+  - `FormulaModal.HandleIngredientSaved` — `existing.Amount += …` when merging a repeat ingredient
+  - `ContactModal.SaveAsync` — `_editing.Name = _model.Name` straight into the shared contact
+  - `DiscountTable` — `_editingDiscount.FromQuantity = …`, which no earlier revision of this doc recorded
+
+  `MaterialItem`, `SupplierContact` and `DiscountItem` now expose `Clone()`, and all four `OpenEdit`
+  paths deep-copy: `FormulaModal`, `ProveedorModal`, `ProductoModal`, `PresentacionModal`. The
+  `Guid`/`int` lists next to them (`_supplierIds`, `_selectedTagIds`) stay shallow — value types cannot
+  alias.
+
+  **Guarded two ways.** `qa/specs/modal-isolation.spec.mjs` covers all four sites: edit a child row,
+  Cancelar, reopen **without Refrescar** (a Refrescar re-reads SQL and hides the bug, since the corruption
+  is in the in-memory list). Each of the four was confirmed to fail with its `Clone()` reverted. Note the
+  Fórmula case only reproduces through *re-adding* an existing ingredient — the edit path replaces the list
+  slot (`_ingredients[idx] = ingredient`) and never aliased, so a spec that edits proves nothing there.
+  `CloneCompletenessTests` then walks each type's properties reflectively, so a property added later that
+  `Clone()` forgets to assign fails the build rather than silently reverting to a default.
+- ~~**No delete confirmation inside modals.**~~ — **this entry was wrong, and is now fully closed.**
+  Three of the four named sites already confirmed: `FormulaModal`, `ProveedorModal` and `DiscountTable`
+  all delete through `BaseTable`, which renders `ListToolbar`, which owns the "Confirmar eliminación"
+  dialog — nested grids inherit it exactly like a list does. Only `SupplierLinker.RemoveSelected` was
+  genuinely unguarded, because it draws a raw AntDesign `Table` instead of a `BaseTable`; it now shows
+  the same dialog (`#supplier-linker-delete-confirm`). `.confirm-message`/`.confirm-actions` moved from
+  `ListToolbar.razor.css` to `wwwroot/app.css` in the process — two components emit that markup now, and
+  a scoped rule cannot reach the second one.
+- ~~**No unsaved-changes guard**~~ — **FIXED 2026-07-31** for all ten `ModalBase` modals (§10.21).
+  Cancelar (and the ×) now ask "Hay cambios sin guardar. ¿Desea descartarlos?" — but **only when the form
+  actually differs from how it opened**, so an untouched modal still closes on one click.
+  `ModalBase.IsDirty()` compares a serialised fingerprint of `DirtyState()` against a baseline captured
+  at open. Two things make that non-trivial, and both are load-bearing:
+  - `DirtyState()` lists **only** the fields a person edits. `MaterialItem.Price`, `DiscountItem.Price`,
+    `CostoFormula`/`SalePrice` and the contact timestamps are all recomputed or restamped after the modal
+    opens, so including them would report every freshly opened record as edited.
+  - `FormulaModal`, `PresentacionModal` and `ProductoModal` override `OpenAdd`/`OpenEdit` without calling
+    base, so they call `CaptureState()` themselves — and the first two do it at the *end of their async
+    load*, after the price recalculation has run.
+
+  The seven non-`ModalBase` hosts are deliberately excluded: `CatalogoModal` and `PriceCalculatorModal`
+  are read-only, `LoginModal`/`PlanillaModal` supply their own footers, and `IngredientModal`/
+  `ContactModal`/`DiscountTable`'s dialogs are the child editors whose parent already asks.
 - ~~**No `Range` on `Revenue`/`Tax`/`Round`**~~ — **FIXED.** Negative margin, negative tax, negative
   rounding and a >100 % tax were all accepted. Both `ProductFormModel` and `PresentacionFormModel` now
   carry `[Range]` on the three, and `PresentacionModal` gained the whole-object validation pass that
@@ -1506,14 +1628,48 @@ throw.
   contact was unreachable in the only UI that can edit or delete it, while the list's own Contactos
   column correctly read 2. `SupplierContact` has no per-row id, so `ContactKey` now keys on the row's
   own values. Guarded in `qa/specs/proveedores.spec.mjs`.
-- **`AusenciaModel` has no attributes**, and nothing checks for a duplicate absence on the same date, a
-  future date, or an inactive employee.
+- ~~**`AusenciaModel` has no attributes**, and nothing checks for a duplicate absence on the same date,
+  a future date, or an inactive employee.~~ — **FIXED 2026-07-31**, except the future date, which is a
+  deliberate non-rule. Three separate answers, so read them separately:
+  - **Duplicate.** `AusenciasHandler.SqlCanAddUpdate` rejects a second absence for the same
+    `(EmployeeId, Date)` — one `COUNT`, reached through the standard `SaveGuardService` guard, with
+    `AusenciasService.DuplicateMessage` supplying the text. Entering one date twice made the Planilla
+    export count it twice, and the list shows nothing that would tell the two rows apart. **One row per
+    employee per day** — to turn a medio día into a día completo the user edits the existing row.
+    `CAST(@Date AS DATE)` is load-bearing: the column is `DATE`, the model is `DateTime`, and a time from
+    the picker would otherwise not match a stored midnight.
+
+    Ausencias used to be the one module that opted out of the guards entirely, because they assumed the
+    key was `Name`. Generalising `ISaveGuardHandler.CanAddUpdateAsync` to take the whole item (2026-07-31,
+    `doc/27`) is what let it opt in — and removed the `AddAsync`/`UpdateAsync` overrides it needed while
+    the guard could not carry a message. **No service overrides those two methods any more.**
+  - **Inactive employee.** `AusenciasModal.LoadEmployeesAsync` filters to `IsActive`, so the guard is
+    the missing option rather than an error after the save. Edit is unaffected: it renders
+    `_editing.EmployeeName` as a label, not a `Select`, so an absence belonging to someone since
+    deactivated stays editable. This is also what exposed `qa/specs/ausencias.spec.mjs` recording an
+    absence for **Rafael**, who is seeded inactive with an exit date at `from+6`, on `from+7` — a date
+    after he left. That spec now uses Vicente.
+  - **Future date — deliberately allowed, not an oversight.** An approved upcoming absence (vacaciones,
+    permiso) has to be recordable, so there is no upper bound on `Date` and none should be added.
+    Asserted by `AddAsync_FutureDate_IsAllowed` so nobody "fixes" it.
+
+  `AusenciaModel` still carries no DataAnnotations: the employee and date rules live in
+  `AusenciasModal.Validate()`, the uniqueness rule in SQL, and `Days` comes from a two-option radio that
+  cannot produce anything else.
+
+  ⚠ **The unit tests cannot reach the date comparison.** It is SQL now, so `AusenciasServiceTests` only
+  proves the service asks the guard and maps a refusal to the right message. The `CAST(@Date AS DATE)`
+  and the `Id <> @Id` self-exclusion are covered **only** by the `absence guards` block in
+  `qa/specs/validation-guards.spec.mjs` — that spec is the regression test for both, not a convenience.
 - ~~**`BaseInput.MaxLength` silently defaults to 10**~~ — **FIXED.** Unset now means no limit. Every
   direct `<BaseInput>` does declare a `MaxLength` per CODE_STANDARDS, so the victims were the numeric
   wrappers that don't: `NumberInput` and `PercentageInput` pass none, which silently truncated any
   number over 10 characters — a currency like `1.234.567,89` is 12 and lost its last two digits.
-- **`PriceCalculatorModal` accepts `Factor = 0`** with no validation.
-- **`PlanillaModal` does not bound the date range.**
+- ~~**`PriceCalculatorModal` accepts `Factor = 0`**~~ — **FIXED.** `[Range(0.001, …)]` on
+  `CalcModel.Factor`, validated on the Calcular click. It has no Guardar (`ReadOnly="true"`), so nothing
+  else would ever have run the annotation.
+- ~~**`PlanillaModal` does not bound the date range.**~~ — **FIXED.** Capped at 366 days; a mistyped
+  year used to build a row per employee per day and block the circuit while it did.
 
 ### 15.10 Error handling — **partly FIXED**
 
@@ -1525,8 +1681,11 @@ throw.
   **FIXED.** They read `t.Result` with no fault check, so a faulted task threw inside the continuation
   and was never observed. Now `OnInitializedAsync`.
 - ~~**`UnionListModal.Open` is `async void`**~~ — **FIXED**, now `async Task`.
-- `Handler.Execute` returning `new TResult()` on error means a DB failure looks like an empty table all
-  the way up.
+- ~~`Handler.Execute` returning `new TResult()` on error means a DB failure looks like an empty table all
+  the way up.~~ — **FIXED 2026-07-29** (§15.15.5). `Handler.ExecuteAsync` and `ParallelRequestAsync` log
+  with entity context and **rethrow**; the list components' existing `catch` turns that into
+  "Error al cargar …". Writes still return `false` → a failed `ServiceResult`, because a write failure
+  was always visible.
 - `Directory.Build.props:6` **suppresses 16 nullable-reference warnings** (`CS8602`, `CS8618`,
   `CS8625`, …) plus `CS0168`, which is what lets all the unguarded dereferences above compile clean. A
   regex sweep for `TODO|FIXME|HACK|NotImplementedException` across all `.cs` and `.razor` returns
@@ -1542,32 +1701,107 @@ full page reload. The reload is restored; `qa/specs/searchtags.spec.mjs` guards 
 contexts (within one circuit, adding a tag updates the state directly and masks the missing reload
 entirely).
 
-### 15.12 Dead code — **OPEN**
+### 15.12 Dead code — **partly FIXED; the rest is NOT dead**
 
-`ExportController` (all 6 routes unreachable from the UI) · `NpgsqlDbContext` (never registered) ·
-`LogicalIdNumber` (never persisted in either backend; only `ExportService.AssignLogicalIds` fabricates
-values at export time, so "codes" are **not stable across exports**) · `SearchTageRelationShip` +
-`ISearchTageRelationShip.cs` + `BaseSearchTagsFormulasHandler.cs` (commented out) · `DecimalInput` ·
-`PlanillaCalculator` (not DI-registered) ·
-`BaseTable.ShowFooter`/`RowActions`/`Hidden`/`Ellipsis`/`FooterValue`/`ColumnType.Tags` (no caller) ·
-`Mass.Ounces`/`Volume.Ounces` (converter-supported, absent from the UI dicts) ·
-`PresentacionesHandler.CanBeDeletedAsync` (returns `true`, not on the interface).
+> **Read this before deleting anything from the list below.** As first written, this section lumped
+> genuinely unreferenced code together with code that is merely *unreachable from the UI* or *not
+> DI-registered*. Those are not the same thing, and acting on it literally would have broken the payroll
+> export and removed a live API. Re-verified 2026-07-29 with
+> `git grep -E "\bSymbol\b" -- 'src/*.cs' 'src/*.razor'`.
+
+**Genuinely unreferenced — removed:**
+
+- ~~`DecimalInput`~~ — **deleted 2026-07-29**. A 25-line wrapper over `NumberInput<decimal>` with zero
+  references in any `.cs` or `.razor`. The `Currency`/`Double`/`Integer`/`Percentage` wrappers are all
+  live and stay.
+
+**Still genuinely dead:**
+
+- `SearchTageRelationShip` + `ISearchTageRelationShip.cs` + `BaseSearchTagsFormulasHandler.cs` — commented
+  out.
+- `BaseTable.ShowFooter`/`RowActions`/`Hidden`/`Ellipsis`/`FooterValue`/`ColumnType.Tags` — no caller.
+- `Mass.Ounces`/`Volume.Ounces` — converter-supported, absent from the UI dicts. Vendored `UnitOf` code,
+  so leave it: it is upstream surface, not ours to prune (`Filtec.Converters/UnitOf/NOTICE.md`).
+- `PresentacionesHandler.CanBeDeletedAsync` — returns `true`, not on the interface.
+
+**NOT dead — do not delete:**
+
+- **`ExportController`** — unreachable from the *UI* (every export button goes through JS interop), but
+  registered by `app.MapControllers()` (`Program.cs:121`) and protected by `[Authorize]` plus the
+  `CanExport` action filter (§14.5). It is a live authenticated HTTP surface. Removing it is an API
+  decision, not a cleanup.
+- **`LogicalIdNumber`** — on `Material`/`Product`/`Packing` but in no SQL table, but very
+  much used: `ExportService.AssignLogicalIds` stamps it 1..n per export run and six call sites read it to
+  print the `Codigo` column. Deleting it breaks every export that prints a code. The three modal lines
+  that carry it forward (`MaterialModal:143`, `EmpaqueModal:146`, `ProductoModal:245`) *are* now
+  no-ops — nothing persists it, so `_editing.LogicalIdNumber` is always `0`.
+- **`PlanillaCalculator`** — "not DI-registered" is true and irrelevant: it is a `static` class, called
+  directly by `ExportService.cs:208` to build the payroll, and covered by 12 facts in
+  `PlanillaCalculatorTests`. Not dead in any sense.
+
 The ~30 sync overloads that used to sit across 5 projects are gone, along with the never-read
-`string? userId` write parameter; `BaseService.RemoveAsync` now runs a virtual `CanByDeletedAsync`
+`string? userId` write parameter; `BaseService.RemoveAsync` now runs a virtual `CanBeDeletedAsync`
 guard, which is where the per-entity delete rules of §4.3 live.
 
-### 15.13 Missing capability — **OPEN**
+### 15.13 Missing capability
 
-- **No quantity → discount-tier resolution.** `FromQuantity`/`ToQuantity` are stored and displayed but
-  never used to pick a price for a given order quantity.
-- **No cross-family unit conversion** (mass↔volume) — no density field exists. The modal prevents the
-  attempt and the converter now refuses rather than inventing a factor (§10.7, §15.3); genuine
-  conversion would need a density on `Material`/`Formula`, which is a model + SQL + JSON + UI + export
-  change and a business question (is density a property of the material, the formula, or the batch?).
-- **`Presentacion` has no `UnitPrice`**, and its discount base differs from `Producto`'s (§5.3).
-- **No audit trail** — `IHistoryHandler`/`HistoryHandler`/`History` don't exist.
-- **"Generar Producción"** (`doc/37-formulas-generar.md`) — planned, zero code.
-- **`LogicalIdNumber`/`ISupplier` cleanup** (`doc/38`) — planned, zero code.
+**Decided — not gaps. Do not re-open these as work:**
+
+- ~~**No quantity → discount-tier resolution.**~~ — **DONE 2026-07-31.**
+  `FormulaHelper.ResolveForQuantity` / `UnitPriceForQuantity` pick the tier covering an order quantity,
+  with `FromQuantity` read as a **count of items** (it is an `int` bound to `IntegerInput`), both bounds
+  inclusive, and a `null` `ToQuantity` as the open top tier. 12 facts in `DiscountResolverTests` pin
+  those boundaries, including that a tier straight from the DB has `Price = 0` until
+  `SetCalculatePrices` runs — so a caller must not read 0 as free.
+  Surfaced as a read-only preview on the *Descuento por volumen* tab: a `Cantidad` input, a
+  `PriceStat` showing the resulting unit price, and a sentence naming the tier that applied. It lives in
+  `DiscountTable`, not in the two modals — both embed that component, so there is one copy of the markup.
+  Three details are deliberate:
+  - `"—"` rather than `₡0` before a quantity is typed; a zero price reads as free.
+  - The applied tier is named **in words**, not highlighted by row colour. Colour alone conveys nothing to
+    a reader who cannot distinguish it, and nothing at all in print.
+  - `_previewQuantity` is **not** in any modal's `DirtyState`. Looking at a price is not an edit, and
+    counting it as one would make Cancelar ask about changes nobody made (§15.9). Guarded by a spec.
+
+  Covered by `qa/specs/discount-quantity.spec.mjs` (4 specs, both hosts) on top of the 12 unit facts.
+- **Cross-family unit conversion (mass↔volume) is not supported, by design.** Refusing is the
+  final behaviour, not a placeholder: the converter returns null, `PresentacionesService` turns that
+  into `CostingError`, the list shows **"No calculable"** with the reason, and `PresentacionModal`
+  blocks creating such a pair in the first place (§10.7, §15.3). Supporting it would need a density
+  on `Material`/`Formula` — a model + SQL + JSON + UI + export change resting on an unanswered
+  business question (is density a property of the material, the formula, or the batch?). The answer
+  is that the product does not do this conversion. Guarded by 19 `ConverterServiceTests` and
+  `qa/specs/presentaciones.spec.mjs`.
+
+  `MassConverter` contradicted this until 2026-07-31: it offered Cucharada/Cucharadita/Taza under **Peso**
+  and answered from a hardcoded `_customAnything` table whose factors assumed a density (1 KG = 128 TBSP
+  is ~7.81 g per tablespoon). Removed, along with the three entries in `UnitOfTypesService`'s Mass list —
+  **the Medida dropdown under Peso now offers KG/MG/LB/G only.** Kitchen units stay under Volumen, where
+  `VolumeConverter` handles them through the real `UnitOf` library.
+- **No audit trail, and none is planned.** `History` / `IHistoryHandler` / `HistoryHandler` were
+  specified in the pre-code docs and never built. The spec has been removed from `doc/00-progress.md`,
+  `doc/archive/09-async-migration.md`, `doc/27-service-layer.md` and `doc/30-code-improvements.md`; the
+  original design survives only in `doc/archive/06-data-models-csharp.md` as a historical record.
+  `CreateDateTime`/`UpdateDateTime` remain the only change tracking. The `string? userId` write
+  parameter that existed for it is already gone (§14.4, §15.12).
+- **"Generar Producción" is cancelled**, not deferred. The scaling calculator (enter a target output
+  quantity, get each ingredient scaled by `cantidad / formula.Amount`) was specified in
+  `37-formulas-generar.md` and never built; the spec was reviewed and deleted on 2026-07-29.
+  Recoverable from git history if it is ever revived —
+  `git log --diff-filter=D -- '*37-formulas-generar.md'` finds the commit. The Fórmulas toolbar keeps
+  its current buttons; the only `Generar` in the codebase
+  is `PlanillaModal.razor`, which is payroll and unrelated.
+- **The `SalePrice` vs `UnitPrice` discount basis is by design.** `CalculatePriceDiscount` takes a bare
+  price precisely so each caller can pass the basis that is correct for it, and a future module passing
+  a third property is expected, not a defect (§5.3). Producto's tier price is per `UnitOf`,
+  Presentación's is per package; both mean "one sellable unit, after discount", neither is persisted.
+  Not to be "unified".
+- **Export codes are not stable between exports — confirmed acceptable 2026-08-03.**
+  `LogicalIdNumber` is fabricated per export run (`ExportService.AssignLogicalIds`), so a code printed
+  today may name a different row tomorrow. That is the intended scope: the code exists **only** to
+  cross-reference rows between sheets of the *same* workbook — an item sheet to its proveedores sheet —
+  which is what the `Codigo` header tooltip says. Cross-export matching was never promised, and stable
+  codes are not wanted; do not propose persisting `LogicalIdNumber` to make them stable.
 
 ### 15.14 Security posture
 
@@ -1603,16 +1837,92 @@ guard, which is where the per-entity delete rules of §4.3 live.
 **Open:**
 
 - **Plaintext passwords**, by explicit product decision (`UserAccount.cs:18-23`,
-  `LoginService.cs:18-21`, column `NVARCHAR(50)` — too small for a hash). The XML docs on
-  `IEmpleadosService.cs:8,19` say "hashed and persisted here" — the implementation does not.
-- **No CSRF on `/Account/login`** — needs an antiforgery cookie+token for anonymous visitors (§14.5).
-- `AllowedHosts: "*"` — needs the deployment's real hostname, which is a deployment decision rather
-  than a code fix; tightening it to a guess would break the environment it is guessed wrong for.
-- **SQL credentials committed in plaintext** (`appsettings.json`) · an absolute machine path hard-coded
-  in `appsettings.Development.json`.
-- **No enforcement below the service layer.** The handlers themselves take any call, so the guarantee
-  is "every write goes through a service", which is true today (components inject the service
-  interfaces; there is no other write path) but is a convention rather than a mechanism.
+  `LoginService.cs:18-21`, column `NVARCHAR(50)` — too small for a hash). Listed here as a standing
+  property of the system, **not as work**: do not raise hashing as a defect.
+  ~~The XML docs on `IEmpleadosService.cs:8,19` say "hashed and persisted here" — the implementation does
+  not.~~ — **stale, corrected 2026-08-03.** Those docs now state the opposite, and point back to this
+  section: `IEmpleadosService.cs:10-12` calls the plaintext storage "a product decision, not an
+  oversight", and the two `plainPassword` parameters are documented as "stored as typed".
+  `git grep -n hashed -- src` returns nothing at all, which is the check.
+- ~~**No CSRF on `/Account/login`**~~ — **FIXED 2026-07-31.** The blocker was that with
+  `prerender:false` an anonymous visitor is never issued an antiforgery pair, so validation would have
+  400'd every login. `GET /Account/antiforgery` now issues the cookie and returns its matching request
+  token; `login.js` fetches that before posting, and `DisableAntiforgery` is gone — a Minimal API
+  endpoint binding `[FromForm]` is validated by `UseAntiforgery` automatically. Guarded by two specs in
+  `qa/specs/security.spec.mjs`: a tokenless or forged post 400s, and with a valid pair the *credentials*
+  still decide 401 vs 200 (which is what proves antiforgery did not just swallow the endpoint).
+- ~~`AllowedHosts: "*"`~~ — **set 2026-07-31.** The app now runs on a real hostname over HTTPS locally
+  (`localhost.filtectcr.admin.com`, mkcert wildcard — `doc/41-https-local-certificate.md`), so
+  `appsettings.https.json` pins `AllowedHosts` to that name plus `localhost`. The root `appsettings.json`
+  keeps `"*"`, which is what the QA harness needs on `localhost:7100`; a real deployment overrides it by
+  environment variable (`doc/40` §9).
+- **SQL credentials committed in plaintext** (`appsettings.json`) — still true, and still the correct
+  default: it is a throwaway credential for a local container, and committing it is what makes
+  `dotnet run` and the QA harness work with no setup. It is now **overridable without touching a tracked
+  file** — `Filtec.Admin.csproj` declares a `UserSecretsId`, and environment variables work anywhere
+  (`doc/40-sql-server-docker.md` §9). The *absolute machine path* half of this entry is gone: it was the
+  old JSON `FolderPath`, removed with `Filtec.Data.Json`. No `appsettings*.json` contains a path.
+- ~~**No enforcement below the service layer.**~~ — **FIXED 2026-07-31, at compile time.** "Every write
+  goes through a service" is no longer a convention: `Filtec.Admin` cannot *see* the handler interfaces.
+  Two changes did it — the handler registration moved into `Filtec.Services.RegistryServices`, so the web
+  project dropped its `Filtec.Data.Sql` reference; and `Filtec.Services` marks both of its own data
+  references `PrivateAssets="compile"`, without which `Filtec.Data.Interface` flowed transitively and the
+  first change achieved nothing (verified by probe: it still compiled). **`"compile"`, not `"all"`** —
+  `"all"` also cuts the *runtime* flow, which drops `Microsoft.Data.SqlClient` from the web project's
+  output and throws `FileNotFoundException` on the first query, after a startup that looks healthy.
+  `ServiceBoundaryTests` asserts the exact value for that reason. A component writing
+  `[Inject] IMaterialsHandler` now fails with CS0234. Both assemblies are still copied to the output, so
+  DI resolves them at run time. `Filtec.Admin.Tests` gained explicit references, because mocking handlers
+  is exactly what it should do. `ServiceBoundaryTests` asserts both project-file facts, since either one
+  looks like clutter and would silently reopen the hole if removed.
+
+---
+
+### 15.15 Defects the SQL backend exposed — **FIXED 2026-07-29**
+
+None of these were reachable while the app ran on JSON. They surfaced the day `DataSource` was flipped
+to `Sql` and the Playwright suite was pointed at `Filtec_QA`, which is the argument for running QA
+against the backend that ships.
+
+**1. A tag-filtered list dropped every child collection — silent data loss.**
+`HandlerWithTags.GetListAsync(tags)` ran only `SqlGetAllFilterByTags`, never `SelectSubTables`, so
+filtered rows arrived with `Discounts`/`SearchTagsIds`/`Suppliers` **empty rather than absent**.
+`ModalBase.OpenEdit` seeds the form from that list object
+(`PresentacionModal.razor:330-331`), and saving runs `AddRowsAsync`, which deletes every child row and
+re-inserts what the model carries — nothing. So filtering by a tag and then saving a row **without
+changing anything** destroyed its discounts and tags, under a green "Actualizado exitosamente."
+`Materiales` and `Proveedores` were unaffected only because they happened to duplicate the enrichment in
+a second override; `Presentaciones`, `Productos`, `Fórmulas` and `Empaques` were all exposed.
+Fixed by moving enrichment to a virtual `EnrichAsync(items)` on `HandlerWithTags`, called from **both**
+list paths, so a handler can no longer supply it for one and not the other — 8 overrides collapsed into
+6 hooks. Guarded by *"editing a row reached through the tag filter keeps its discounts and tags"* in
+`qa/specs/presentaciones.spec.mjs`, which was verified to fail (`Expected: 1, Received: 0`) with the fix
+removed.
+
+**2. Filtering by two tags returned the row twice.** The tag join multiplies rows per matching tag and
+none of the six `SqlGetAllFilterByTags` used `DISTINCT`, so a material carrying both *Limpieza* and
+*Industrial* appeared twice — with duplicate `RowKey`s in `BaseTable`. All six now use `DISTINCT`.
+
+**3. Saving a new presentación hung the list forever.** `PresentacionesList.OnItemAdded` was
+`_ = LoadData([])` — fire-and-forget — and `LoadData`'s `finally` cleared `_loading` **without**
+`StateHasChanged()`. On JSON the reload completed synchronously inside the handler, so the event's own
+re-render painted it and the missing notification never mattered. On SQL the await genuinely yields, the
+continuation resumes outside any render, and the module sat on its loading skeleton indefinitely — no
+exception, SQL Server idle, every app thread idle. Now awaited, and `LoadData` notifies in `finally`. The
+same two lines also passed `[]` instead of `_activeTags`, discarding the user's filter.
+
+**4. Child rows came back in arbitrary order.** No child select had an `ORDER BY`; on a heap the order
+follows the access path, which the new indexes changed. Discount **tiers are semantically ordered by
+quantity**, so they rendered out of sequence. Every child select is now ordered — discounts by
+`FromQuantity`, contacts by `Name`, ingredients by `MaterialId` (no natural key; purely for stability),
+links by their id.
+
+**5. The SQL data layer silenced the app's own logging.** `Filtec.Data.Sql`'s `ServicesRegistry` called
+`logging.ClearProviders()` and added log4net a second time — `Program.cs:85` already adds it
+unconditionally. So on the SQL path the console provider was gone (nothing on stdout, `dotnet run`
+silent) *and* every line was written to the log file twice. Combined with §15.10's swallowed exceptions,
+a bad connection string produced empty lists and no diagnostics anywhere. Logging config is a host
+concern and now lives only in `Program.cs`.
 
 ---
 
@@ -1637,6 +1947,6 @@ guard, which is where the per-entity delete rules of §4.3 live.
 | `archive/34-packing.md` header "not started" | Empaques is shipped — **archived 2026-07-28** |
 
 Also inconsistent, though not doc-related: `ReconnectModal` is untranslated English;
-`PresentacionFormModel.Tax = 1` vs `ProductFormModel.Tax = 0`; `CanByDeleted` (Materials) vs
-`CanBeDeleted` (Packing); `SearchTagsList` uses `Id="Tags"` while its module key is `etiquetas`;
+`PresentacionFormModel.Tax = 1` vs `ProductFormModel.Tax = 0`; `SearchTagsList` uses `Id="Tags"` while its
+module key is `etiquetas`;
 `SearchTagFormModel`'s message has no trailing period.

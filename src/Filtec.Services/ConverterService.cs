@@ -8,9 +8,9 @@ internal class ConverterService : IConverterService
 {
     private readonly Dictionary<string, IConverter> _converters = new()
     {
-        { Filtec.Converters.Const.UnitOf.Mass, new MassConverter() },
-        { Filtec.Converters.Const.UnitOf.Volume, new VolumeConverter() },
-        { Filtec.Converters.Const.UnitOf.Units, new UnitConverter() }
+        { Converters.Const.UnitOf.Mass, new MassConverter() },
+        { Converters.Const.UnitOf.Volume, new VolumeConverter() },
+        { Converters.Const.UnitOf.Units, new UnitConverter() }
     };
 
     public decimal? GetPriceOfIngredient(Material item, string toName, decimal amount)

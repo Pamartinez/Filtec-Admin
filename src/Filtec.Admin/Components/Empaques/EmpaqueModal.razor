@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="560">
 
     <Form Model="_model" @ref="_form">
@@ -112,6 +113,9 @@
         _allTags        = _tagsState.Tags;
     }
 
+    protected override IEnumerable<object?> DirtyState() =>
+        [_model, _supplierIds, _selectedTagIds, _newTagNames];
+
     protected override List<string> Validate()
     {
         _nameInput?.Validate();
@@ -171,6 +175,7 @@
         _newTagNames    = [];
         InitUnitType();
         _form!.Reset();
+        CaptureState();
     }
 
     private void InitUnitType()

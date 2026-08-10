@@ -94,6 +94,9 @@
         finally
         {
             _loading = false;
+            // Needed so LoadData is self-sufficient: Blazor re-renders automatically after an awaited
+            // event handler, but not when the reload is kicked off from anywhere else.
+            StateHasChanged();
         }
     }
 
@@ -130,11 +133,15 @@
         }
     }
 
-    private void OnItemAdded(Presentacion item)
-    {
-        _items.Add(item);
-        _ = LoadData([]);   // reload to get enriched prices from service
-    }
+    // Awaited, not fire-and-forget. `_ = LoadData(...)` worked only because the JSON handlers read an
+    // in-memory singleton and completed synchronously, so the reload finished before this handler
+    // returned and the event's own re-render showed it. On SQL the await genuinely yields, the
+    // continuation resumes outside any render, and the list stayed on its loading skeleton forever.
+    //
+    // Reloads rather than trusting the item we were handed, because prices are enriched by the
+    // service. Uses _activeTags, not [] — passing [] threw the user's tag filter away, the same bug
+    // called out above Refrescar.
+    private async Task OnItemAdded(Presentacion item) => await LoadData(_activeTags);
 
     private void OnItemUpdated(Presentacion updated)
     {

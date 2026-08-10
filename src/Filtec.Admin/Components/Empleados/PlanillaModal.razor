@@ -56,6 +56,8 @@
     [Inject] private IJSRuntime     _js            { get; set; } = default!;
 
     private BaseModal? _baseModal;
+    private const int  MaxRangeDays = 366;
+
     private DateTime?  _from;
     private DateTime?  _to;
     private string?    _error;
@@ -96,6 +98,13 @@
         if (_from > _to)
         {
             _error = "La fecha 'Desde' no puede ser posterior a 'Hasta'.";
+            return;
+        }
+        // Payroll runs a fortnight at a time; a year is already far past any real use. Without a cap,
+        // a mistyped year builds a row per employee per day and blocks the circuit while it does.
+        if ((_to.Value - _from.Value).TotalDays > MaxRangeDays)
+        {
+            _error = $"El rango no puede exceder {MaxRangeDays} días.";
             return;
         }
 

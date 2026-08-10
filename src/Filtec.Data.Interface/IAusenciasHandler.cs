@@ -3,8 +3,8 @@ using Filtec.Models;
 
 namespace Filtec.Data.Interface;
 
-public interface IAusenciasHandler : IHandler<Ausencia>
+// Guards, but only the save half: the key is (EmployeeId, Date) rather than Name — an absence has no
+// name — and nothing references an absence, so SqlCanBeDeleted stays "" and always permits.
+public interface IAusenciasHandler : ISaveGuardHandler<Ausencia>
 {
-    /// <summary>True when the employee has at least one absence recorded.</summary>
-    Task<bool> IsEmployeeUsedAsync(Guid employeeId);
 }

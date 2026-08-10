@@ -95,6 +95,9 @@ test.describe('the modal', () => {
     await modal.cancel();
   });
 
+  // Vicente, not Rafael: Rafael is seeded inactive with an exit date at from+6, and the modal now
+  // offers active employees only. This test was recording an absence for someone who had already
+  // left, on a date after their exit — it passed because nothing checked.
   test('defaults to a full day and records a half day when asked', async ({ adminPage: page }) => {
     const ausencias = list(page, 'ausencias');
     await ausencias.open();
@@ -103,18 +106,18 @@ test.describe('the modal', () => {
     const when = new Date(from.getTime() + 7 * 86_400_000);
 
     const modal = await ausencias.new(/Agregar Ausencia/i);
-    await modal.select('Empleado', NAME.employee.rafael);
+    await modal.select('Empleado', NAME.employee.viewer);
     await modal.radio('Medio día');
     await modal.setDate('Fecha', dmy(when));
     await modal.saveAndAnswer(false);
 
-    const row = ausencias.rows().filter({ hasText: NAME.employee.rafael }).first();
+    const row = ausencias.rows().filter({ hasText: NAME.employee.viewer }).first();
     await expect(row).toBeVisible();
     await expect(row).toContainText('Medio día');
 
     // Clean up so the fortnight totals stay as the payroll spec expects.
-    await ausencias.select(NAME.employee.rafael);
-    await ausencias.delete(NAME.employee.rafael);
+    await ausencias.select(NAME.employee.viewer);
+    await ausencias.delete(NAME.employee.viewer);
   });
 
   // AusenciasModal.SaveAsync uses `_editing?.EmployeeId ?? _model.EmployeeId`, so the employee is

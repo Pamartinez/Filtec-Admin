@@ -14,7 +14,9 @@ export default defineConfig({
   outputDir: 'qa/.run/test-results',
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'qa/.run/report', open: 'never' }],
+    // 'on-failure', not 'always': the report opens itself when there is something to look at, but an
+    // unattended or background run still finishes without blocking on a browser.
+    ['html', { outputFolder: 'qa/.run/report', open: 'on-failure' }],
     ['junit', { outputFile: 'qa/.run/junit.xml' }],
     // Where the time goes: per-step waiting, time with a modal open, and any step that hits the
     // action-timeout budget — which means a locator never matched, not that the app is slow.

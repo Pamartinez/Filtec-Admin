@@ -1,19 +1,19 @@
 using Filtec.Data.Interface;
 using Filtec.Models;
+using Filtec.Services.BaseServices;
 using Filtec.Services.Interface;
+using Filtec.Services.Interface.BaseServices;
 
 namespace Filtec.Admin.Tests;
 
 public class FormulasServiceTests
 {
-    private readonly Mock<IFormulasHandler>      _handlerMock              = new();
-    private readonly Mock<IMaterialesService>    _materialesMock           = new();
-    private readonly Mock<IConverterService>     _converterMock            = new();
-    private readonly Mock<IPresentacionesHandler> _presentacionesMock      = new();
+    private readonly Mock<IFormulasHandler>   _handlerMock    = new();
+    private readonly Mock<IMaterialesService> _materialesMock = new();
+    private readonly Mock<IConverterService>  _converterMock  = new();
 
     private FormulasService CreateService() =>
-        new(_handlerMock.Object, _materialesMock.Object, _converterMock.Object, _presentacionesMock.Object,
-            TestAccess.Admin);
+        new(_handlerMock.Object, _materialesMock.Object, _converterMock.Object, TestAccess.Admin);
 
     // ─── Price chain ──────────────────────────────────────────────────────────
 
@@ -161,7 +161,7 @@ public class FormulasServiceTests
     {
         // Arrange
         var formulaId = Guid.NewGuid();
-        _presentacionesMock.Setup(h => h.IsFormulaUsedAsync(formulaId)).ReturnsAsync(true);
+        _handlerMock.Setup(h => h.CanBeDeletedAsync(formulaId)).ReturnsAsync(false);
         var service = CreateService();
 
         // Act
@@ -178,7 +178,7 @@ public class FormulasServiceTests
     {
         // Arrange
         var formulaId = Guid.NewGuid();
-        _presentacionesMock.Setup(h => h.IsFormulaUsedAsync(formulaId)).ReturnsAsync(false);
+        _handlerMock.Setup(h => h.CanBeDeletedAsync(formulaId)).ReturnsAsync(true);
         _handlerMock.Setup(h => h.RemoveAsync(formulaId)).ReturnsAsync(true);
         var service = CreateService();
 
@@ -188,5 +188,108 @@ public class FormulasServiceTests
         // Assert
         result.Success.Should().BeTrue();
         _handlerMock.Verify(h => h.RemoveAsync(formulaId), Times.Once);
+    }
+
+    // ─── Enrichment must reach EVERY entry point ──────────────────────────────
+    //
+    // GetListAsync(tags) used to be declared `new`, which only shadows the base member. Anything
+    // holding the service by its base class type therefore called straight through to the handler and
+    // got rows with blank ingredient names and Cost = 0 — a wrong number, not an error. It is
+    // `override` now; these pin that down from all three reference types.
+
+    /// <summary>Arranges one formula whose single ingredient converts to ₡1000.</summary>
+    private Formula ArrangeOneEnrichableFormula()
+    {
+        var materialId = Guid.NewGuid();
+        var material   = new Material { Id = materialId, Name = "Aceite", UnitOf = "Mass", UnitSymbol = "KG", Price = 2000, Amount = 1 };
+        var ingredient = new MaterialItem { MaterialId = materialId, UnitSymbol = "G", Amount = 500 };
+        var formula    = new Formula { Id = Guid.NewGuid(), Name = "F1", Amount = 1, Materials = [ingredient] };
+
+        _handlerMock.Setup(h => h.GetListAsync(It.IsAny<List<Guid>>())).ReturnsAsync([formula]);
+        _handlerMock.Setup(h => h.GetAsync(formula.Id)).ReturnsAsync(formula);
+        _materialesMock.Setup(m => m.GetListAsync()).ReturnsAsync([material]);
+        _converterMock.Setup(c => c.GetPriceOfIngredient(material, "G", 500m)).Returns(1000m);
+        return formula;
+    }
+
+    [Fact]
+    public async Task GetListAsync_ThroughBaseClassType_StillEnriches()
+    {
+        // Arrange
+        ArrangeOneEnrichableFormula();
+        SaveGuardServiceWithTags<Formula, IFormulasHandler> asBase = CreateService();
+
+        // Act
+        var results = await asBase.GetListAsync([]);
+
+        // Assert
+        results[0].Cost.Should().Be(1000);
+        results[0].Materials[0].Name.Should().Be("Aceite");
+    }
+
+    [Fact]
+    public async Task GetListAsync_ThroughBaseInterface_StillEnriches()
+    {
+        // Arrange
+        ArrangeOneEnrichableFormula();
+        IBaseServiceWitTags<Formula> asInterface = CreateService();
+
+        // Act
+        var results = await asInterface.GetListAsync([]);
+
+        // Assert
+        results[0].Cost.Should().Be(1000);
+    }
+
+    // ─── Single-item fetch is enriched too ────────────────────────────────────
+
+    [Fact]
+    public async Task GetAsync_Enriches_IngredientNamePriceAndCost()
+    {
+        // Arrange
+        var formula = ArrangeOneEnrichableFormula();
+        var service = CreateService();
+
+        // Act
+        var result = await service.GetAsync(formula.Id);
+
+        // Assert
+        result.Should().NotBeNull();
+        result!.Cost.Should().Be(1000);
+        result.Materials[0].Name.Should().Be("Aceite");
+        result.Materials[0].Price.Should().Be(1000);
+        result.Materials[0].UnitOf.Should().Be("Mass");
+    }
+
+    [Fact]
+    public async Task GetAsync_NotFound_ReturnsNullWithoutTouchingMaterials()
+    {
+        // Arrange
+        var missingId = Guid.NewGuid();
+        _handlerMock.Setup(h => h.GetAsync(missingId)).ReturnsAsync((Formula?)null);
+        _materialesMock.Setup(m => m.GetListAsync()).ReturnsAsync([]);
+        var service = CreateService();
+
+        // Act
+        var result = await service.GetAsync(missingId);
+
+        // Assert
+        result.Should().BeNull();
+    }
+
+    // ─── The service really reaches the handler's guard ────────────────────────
+    //
+    // Deriving SaveGuardServiceWithTags is what wires it; on plain BaseService the default is `true` and
+    // there is no compiler error. Asserted through AddAsync because the guard is protected.
+    [Fact]
+    public async Task AddAsync_NameTaken_RefusedByTheGuard()
+    {
+        _handlerMock.Setup(h => h.CanAddUpdateAsync(It.IsAny<Formula>())).ReturnsAsync(false);
+
+        var result = await CreateService().AddAsync(new Formula { Name = "Desengrasante", Amount = 1 });
+
+        result.Success.Should().BeFalse("the service must forward to the handler's CanAddUpdateAsync");
+        result.Error.Should().Contain("fórmula");
+        _handlerMock.Verify(h => h.AddAsync(It.IsAny<Formula>()), Times.Never);
     }
 }

@@ -59,7 +59,7 @@ internal sealed class CatalogoService(
     public async Task<CatalogDetail?> GetDetailAsync(CatalogItem item) => item.Tipo switch
     {
         "Producto"     => MapProducto(await productosService.GetAsync(item.Id)),
-        "Presentación" => MapPresentacion(await presentacionesService.GetEnrichedAsync(item.Id)),
+        "Presentación" => MapPresentacion(await presentacionesService.GetAsync(item.Id)),
         _              => null,
     };
 

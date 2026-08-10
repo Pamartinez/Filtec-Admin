@@ -3,8 +3,7 @@ using Filtec.Models;
 
 namespace Filtec.Data.Interface;
 
-public interface IProductsHandler : IHandlerWitTags<Product>
+public interface IProductsHandler : IHandlerWitTags<Product>, ISaveGuardHandler<Product>
 {
-    Task<bool> IsSupplierUsedAsync(Guid supplierId);
     Task<List<SupplierInfo>> GetSuppliersAsync();
 }

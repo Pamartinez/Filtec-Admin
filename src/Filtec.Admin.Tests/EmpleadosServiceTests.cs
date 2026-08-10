@@ -9,13 +9,17 @@ public class EmpleadosServiceTests
 {
     private readonly Mock<IEmployeesHandler> _employees = new();
     private readonly Mock<IUserAccountsHandler> _accounts = new();
-    private readonly Mock<IAusenciasHandler> _ausencias = new();
     private readonly EmpleadosService _service;
 
     public EmpleadosServiceTests()
     {
-        _service = new EmpleadosService(_employees.Object, _accounts.Object, _ausencias.Object, TestAccess.Admin);
-        _ausencias.Setup(h => h.IsEmployeeUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
+        _service = new EmpleadosService(_employees.Object, _accounts.Object, TestAccess.Admin);
+        // IAusenciasHandler is gone: "does this employee have absences?" is EmployeesHandler's own
+        // SqlCanBeDeleted now, reading Ausencias directly.
+        _employees.Setup(h => h.CanBeDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(true);
+        // The cédula uniqueness rule is EmployeesHandler.SqlCanAddUpdate now, so a save asks it. Stated
+        // rather than left to Moq's default, which is false and would refuse every save in this file.
+        _employees.Setup(h => h.CanAddUpdateAsync(It.IsAny<Employee>())).ReturnsAsync(true);
         _employees.Setup(h => h.AddAsync(It.IsAny<Employee>())).ReturnsAsync(true);
         _employees.Setup(h => h.UpdateAsync(It.IsAny<Employee>())).ReturnsAsync(true);
         _employees.Setup(h => h.RemoveAsync(It.IsAny<Guid>())).ReturnsAsync(true);
@@ -167,7 +171,7 @@ public class EmpleadosServiceTests
     public async Task RemoveAsync_EmployeeWithAusencias_ReturnsFailAndKeepsAccount()
     {
         var id = Guid.NewGuid();
-        _ausencias.Setup(h => h.IsEmployeeUsedAsync(id)).ReturnsAsync(true);
+        _employees.Setup(h => h.CanBeDeletedAsync(id)).ReturnsAsync(false);
 
         var result = await _service.RemoveAsync(id);
 

@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using Filtec.Data.Interface;
 using Filtec.Models;
 using Filtec.Services.BaseServices;
@@ -13,16 +13,13 @@ internal class PresentacionesService(
     IPackingServices       packingService,
     IConverterService      converterService,
     IAccessContext         access)
-    : BaseServiceWitTags<Presentacion, IPresentacionesHandler>(handler, access), IPresentacionesService
+    : SaveGuardServiceWithTags<Presentacion, IPresentacionesHandler>(handler, access), IPresentacionesService
 {
-    protected override string DuplicateNameMessage => "Ya existe una presentación con ese nombre.";
-
-    public Task<bool> IsPackingUsedAsync(Guid packingId) => Handler.IsPackingUsedAsync(packingId);
-    public Task<bool> IsFormulaUsedAsync(Guid formulaId) => Handler.IsFormulaUsedAsync(formulaId);
+    protected override string DuplicateMessage => "Ya existe una presentación con ese nombre.";
 
     // ── Override GetListAsync to enrich prices on the fly ─────────────────────
 
-    public new async Task<List<Presentacion>> GetListAsync(List<Guid> tagIds)
+    public override async Task<List<Presentacion>> GetListAsync(List<Guid> tagIds)
     {
         var itemsTask    = Handler.GetListAsync(tagIds);
         var formulasTask = formulasService.GetListAsync([]);
@@ -39,9 +36,20 @@ internal class PresentacionesService(
         return itemsTask.Result;
     }
 
-    // ── Single-item enriched fetch (same price math as the list) ───────────────
+    // ── Single-item fetch (same price math as the list) ────────────────────────
 
-    public async Task<Presentacion?> GetEnrichedAsync(Guid id)
+    /// <summary>
+    /// Overridden because the base implementation returns the handler's row untouched, which leaves
+    /// <c>CostoFormula</c>/<c>CostoEmpaque</c>/<c>SalePrice</c> at 0 and the display names blank.
+    /// <para>
+    /// There is deliberately no second "enriched" entry point. <c>IPresentacionesService</c> used to
+    /// declare a <c>GetEnrichedAsync</c> for the callers that needed real numbers, and this override was
+    /// added afterwards so a plain <c>GetAsync</c> could not hand back a zero-priced row either — which
+    /// left two public names for one operation, with <c>CatalogoService</c> calling the long one while
+    /// its sibling Producto branch called <c>GetAsync</c>. Enrich here, once.
+    /// </para>
+    /// </summary>
+    public override async Task<Presentacion?> GetAsync(Guid id)
     {
         var itemTask     = Handler.GetAsync(id);
         var formulasTask = formulasService.GetListAsync([]);

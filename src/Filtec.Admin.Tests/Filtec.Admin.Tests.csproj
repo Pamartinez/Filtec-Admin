@@ -21,8 +21,12 @@
     <ProjectReference Include="..\Filtec.Services\Filtec.Services.csproj" />
     <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
     <ProjectReference Include="..\Filtec.Converters\Filtec.Converters.csproj" />
-    <!-- The JSON backend is what the QA environment runs on, and it diverged from SQL in ways only a
-         direct test catches (update/delete return values, login casing). -->
-    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
+    <!-- Explicit, because Filtec.Services marks the data layer PrivateAssets="all" so it no longer flows
+         transitively. Tests are the one consumer that legitimately needs the handler interfaces: almost
+         every service test mocks one. The web project must NOT gain these references — see
+         ServiceBoundaryTests. -->
+    <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj" />
+    <ProjectReference Include="..\Filtec.Library\Filtec.Library.csproj" />
+    <ProjectReference Include="..\Filtec.Models\Filtec.Models.csproj" />
   </ItemGroup>
 </Project>

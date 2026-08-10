@@ -1,4 +1,4 @@
-using Filtec.Admin.Services;
+using Filtec.Services.Interface;
 using Filtec.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

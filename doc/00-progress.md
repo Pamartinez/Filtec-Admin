@@ -6,7 +6,43 @@ Check items off as they are completed. Each item is a discrete, verifiable unit 
 
 **Testing Rule:** Tests are written **alongside implementation** — not after. When a service method or component is built, its tests are written in the same session. The Tests section in each phase is part of that phase's implementation work, not a follow-up step. `dotnet test` must show 0 failures before the `⏸ User QA` gate opens.
 
-**Merge Rule:** `feature/web-migration` is **never merged to `main`** until the entire migration is 100% complete — every phase done, every `⏸ User QA` gate passed, all tests green (`dotnet test` 0 failures), and final sign-off received. No partial merges under any circumstances.
+**Merge Rule:** ~~`feature/web-migration` is never merged to `main` until the entire migration is 100% complete.~~ — **superseded 2026-07-28.** That branch was squash-merged to `main` and deleted; its 93-commit history is preserved on `history/web-migration`. Work now happens on short-lived branches off `main`.
+
+---
+
+## Data backend — SQL Server, and nothing else
+
+**The migration is complete.** `Filtec.Data.Json`, the `"DataSource"` configuration key, the
+`Program.cs` branch that read it and `JsonHandlerTests` were all deleted on 2026-07-30. There is no
+second backend to keep in step, no config flag to flip, and no fallback path — `Program.cs` registers
+the SQL handlers unconditionally. Do not re-create a file-backed handler; if you need isolated data,
+use another database, which is what the QA harness does.
+
+| | |
+|---|---|
+| Container | `sqlserver` (SQL Server 2022 Developer, Docker) — `doc/40-sql-server-docker.md` |
+| Dev database | `Filtec` — one employee + one login (`pmartinez`/`pmartinez`), every catalogue empty by design |
+| QA database | `Filtec_QA` — wiped and reseeded by every suite run. **Never point the harness at `Filtec`.** |
+| Schema | `SQL/SqlQuery.sql -v DbName=…` builds both; `SqlQueryDestroy.sql` drops, `SqlSeed.sql` seeds `Filtec` |
+| Suites | `dotnet test` (xUnit) and `npx playwright test` (browser) — both SQL-only |
+
+⚠ **Never use `--repeat-each` on the Playwright suite.** `Filtec_QA` is seeded **once per invocation**
+(`qa/support/sql.mjs` — `DELETE FROM` every table at setup), not once per test, so repeated executions of
+the same test inherit the mutations the earlier ones made. On 2026-08-03 `--repeat-each=3` on
+`ausencias.spec.mjs` produced **9 failures that were entirely artificial** — "an absence can be deleted"
+passes once and then has nothing left to delete, and "shows the seeded absences" then counts the wrong
+rows. It reads exactly like a real regression and is not one.
+To hunt a flake, run the spec file as **separate invocations** (`for i in 1 2 3; do npx playwright test
+<spec> --retries=0; done`) so each one reseeds.
+
+**Constraints in C#. Performance in SQL.** Uniqueness lives **only** in the service layer —
+`BaseService.DuplicateNameAsync` and `EmpleadosService`. The four `UX_` unique indexes that used to sit
+underneath them as a backstop were removed on 2026-08-03, along with SECTION 2c: the app is single-user,
+so the race they guarded cannot occur (§15.9 rejects concurrency protection for the same reason), and one
+rule spread over two layers meant two places to keep in step. The 25 `IX_` indexes stay — those are for
+speed and enforce nothing. Do not add a `UNIQUE` index to back up a service check.
+
+Five defects that only the SQL backend could expose are recorded in `doc/39-app-behavior-map.md` §15.15.
 
 ---
 
@@ -43,7 +79,7 @@ Catálogo · Proveedores · Materiales · Empaques · Presentaciones · Producto
 - [x] `doc/03-shared-datatable-component.md` — BaseTable + ListToolbar component plan
 - [x] `doc/archive/06-data-models-csharp.md` — C# model reference
 - [x] `doc/archive/08-icons.md` — icon files and usage
-- [x] `doc/09-async-migration.md` — async migration plan for data and service layers
+- [x] `doc/archive/09-async-migration.md` — async migration plan for data and service layers
 - [x] `doc/10-test-cases.md` — xUnit + bUnit test cases
 - [x] `doc/archive/16-main-navigation.md` — main layout + tabs nav
 - [x] `doc/23-ui-conventions.md` — ActionButton, CSS architecture, no inline styles rule
@@ -73,7 +109,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 ---
 
-## Async Migration (`doc/09-async-migration.md`)
+## Async Migration (`doc/archive/09-async-migration.md`)
 
 ### Filtec.Data.Interface
 
@@ -94,7 +130,6 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] `ISuppliersHandler.cs` — add `Task<List<Supplier>> GetByIdsAsync(List<Guid> ids)` (distinct name — avoids collision with inherited `GetListAsync(List<Guid> tags)`)
 - [x] `ISearchTagsHandler.cs` — add `Task<IEnumerable<SearchTag>?> GetListAsync(List<Guid> ids)`
 - [x] `IExportHandler.cs` (or `IExportServices.cs`) — add async export methods returning `Task<byte[]>`
-- [ ] `IHistoryHandler.cs` — `Task<bool> AddAsync(History entry)`, `Task<List<History>> GetByForeignKeyAsync(Guid foreignKey)`
 
 ### Filtec.Data.Sql — Base Handler
 
@@ -123,7 +158,8 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 #### MaterialsHandler
 - [x] Override `GetListAsync()` — list + `ParallelRequestAsync` for Suppliers and SearchTags
 - [x] Override `GetAsync(Guid id)` — `QueryMultipleAsync`: Material + SearchTags + Suppliers
-- [x] Override `AddAsync(Material item)` — insert + read back `LogicalIdNumber`
+- [x] Override `AddAsync(Material item)` — insert. ~~read back `LogicalIdNumber`~~ — no such column exists;
+  `LogicalIdNumber` is a per-export display code stamped by `ExportService.AssignLogicalIds`, never persisted.
 - [x] Override `GetListAsync(List<Guid> tagIds)`
 - [x] Add `CanByDeletedAsync(Guid id)`
 - [x] Add `GetSuppliersAsync(Guid materialId)`
@@ -132,7 +168,8 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 #### ProductsHandler
 - [x] Override `GetListAsync()` — list + `ParallelRequestAsync` for Discounts, SearchTags, Suppliers
 - [x] Override `GetAsync(Guid id)` — `QueryMultipleAsync`: Product + Discounts + SearchTags + Suppliers
-- [x] Override `AddAsync(Product item)` — insert + read back `LogicalIdNumber`
+- [x] Override `AddAsync(Product item)` — insert. ~~read back `LogicalIdNumber`~~ — see MaterialsHandler above;
+  the column does not exist.
 - [x] Add `GetSuppliersAsync(Guid productId)`
 - [x] Override `AddRowsAsync(Product, tx)` — delete + re-insert `Products_Suppliers`, `Products_Discounts`, `Products_SearchTags`
 
@@ -146,12 +183,6 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 #### SearchTagsHandler
 - [x] Add `GetListAsync(List<Guid> ids)` — WHERE `Id IN (@ids)`
-
-#### HistoryHandler (NEW)
-- [ ] Create `src/Filtec.Data.Sql/HistoryHandler.cs` — does NOT extend `Handler<T>` (History has no BaseItem fields)
-  - [ ] `AddAsync` — INSERT into `History` table; set `Id` + `Date` inside handler; swallow + log errors (failed audit must not crash main op)
-  - [ ] `GetByForeignKeyAsync` — SELECT WHERE `ForeignKey = @id` ORDER BY `Date DESC`
-- [ ] Register in `ServicesRegistry`: `services.AddSingleton<IHistoryHandler, HistoryHandler>()`
 
 #### ExportServices
 - [x] Add `Task<byte[]> ExportMaterialsAsync()`
@@ -207,17 +238,19 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] `Filtec.Admin.csproj`
   - [x] Target framework: `net10.0`
   - [x] PackageReference: `AntDesign` (latest stable)
-  - [x] PackageReference: `ClosedXML` (for export)
+  - [x] ~~PackageReference: `ClosedXML` (for export)~~ — moved to `Filtec.Services` with `ExportService`
   - [x] ProjectReference: `Filtec.Models`
   - [x] ProjectReference: `Filtec.Services.Interface`
   - [x] ProjectReference: `Filtec.Services`
-  - [x] ProjectReference: `Filtec.Data.Sql`
-  - [x] ProjectReference: `Filtec.Data.Json`
+  - [x] ~~ProjectReference: `Filtec.Data.Sql`~~ — **removed 2026-07-31 on purpose.** The web project must
+        not see the handler interfaces, or a component could inject one and bypass the AccessPolicy
+        checks. `RegistryServices` registers the handlers instead (§15.14, `ServiceBoundaryTests`).
+  - [x] ~~ProjectReference: `Filtec.Data.Json`~~ — project deleted 2026-07-30
 
 ### Configuration
 
 - [x] `appsettings.json`
-  - [x] `"DataSource": "Sql"`
+  - [x] ~~`"DataSource": "Sql"`~~ — key deleted 2026-07-30; SQL Server is the only backend
   - [x] `"SqlConfiguration": { "ConnectionString": "..." }`
   - [x] `"NumberConfiguration": { "DecimalPlaces": 3 }`
 - [x] `appsettings.Development.json` — dev connection string
@@ -352,7 +385,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] TagFilter auto-search triggers on tag change when _autoSearch=true — confirmed in `TagFilter.razor:37-41` ✅
 - [x] **Adaptive UI** — at 1280px: toolbar Row 1 fits on one line ✅
 - [x] **Adaptive UI** — horizontal scrollbar visible on wide tables ✅
-- [x] **Adaptive UI** — footer row aligns with table column widths — AntBlazor SummaryRow aligns automatically; confirmed via `qa-adaptive-ui.mjs` screenshots ✅
+- [x] **Adaptive UI** — footer row aligns with table column widths — AntBlazor SummaryRow aligns automatically; confirmed via `qa/specs/adaptive-ui.spec.mjs` screenshots ✅
 - [x] **Adaptive UI** — `style="` in `.razor` files — 1 legitimate exception: `BaseTable.razor` uses `style="height: @_scrollY"` (dynamic computed value, cannot be a CSS class) ✅
 - [x] ⏸ **User QA** — covered by all module Playwright scripts (row select/deselect, toolbar enable/disable tested in every module) + HTML/CSS review ✅
 
@@ -438,7 +471,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] Tag filter wired to `GetListAsync(tagIds)` — confirmed in `ProveedoresList.razor:21` ✅
 - [x] Export button calls `Nav.NavigateTo("/api/export/suppliers")` — ExportController route confirmed ✅
 - [x] **Adaptive UI** — toolbar fits at 1280px; table fills height; horizontal scroll visible ✅
-- [x] ⏸ **User QA — ProveedoresList** — covered by `qa-proveedores.mjs` (tag filter, add/edit/delete) ✅
+- [x] ⏸ **User QA — ProveedoresList** — covered by `qa/specs/proveedores.spec.mjs` (tag filter, add/edit/delete) ✅
 
 ### SupplierModal
 
@@ -449,13 +482,13 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 - [x] Defaults De=08:00, Hasta=17:00, Mon–Fri — confirmed `ProveedorModal.razor:115-117` ✅
 - [x] At least 1 day validation — confirmed `ProveedorModal.razor:146-148` ("Debe seleccionar al menos un día.") ✅
-- [x] **Add flow** — covered by `qa-proveedores.mjs` ✅
-- [x] **Edit flow** — covered by `qa-proveedores.mjs` ✅
-- [x] **Delete flow** — covered by `qa-proveedores.mjs` ✅
-- [x] **Tab 1 Contactos** — covered by `qa-proveedores.mjs` (add contact, persistence, remove) ✅
-- [x] **Tab 2 Etiquetas** — covered by `qa-proveedores.mjs` (add/remove tags) ✅
+- [x] **Add flow** — covered by `qa/specs/proveedores.spec.mjs` ✅
+- [x] **Edit flow** — covered by `qa/specs/proveedores.spec.mjs` ✅
+- [x] **Delete flow** — covered by `qa/specs/proveedores.spec.mjs` ✅
+- [x] **Tab 1 Contactos** — covered by `qa/specs/proveedores.spec.mjs` (add contact, persistence, remove) ✅
+- [x] **Tab 2 Etiquetas** — covered by `qa/specs/proveedores.spec.mjs` (add/remove tags) ✅
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 640px width; modal fits at 1280px ✅
-- [x] ⏸ **User QA — SupplierModal** — covered by `qa-proveedores.mjs` (Add/Edit/Delete, Contactos tab, Etiquetas tab) ✅
+- [x] ⏸ **User QA — SupplierModal** — covered by `qa/specs/proveedores.spec.mjs` (Add/Edit/Delete, Contactos tab, Etiquetas tab) ✅
 
 ### Tests — Phase 4 (`doc/10-test-cases.md`)
 
@@ -483,11 +516,11 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 - [x] List loads on mount — Nombre, Unidades, Cantidad, Precio, Proveedoras, dates all shown ✅ confirmed visually
 - [x] CanByDeleted logic implemented — confirmed `MaterialesList.razor:88-95` calls `CanByDeletedAsync` before delete ✅
-- [x] CanByDeleted browser test — covered by `qa-materiales.mjs` (in-use blocked, not-in-use confirms + deletes) ✅
+- [x] CanByDeleted browser test — covered by `qa/specs/materiales.spec.mjs` (in-use blocked, not-in-use confirms + deletes) ✅
 - [x] Fórmulas button in toolbar — confirmed in component ✅
 - [x] Export calls `Nav.NavigateTo("/api/export/materials")` — confirmed ✅
 - [x] **Adaptive UI** — toolbar (Agregar/Actualizar/Borrar/Refrescar/Fórmulas/Exportar) fits at 1280px; horizontal scroll visible ✅
-- [x] ⏸ **User QA — MaterialesList** — covered by `qa-materiales.mjs` (CanByDeleted, Fórmulas button, export) ✅
+- [x] ⏸ **User QA — MaterialesList** — covered by `qa/specs/materiales.spec.mjs` (CanByDeleted, Fórmulas button, export) ✅
 
 ### UnionListModal
 
@@ -500,7 +533,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] `<Empty>` when no formulas — confirmed `UnionListModal.razor:10-12` ✅
 - [x] Close X dismisses modal — AntBlazor Modal always provides X; `@bind-Visible` wired ✅
 - [x] **Adaptive UI** — `max-width: 95vw` guard applies; 520px modal confirmed via CSS ✅
-- [x] ⏸ **User QA — UnionListModal (basic)** — covered by `qa-materiales.mjs` (open via Fórmulas button, formula rows shown, close) ✅
+- [x] ⏸ **User QA — UnionListModal (basic)** — covered by `qa/specs/materiales.spec.mjs` (open via Fórmulas button, formula rows shown, close) ✅
 
 > FormulaModal integration tests (click button → FormulaModal opens, save → button removed) require Phase 6 to be built first. Those checks are in the Phase 6 QA section below.
 
@@ -513,11 +546,12 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 - [x] Tipo required — `MaterialModel.cs` `[Required(ErrorMessage = "El tipo es requerido.")]` ✅
 - [x] Medida cascades from Tipo — `MaterialModal.razor:171-175` OnTypeChanged() ✅
-- [x] Codigo column removed — LogicalIdNumber preserved internally but not shown in UI (by design) ✅
+- [x] Codigo column removed ✅ — ~~LogicalIdNumber preserved internally~~: nothing persists it. It is a
+  dynamic code that only exists during an Excel export run, so there is no stored value to preserve. ✅
 - [x] Add Another resets ALL fields including Tipo + Medida — `MaterialModal.razor ResetForm()` calls `InitUnitType()` ✅
-- [x] **Tab 1 Proveedores / Tab 2 Etiquetas** — covered by `qa-materiales.mjs` ✅
+- [x] **Tab 1 Proveedores / Tab 2 Etiquetas** — covered by `qa/specs/materiales.spec.mjs` ✅
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 560px width confirmed in CSS ✅
-- [x] ⏸ **User QA — MaterialModal** — covered by `qa-materiales.mjs` (Add/Edit/AddAnother, Proveedores tab, Etiquetas tab) ✅
+- [x] ⏸ **User QA — MaterialModal** — covered by `qa/specs/materiales.spec.mjs` (Add/Edit/AddAnother, Proveedores tab, Etiquetas tab) ✅
 
 ### Tests — Phase 5 (`doc/10-test-cases.md`)
 
@@ -539,7 +573,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] CanByDeleted logic implemented — confirmed `EmpaquesList.razor:76-95` calls `CanBeDeletedAsync` ✅
 - [x] Export calls `Nav.NavigateTo("/api/export/...")` — confirmed ✅
 - [x] **Adaptive UI** — toolbar fits at 1280px; horizontal scroll visible ✅
-- [x] ⏸ **User QA — EmpaquesList** — covered by `qa-empaques.mjs` (CanByDeleted, export) ✅
+- [x] ⏸ **User QA — EmpaquesList** — covered by `qa/specs/empaques.spec.mjs` (CanByDeleted, export) ✅
 
 ### EmpaqueModal
 
@@ -547,8 +581,8 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 #### EmpaqueModal — User QA
 
-- [x] Add/Edit/Delete flows — covered by `qa-empaques.mjs` ✅
-- [x] ⏸ **User QA — EmpaqueModal** — covered by `qa-empaques.mjs` (Add/Edit/Delete, Proveedores tab, Etiquetas tab) ✅
+- [x] Add/Edit/Delete flows — covered by `qa/specs/empaques.spec.mjs` ✅
+- [x] ⏸ **User QA — EmpaqueModal** — covered by `qa/specs/empaques.spec.mjs` (Add/Edit/Delete, Proveedores tab, Etiquetas tab) ✅
 
 ---
 
@@ -562,7 +596,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 #### PresentacionesList — User QA
 
 - [x] List loads on mount — Nombre, Fórmula, Empaque, Costo Total, Precio Venta, Creado visible ✅ (Fórmula/Empaque empty + ₡0 — test records not linked yet)
-- [x] ⏸ **User QA — PresentacionesList** — covered by `qa-presentaciones.mjs` ✅
+- [x] ⏸ **User QA — PresentacionesList** — covered by `qa/specs/presentaciones.spec.mjs` ✅
 
 ### PresentacionModal
 
@@ -570,8 +604,8 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 #### PresentacionModal — User QA
 
-- [x] Add/Edit/Delete flows — covered by `qa-presentaciones.mjs` ✅
-- [x] ⏸ **User QA — PresentacionModal** — covered by `qa-presentaciones.mjs` (Add/Edit/Delete, Descuento tab, Etiquetas tab) ✅
+- [x] Add/Edit/Delete flows — covered by `qa/specs/presentaciones.spec.mjs` ✅
+- [x] ⏸ **User QA — PresentacionModal** — covered by `qa/specs/presentaciones.spec.mjs` (Add/Edit/Delete, Descuento tab, Etiquetas tab) ✅
 
 ---
 
@@ -599,7 +633,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] Exportar button calls `/api/export/formulas` — ExportController confirmed ✅
 - [x] Exportar Detalle button visible in toolbar ✅
 - [x] **Adaptive UI** — both export buttons visible at 1280px ✅
-- [x] ⏸ **User QA — FormulasList** — covered by `qa-formulas.mjs` (tag filter, export buttons, CRUD) ✅
+- [x] ⏸ **User QA — FormulasList** — covered by `qa/specs/formulas.spec.mjs` (tag filter, export buttons, CRUD) ✅
 
 ### IngredientModal
 
@@ -628,7 +662,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] IngredientModal: Add Another resets material + amount — `IngredientModal.razor:134-141` ✅
 - [x] Duplicate ingredient merge — confirmed `FormulaModal.razor:281-297` ✅
 - [x] At least 1 ingredient validation — confirmed `FormulaModal.razor:171-179` ✅
-- [x] ⏸ **User QA — FormulaModal Tab 1 (Artículos)** — covered by `qa-formulas.mjs` (ingredient add/remove, CRUD) ✅
+- [x] ⏸ **User QA — FormulaModal Tab 1 (Artículos)** — covered by `qa/specs/formulas.spec.mjs` (ingredient add/remove, CRUD) ✅
 
 **Tab 2 — Descuento por volumen (DiscountTable + DiscountModal)**
 - [x] Desde required — `DiscountTable.razor:27-30` `Required` param ✅
@@ -636,22 +670,24 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] No upper limit: modal closes immediately after save — `DiscountTable.razor:169-177` ✅
 - [x] Add Another (Incrementar) pre-fills next tier — `DiscountTable.razor:196-202` ✅
 - [x] Discounts auto-sort by FromQuantity — confirmed `DiscountTable.razor:152,162,191` ✅
-- [x] ⏸ **User QA — FormulaModal Tab 2 (Descuentos)** — covered by `qa-formulas-discounts.mjs` ✅
+- [x] ⏸ **User QA — FormulaModal Tab 2** — N/A: `FormulaModal` ships two tabs, Materiales and
+  Etiquetas. Volume discounts belong to Producto and Presentación, and are covered by
+  `qa/specs/productos.spec.mjs` and `qa/specs/presentaciones.spec.mjs` ✅
 
 **Tab 3 — Etiquetas**
-- [x] ⏸ **User QA — FormulaModal Tab 3 (Etiquetas)** — covered by `qa-formulas.mjs` ✅
+- [x] ⏸ **User QA — FormulaModal Tab 3 (Etiquetas)** — covered by `qa/specs/formulas.spec.mjs` ✅
 
 **Full formula CRUD**
 - [x] Add flow: Nombre required + at least 1 ingredient enforced — confirmed in code ✅
 - [x] Add Another: resets Nombre, ingredients, discounts, tags (no Revenue/Tax fields to reset) ✅
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 860px modal confirmed ✅
-- [x] ⏸ **User QA — FormulaModal full CRUD** — covered by `qa-formulas.mjs` (Add/Edit/Delete/AddAnother) ✅
+- [x] ⏸ **User QA — FormulaModal full CRUD** — covered by `qa/specs/formulas.spec.mjs` (Add/Edit/Delete/AddAnother) ✅
 
 **UnionListModal + FormulaModal integration (Phase 5 modal + Phase 6 FormulaModal)**
-- [x] Click formula button in UnionListModal → FormulaModal opens in edit mode — confirmed by `qa-union-integration.mjs` ✅
-- [x] Save formula → orange button removed immediately (2→0) — confirmed by `qa-union-integration.mjs` ✅
-- [x] Close UnionListModal → reopen → list loads correctly — confirmed by `qa-union-integration.mjs` ✅
-- [x] ⏸ **User QA — UnionListModal integration** — `@onclick` wired in `UnionListModal.razor`; `FormulaModal` added to `MaterialesList.razor`; `RemoveFormula()` called on save ✅ covered by `qa-union-integration.mjs`
+- [x] Click formula button in UnionListModal → FormulaModal opens in edit mode — confirmed by `qa/specs/materiales.spec.mjs` ✅
+- [x] Save formula → orange button removed immediately (2→0) — confirmed by `qa/specs/materiales.spec.mjs` ✅
+- [x] Close UnionListModal → reopen → list loads correctly — confirmed by `qa/specs/materiales.spec.mjs` ✅
+- [x] ⏸ **User QA — UnionListModal integration** — `@onclick` wired in `UnionListModal.razor`; `FormulaModal` added to `MaterialesList.razor`; `RemoveFormula()` called on save ✅ covered by `qa/specs/materiales.spec.mjs`
 
 ### Tests — Phase 6 (`doc/10-test-cases.md`)
 
@@ -676,7 +712,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] Division-by-zero guard — confirmed `ProductoModal.razor:268-276` (guards Amount > 0 AND GrossPrice > 0) ✅
 - [x] Export calls `Nav.NavigateTo("/api/export/products")` — confirmed ✅
 - [x] **Adaptive UI** — horizontal scroll visible at 1280px ✅
-- [x] ⏸ **User QA — ProductosList** — covered by `qa-productos.mjs` (tag filter, export, CRUD) ✅
+- [x] ⏸ **User QA — ProductosList** — covered by `qa/specs/productos.spec.mjs` (tag filter, export, CRUD) ✅
 
 ### ProductoModal
 
@@ -686,15 +722,17 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 #### ProductoModal — User QA
 
 - [x] Medida cascades from Tipo — `ProductoModal.razor:307-311` OnUnitTypeChanged() ✅
-- [x] LogicalIdNumber preserved on edit — `ProductoModal.razor:242` ✅
+- [x] ~~LogicalIdNumber preserved on edit~~ — N/A. The line still there (`ProductoModal.razor:258`) is a
+  no-op: `_editing.LogicalIdNumber` is always `0` because no SQL table has the column. Harmless, and
+  documented as such in doc/39 §15.12. ✅
 - [x] Tipo required — N/A: Tipo is a RadioGroup with a default value, always has a selection; no Required needed ✅
-- [x] Add/Edit/Delete flows — covered by `qa-productos.mjs` ✅
+- [x] Add/Edit/Delete flows — covered by `qa/specs/productos.spec.mjs` ✅
 - [x] **Add Another** — preserves Tipo + Medida, resets everything else — `ProductoModal.razor:249-266` ✅
 - [x] DiscountTable wired — `ProductoModal.razor:111-114` Discounts + Product params correct ✅
-- [x] All 3 tabs — covered by `qa-productos.mjs` ✅
+- [x] All 3 tabs — covered by `qa/specs/productos.spec.mjs` ✅
 - [x] Guard: Precio Venta only computes when Amount > 0 AND GrossPrice > 0 ✅
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 760px width confirmed ✅
-- [x] ⏸ **User QA — ProductoModal** — covered by `qa-productos.mjs` (Add/Edit/Delete/AddAnother, all 3 tabs) ✅
+- [x] ⏸ **User QA — ProductoModal** — covered by `qa/specs/productos.spec.mjs` (Add/Edit/Delete/AddAnother, all 3 tabs) ✅
 
 ### Tests — Phase 7 (`doc/10-test-cases.md`)
 
@@ -723,12 +761,12 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 ### Phase 8 Verify
 
-- [x] All 6 exports verified — covered by `qa-excel.mjs` (sheets, headers, known values) ✅
-- [x] ⏸ **User QA** — covered by `qa-excel.mjs` ✅
+- [x] All 6 exports verified — covered by `qa/specs/exports.spec.mjs` (sheets, headers, known values) ✅
+- [x] ⏸ **User QA** — covered by `qa/specs/exports.spec.mjs` ✅
 
 ### Tests — Phase 8 (`doc/10-test-cases.md`)
 
-- [x] `ExportControllerTests` — covered by `qa-excel.mjs` (HTTP 200, correct content-type, sheets verified, known values spot-checked) ✅
+- [x] `ExportControllerTests` — covered by `qa/specs/exports.spec.mjs` (HTTP 200, correct content-type, sheets verified, known values spot-checked) ✅
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
 
 ---
@@ -769,27 +807,27 @@ Run at **1280px** and **1440px** viewport widths for each module.
 - [x] Table fills page height — no body scrollbar (`body { overflow: clip }`) ✅
 - [x] Horizontal scrollbar visible on tables with `ScrollX` set ✅ (confirmed in screenshots)
 - [x] `style="` in `.razor` — 1 legitimate exception: `BaseTable.razor` dynamic `height: @_scrollY` ✅
-- [x] TagFilter row does not overlap toolbar — covered by `qa-adaptive-ui.mjs` (item 5) ✅
-- [x] Fixed columns pinned during horizontal scroll — covered by `qa-adaptive-ui.mjs` (item 6) ✅
+- [x] TagFilter row does not overlap toolbar — covered by `qa/specs/adaptive-ui.spec.mjs` (item 5) ✅
+- [x] Fixed columns pinned during horizontal scroll — covered by `qa/specs/adaptive-ui.spec.mjs` (item 6) ✅
 
 **Modals**
 - [x] `max-width: 95vw` guard in `app.css:79` — all modals capped ✅
-- [x] Modal body scrollable when content is tall — covered by `qa-adaptive-ui.mjs` (item 7) ✅
+- [x] Modal body scrollable when content is tall — covered by `qa/specs/adaptive-ui.spec.mjs` (item 7) ✅
 - [x] Tab bars inside modals fully visible — verified in module QA screenshots (all tabs readable) ✅
-- [x] Embedded grids (DiscountTable, SupplierLinker) fit inside modal body — verified by `qa-formulas-discounts.mjs` and `qa-empaques.mjs` / `qa-materiales.mjs` ✅
+- [x] Embedded grids (DiscountTable, SupplierLinker) fit inside modal body — verified by `qa/specs/presentaciones.spec.mjs` and `qa/specs/empaques.spec.mjs` / `qa/specs/materiales.spec.mjs` ✅
 
 **Resize test**
-- [x] Resize 1920→1280 with list page open — covered by `qa-adaptive-ui.mjs` (item 8a) ✅
-- [x] Resize 1920→1280 with modal open — covered by `qa-adaptive-ui.mjs` (item 8b) ✅
-- [x] Console errors check across all modules — covered by `qa-adaptive-ui.mjs` ✅
+- [x] Resize 1920→1280 with list page open — covered by `qa/specs/adaptive-ui.spec.mjs` (item 8a) ✅
+- [x] Resize 1920→1280 with modal open — covered by `qa/specs/adaptive-ui.spec.mjs` (item 8b) ✅
+- [x] Console errors check across all modules — covered by `qa/specs/adaptive-ui.spec.mjs` ✅
 
 ### Final QA Checklist
 
-- [x] All modules: full CRUD covered by Playwright suite (qa-all.mjs) ✅
+- [x] All modules: full CRUD covered by Playwright suite (the full `npx playwright test` suite) ✅
 - [x] `dotnet build Formula.Calculator.sln` — 0 errors, 0 warnings ✅ confirmed
-- [x] All 6 export types verified by `qa-excel.mjs` ✅
+- [x] All 6 export types verified by `qa/specs/exports.spec.mjs` ✅
 - [x] All Spanish validation messages implemented ✅
-- [x] No console errors or warnings in browser DevTools — verified by `qa-adaptive-ui.mjs` (all modules navigated, 0 console errors) ✅
+- [x] No console errors or warnings in browser DevTools — verified by `qa/specs/adaptive-ui.spec.mjs` (all modules navigated, 0 console errors) ✅
 - [x] Edge browser check — N/A (removed; Chrome/Chromium only)
 - [x] ⏸ **User QA** — all 12 Playwright tests passing ✅ final sign-off approved
 
@@ -806,17 +844,52 @@ by any `.csproj`). `Directory.Build.props` dropped `CA1416` and
 172/172 tests passing. The durable rules that came out of this live in `.claude/CLAUDE.md`; the
 removed code is in git history.
 
-- [ ] Follow-up (not in this pass): remove the now-unused sync service/handler overloads — see `doc/30-code-improvements.md` item 12
+- [x] Follow-up: remove the now-unused sync service/handler overloads — **done**, see
+  `doc/30-code-improvements.md` item 12 (~30 overloads across 5 projects)
 
 ---
 
 ## Pre-Go-Live — Authentication (`doc/30-code-improvements.md` item 14)
 
 - [x] Auth scheme decided — custom cookie auth + `UserAccount` + `AccessPolicy` (not ASP.NET Identity)
-- [ ] Implement auth middleware in `src/Filtec.Admin/Program.cs`
-- [ ] Add `[Authorize]` to `ExportController`; `<AuthorizeView>` in Blazor pages
-- [ ] Test authenticated and unauthenticated flows
-- [ ] Update `AllowedHosts` for production domain
+- [x] Implement auth middleware — cookie auth in `Program.cs:54-70`, `UseAuthentication()` +
+      `UseAuthorization()` wired, `AddCascadingAuthenticationState` surfaces the principal
+- [x] Add `[Authorize]` to `ExportController` (`ExportController.cs:10`) plus an `IActionFilter`
+      enforcing `AccessPolicy.CanExport`, because `[Authorize]` alone lets a Catálogo account GET
+      every export route
+- [x] Test authenticated and unauthenticated flows — `qa/specs/security.spec.mjs` + the four role
+      journeys; anonymous resolves to `AccessLevel.Catalogo`, read-only, one module
+- [x] `AllowedHosts` override path built and documented — the code side is **done**. Host filtering comes
+      from `WebApplication.CreateBuilder` and reads the value at startup; `appsettings.https.json:18`
+      pins `localhost.filtectcr.admin.com;localhost` for local HTTPS, and the root `appsettings.json:17`
+      deliberately keeps `"*"` because the QA harness needs it on `localhost:7100`
+- [x] **Production hostname pinned — `appsettings.Production.json` → `"AllowedHosts": "filtectcr.admin.com"`**
+      (set 2026-08-03). It lives in the *Production* file, **not** the root one, and that placement is the
+      whole point: the root `appsettings.json` is inherited by every environment, so putting the real
+      hostname there 400s the QA harness on `localhost:7100` — `appsettings.https.json` (the only file
+      listing `localhost`) is loaded **solely** when `IsDevelopment()` (`Program.cs:20-22`), and
+      `appsettings.QA.json` carries no `AllowedHosts`. That failure was reproduced before this fix:
+      `ASPNETCORE_ENVIRONMENT=QA` + `Host: localhost` → **400**, while plain `dotnet run` stayed green
+      because Development *does* load `https.json`. Verified after the fix on a spare port —
+      QA/`localhost` → 200, Production/`filtectcr.admin.com` → 200, Production/`localhost` → 400,
+      Production/`evil.example.com` → 400. `Production` is also the environment ASP.NET Core assumes when
+      `ASPNETCORE_ENVIRONMENT` is unset, so a bare deploy picks this up with no extra wiring. An env var
+      (`AllowedHosts="…"`) still overrides it per `doc/40-sql-server-docker.md` §9.
+      Two traps that remain live:
+  - The value is a bare hostname — **port and scheme are ignored**, so `host:443` and `https://host`
+    are both wrong as values.
+  - The chosen hostname must also be the one on the TLS certificate: `UseHsts()`/`UseHttpsRedirection()`
+    are already wired (`Program.cs:115,130`) and the auth cookie is `SecurePolicy.Always` outside the
+    plain-HTTP environment, so a mismatch breaks login independently of host filtering
+- [x] **No reverse proxy — confirmed 2026-08-03.** Kestrel is reached directly, so
+      `UseForwardedHeaders` is deliberately **not** wired and `Program.cs` needs no
+      `ForwardedHeadersOptions`. This is the reason, recorded so it is not "fixed" later: forwarded-header
+      middleware only matters when something in front rewrites `Host`/scheme, and enabling it on a
+      directly-exposed Kestrel means trusting `X-Forwarded-*` headers that any client can simply send —
+      which would let a caller forge the host that filtering then approves. If a proxy is ever put in
+      front, this becomes required rather than harmful, and the proxy must also preserve the original
+      `Host` (nginx: `proxy_set_header Host $host`) — a proxy that rewrites it produces the *same*
+      blanket 400 as naming the wrong hostname, so the two are easy to confuse
 
 ---
 
@@ -826,19 +899,19 @@ removed code is in git history.
 |---|---|
 | Planning & Documentation (incl. doc/29 Adaptive UI) | ✅ Complete |
 | Known SQL Bug Fixes | ✅ Complete |
-| Async Migration | ✅ Complete (HistoryHandler pending) |
+| Async Migration | ✅ Complete |
 | Phase 1 — Filtec.Admin Scaffold | ✅ Complete |
 | Phase 2 — Shared Components (ActionButton, ListToolbar, TagFilter, BaseTable) | ✅ Complete |
 | Phase 3 — Search Tags (SearchTagsList + SearchTagModal + BaseModal) | ✅ Complete |
 | Phase 4 — Proveedores (ProveedoresList + SupplierModal + ContactModal + TagSelector) | ✅ Complete |
 | Phase 5 — Materiales (MaterialesList + MaterialModal + SupplierLinker + UnionListModal) | ✅ Complete |
 | Phase 5b — Empaques (EmpaquesList + EmpaqueModal) | ✅ Complete |
-| Phase 5c — Presentaciones (PresentacionesList + PresentacionModal) | ✅ Complete — `qa-presentaciones.mjs` |
+| Phase 5c — Presentaciones (PresentacionesList + PresentacionModal) | ✅ Complete — `qa/specs/presentaciones.spec.mjs` |
 | Phase 6 — Formulas (FormulasList + FormulaModal + IngredientModal + DiscountTable) | ✅ Complete |
 | Phase 7 — Productos (ProductosList + ProductoModal) | ✅ Complete |
 | Phase 8 — Export (ExportController) + Catálogo | ✅ Complete |
 | Phase 9 — Polish & QA | ✅ Complete — all 12 Playwright tests passing |
 | Post-Migration Cleanup | ✅ Complete |
-| Pre-Go-Live Auth | 🟡 Partial — cookie auth + AccessPolicy built; hashing, login CSRF, AllowedHosts open |
+| Pre-Go-Live Auth | ✅ Complete — cookie auth + AccessPolicy + service-layer enforcement + login CSRF + `AllowedHosts` pinned to `filtectcr.admin.com` in `appsettings.Production.json`, no reverse proxy (so no forwarded-headers middleware, by design). Plaintext passwords are a decision, not an open item. Remaining deploy check: `filtectcr.admin.com` must be the name on the TLS certificate |
 
 

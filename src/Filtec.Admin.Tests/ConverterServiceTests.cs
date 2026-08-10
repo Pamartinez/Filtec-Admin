@@ -48,20 +48,15 @@ public class ConverterServiceTests
     }
 
     [Theory]
-    [InlineData("KG", "TBSP",  128,        1)]   // 128 TBSP = 1 KG
-    [InlineData("KG", "TBSP",  64,         0.5)] // 64 TBSP = 0.5 KG
-    [InlineData("KG", "TSP",   384.006144, 1)]   // 384.006144 TSP = 1 KG
-    public void MassConverter_CustomKitchenUnits_CorrectConversion(
-        string from, string to, double amount, double expected)
+    [InlineData("TBSP")]
+    [InlineData("TSP")]
+    [InlineData("CUP")]
+    public void MassConverter_DoesNotSupportKitchenUnits(string symbol)
     {
-        // Arrange
-        var converter = new MassConverter();
-
-        // Act
-        var result = converter.ConvertNow(from, to, amount);
-
-        // Assert
-        result.Should().BeApproximately(expected, 0.001);
+        // These need a density to become a mass, which the product refuses to assume (doc/39 §15.13).
+        // MassConverter used to answer anyway, from a hardcoded table.
+        new MassConverter().Supports(symbol).Should().BeFalse();
+        new VolumeConverter().Supports(symbol).Should().BeTrue();
     }
 
     // ─── VolumeConverter ──────────────────────────────────────────────────────

@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="560">
 
     <Form Model="_model" @ref="_form">
@@ -44,7 +45,7 @@
         </FormItem>
 
         <div class="emp-ccss-toggle">
-            <Checkbox @bind-Checked="_model.ReducedCcss">
+            <Checkbox @bind-Value="_model.ReducedCcss">
                 CCSS reducida (6.5%)
             </Checkbox>
         </div>
@@ -52,7 +53,7 @@
         <Divider Class="emp-divider" />
 
         <div class="emp-access-toggle">
-            <Checkbox @bind-Checked="_model.HasAdminAccess">
+            <Checkbox @bind-Value="_model.HasAdminAccess">
                 Habilitar acceso a Filtec Admin
             </Checkbox>
         </div>

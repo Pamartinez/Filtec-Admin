@@ -4,6 +4,9 @@
     <!-- TargetFramework / Nullable / ImplicitUsings come from Directory.Build.props -->
     <RootNamespace>Filtec.Admin</RootNamespace>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- Lets the SQL credential be overridden outside source control: `dotnet user-secrets set` in
+         Development, environment variables anywhere else. See doc/40-sql-server-docker.md. -->
+    <UserSecretsId>filtec-admin-8f2c1d64</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,8 +20,6 @@
     <ProjectReference Include="..\Filtec.Models\Filtec.Models.csproj" />
     <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
     <ProjectReference Include="..\Filtec.Services\Filtec.Services.csproj" />
-    <ProjectReference Include="..\Filtec.Data.Sql\Filtec.Data.Sql.csproj" />
-    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
   </ItemGroup>
 
   <ItemGroup>

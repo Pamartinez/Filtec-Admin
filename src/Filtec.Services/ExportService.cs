@@ -1,12 +1,11 @@
 using ClosedXML.Excel;
 using Filtec.Models;
-using Filtec.Services;
 using Filtec.Services.Interface;
 using Filtec.Library;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 
-namespace Filtec.Admin.Services;
+namespace Filtec.Services;
 
 internal sealed class ExportService(
     IFormulasService formulasService,

@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text.Json.Serialization;
 using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
@@ -23,6 +22,5 @@ public class Ausencia : BaseItem
     /// never persisted with the absence row.
     /// </summary>
     [NotMapped]
-    [JsonIgnore]
     public string? EmployeeName { get; set; }
 }

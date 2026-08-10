@@ -171,7 +171,7 @@ Prices are calculated by the C# service layer. Blazor components call `formulasS
 </Descriptions>
 ```
 
-Prices recalculate on any field change: call the service method synchronously (it's pure math, see `doc/09-async-migration.md`) and call `StateHasChanged()`.
+Prices recalculate on any field change: call the service method synchronously (it's pure math, see `doc/archive/09-async-migration.md`) and call `StateHasChanged()`.
 
 ---
 

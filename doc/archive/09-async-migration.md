@@ -11,11 +11,13 @@ The data and service layers were originally fully synchronous. `Async` counterpa
 throughout so `Filtec.Admin` could `await` service calls directly.
 
 **Strategy at the time: additive — keep sync, add async.** The sync methods were kept alongside for a
-caller that has since been removed, which made them dead API surface. The service and handler
-*interfaces* are now async-only; the remaining sync methods live inside `Filtec.Data.Json`'s concrete
-handlers, where the async members wrap them in `Task.FromResult` (`Handlers/Handler.cs:94-98`).
-Finishing that cleanup is item 12 in `doc/30-code-improvements.md` — note `Filtec.Data.Json` is still
-a **live** data source via `"DataSource": "Json"`.
+caller that has since been removed, which made them dead API surface.
+
+**Done.** Interfaces and implementations are async all the way down. The sync bodies that survived
+behind the async surface belonged to `Filtec.Data.Json`, deleted 2026-07-30 along with the
+`"DataSource"` key — so there is no longer a live JSON data source, and nothing wraps a synchronous
+call in `Task.FromResult`. Dapper is genuinely async. The dead sync overloads went with
+`doc/30-code-improvements.md` item 12.
 
 ---
 
@@ -25,7 +27,7 @@ a **live** data source via `"DataSource": "Json"`.
 |---|---|
 | `Filtec.Data.Interface` | Add `Async` methods to interfaces |
 | `Filtec.Data.Sql` | Implement async using Dapper async extensions |
-| `Filtec.Data.Json` | **Not changed** — file I/O, not used by API |
+| ~~`Filtec.Data.Json`~~ | Project deleted 2026-07-30 |
 | `Filtec.Services.Interface` | Add `Async` methods to interfaces |
 | `Filtec.Services` | Implement async calling handler async methods |
 | `Filtec.Admin` (Blazor + ExportController) | `await` service async methods directly — **no `Task.Run`** |
@@ -627,7 +629,9 @@ public interface IBaseService<T> where T : BaseItem
 >    `IHandler`/`IBaseService` and their tag variants, along with every sync sibling on the concrete
 >    handlers and services. `Filtec.Data.Json` keeps synchronous bodies as `protected` implementation
 >    detail. See `doc/30-code-improvements.md` item 12.
-> 2. **`userId` is gone** — never read, never passed; the `IHistoryHandler` audit trail below was never built.
+> 2. **`userId` is gone** — never read, never passed. It existed for an audit trail that was never built
+>    and is now dropped rather than deferred (`doc/39-app-behavior-map.md` §15.13), so the history writes
+>    in the `BaseService` block below are **not** part of the implementation.
 >
 > The implemented signatures are `AddAsync(T)`, `UpdateAsync(T)`, `RemoveAsync(Guid)`, and `RemoveAsync`
 > runs the `CanByDeletedAsync` guard (`doc/27-service-layer.md`).
@@ -672,40 +676,24 @@ public interface IFormulasService : IBaseServiceWitTags<Formula>
 public virtual async Task<List<T>> GetListAsync()   => (await Handler.GetListAsync()) ?? [];
 public virtual async Task<T?> GetAsync(Guid id)     => await Handler.GetAsync(id);
 
-public virtual async Task<ServiceResult> AddAsync(T item, string? userId = null)
+public virtual async Task<ServiceResult> AddAsync(T item)
 {
-    var validation = await ValidateForAddAsync(item);
-    if (!validation.Success) return validation;
     var ok = await Handler.AddAsync(item);
-    if (!ok) return ServiceResult.Fail("Error al guardar el registro.");
-    await _history.AddAsync(new History { TableName = typeof(T).Name, ForeignKey = item.Id, UserId = userId, Note = "Created" });
-    return ServiceResult.Ok();
+    return ok ? ServiceResult.Ok() : ServiceResult.Fail("Error al guardar el registro.");
 }
 
-public virtual async Task<ServiceResult> UpdateAsync(T item, string? userId = null)
+public virtual async Task<ServiceResult> UpdateAsync(T item)
 {
-    var validation = await ValidateForUpdateAsync(item);
-    if (!validation.Success) return validation;
     var ok = await Handler.UpdateAsync(item);
-    if (!ok) return ServiceResult.Fail("Error al actualizar el registro.");
-    await _history.AddAsync(new History { TableName = typeof(T).Name, ForeignKey = item.Id, UserId = userId, Note = "Updated" });
-    return ServiceResult.Ok();
+    return ok ? ServiceResult.Ok() : ServiceResult.Fail("Error al actualizar el registro.");
 }
 
-public virtual async Task<ServiceResult> RemoveAsync(Guid id, string? userId = null)
+public virtual async Task<ServiceResult> RemoveAsync(Guid id)
 {
-    var validation = await ValidateForDeleteAsync(id);
-    if (!validation.Success) return validation;
+    if (!await CanByDeletedAsync(id)) return ServiceResult.Fail(CanDeleteMessage);
     var ok = await Handler.RemoveAsync(id);
-    if (!ok) return ServiceResult.Fail("Error al eliminar el registro.");
-    await _history.AddAsync(new History { TableName = typeof(T).Name, ForeignKey = id, UserId = userId, Note = "Deleted" });
-    return ServiceResult.Ok();
+    return ok ? ServiceResult.Ok() : ServiceResult.Fail("Error al eliminar el registro.");
 }
-
-// Validation hooks — override per service; default = always valid
-protected virtual Task<ServiceResult> ValidateForAddAsync(T item)    => Task.FromResult(ServiceResult.Ok());
-protected virtual Task<ServiceResult> ValidateForUpdateAsync(T item) => Task.FromResult(ServiceResult.Ok());
-protected virtual Task<ServiceResult> ValidateForDeleteAsync(Guid id) => Task.FromResult(ServiceResult.Ok());
 ```
 
 ---

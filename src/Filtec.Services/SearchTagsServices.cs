@@ -1,4 +1,4 @@
-﻿using Filtec.Data.Interface;
+using Filtec.Data.Interface;
 using Filtec.Models;
 using Filtec.Services.BaseServices;
 using Filtec.Services.Interface;
@@ -6,9 +6,9 @@ using Filtec.Services.Interface;
 namespace Filtec.Services;
 
 internal class SearchTagsServices(ISearchTagsHandler handler, IAccessContext access)
-    : BaseService<SearchTag, ISearchTagsHandler>(handler, access), ISearchTagsServices
+    : SaveGuardService<SearchTag, ISearchTagsHandler>(handler, access), ISearchTagsServices
 {
-    protected override string DuplicateNameMessage => "Ya existe una etiqueta con ese nombre.";
+    protected override string DuplicateMessage => "Ya existe una etiqueta con ese nombre.";
 
     public async Task<List<SearchTag>> GetListAsync(List<Guid> ids) => await Handler.GetListAsync(ids);
 

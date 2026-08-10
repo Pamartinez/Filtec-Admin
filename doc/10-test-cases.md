@@ -444,7 +444,13 @@ public void EmpaqueFormModel_Price_NegativeInvalidZeroAndAboveValid(double price
 
 ## ExportController — Packing Integration Tests
 
-There is no dedicated `/api/export/packings` endpoint — packings are included in the all-modules export at `/api/export/all`. Tests use `WebApplicationFactory<Program>` with `DataSource=Json`.
+There is no dedicated `/api/export/packings` endpoint — packings are included in the all-modules export at `/api/export/all`.
+
+> ⚠ **Never built, and the mechanism below no longer works.** `UseSetting("DataSource", "Json")` was how
+> these got an isolated in-process store; the key and `Filtec.Data.Json` were deleted 2026-07-30, so the
+> call is now a no-op and the factory would hit the real `Filtec` database. Export coverage lives in
+> `qa/specs/exports.spec.mjs` instead, which runs against `Filtec_QA`. Kept as a record of intent — if
+> these are ever written, isolate with a database, not a config key.
 
 ```csharp
 public class ExportPackingIntegrationTests(WebApplicationFactory<Program> factory)
@@ -1328,7 +1334,9 @@ public class FormatHelperTests
 
 ## ExportController — HTTP Integration Tests
 
-Uses `WebApplicationFactory<Program>` with `DataSource=Json` — real in-process HTTP, no SQL needed.
+> ⚠ **Never built.** Same caveat as the Packing integration tests above: `DataSource=Json` no longer
+> exists, so this would run against the real `Filtec` database rather than an isolated store.
+> `qa/specs/exports.spec.mjs` covers the export endpoints against `Filtec_QA`.
 
 ```csharp
 public class ExportControllerTests(WebApplicationFactory<Program> factory)
@@ -1396,3 +1404,4 @@ public class ExportControllerTests(WebApplicationFactory<Program> factory)
 | `ExportController` — content type + filename | **Medium** | Browser must trigger file download |
 | `FormulasService.GetByMaterialId` | **Medium** | Used to block material delete in UI |
 | `ExportController /all` — packing data included | **Medium** | Verifies packings round-trip through the all-export service |
+| `MaterialItem`/`SupplierContact`/`DiscountItem` `.Clone()` — every property carried | **Critical** | A property left out of `Clone()` silently writes a default over real data; `CloneCompletenessTests` walks them reflectively so one added later cannot be missed |

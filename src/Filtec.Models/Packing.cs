@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
@@ -11,8 +10,8 @@ public class Packing : BaseItemWithTags
     public double  Price           { get; set; }
     public string? Description     { get; set; }
 
-    [JsonIgnore] public int SupplierCount => Suppliers.Count;
+    public int SupplierCount => Suppliers.Count;
 
-    [JsonIgnore] public int    LogicalIdNumber { get; set; }
+    public int    LogicalIdNumber { get; set; }
     public List<Guid> Suppliers   { get; set; } = [];
 }

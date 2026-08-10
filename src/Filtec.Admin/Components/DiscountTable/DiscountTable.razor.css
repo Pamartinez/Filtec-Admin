@@ -1,3 +1,31 @@
+/* ── Quantity preview above the tier grid ── */
+.discount-preview {
+    display: grid;
+    /* max-content, not auto: the price chip must size to its own text. With `auto` it stretches the
+       full modal width and reads as a banner rather than as one value. */
+    grid-template-columns: 160px max-content;
+    justify-content: start;
+    gap: 8px 16px;
+    align-items: end;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* The note spans both columns so a long sentence wraps instead of squeezing the price. */
+.discount-preview-note {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: #595959;   /* 7.0:1 on white — readable, clearly secondary to the price */
+    line-height: 1.5;
+}
+
+/* PriceStat's own rules are global, but its margin is set by whichever pane holds it. ::deep because it
+   renders inside a child component, so the scope attribute is not on these elements. */
+::deep .discount-preview .price-stat {
+    margin: 0;
+}
+
 /* ── 3-col top row: Desde | Hasta | % Descuento ── */
 .discount-3col {
     display: grid;

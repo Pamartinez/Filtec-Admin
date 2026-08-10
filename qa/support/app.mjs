@@ -5,8 +5,12 @@
 // alive when Playwright kills the wrapper. Owning the lifecycle here keeps the order explicit and
 // the teardown reliable.
 import { spawn, execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { APP_BIN, APP_DLL, BASE, DB_DIR, PORT } from './env.mjs';
+import { existsSync, openSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { APP_BIN, APP_DLL, BASE, PORT, RUN_DIR, SQL_CONNECTION_STRING } from './env.mjs';
+
+/** Where the app's own stdout/stderr goes. */
+export const APP_LOG = resolve(RUN_DIR, 'app.log');
 
 /** Kill whatever currently listens on the QA port, so a stale run cannot poison this one. */
 export function killPort(port = PORT) {
@@ -31,10 +35,21 @@ async function waitForReady(timeoutMs = 60_000) {
 }
 
 /**
- * Launch the app against the run's isolated JSON database.
- * `FolderPath` is passed as an environment variable so appsettings.QA.json's absolute path is
- * overridden and the suite is portable across machines.
+ * Launch the app against the run's isolated database.
+ *
+ * The connection string is passed as an environment variable, which outranks appsettings.QA.json. The
+ * doubled underscore in SqlConfiguration__ConnectionStrings__SqlServerConnection is how ASP.NET maps an
+ * environment variable onto nested configuration, so no app code has to change.
+ *
+ * appsettings.QA.json names Filtec_QA as well, deliberately duplicating this value. Removing the JSON
+ * backend turned a missing override from "run on files" into "run on the DEV database" — and
+ * resetDatabase() truncates every table, so that fallback would have destroyed dev data. Both layers now
+ * point at Filtec_QA, so the suite cannot reach Filtec even if this env var is dropped.
  */
+function backendEnv() {
+  return { SqlConfiguration__ConnectionStrings__SqlServerConnection: SQL_CONNECTION_STRING };
+}
+
 export async function startApp() {
   if (!existsSync(APP_DLL)) {
     throw new Error(`Filtec.Admin.dll not found at ${APP_DLL}. Run: dotnet build Formula.Calculator.slnx`);
@@ -42,16 +57,20 @@ export async function startApp() {
 
   killPort();
 
+  // The app's output goes to qa/.run/app.log rather than being discarded. With stdio:'ignore' a
+  // server-side exception left no trace anywhere, so a failing spec only ever showed "element not
+  // found" and the actual cause had to be reproduced by hand.
+  const log = openSync(APP_LOG, 'w');
+
   const child = spawn('dotnet', [APP_DLL], {
     cwd: APP_BIN,
     detached: true,
-    stdio: 'ignore',
+    stdio: ['ignore', log, log],
     env: {
       ...process.env,
       ASPNETCORE_ENVIRONMENT: 'QA',
       ASPNETCORE_URLS: BASE,
-      DataSource: 'Json',
-      FolderPath: DB_DIR,
+      ...backendEnv(),
     },
   });
   child.unref();

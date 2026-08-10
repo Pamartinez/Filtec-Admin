@@ -17,20 +17,22 @@ CultureInfo.DefaultThreadCurrentCulture = culture;
 CultureInfo.DefaultThreadCurrentUICulture = culture;
 
 var builder = WebApplication.CreateBuilder(args);
+if (builder.Environment.IsDevelopment())
+{
+    builder.Configuration.AddJsonFile("appsettings.https.json", optional: true, reloadOnChange: false);
 
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+    // Re-added on purpose. Configuration sources are last-wins, and CreateBuilder already registered
+    // environment variables above — so a file added here would silently OUTRANK them, which defeats the
+    // documented override in doc/40 §9. Verified the wrong way round first: setting
+    // Kestrel__Endpoints__Https__Certificate__Location had no effect at all until this line existed.
+    builder.Configuration.AddEnvironmentVariables();
+}
+
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddAntDesign();
 builder.Services.AddControllers();
 builder.Services.Configure<NumberConfiguration>(builder.Configuration.GetSection("NumberConfiguration"));
-
-var dataSource = builder.Configuration["DataSource"];
-if (dataSource == "Sql")
-    Filtec.Data.Sql.Dependency.ServicesRegistry.RegistryHandlers(builder.Services, builder.Configuration);
-else
-    Filtec.Data.Json.Dependency.ServicesRegistry.RegistryHandlers(builder.Services, builder.Configuration);
-
-builder.Services.RegistryServices();
+builder.Services.RegistryServices(builder.Configuration);
 
 // The service layer enforces AccessPolicy on every write, which means it needs to know who is
 // calling. AccessContext reads the cookie principal from HttpContext (HTTP requests) or from the
@@ -38,7 +40,6 @@ builder.Services.RegistryServices();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAccessContext, AccessContext>();
 
-builder.Services.AddScoped<IExportService, ExportService>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
 
 builder.Services.AddScoped<SearchTagsState>();
@@ -79,6 +80,27 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             return Task.CompletedTask;
         };
     });
+
+// CORS configuration
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.SetIsOriginAllowed(origin =>
+        {
+            if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri)) return false;
+
+            return uri.Host is "localhost"
+                || uri.Host.Equals("filtectcr.admin.com", StringComparison.OrdinalIgnoreCase)
+                || uri.Host.EndsWith(".filtectcr.admin.com", StringComparison.OrdinalIgnoreCase);
+        })
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .AllowCredentials();
+    });
+});
+
+
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 
@@ -96,12 +118,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 
-// Re-execute into /not-found only for browser navigations. Re-execution keeps the original method,
-// so a POST that returned 401 (e.g. a failed /Account/login) was re-run as a POST to /not-found —
-// a Razor component endpoint requiring antiforgery — and the missing token rewrote the 401 into a
-// 400 with an HTML antiforgery body. Opting out per-request via IStatusCodePagesFeature (rather than
-// wrapping the middleware in UseWhen) keeps the GET re-execute able to reach the endpoint pipeline;
-// inside a UseWhen branch it cannot, and the not-found page renders empty.
 app.Use(async (context, next) =>
 {
     if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method))
@@ -112,6 +128,7 @@ app.Use(async (context, next) =>
     await next();
 });
 
+app.UseCors();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseAuthentication();
@@ -120,7 +137,6 @@ app.UseAntiforgery();
 app.MapAccountEndpoints();
 app.MapControllers();   // ExportController only
 app.MapStaticAssets();
-app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.Run();

@@ -1,14 +1,13 @@
-// Fórmulas — the module that owns the app's highest-severity known defect.
+// Fórmulas — the module that owned the app's highest-severity known defect (now fixed).
 //
-// FormulasService.RemoveAsync:35 reads
-//     if (!await presentacionesHandler.IsFormulaUsedAsync(id)) return ServiceResult.Fail(...)
-// i.e. "if the formula is NOT used, refuse to delete". The polarity is inverted, so:
-//   * an unused formula can never be deleted, and the user is told it belongs to a presentación
-//   * a formula that IS in a presentación deletes freely, orphaning Presentaciones.FormulaId
-// Compare MaterialesService.cs:16 and PackingService.cs:20, which get it right.
+// The delete guard's polarity was inverted: "if the formula is NOT used, refuse to delete", so
+//   * an unused formula could never be deleted, and the user was told it belonged to a presentación
+//   * a formula that WAS in a presentación deleted freely, orphaning Presentaciones.FormulaId
 //
-// The two tests below encode the CORRECT behaviour, so they fail on today's code and pass once the
-// `!` is dropped. That is the point: the fix does not land on trust.
+// The two tests below encode the CORRECT behaviour, and were written to fail against the broken code
+// before the fix landed. Keep them: the guard has since moved twice — into the service, then into
+// FormulasHandler.SqlCanBeDeleted — and each move is another chance to flip the sign. Nothing else
+// checks the SQL statement itself, since no unit test constructs a SQL handler.
 import { test, expect, list, NAME, UNUSED, IN_USE } from '../support/fixtures.mjs';
 
 test.describe('Fórmulas list', () => {
@@ -187,7 +186,10 @@ test.describe('the price calculator', () => {
     expect(await formulas.cell(NAME.formula.desengrasante, 'Costo')).toBe(costBefore);
   });
 
-  test('accepts a factor of 0 and reports 0, since it has no validation at all', async ({ adminPage: page }) => {
+  // Was "accepts a factor of 0 and reports 0, since it has no validation at all" — it asserted the bug.
+  // A factor of 0 prices every fórmula at nothing, and the modal is ReadOnly so there is no Guardar to
+  // run the annotation; Calcular has to validate instead.
+  test('refuses a factor of 0 and leaves the price alone', async ({ adminPage: page }) => {
     const formulas = list(page, 'formulas');
     await formulas.open();
 
@@ -197,13 +199,17 @@ test.describe('the price calculator', () => {
     const modal = calcModal(page);
     await expect(modal).toBeVisible();
 
+    const priceBefore = await stat(modal).innerText();
+
     const { fillNumber } = await import('../support/ui/fields.mjs');
     await fillNumber(modal, 'Factor', 0);
     await modal.locator('#FormulaPrecio-calcular').click();
 
-    await expect(async () => {
-      expect(money(await stat(modal).innerText())).toBe(0);
-    }).toPass({ timeout: 10_000 });
+    // BaseInput surfaces a failed annotation as `.has-error` plus a tooltip icon carrying the message —
+    // there is no inline error text to match on. Nuevo Precio must not move.
+    await expect(modal.locator('.base-input.has-error').first()).toBeVisible({ timeout: 10_000 });
+    await expect(modal.locator('.input-error-icon').first()).toBeVisible();
+    expect(await stat(modal).innerText()).toBe(priceBefore);
 
     await page.locator('#FormulaPrecio-modal-close').click();
   });

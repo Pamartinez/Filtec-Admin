@@ -95,6 +95,71 @@ test.describe('name uniqueness', () => {
   });
 });
 
+test.describe('absence guards', () => {
+  // (EmployeeId, Date) is the identity of an absence — there is no Name, so BaseService's uniqueness
+  // check returns early and never applied here. A date entered twice made the Planilla export count it
+  // twice, with two identical-looking rows in the list.
+  test('an employee cannot have two absences on the same date', async ({ adminPage: page }) => {
+    const ausencias = list(page, 'ausencias');
+    await ausencias.open();
+    const before = await ausencias.rows().count();
+
+    // Read the date off an absence that already exists instead of recomputing the seeded offset: the
+    // suite runs serially over one shared database, and ausencias.spec.mjs deletes one of Marta's two
+    // before this file runs. Same shape as the cédula test above.
+    const existing = await ausencias.edit(NAME.employee.marta, /Actualizar Ausencia/i);
+    const taken = await existing.value('Fecha');
+    await existing.cancel();
+
+    const modal = await ausencias.new(/Agregar Ausencia/i);
+    await modal.select('Empleado', NAME.employee.marta);
+    await modal.radio('Medio día');
+    await modal.setDate('Fecha', taken);
+    await modal.saveButton().click();
+
+    await expect(failureToast(page)).toContainText(/Ya existe una ausencia/i);
+    await expect(modal.heading()).toBeVisible();   // stays open, date not lost
+    await modal.cancel();
+
+    await ausencias.refresh();
+    await expect(ausencias.rows()).toHaveCount(before);
+  });
+
+  test('an existing absence can be re-saved on its own date', async ({ adminPage: page }) => {
+    // The clash check has to exclude the row being edited, or no absence could ever be re-saved.
+    const ausencias = list(page, 'ausencias');
+    await ausencias.open();
+
+    // Counted rather than hard-coded: ausencias.spec.mjs deletes one of Marta's two seeded absences,
+    // and the suite runs serially over one shared database with no re-seed between files.
+    const mine = ausencias.rows().filter({ hasText: NAME.employee.marta });
+    const before = await mine.count();
+    expect(before).toBeGreaterThan(0);
+
+    const modal = await ausencias.edit(NAME.employee.marta, /Actualizar Ausencia/i);
+    await modal.saveAndClose();
+
+    await ausencias.refresh();
+    await expect(mine).toHaveCount(before);
+  });
+
+  // Rafael is seeded inactive with an exit date. The guard is the missing option rather than an error
+  // after the fact; editing an absence for someone since deactivated still works, because edit mode
+  // renders the employee as a label and not a Select.
+  test('an inactive employee is not offered for a new absence', async ({ adminPage: page }) => {
+    const ausencias = list(page, 'ausencias');
+    await ausencias.open();
+
+    const modal = await ausencias.new(/Agregar Ausencia/i);
+    const options = await modal.selectOptions('Empleado');
+
+    expect(options).toContain(NAME.employee.marta);
+    expect(options).not.toContain(NAME.employee.rafael);
+
+    await modal.cancel();
+  });
+});
+
 test.describe('discount tiers', () => {
   /**
    * Open the Descuentos tab of the tier-less seeded product and return both modals.

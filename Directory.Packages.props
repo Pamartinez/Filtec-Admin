@@ -23,7 +23,6 @@
   <ItemGroup>
     <PackageVersion Include="Dapper.Transaction" Version="2.1.35" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.8" />
-    <PackageVersion Include="Npgsql" Version="10.0.3" />
   </ItemGroup>
   <!-- Testing -->
   <ItemGroup>

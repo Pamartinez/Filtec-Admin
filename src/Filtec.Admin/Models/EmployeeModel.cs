@@ -40,7 +40,7 @@ public class EmployeeModel
 
     public string UserName { get; set; } = "";
 
-    /// <summary>Transient plaintext password; hashed by the service.</summary>
+    /// <summary>The password as typed. Stored verbatim — see <c>UserAccount.Password</c>.</summary>
     public string Password { get; set; } = "";
 
     /// <summary>Confirmation of <see cref="Password"/>; must match before saving.</summary>

@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="700">
 
     <Form Model="_model" @ref="_form">
@@ -133,7 +134,7 @@
     protected override void OnOpenEdit(Supplier supplier)
     {
         _model = new() { Name = supplier.Name, Description = supplier.Description };
-        _contacts         = supplier.SupplierContact?.ToList() ?? [];
+        _contacts         = supplier.SupplierContact?.Select(c => c.Clone()).ToList() ?? [];
         _contactTableKey++;
         _startTime        = DateTime.Today.Add(supplier.StartWorkingHours);
         _endTime          = DateTime.Today.Add(supplier.EndWorkingHours);
@@ -149,6 +150,19 @@
         _hoursHasError    = false;
         _ = RecalculateContactTableAsync();
     }
+
+    // _selectedDays is a HashSet, whose enumeration order is not a promise — sorted so that reordering
+    // alone never reads as an edit. Contact timestamps are stamps, not user input.
+    protected override IEnumerable<object?> DirtyState() =>
+    [
+        _model,
+        _contacts.Select(c => new { c.Name, c.Email, c.Phone }),
+        _selectedDays.OrderBy(d => d, StringComparer.Ordinal),
+        _startTime.TimeOfDay,
+        _endTime.TimeOfDay,
+        _selectedTagIds,
+        _newTagNames,
+    ];
 
     protected override List<string> Validate()
     {
@@ -208,6 +222,7 @@
         _contactsHasError = false;
         _hoursHasError    = false;
         _form!.Reset();
+        CaptureState();
     }
 
     private async Task RecalculateContactTableAsync()

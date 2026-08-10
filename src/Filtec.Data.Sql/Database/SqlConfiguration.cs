@@ -8,6 +8,5 @@ internal class SqlConfiguration
     internal class ConnectionStringsData
     {
         public string SqlServerConnection { get; set; }
-        public string PostgreSqlConnection { get; set; }
     }
 }

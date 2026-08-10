@@ -10,19 +10,27 @@ using Microsoft.Extensions.Logging;
 namespace Filtec.Data.Sql;
 
 internal class PresentacionesHandler(IDbContext applicationDbContext, ILogger<PresentacionesHandler> logger)
-    : HandlerWithTags<Presentacion>(applicationDbContext, logger), IPresentacionesHandler
+    : Handler<Presentacion>(applicationDbContext, logger), IPresentacionesHandler
 {
     #region Queries
 
     internal override string SqlSelectAll =>
         "SELECT * FROM Presentaciones ORDER BY Name;";
 
+    internal override string SqlCanAddUpdate =>
+        "SELECT COUNT(1) FROM Presentaciones WHERE Name = @Name AND Id <> @Id;";
+
+    // Nothing references a presentación — it is the last link in the chain.
+    internal override string SqlCanBeDeleted => "";
+
     internal override string SqlSelectSingle =>
         $"SELECT * FROM Presentaciones WHERE Id = @Id;{SelectSubTables}";
 
+    // Ordered deliberately — see the note in ProductsHandler. Discount tiers are ordered by quantity;
+    // on a heap with no ORDER BY they came back scrambled.
     private const string SelectSubTables = @"
-SELECT FromQuantity, ToQuantity, Discount FROM Presentaciones_Discounts WHERE PresentacionId = @Id;
-SELECT SearchTagId FROM Presentaciones_SearchTags WHERE PresentacionId = @Id;";
+SELECT FromQuantity, ToQuantity, Discount FROM Presentaciones_Discounts WHERE PresentacionId = @Id ORDER BY FromQuantity;
+SELECT SearchTagId FROM Presentaciones_SearchTags WHERE PresentacionId = @Id ORDER BY SearchTagId;";
 
     internal override string SqlAdd => @"INSERT INTO Presentaciones
     (Id, Name, Description, FormulaId, PackingId,
@@ -51,37 +59,31 @@ DELETE FROM Presentaciones_SearchTags WHERE PresentacionId = @Id;";
     internal override string SqlGetAllTags => @"SELECT st.Id FROM SearchTags AS st
 INNER JOIN Presentaciones_SearchTags AS pst ON st.Id = pst.SearchTagId";
 
-    internal override string SqlGetAllFilterByTags => @"SELECT p.* FROM Presentaciones AS p
+    internal override string SqlGetAllFilterByTags => @"SELECT DISTINCT p.* FROM Presentaciones AS p
 INNER JOIN Presentaciones_SearchTags AS pst ON p.Id = pst.PresentacionId
 WHERE pst.SearchTagId IN @ids ORDER BY p.Name";
 
     #endregion
 
-    public Task<bool> IsPackingUsedAsync(Guid packingId) => ExecuteAsync(async c => await c.ExecuteScalarAsync<int>(
-        "SELECT COUNT(1) FROM Presentaciones WHERE PackingId = @packingId", new { packingId }) > 0);
+    // The two questions this handler used to answer for others — "is this empaque / fórmula used by a
+    // presentación?" — are now the SqlCanBeDeleted of PackingHandler and FormulasHandler, which read
+    // Presentaciones directly. One query each instead of a member here plus an injected dependency there.
 
-    public Task<bool> IsFormulaUsedAsync(Guid formulaId) => ExecuteAsync(async c => await c.ExecuteScalarAsync<int>(
-        "SELECT COUNT(1) FROM Presentaciones WHERE FormulaId = @formulaId", new { formulaId }) > 0);
-
-
-    public override async Task<List<Presentacion>> GetListAsync()
-    {
-        var items = await base.GetListAsync();
-        await ParallelRequestAsync(items, async (connection, item) =>
+    protected override Task EnrichAsync(List<Presentacion> items) =>
+        ParallelRequestAsync(items, async (connection, item) =>
         {
             await using var multi = await connection.QueryMultipleAsync(SelectSubTables, new { Id = item.Id });
             item.Discounts     = (await multi.ReadAsync<DiscountItem>()).ToList();
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
         });
-        return items;
-    }
 
     public override async Task<Presentacion?> GetAsync(Guid id)
     {
         return await ExecuteAsync(async connection =>
         {
             await using var multi = await connection.QueryMultipleAsync(SqlSelectSingle, new { Id = id });
-            var item           = await multi.ReadFirstAsync<Presentacion>();
+            var item           = await multi.ReadFirstOrDefaultAsync<Presentacion>();
+            if (item is null) return null;
             item.Discounts     = (await multi.ReadAsync<DiscountItem>()).ToList();
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             return item;

@@ -6,7 +6,8 @@
            IsAdding="@(_editing is null)"
            OnValidate="Validate"
            OnSave="SaveAsync"
-           OnResetForm="ResetForm">
+           OnResetForm="ResetForm"
+           IsDirty="IsDirty">
 
     <Form Model="_model" @ref="_form">
         <BaseInput @bind-Value="_model.Name" Label="Nombre" Required MaxLength="255" @ref="_nameInput" />

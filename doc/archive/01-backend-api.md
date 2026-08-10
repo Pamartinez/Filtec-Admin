@@ -18,7 +18,7 @@ Blazor Server components run on the server. They call `await _materialesService.
 
 `Filtec/Filtec.Admin/Controllers/ExportController.cs`
 
-Injects `IExportServices` directly — no separate builder class. The async export methods return `byte[]` (added during the async migration layer, see `doc/09-async-migration.md`).
+Injects `IExportServices` directly — no separate builder class. The async export methods return `byte[]` (added during the async migration layer, see `doc/archive/09-async-migration.md`).
 
 ```csharp
 [ApiController]
@@ -150,7 +150,7 @@ app.MapRazorComponents<App>()
 | `IDiscountService` | `ValidateDiscount(discount, existing)`, `GetNextDiscountFrom(existing)`, `SortDiscounts(discounts)` (singleton, stateless — used by FormulasService + ProductosService internally) |
 | `IUnitOfTypesService` | `GetUnitTypes()`, `GetUnitTypesSymbols()` (sync — pure in-memory data) |
 
-All async methods follow the patterns in `doc/09-async-migration.md`.
+All async methods follow the patterns in `doc/archive/09-async-migration.md`.
 
 ---
 

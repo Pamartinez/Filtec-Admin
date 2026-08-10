@@ -99,6 +99,7 @@ export class Modal {
 
   // ── footer ────────────────────────────────────────────────────────────────────────────────────
   saveButton()   { return this.page.locator(`#${this.id}-modal-save`); }
+  discardButton(){ return this.page.locator(`#${this.id}-modal-discard-confirm`); }
   cancelButton() { return this.page.locator(`#${this.id}-modal-cancel`); }
   closeButton()  { return this.page.locator(`#${this.id}-modal-close`); }
 
@@ -164,9 +165,10 @@ export class Modal {
     await expect(notices).toHaveCount(0, { timeout: 10_000 });
   }
 
-  async cancel() {
+  async cancel({ discardChanges = true } = {}) {
     await expectClickable(this.cancelButton());
     await this.cancelButton().click();
+    if (discardChanges) await this.confirmDiscardIfAsked();
     await expectModalClosed(this.page, this.title);
     this._recordOpenDuration();
     await clearOrphanOverlays(this.page);
@@ -175,14 +177,52 @@ export class Modal {
   async close() {
     await expectClickable(this.closeButton());
     await this.closeButton().click();
+    await this.confirmDiscardIfAsked();
     await expectModalClosed(this.page, this.title);
     this._recordOpenDuration();
     await clearOrphanOverlays(this.page);
   }
 
+  /**
+   * Answer "Descartar" on the unsaved-changes prompt, when there is one.
+   *
+   * Cancelar only asks when the form differs from how it opened, so most callers never see this. Both
+   * outcomes are legitimate, which rules out a plain probe: sampling `isVisible()` once loses the race
+   * whenever Blazor has not rendered the prompt yet, and the modal then never closes. So wait for
+   * whichever of the two actually happens.
+   */
+  async confirmDiscardIfAsked() {
+    const discard = this.discardButton();
+
+    let asked = false;
+    await expect(async () => {
+      asked = await discard.isVisible().catch(() => false);
+      expect(asked || !await this.root.isVisible().catch(() => false)).toBe(true);
+    }).toPass({ timeout: 10_000 });
+
+    if (!asked) return false;
+
+    await expectClickable(discard);
+    await discard.click();
+    return true;
+  }
+
+  /** Press Cancelar, then decline to discard — the modal must stay open with the edits intact. */
+  async cancelKeepingChanges() {
+    await expectClickable(this.cancelButton());
+    await this.cancelButton().click();
+
+    const keep = this.page.locator(`#${this.id}-modal-discard-cancel`);
+    await expectClickable(keep);
+    await keep.click();
+    await expect(this.root).toBeVisible();
+  }
+
   /** Dismiss via the × in the corner — the only exit from a read-only modal besides Cerrar. */
   async dismiss() {
     await this.root.locator('.ant-modal-close').first().click();
+    // The × routes through the same HandleCancel as the Cancelar button, so it asks too.
+    await this.confirmDiscardIfAsked();
     await expectModalClosed(this.page, this.title);
     this._recordOpenDuration();
     await clearOrphanOverlays(this.page);

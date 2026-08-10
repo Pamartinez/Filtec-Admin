@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="780">
 
     <Form Model="_model" @ref="_form" Layout="@FormLayout.Vertical">
@@ -135,6 +136,16 @@
     private BaseInput?             _nameInput;
     private CurrencyInput<double>? _grossPriceInput;
 
+    // DiscountItem.Price is recomputed from the product's prices after open, so it is not an edit.
+    protected override IEnumerable<object?> DirtyState() =>
+    [
+        _model,
+        _discounts.Select(d => new { d.FromQuantity, d.ToQuantity, d.Discount }),
+        _supplierIds,
+        _selectedTagIds,
+        _newTagNames,
+    ];
+
     protected override List<string> Validate()
     {
         _nameInput?.Validate();
@@ -187,6 +198,7 @@
         _unitPrice          = 0;
         _productForDiscount = null;
         InitUnitType();
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
     }
@@ -195,7 +207,7 @@
     {
         _editing            = product;
         _model              = ProductFormModel.From(product);
-        _discounts          = product.Discounts.ToList();
+        _discounts          = product.Discounts.Select(d => d.Clone()).ToList();
         _supplierIds        = product.Suppliers.ToList();
         _suppliersHasError  = false;
         _selectedTagIds     = product.SearchTagsIds.ToList();
@@ -205,6 +217,7 @@
         _salePrice          = product.SalePrice;
         _unitPrice          = product.UnitPrice;
         _productForDiscount = product;
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
     }
@@ -267,6 +280,7 @@
         _unitPrice          = 0;
         _productForDiscount = null;
         _form!.Reset();
+        CaptureState();
     }
 
     private void RecalculatePrices()

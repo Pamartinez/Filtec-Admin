@@ -17,7 +17,8 @@
             <DoubleInput Value="_model.Factor"
                          ValueChanged="@((double v) => _model.Factor = v)"
                          ValueExpression="@(() => _model.Factor)"
-                         Label="Factor"/>
+                         Label="Factor"
+                         @ref="_factorInput" />
 
             <div class="calc-btn-wrap">
                 <ActionButton CssClass="btn-calc"
@@ -45,6 +46,7 @@
     private double _newPrice;
 
     private readonly CalcModel _model = new();
+    private DoubleInput? _factorInput;
 
     public void Open(Formula formula)
     {
@@ -52,15 +54,23 @@
         _cost         = formula.Cost;
         _model.Factor = 1;
         _newPrice     = formula.Cost;
+        _factorInput?.Reset();
         StateHasChanged();
         _baseModal!.Open();
     }
 
+    // There is no Guardar here (ReadOnly="true"), so nothing else would ever run the annotation.
     private void Calculate()
-        => _newPrice = FormulaHelper.ApplyFactor(_cost, _model.Factor);
+    {
+        _factorInput?.Validate();
+        if (_factorInput?.Errors.Count > 0) return;
+
+        _newPrice = FormulaHelper.ApplyFactor(_cost, _model.Factor);
+    }
 
     private sealed class CalcModel
     {
+        [Range(0.001, double.MaxValue, ErrorMessage = "El factor debe ser mayor a 0.")]
         public double Factor { get; set; } = 1;
     }
 }

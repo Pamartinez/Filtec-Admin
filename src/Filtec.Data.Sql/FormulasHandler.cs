@@ -11,16 +11,27 @@ using Microsoft.Extensions.Logging;
 namespace Filtec.Data.Sql;
 
 internal class FormulasHandler(IDbContext applicationDbContext, ILogger<FormulasHandler> logger)
-    : HandlerWithTags<Formula>(applicationDbContext, logger), IFormulasHandler
+    : Handler<Formula>(applicationDbContext, logger), IFormulasHandler
 {
     #region Queries
 
     internal override string SqlSelectAll => "SELECT * FROM Formulas ORDER BY Name";
+
+    internal override string SqlCanAddUpdate =>
+        "SELECT COUNT(1) FROM Formulas WHERE Name = @Name AND Id <> @Id;";
+
+    // Blocked while a presentación points at the fórmula. Presentaciones belongs to another handler;
+    // reading it here is what stops the guard from needing that handler injected.
+    internal override string SqlCanBeDeleted =>
+        "SELECT COUNT(1) FROM Presentaciones WHERE FormulaId = @Id;";
+
     internal override string SqlSelectSingle => $"SELECT * FROM Formulas WHERE Id = @Id;{SelectSubTables}";
 
+    // Ordered deliberately — see the note in ProductsHandler. Formulas_Materials has no natural sort
+    // column, so MaterialId is used purely to make the ingredient order stable between reads.
     private string SelectSubTables => @"
-SELECT * FROM Formulas_Materials where FormulaId = @Id;
-SELECT SearchTagId FROM Formulas_SearchTags where FormulaId = @Id
+SELECT * FROM Formulas_Materials where FormulaId = @Id ORDER BY MaterialId;
+SELECT SearchTagId FROM Formulas_SearchTags where FormulaId = @Id ORDER BY SearchTagId
 ";
 
     internal override string SqlAdd => @"INSERT INTO Formulas
@@ -46,26 +57,23 @@ DELETE FROM Formulas_Materials WHERE FormulaId = @Id;
 DELETE FROM Formulas_SearchTags WHERE FormulaId = @Id;";
 
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Formulas_SearchTags AS pst ON st.Id = pst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => "SELECT f.* FROM Formulas_SearchTags AS fst INNER JOIN Formulas AS f ON fst.FormulaId = f.Id WHERE fst.SearchTagId in @ids ORDER BY f.Name";
+    internal override string SqlGetAllFilterByTags => "SELECT DISTINCT f.* FROM Formulas_SearchTags AS fst INNER JOIN Formulas AS f ON fst.FormulaId = f.Id WHERE fst.SearchTagId in @ids ORDER BY f.Name";
 
-    public override async Task<List<Formula>> GetListAsync()
-    {
-        var items = await base.GetListAsync();
-        await ParallelRequestAsync(items, async (connection, item) =>
+    protected override Task EnrichAsync(List<Formula> items) =>
+        ParallelRequestAsync(items, async (connection, item) =>
         {
             await using var multi  = await connection.QueryMultipleAsync(SelectSubTables, new { Id = item.Id });
             item.Materials     = (await multi.ReadAsync<MaterialItem>()).ToList();
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
         });
-        return items;
-    }
 
     public override async Task<Formula?> GetAsync(Guid id)
     {
         return await ExecuteAsync(async connection =>
         {
             await using var multi  = await connection.QueryMultipleAsync(SqlSelectSingle, new { Id = id });
-            var formula            = await multi.ReadFirstAsync<Formula>();
+            var formula            = await multi.ReadFirstOrDefaultAsync<Formula>();
+            if (formula is null) return null;
             formula.Materials     = (await multi.ReadAsync<MaterialItem>()).ToList();
             formula.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             return formula;

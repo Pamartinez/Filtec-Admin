@@ -20,7 +20,9 @@
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin: 0 0 4px 0;
+    /* 4px top keeps a section break slightly wider (16px) than the 12px
+       field-to-field gap, so the label still reads as starting a new group. */
+    margin: 4px 0 4px 0;
 }
 
 /* ── PRECIO Y UNIDADES row ──────────────────────────────────────────────────── */
@@ -28,7 +30,7 @@
     display: flex;
     align-items: flex-end;
     gap: 16px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .precio-row .gross-price-wrap {
@@ -39,8 +41,12 @@
     flex: 0 0 130px;
 }
 
-.precio-row :global(.ant-form-item) {
-    flex: 1;
+/* A row lays out its own fields, so the per-field bottom margin has to go —
+   otherwise it stacks on top of the row's own margin-bottom.
+   ::deep, not a trailing :global(): Blazor leaves :global() verbatim in the
+   compiled bundle, so `.precio-row :global(.ant-form-item)[b-hash]` is an
+   invalid selector the browser drops — which is why this never applied. */
+.precio-row ::deep .ant-form-item {
     min-width: 0;
     margin-bottom: 0;
 }
@@ -49,8 +55,8 @@
 .producto-midrow {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .ganancia-row {
@@ -61,7 +67,7 @@
 }
 
 /* Remove any residual bottom margins on AntBlazor form items inside ganancia-row */
-.ganancia-row :global(.ant-form-item) {
+.ganancia-row ::deep .ant-form-item {
     margin-bottom: 0;
 }
 

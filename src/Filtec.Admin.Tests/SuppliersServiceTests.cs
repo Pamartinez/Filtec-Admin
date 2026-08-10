@@ -5,24 +5,18 @@ namespace Filtec.Admin.Tests;
 
 public class SuppliersServiceTests
 {
-    private readonly Mock<ISuppliersHandler> _handlerMock        = new();
-    private readonly Mock<IMaterialsHandler> _materialsHandlerMock = new();
-    private readonly Mock<IPackingHandler>   _packingHandlerMock   = new();
-    private readonly Mock<IProductsHandler>  _productsHandlerMock  = new();
+    private readonly Mock<ISuppliersHandler> _handlerMock = new();
 
-    private SuppliersServices CreateService() => new(
-        _handlerMock.Object,
-        _materialsHandlerMock.Object,
-        _packingHandlerMock.Object,
-        _productsHandlerMock.Object,
-        TestAccess.Admin);
+    private SuppliersServices CreateService() => new(_handlerMock.Object, TestAccess.Admin);
 
-    private void SetupNoUsages()
-    {
-        _materialsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _packingHandlerMock.Setup(h  => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _productsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-    }
+    /// <summary>
+    /// The three referrer handlers are gone: the guard is one read inside SuppliersHandler, so this layer
+    /// can no longer tell WHICH of materiales/empaques/productos blocks the delete. Only
+    /// <c>qa/specs/proveedores.spec.mjs</c> covers that, against the real statement — worth knowing, since
+    /// a wrong table name in one of the three sub-selects would not fail any test in this project.
+    /// </summary>
+    private void SetupDeletable(bool deletable) =>
+        _handlerMock.Setup(h => h.CanBeDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(deletable);
 
     [Fact]
     public async Task GetByIdsAsync_TwoIds_ReturnsBothSuppliers()
@@ -72,6 +66,8 @@ public class SuppliersServiceTests
             EndWorkingHours   = TimeSpan.FromHours(17),
             SupplierContact = []
         };
+        // Name is free. Without this the unstubbed guard returns false, meaning refused.
+        _handlerMock.Setup(h => h.CanAddUpdateAsync(It.IsAny<Supplier>())).ReturnsAsync(true);
         _handlerMock.Setup(h => h.AddAsync(supplier)).ReturnsAsync(true);
         var service = CreateService();
 
@@ -124,6 +120,7 @@ public class SuppliersServiceTests
     {
         // Arrange
         var id = Guid.NewGuid();
+        SetupDeletable(true);
         _handlerMock.Setup(h => h.RemoveAsync(id)).ReturnsAsync(true);
         var service = CreateService();
 
@@ -136,49 +133,11 @@ public class SuppliersServiceTests
     }
 
     [Fact]
-    public async Task RemoveAsync_UsedByPacking_ReturnsFail()
-    {
-        // Arrange
-        var supplierId = Guid.NewGuid();
-        _materialsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _packingHandlerMock.Setup(h  => h.IsSupplierUsedAsync(supplierId)).ReturnsAsync(true);
-        _productsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        var service = CreateService();
-
-        // Act
-        var result = await service.RemoveAsync(supplierId);
-
-        // Assert
-        result.Success.Should().BeFalse();
-        _handlerMock.Verify(h => h.RemoveAsync(It.IsAny<Guid>()), Times.Never);
-    }
-
-    [Fact]
-    public async Task RemoveAsync_UsedByProduct_ReturnsFail()
-    {
-        // Arrange
-        var supplierId = Guid.NewGuid();
-        _materialsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _packingHandlerMock.Setup(h  => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _productsHandlerMock.Setup(h => h.IsSupplierUsedAsync(supplierId)).ReturnsAsync(true);
-        var service = CreateService();
-
-        // Act
-        var result = await service.RemoveAsync(supplierId);
-
-        // Assert
-        result.Success.Should().BeFalse();
-        _handlerMock.Verify(h => h.RemoveAsync(It.IsAny<Guid>()), Times.Never);
-    }
-
-    [Fact]
     public async Task RemoveAsync_SupplierInUse_ReturnsFail()
     {
         // Arrange
         var supplierId = Guid.NewGuid();
-        _materialsHandlerMock.Setup(h => h.IsSupplierUsedAsync(supplierId)).ReturnsAsync(true);
-        _packingHandlerMock.Setup(h  => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
-        _productsHandlerMock.Setup(h => h.IsSupplierUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
+        SetupDeletable(false);
         var service = CreateService();
 
         // Act
@@ -186,6 +145,7 @@ public class SuppliersServiceTests
 
         // Assert
         result.Success.Should().BeFalse();
+        result.Error.Should().Contain("proveedor");
         _handlerMock.Verify(h => h.RemoveAsync(It.IsAny<Guid>()), Times.Never);
     }
 
@@ -194,7 +154,7 @@ public class SuppliersServiceTests
     {
         // Arrange
         var supplierId = Guid.NewGuid();
-        SetupNoUsages();
+        SetupDeletable(true);
         _handlerMock.Setup(h => h.RemoveAsync(supplierId)).ReturnsAsync(true);
         var service = CreateService();
 
@@ -204,5 +164,21 @@ public class SuppliersServiceTests
         // Assert
         result.Success.Should().BeTrue();
         _handlerMock.Verify(h => h.RemoveAsync(supplierId), Times.Once);
+    }
+
+    // ─── The service really reaches the handler's guard ────────────────────────
+    //
+    // Deriving SaveGuardServiceWithTags is what wires it; on plain BaseService the default is `true` and
+    // there is no compiler error. Asserted through AddAsync because the guard is protected.
+    [Fact]
+    public async Task AddAsync_NameTaken_RefusedByTheGuard()
+    {
+        _handlerMock.Setup(h => h.CanAddUpdateAsync(It.IsAny<Supplier>())).ReturnsAsync(false);
+
+        var result = await CreateService().AddAsync(new Supplier { Name = "Poás" });
+
+        result.Success.Should().BeFalse("the service must forward to the handler's CanAddUpdateAsync");
+        result.Error.Should().Contain("proveedor");
+        _handlerMock.Verify(h => h.AddAsync(It.IsAny<Supplier>()), Times.Never);
     }
 }

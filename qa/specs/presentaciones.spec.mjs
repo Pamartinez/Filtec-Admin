@@ -344,6 +344,42 @@ test('creating a presentación from scratch, then deleting it', async ({ adminPa
   await pres.delete(name);
 });
 
+// Regression guard for silent data loss on the tag-filtered list.
+//
+// The SQL handlers used to enrich child collections only in their own GetListAsync() override, so the
+// tag-filtered query returned rows with empty Discounts/SearchTagsIds. Editing such a row seeded the
+// modal from that stripped object, and saving ran AddRowsAsync — which deletes every child row and
+// re-inserts whatever the model carries, i.e. nothing. The discounts and tags were destroyed with no
+// error shown. Invisible on JSON, whose handlers hold whole objects in memory, so only a Sql run
+// catches it; the assertions below hold on both.
+//
+// Nothing about this is presentación-specific — Productos, Fórmulas and Empaques shared the defect.
+// Guarding it here because a presentación is the only entity with BOTH discounts and tags to lose.
+test('editing a row reached through the tag filter keeps its discounts and tags', async ({ adminPage: page }) => {
+  const pres = list(page, 'presentaciones');
+  await pres.open();
+
+  const name = NAME.presentacion.desengrasante20;
+
+  const before = (await readTable('presentaciones')).find(p => p.Id === ID.presentacion.desengrasante20);
+  expect(before.Discounts.length).toBeGreaterThan(0);
+  expect(before.SearchTagsIds).toContain(ID.tag.industrial);
+
+  // Reach the row through the filter, not the full list — that is the broken code path.
+  await pres.filterByTags(NAME.tag.industrial);
+  await expect(pres.row(name)).toBeVisible();
+
+  // Open and save without touching anything: a no-op edit must not destroy children.
+  const modal = await pres.edit(name);
+  await modal.saveAndClose();
+
+  const after = (await readTable('presentaciones')).find(p => p.Id === ID.presentacion.desengrasante20);
+  expect(after.Discounts.length).toBe(before.Discounts.length);
+  expect(after.SearchTagsIds).toEqual(before.SearchTagsIds);
+
+  await pres.clearTagFilter();
+});
+
 test('a packing used by a presentación cannot be deleted', async ({ adminPage: page }) => {
   const empaques = list(page, 'empaques');
   await empaques.open();

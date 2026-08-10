@@ -1,5 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using Filtec.Models.BaseItems;
+﻿using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
 
@@ -17,7 +16,7 @@ public class Material : BaseItemWithTags
     /// arrive here too. Zero shows up as an obviously wrong ₡0 instead of tearing down the circuit.
     /// </summary>
     public double PriceByUnit => Amount == 0 ? 0 : Price / Amount;
-    [JsonIgnore] public int SupplierCount => Suppliers.Count;
-    [JsonIgnore] public int LogicalIdNumber { get; set; }
+    public int SupplierCount => Suppliers.Count;
+    public int LogicalIdNumber { get; set; }
     public List<Guid> Suppliers { get; set; } = [];
 }

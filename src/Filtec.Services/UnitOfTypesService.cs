@@ -8,9 +8,9 @@ public class UnitOfTypesService: IUnitOfTypesService
 {
     private readonly Dictionary<string, string> _types = new()
     {
-        { Filtec.Converters.Const.UnitOf.Mass, Resources.Resources.Mass },
-        { Filtec.Converters.Const.UnitOf.Volume, Resources.Resources.Volume },
-        { Filtec.Converters.Const.UnitOf.Units, Resources.Resources.Units }
+        { Converters.Const.UnitOf.Mass, Resources.Resources.Mass },
+        { Converters.Const.UnitOf.Volume, Resources.Resources.Volume },
+        { Converters.Const.UnitOf.Units, Resources.Resources.Units }
     };
 
     private readonly Dictionary<string, Dictionary<string, string>> _typeSymbols;
@@ -24,10 +24,7 @@ public class UnitOfTypesService: IUnitOfTypesService
             { UnitOfSymbol.Mass.Kilograms, Resources.Resources.Kilograms },
             { UnitOfSymbol.Mass.Milligrams, Resources.Resources.Milligrams },
             { UnitOfSymbol.Mass.Pounds,  Resources.Resources.Pounds },
-            { UnitOfSymbol.Mass.Grams, Resources.Resources.Grams },
-            { UnitOfSymbol.Mass.Tablespoons,  Resources.Resources.Tablespoons },
-            { UnitOfSymbol.Mass.Teaspoons,  Resources.Resources.Teaspoons },
-            { UnitOfSymbol.Mass.Cups, Resources.Resources.Cups }
+            { UnitOfSymbol.Mass.Grams, Resources.Resources.Grams }
         };
 
         _typeSymbols.Add(Filtec.Converters.Const.UnitOf.Mass, mass);

@@ -110,15 +110,29 @@ test.describe('validation', () => {
     await modal.cancel();
   });
 
-  // NOT COVERED YET, deliberately left out rather than faked: the "hora De debe ser menor que la
-  // hora Hasta" rule (ProveedorModal:149-154) needs the working-hours pickers driven, and those are
-  // TimepickerUI.Blazor — `tp-ui-input` fields whose panel renders into a native <dialog>. The
-  // fields.setTime helper targets AntDesign's `.ant-picker-*` panel and can never match them, and
-  // typing into the input does not fire ValueChanged, so the value never reaches the model. A first
-  // draft of this test called setTime behind an `if (await de.count())` guard, which meant it
-  // asserted nothing and passed — exactly the silent-pass the rewrite existed to remove. Covering it
-  // properly needs a TimepickerUI-specific helper.
-  test.fixme('the closing time must be later than the opening time', async () => {});
+  // Was a `test.fixme` for months: the old fields.setTime drove AntDesign's `.ant-picker-*` panel, which
+  // these pickers do not have, and typing into the input never fires ValueChanged. fields.setMeridiem
+  // drives the real component instead — see its comment for what can and cannot be driven.
+  //
+  // The defaults are 08:00 AM → 05:00 PM, so flipping Hasta to AM makes it 05:00 AM and inverts the range
+  // without touching the clock face. Everything else on the form is left valid, so the hours rule is the
+  // only thing that can fail.
+  test('the closing time must be later than the opening time', async ({ adminPage: page }) => {
+    const proveedores = list(page, 'proveedores');
+    await proveedores.open();
+
+    const modal = await proveedores.new(/Agregar Proveedor/i);
+    await modal.text('Nombre', 'QA Proveedor Horario Inverso');
+
+    // Hasta lives on the first tab, so set it BEFORE addContact switches to Contactos.
+    await fields.setMeridiem(page, modal.root, 'Hasta', 'AM');
+    await fields.addContact(page, modal, { name: 'Ana QA', phone: '8888-0000' });
+
+    const errors = (await modal.saveExpectingErrors()).join(' ');
+    expect(errors).toMatch(/hora De debe ser menor que la hora Hasta/i);
+
+    await modal.cancel();
+  });
 });
 
 test.describe('contacts', () => {
@@ -203,22 +217,7 @@ test('creating a supplier with one contact, then deleting it', async ({ adminPag
   // "De" TimepickerUI field — and that opens its clock in a native <dialog> that covers the
   // Contactos tab, making Agregar unclickable. Not what this test is about.
 
-  await modal.tab(TAB.contactos);
-  await modal.root.locator('#Contacto-list-add').click();
-  const contactModal = page.locator('.ant-modal-wrap').filter({
-    has: page.locator('.ant-modal-title', { hasText: /Agregar Contacto/i }),
-  }).first();
-  await expect(contactModal).toBeVisible();
-  await fields.fillText(contactModal, 'Nombre', 'Ana Vargas');
-  await fields.fillText(contactModal, 'Teléfono', '2600-1234');
-  await page.locator('#Contacto-modal-save').click();
-
-  // ContactModal is a BaseModal with the default AutoReset=false, so a successful *add* does not
-  // close it — the footer swaps to "¿Desea agregar otro?" and waits for Sí/No.
-  const no = page.locator('#Contacto-modal-no');
-  await expect(no).toBeVisible({ timeout: 10_000 });
-  await no.click();
-  await expect(contactModal).toBeHidden({ timeout: 10_000 });
+  await fields.addContact(page, modal, { name: 'Ana Vargas', phone: '2600-1234' });
 
   await modal.saveAndAnswer(false);
 

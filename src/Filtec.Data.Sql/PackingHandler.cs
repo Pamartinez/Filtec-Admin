@@ -10,13 +10,22 @@ using Microsoft.Extensions.Logging;
 namespace Filtec.Data.Sql;
 
 internal class PackingHandler(IDbContext applicationDbContext, ILogger<PackingHandler> logger)
-    : HandlerWithTags<Packing>(applicationDbContext, logger), IPackingHandler
+    : Handler<Packing>(applicationDbContext, logger), IPackingHandler
 {
     internal override string SqlSelectAll    => "SELECT * FROM Packings ORDER BY Name;";
+
+    // Packings, plural — the entity and the service are singular, the table is not.
+    internal override string SqlCanAddUpdate =>
+        "SELECT COUNT(1) FROM Packings WHERE Name = @Name AND Id <> @Id;";
+
+    // Blocked while a presentación points at the empaque (Presentaciones.PackingId).
+    internal override string SqlCanBeDeleted =>
+        "SELECT COUNT(1) FROM Presentaciones WHERE PackingId = @Id;";
     internal override string SqlSelectSingle => $"SELECT * FROM Packings WHERE Id = @Id;{SelectSubTables}";
+    // Ordered deliberately — see the note in ProductsHandler.
     private string SelectSubTables = @"
-SELECT SearchTagId FROM Packings_SearchTags WHERE PackingId = @Id;
-SELECT SupplierId  FROM Packings_Suppliers  WHERE PackingId = @Id;";
+SELECT SearchTagId FROM Packings_SearchTags WHERE PackingId = @Id ORDER BY SearchTagId;
+SELECT SupplierId  FROM Packings_Suppliers  WHERE PackingId = @Id ORDER BY SupplierId;";
 
     internal override string SqlAdd => @"INSERT INTO Packings
     (Id, Name, UnitOf, UnitSymbol, Capacidad, Price, Description, CreateDateTime, UpdateDateTime)
@@ -36,7 +45,7 @@ DELETE FROM Packings_Suppliers  WHERE PackingId = @Id;";
     internal override string SqlGetAllTags => @"SELECT st.Id FROM SearchTags AS st
 INNER JOIN Packings_SearchTags AS pst ON st.Id = pst.SearchTagId";
 
-    internal override string SqlGetAllFilterByTags => @"SELECT p.* FROM Packings AS p
+    internal override string SqlGetAllFilterByTags => @"SELECT DISTINCT p.* FROM Packings AS p
 INNER JOIN Packings_SearchTags AS pst ON p.Id = pst.PackingId
 WHERE pst.SearchTagId IN @ids ORDER BY p.Name";
 
@@ -46,44 +55,25 @@ INNER JOIN Packings_Suppliers AS ps ON p.Id = ps.PackingId
 INNER JOIN Suppliers AS s ON ps.SupplierId = s.Id
 ORDER BY p.Name, s.Name";
 
-    internal string CanDelete => "SELECT COUNT(*) FROM Presentaciones WHERE PackingId = @Id";
-
-    public async Task<bool> CanBeDeletedAsync(Guid packingId)
-    {
-        var count = await ExecuteAsync(async connection =>
-            await connection.ExecuteScalarAsync<int>(CanDelete, new { Id = packingId }));
-        return count == 0;
-    }
-
-    public async Task<bool> IsSupplierUsedAsync(Guid supplierId)
-    {
-        var count = await ExecuteAsync(async connection => await connection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM Packings_Suppliers WHERE SupplierId = @Id", new { Id = supplierId }));
-        return count > 0;
-    }
-
     public async Task<List<SupplierInfo>> GetSuppliersAsync()
         => await ExecuteAsync(async connection =>
             (await connection.QueryAsync<SupplierInfo>(SqlGetPackingsSuppliers)).ToList()) ?? [];
 
-    public override async Task<List<Packing>> GetListAsync()
-    {
-        var items = await base.GetListAsync();
-        await ParallelRequestAsync(items, async (connection, item) =>
+    protected override Task EnrichAsync(List<Packing> items) =>
+        ParallelRequestAsync(items, async (connection, item) =>
         {
             await using var multi = await connection.QueryMultipleAsync(SelectSubTables, new { Id = item.Id });
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             item.Suppliers     = (await multi.ReadAsync<Guid>()).ToList();
         });
-        return items;
-    }
 
     public override async Task<Packing?> GetAsync(Guid id)
     {
         return await ExecuteAsync(async connection =>
         {
             await using var multi = await connection.QueryMultipleAsync(SqlSelectSingle, new { Id = id });
-            var item           = await multi.ReadFirstAsync<Packing>();
+            var item           = await multi.ReadFirstOrDefaultAsync<Packing>();
+            if (item is null) return null;
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             item.Suppliers     = (await multi.ReadAsync<Guid>()).ToList();
             return item;

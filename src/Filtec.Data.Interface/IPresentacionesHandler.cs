@@ -3,8 +3,6 @@ using Filtec.Models;
 
 namespace Filtec.Data.Interface;
 
-public interface IPresentacionesHandler : IHandlerWitTags<Presentacion>
+public interface IPresentacionesHandler : IHandlerWitTags<Presentacion>, ISaveGuardHandler<Presentacion>
 {
-    Task<bool> IsPackingUsedAsync(Guid packingId);
-    Task<bool> IsFormulaUsedAsync(Guid formulaId);
 }

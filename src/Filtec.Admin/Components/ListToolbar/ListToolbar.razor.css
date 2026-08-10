@@ -21,14 +21,6 @@
 ::deep .btn-refresh { background-color: var(--btn-refresh) !important; }
 
 
-.confirm-message {
-    margin: 0 0 16px;
-    font-size: 14px;
-}
-
-.confirm-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
+/* .confirm-message / .confirm-actions moved to wwwroot/app.css: SupplierLinker renders the same
+   confirmation markup, and a scoped rule here cannot reach another component. */
 

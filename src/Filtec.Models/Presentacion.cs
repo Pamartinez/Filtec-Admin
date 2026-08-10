@@ -1,12 +1,14 @@
-﻿using System.Text.Json.Serialization;
-using Filtec.Models.BaseItems;
+﻿using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
 
 public class Presentacion : BaseItemWithTags
 {
     // ── Stored in DB / JSON ───────────────────────────────────────────────────
-    public new string  Name               { get; set; } = "";
+    // Name is inherited from BaseItem. It used to be re-declared here as `public new string Name` for the
+    // non-null default, which silently disabled name uniqueness for presentaciones — BaseService reads
+    // `item.Name` through its `T : BaseItem` constraint, so it saw the base property while everything
+    // else wrote the shadow. BaseItem.Name now carries the default.
     public string?     Description        { get; set; }
     public double      Revenue            { get; set; }
     public bool        IsProfitPercentage { get; set; } = true;
@@ -17,13 +19,13 @@ public class Presentacion : BaseItemWithTags
     public Guid        PackingId          { get; set; }
 
     // ── Computed at runtime — NEVER stored ────────────────────────────────────
-    [JsonIgnore] public double CostoFormula  { get; set; }
-    [JsonIgnore] public double CostoEmpaque  { get; set; }
-    [JsonIgnore] public double CostoTotal    => CostoFormula + CostoEmpaque;
-    [JsonIgnore] public double SalePrice     { get; set; }
-    [JsonIgnore] public string FormulaNombre { get; set; } = "";
-    [JsonIgnore] public string PackingDisplay{ get; set; } = "";
+    public double CostoFormula  { get; set; }
+    public double CostoEmpaque  { get; set; }
+    public double CostoTotal    => CostoFormula + CostoEmpaque;
+    public double SalePrice     { get; set; }
+    public string FormulaNombre { get; set; } = "";
+    public string PackingDisplay{ get; set; } = "";
 
-    [JsonIgnore] public string CostingError  { get; set; } = "";
-    [JsonIgnore] public bool   CanBeCosted   => string.IsNullOrEmpty(CostingError);
+    public string CostingError  { get; set; } = "";
+    public bool   CanBeCosted   => string.IsNullOrEmpty(CostingError);
 }

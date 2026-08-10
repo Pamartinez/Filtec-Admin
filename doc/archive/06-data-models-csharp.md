@@ -197,20 +197,6 @@ CREATE TABLE History (
 );
 ```
 
-### SQL — PostgreSQL
-
-```sql
-CREATE TABLE IF NOT EXISTS History (
-    Id          UUID            PRIMARY KEY DEFAULT gen_random_uuid(),
-    TableName   VARCHAR(100)    NOT NULL,
-    ForeignKey  UUID            NOT NULL,
-    Date        TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
-    UserId      VARCHAR(450)    NULL,
-    Note        VARCHAR(1000)   NULL,
-    FOREIGN KEY (UserId) REFERENCES "AspNetUsers"("Id")
-);
-```
-
 ### C# Model
 
 ```csharp

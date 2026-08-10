@@ -1,0 +1,410 @@
+# SQL Server in Docker — local setup and deployment requirements
+
+How the local SQL Server container is set up, how the two databases are provisioned, and what a future
+containerised deployment has to satisfy.
+
+> **No YAML here, deliberately.** Writing the compose files is a separate planning task. This file is
+> the written spec that work should build from, so the requirements don't have to be re-derived from a
+> running container. Everything below was verified against the live container, not copied from
+> documentation.
+
+---
+
+## 1. The container as it exists
+
+Created by a bare `docker run` — there is no compose file and no labels.
+
+| | |
+|---|---|
+| Image | `mcr.microsoft.com/mssql/server:2022-latest` |
+| Version | 16.0.4260.1, SQL Server 2022 RTM-CU25-GDR, **Developer Edition**, Ubuntu 22.04.5 LTS |
+| Container name | `sqlserver` |
+| Port | `1433:1433`, bound on `0.0.0.0` and `::` |
+| Volume | one named volume `sqldata` → `/var/opt/mssql` (read-write) |
+| Restart policy | `always` |
+| Server collation | `SQL_Latin1_General_CP1_CI_AS` |
+
+Four environment variables are user-set:
+
+```
+ACCEPT_EULA=Y
+MSSQL_SA_PASSWORD=Admin@1234
+MSSQL_PID=developer
+MSSQL_AGENT_ENABLED=true
+```
+
+`MSSQL_RPC_PORT=135` and `CONFIG_EDGE_BUILD=` also appear in `docker inspect` — those come from the
+image, not from the run command, so a deployment does not need to set them.
+
+**The container clock is UTC; Windows here is UTC−6.** This is not cosmetic — see §5 for what it does
+to the backup schedule.
+
+### Logins
+
+| Login | Password | Used by |
+|---|---|---|
+| `sa` | `Admin@1234` | provisioning scripts only |
+| `Filtec` | `MyPass@word` | the app and the QA harness, `db_owner` in both databases |
+
+`Filtec` is created at server level by `SqlQuery.sql` and mapped into whichever database that run
+targets.
+
+---
+
+## 2. The two databases
+
+| Database | Owner | Contents |
+|---|---|---|
+| `Filtec` | dev / manual use | one employee + one login from `SqlSeed.sql`; every catalogue empty |
+| `Filtec_QA` | the Playwright suite | wiped and reseeded on **every** run |
+
+**Never point the harness at `Filtec`.** It truncates everything at the start of each run, so a
+misconfigured connection string destroys dev data. This mirrors the isolated `qa/.run/db` folder the
+JSON harness already uses — same isolation principle, different backend.
+
+Both were built from the same DDL and verified to match: **23 tables and 25 `IX_` indexes each, and no
+`UX_` unique indexes** (there were 4; they were removed on 2026-08-03 — see below).
+
+Counting the indexes needs care. A naive `WHERE name LIKE 'IX_%'` returns **27**, because SQL Server's
+own `backup_metadata_store` carries two indexes that happen to follow the same naming convention
+(`IX_backup_metadata_uuid`, `IX_backup_metadata_type_finish_date`). The name prefix does not distinguish
+them — `is_ms_shipped` does:
+
+```sql
+SELECT COUNT(*)
+FROM   sys.indexes i
+JOIN   sys.objects o ON o.object_id = i.object_id
+WHERE  i.name LIKE 'IX_%' AND o.is_ms_shipped = 0;   -- 25
+
+SELECT name FROM sys.indexes WHERE name LIKE 'UX[_]%' ORDER BY name;   -- 0
+```
+
+### Uniqueness: SECTION 2c removed 2026-08-03 — constraints in C#, performance in SQL
+
+`UX_Materials_Name`, `UX_SearchTags_Name`, `UX_UserAccounts_UserName` and `UX_Employees_Cedula` existed
+from 2026-07-29 as a backstop under the service-layer checks. Six more (`Suppliers`, `Packings`,
+`Products`, `Formulas`, `Presentaciones` names and `Ausencias(EmployeeId, Date)`) were briefly added on
+2026-08-03 to make that coverage consistent, then **all ten were dropped the same day.**
+
+The backstop rested on two arguments and neither survived review:
+
+- **The race** — two saves passing the check and both inserting. But the app is single-user, and §15.9
+  already refuses optimistic concurrency on exactly that basis. Arguing a race here while rejecting
+  concurrency control elsewhere was incoherent.
+- **Direct database writes** bypassing the app. Real, but it means a hand-written `INSERT` in SSMS or a
+  bug in `SqlSeed.sql` — deliberate operator actions in a controlled environment, with no import feature
+  in the product.
+
+Against that, keeping them cost a genuine thing: one rule (uniqueness) enforced in two layers, so every
+change had to be made twice and kept in step. Uniqueness is now **only** in
+`BaseService.DuplicateNameAsync` and `EmpleadosService`.
+
+The 25 `IX_` indexes are untouched and are **not** the same decision. They enforce nothing — they exist
+so tag-filter joins and FK checks seek instead of scan, which no amount of C# can substitute for.
+
+What removal also cleaned up: `UX_Employees_Cedula` was a **filtered** index (`WHERE Cedula IS NOT NULL`,
+because `Cedula` is nullable and SQL Server treats `NULL` as a value, so a plain unique index would have
+allowed exactly one employee without a cédula). Filtered indexes need `SET QUOTED_IDENTIFIER ON` — which
+sqlcmd connects with OFF — both to create *and* to INSERT into the table afterwards, failing with
+`Msg 1934` whose text names indexed views and spatial indexes and never the real cause. With the index
+gone that requirement is gone. `SqlSeed.sql` keeps the `SET` anyway, since it is free and correct.
+
+**Do not add a `UNIQUE` index to back up a service check.** If a uniqueness rule changes, it changes in
+C# and nowhere else.
+  **The app and the QA harness are unaffected:** SqlClient sets it ON by default, and the Node `mssql`
+  driver was verified to report `SESSIONPROPERTY('QUOTED_IDENTIFIER') = 1` and to insert into `Employees`
+  successfully. This is a sqlcmd-only quirk, so it bites scripts and nothing else.
+
+The collation is `SQL_Latin1_General_CP1_CI_AS` — case-**in**sensitive, which matches the services'
+`StringComparison.OrdinalIgnoreCase`. Verified: an insert differing only in case is rejected. Moving the
+database to a CS collation would put the two layers out of step.
+
+**Changing the schema: destroy and recreate, do not append.** The app is in development and the database
+exists nowhere but this machine — no client, no deployment. So a schema change means editing
+`SqlQuery.sql` and rebuilding, never an `ALTER TABLE` or a migration script. `SqlQuery.sql` is the truth;
+if it and the live database disagree, the database is wrong. There is correspondingly no need to worry
+about legacy data, because no row survives a rebuild.
+
+```
+SqlQueryDestroy.sql -v DbName=Filtec_QA      # DbName is REQUIRED, no default
+SqlQueryDestroy.sql -v DbName=Filtec
+SqlQuery.sql        -v DbName=Filtec         # the same DDL builds both
+SqlQuery.sql        -v DbName=Filtec_QA
+SqlSeed.sql                                  # NO -v: hardcoded to Filtec on purpose
+SqlBackupJob.sql                             # Filtec only
+```
+
+`SqlQueryDestroy.sql` keeps the shared `Filtec` login alive until the last database is gone, and only
+removes the backup job when `DbName = 'Filtec'`. Both were verified end to end on 2026-07-30.
+
+**Test the build against a throwaway name first.** `SqlQuery.sql -v DbName=Filtec_Probe` proves the script
+works while the real databases still exist — worth the 10 seconds, because a broken script after a
+teardown leaves nothing to fall back on.
+
+**Never write `$(` inside a string literal.** sqlcmd expands variables in a **text pass before the batch
+is parsed**, and does not care that the text sits inside quotes. Both scripts carried an unexpanded-variable
+guard written as:
+
+```sql
+IF '$(DbName)' LIKE '%$(%'      -- Sqlcmd: Error: Syntax error ... near command '%'
+```
+
+which made `SqlQuery.sql` and `SqlQueryDestroy.sql` **fail to run at all** from `833ced3` until
+2026-07-30 — the guard was added after the last time either script was executed, so nothing caught it.
+Both now build the pattern from `CHAR(36) + CHAR(40)`. Do not "simplify" that back.
+
+The real protection against a forgotten `-v` is not that guard anyway: it is `:on error exit` plus the
+deliberate absence of a `:setvar DbName` default. Verified — no `-v` gives
+`'DbName' scripting variable not defined.` and exit 1 before any batch runs, so nothing is dropped.
+
+---
+
+## 3. Provisioning order
+
+`SqlQuery.sql` is **not** re-runnable — it creates tables unconditionally. Run `SqlQueryDestroy.sql`
+first if the database already exists. Only the index section (§2b), `SqlSeed.sql` and
+`SqlBackupJob.sql` are idempotent.
+
+Teardown takes the same required `-v DbName`, and is safe to point at one database without disturbing
+the other:
+
+```powershell
+docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Admin@1234' `
+    -C -f 65001 -i /tmp/SqlQueryDestroy.sql -v DbName=Filtec_QA
+```
+
+Two things it deliberately does not do. It only removes the backup job when `DbName = Filtec`, since
+that job never exists for the QA database. And it keeps the server-level `Filtec` login as long as
+*either* database still exists — dropping it on the first teardown would leave the surviving database
+with an orphaned user and lock the app out. Verified: tearing down `Filtec_QA` left `Filtec`, the job
+and the login all intact.
+
+```powershell
+docker cp "SQL\SqlQuery.sql" sqlserver:/tmp/SqlQuery.sql
+
+# primary database
+docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Admin@1234' `
+    -C -f 65001 -i /tmp/SqlQuery.sql -v DbName=Filtec
+
+# QA database, same DDL
+docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Admin@1234' `
+    -C -f 65001 -i /tmp/SqlQuery.sql -v DbName=Filtec_QA
+```
+
+Then the seed (`Filtec` only — it hardcodes `USE Filtec`), and the backup job (`Filtec` only):
+
+```powershell
+docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Admin@1234' -C -f 65001 -i /tmp/SqlSeed.sql
+docker exec sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Admin@1234' -C -f 65001 -i /tmp/SqlBackupJob.sql
+```
+
+### Three sqlcmd flags that are not optional
+
+**`-f 65001`.** Without it `Pablo Andrés` is stored as `Pablo Andr?s`. The `N'…'` literals are not
+enough on their own; the codepage has to be right too.
+
+**`-i`, not piped stdin.** `:setvar` and `:on error exit` are only honoured when sqlcmd reads a file.
+`Get-Content x.sql | sqlcmd` silently ignores them.
+
+**`-v DbName=…`, and there is no default.** `SqlQuery.sql` deliberately contains no `:setvar DbName`,
+because **sqlcmd gives an in-script `:setvar` precedence over `-v`** — a default would silently swallow
+`-v DbName=Filtec_QA` and re-target the primary database instead. That happened; every statement then
+failed as "already exists" (Msg 1801/2714), which is loud but only by luck.
+
+Forgetting `-v` entirely is worse, because sqlcmd only *warns* about an undefined variable and carries
+on — and `CREATE DATABASE [$(DbName)]` is perfectly legal, so you get a database literally named
+`$(DbName)`.
+
+**`:on error exit` is what prevents that**, and it is the only thing that does:
+
+```sql
+:on error exit
+```
+
+With it set, sqlcmd reports `'DbName' scripting variable not defined.` and exits 1 **before any batch
+runs**. Verified: exit code 1, no database created, both existing databases untouched.
+
+Both scripts also carry an `IF '$(DbName)' LIKE '%$(%' THROW …` guard, but treat it as defence in depth
+rather than the mechanism: because `:on error exit` aborts first, that batch never executes in the
+forgotten-`-v` case and its friendlier message is never printed. It earns its keep only for a variable
+that *is* defined but whose value still contains `$(`.
+
+---
+
+## 4. Why the scripts are split three ways
+
+| File | Why it is separate |
+|---|---|
+| `SqlQuery.sql` | schema + login + indexes; parameterised by `DbName`, so one file builds both databases |
+| `SqlSeed.sql` | seeding is independent of provisioning, and applies to `Filtec` only |
+| `SqlBackupJob.sql` | **the msdb procedures each need their own batch, and an `IF` cannot span `GO`** — so there is no way to conditionally skip the job for `Filtec_QA` from inside `SqlQuery.sql` |
+| `SqlQueryDestroy.sql` | teardown; also parameterised by `DbName`, so either database can be rebuilt independently |
+
+That last one is the non-obvious constraint. It is the whole reason the job was extracted rather than
+wrapped in `IF '$(DbName)' = 'Filtec'`.
+
+---
+
+## 5. The backups folder
+
+The job hardcodes `/var/opt/mssql/backups/Filtec_YYYYMMDD.bak`, so the directory has to exist:
+
+```powershell
+docker exec sqlserver mkdir -p /var/opt/mssql/backups
+```
+
+**No `-u root` and no `chown`.** `docker exec` defaults to user `mssql` (uid 10001) on this image and
+`/var/opt/mssql` is `drwxrwx--- root:mssql`, so the directory is created already owned by the account
+SQL Server runs as. Verified: `drwxr-xr-x mssql mssql`, and a write probe succeeded.
+
+It persists across restarts because `/var/opt/mssql` *is* the `sqldata` volume — but it is **not** a
+Windows folder. Getting backups onto Windows today needs no container change:
+
+```powershell
+docker cp sqlserver:/var/opt/mssql/backups/Filtec_20260729.bak D:\SqlBackups\
+```
+
+`D:\SqlBackups` is the chosen destination. Earlier comments in `SqlQuery.sql` referenced
+`C:\SqlBackups\`, which was never wired to anything; those have been corrected.
+
+### The schedule fires at 02:00 local, not 08:00
+
+`Filtec_DailyBackup` is registered with `@active_start_time = 080000` and `@freq_type = 4` (daily).
+That 08:00 is **container time, which is UTC** — so on a UTC−6 machine the backup actually runs at
+**02:00 local**. The `YYYYMMDD` in the filename comes from `GETDATE()`, also UTC, so a backup taken
+after 18:00 local carries the *next* day's date. Set `TZ` on the container if that matters; it is
+currently unset.
+
+> Unrelated but easy to confuse with the above: `CreateDateTime` / `UpdateDateTime` on entities are set
+> by the **app**, via `DateTime.UtcNow` in `Filtec.Data.Sql/Handlers/Handler.cs` — not by the container
+> clock, and not by the columns' `DEFAULT GETUTCDATE()`. Every `SqlAdd` passes both values explicitly, so
+> the default only fires for a manual INSERT that omits them (`SqlSeed.sql` does). `SearchTagsHandler` used
+> to omit them too, which let the server clock win there and only there — see `doc/30` item 5. The UI
+> renders these UTC values without converting to local, which predates this work.
+
+### Verified end to end
+
+`sp_start_job` → job succeeded → `Filtec_20260729.bak` (557,056 bytes, `mssql:mssql`) → `docker cp` to
+`D:\SqlBackups` byte-for-byte → `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid."*
+`RESTORE HEADERONLY` confirms compression is working (4,349,952 → 538,867) and
+`HasBackupChecksums = 0`, i.e. no checksum verification — see §7.
+
+No equivalent job exists for `Filtec_QA`, confirmed: `sysjobs` holds exactly one row, and its step
+hardcodes `BACKUP DATABASE [Filtec]`.
+
+---
+
+## 6. Requirements for a future containerised deployment
+
+The handoff to the compose planning. In rough order of risk.
+
+**1 — Re-attach the existing `sqldata` volume as external.** Highest-risk item by a wide margin. If a
+deploy tool creates its own volume instead, SQL Server comes up with an empty data directory and it
+looks exactly like the databases vanished. The volume must be declared external and named `sqldata`.
+
+**2 — `MSSQL_SA_PASSWORD` is read only when a fresh data directory is initialised.** On this instance it
+is inert: the password is already baked into the existing volume. So the deployment must carry
+`Admin@1234` to match reality, and changing that variable will *not* change the password. Use
+`ALTER LOGIN` for that.
+
+**3 — A bind mount cannot be added to a running container.** To get `D:/SqlBackups` →
+`/var/opt/mssql/backups` visible live on Windows, the container has to be stopped, removed and
+recreated. Nesting a bind mount under the `sqldata` mount point is supported, and Docker creates the
+target directory.
+
+**4 — Open question: bind mount permissions.** SQL Server writes as uid 10001 (`mssql`). WSL2 mounts are
+normally world-writable, but if `BACKUP` starts failing with `Access is denied` the cause is here, not
+in the SQL script. Probe with `touch` before assuming the DDL is at fault.
+
+**5 — `MSSQL_AGENT_ENABLED=true` is required**, or the job is created successfully and then never fires.
+
+**6 — Provisioning order** must be: `SqlQuery.sql` (per database) → `SqlSeed.sql` → `SqlBackupJob.sql`,
+as `sa`, with `-f 65001` and `-i`. `SqlQueryDestroy.sql` first if a database already exists.
+
+**7 — `restart: always`** matches the current container.
+
+**8 — HTTPS does not survive containerisation as configured.** The app resolves its certificate from the
+*Windows* store by Subject, which does not exist in a Linux container, and the mkcert root CA is trusted
+only for the current user. Both, plus the `extra_hosts` mapping the hostname needs inside a container, are
+worked through in `doc/41-https-local-certificate.md` §8 — read it before wiring certificates into an
+image, since terminating TLS at a proxy instead removes most of the work.
+
+---
+
+## 7. Known gaps, not addressed here
+
+- **Passwords are in the repo, deliberately, for the local container only** — `sa` / `Admin@1234` in
+  this file and in every provisioning command, `Filtec` / `MyPass@word` in `appsettings.json`. These
+  are throwaway credentials for a container on one developer's machine, and the committed value is what
+  makes `dotnet run` and the QA harness work with no setup. **Anything shared must override them
+  instead of editing the tracked file** — see SECTION 9.
+- **No backup retention.** `FORMAT, INIT` with a `YYYYMMDD` name keeps one file per day, forever.
+  Nothing prunes, and `CHECKSUM` is not used, so corruption is only caught at restore time.
+- **`Filtec_QA` is unprotected by anything but convention** — a wrong connection string is all it takes
+  to point the wiping harness at `Filtec`.
+- Schema-level issues still open (money as `FLOAT`, `UnitOf`/`UnitSymbol` declared three different ways)
+  are tracked in `doc/30-code-improvements.md`, not here. The missing `UNIQUE` on
+  `UserAccounts.UserName` that used to be listed here is **fixed** — see SECTION 2c above.
+
+---
+
+## 8. Confirming the app is really on SQL
+
+There is no backend switch any more. `Filtec.Data.Json`, the `"DataSource"` config key and the JSON
+fallback branch in `Program.cs` were all deleted on 2026-07-30 — SQL Server is the only backend, so the
+handlers cannot silently be anything else. What remains worth checking is that the app connected at all:
+
+```sql
+SELECT session_id, login_name, DB_NAME(database_id), program_name
+FROM   sys.dm_exec_sessions WHERE login_name = 'Filtec';
+```
+
+A row with `program_name = 'Core Microsoft SqlClient Data Provider'` means the app is talking to this
+server, and `DB_NAME` tells you **which database** — the one thing still easy to get wrong, since
+`Filtec_QA` is one connection string away from `Filtec`. Nothing appears until the app issues its first
+query, so log in first; the login itself is the query.
+
+---
+
+## 9. Overriding the connection string outside source control
+
+Configuration is layered, so the committed `appsettings.json` value is a default, not a mandate. Two
+ways to override it, neither of which touches a tracked file:
+
+**Locally** — user secrets (`Filtec.Admin.csproj` declares a `UserSecretsId`; the Development
+environment loads them automatically):
+
+```bash
+dotnet user-secrets --project src/Filtec.Admin   set "SqlConfiguration:ConnectionStrings:SqlServerConnection"   "Server=localhost,1433;Database=Filtec;User Id=Filtec;Password=<real>;TrustServerCertificate=True;"
+```
+
+**Anywhere else** — environment variables. `__` (double underscore) is the nesting separator:
+
+```bash
+SqlConfiguration__ConnectionStrings__SqlServerConnection="Server=...;Password=...;"
+AllowedHosts="filtec.example.com"
+```
+
+`AllowedHosts` is `"*"` in the **root** `appsettings.json` because a wildcard is correct for localhost
+and for the QA harness — and it has to stay that way. The production hostname is pinned one layer up, in
+`appsettings.Production.json` (`filtectcr.admin.com`, set 2026-08-03), with the env var above still
+winning over it.
+
+⚠ **Do not move that hostname into the root `appsettings.json`.** Every environment inherits the root
+file, and only *Development* loads `appsettings.https.json` — the one file that lists `localhost`
+(`Program.cs:20-22`). `appsettings.QA.json` has no `AllowedHosts` of its own, so a real hostname in the
+root file makes the QA harness 400 on **every** request to `localhost:7100`, while plain `dotnet run`
+keeps working because Development *does* load `https.json`. That asymmetry is what makes the mistake
+survive local testing; it has been made once already. `Production` is also the environment ASP.NET Core
+assumes when `ASPNETCORE_ENVIRONMENT` is unset, so the Production file is picked up by a bare deploy
+without extra wiring.
+
+One thing the value itself must respect: it is a **bare hostname** — port and scheme are ignored, so
+`host:443` and `https://host` are both wrong.
+
+**There is no reverse proxy** (confirmed 2026-08-03): Kestrel is reached directly, which is why
+`Program.cs` wires no `UseForwardedHeaders`. That absence is deliberate — on a directly-exposed Kestrel,
+trusting `X-Forwarded-*` means trusting headers any client can send, letting a caller forge the very host
+that filtering then approves. If a proxy is ever introduced, the middleware becomes necessary instead of
+harmful, and the proxy must preserve the original `Host` (nginx: `proxy_set_header Host $host`); a proxy
+that rewrites it produces the same blanket 400 as naming the wrong hostname.

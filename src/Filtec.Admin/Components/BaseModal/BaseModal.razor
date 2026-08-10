@@ -16,10 +16,42 @@
 
 </Modal>
 
+@* Asked only when IsDirty() says there is work to lose, so an untouched form still closes on one
+   click. Its own Modal rather than a nested confirm: this one has to sit above the modal it guards. *@
+<Modal Title="Cambios sin guardar"
+       @bind-Visible="_askDiscard"
+       OnCancel="@(() => _askDiscard = false)"
+       Footer="@((RenderFragment?)null)"
+       MaskClosable="false"
+       Width="400"
+       Centered="true">
+    <p class="confirm-message">Hay cambios sin guardar. ¿Desea descartarlos?</p>
+    <div class="confirm-actions">
+        <ActionButton CssClass="btn-edit"
+                      Id="@GetId("discard-confirm")"
+                      ImageSrc="@Images.Cancel"
+                      OnClick="ConfirmDiscard">
+            Descartar
+        </ActionButton>
+        <ActionButton Type="@ButtonType.Default"
+                      CssClass="btn-cancel"
+                      Id="@GetId("discard-cancel")"
+                      ImageSrc="@Images.Exit"
+                      OnClick="@(() => _askDiscard = false)">
+            Seguir editando
+        </ActionButton>
+    </div>
+</Modal>
+
 @code {
     [Inject] private NotificationService _notification     { get; set; } = default!;
     [Inject] private IMessageService     _message          { get; set; } = default!;
     [Inject] private ModalCoordinator    _modalCoordinator { get; set; } = default!;
+    // HandleSave's catch-all needs somewhere to put the exception. Without this it would show
+    // "No se pudo guardar." and discard the stack trace — the handler logs database errors, but
+    // anything else (an NRE inside a modal, say) would vanish, which is the failure mode this
+    // session was spent removing.
+    [Inject] private Microsoft.Extensions.Logging.ILogger<BaseModal> _logger { get; set; } = default!;
 
     private IDisposable? _navRegistration;
 
@@ -34,6 +66,7 @@
         if (!_visible) return;
         _visible    = false;
         _askAnother = false;
+        _askDiscard = false;
         _ = _notification.Close(NotificationHelper.ErrorKey);
         StateHasChanged();
     }
@@ -62,6 +95,11 @@
     [Parameter] public Func<List<string>>?         OnValidate  { get; set; }
     [Parameter] public Func<Task<ServiceResult?>>? OnSave      { get; set; }
     [Parameter] public EventCallback               OnCancel    { get; set; }
+    /// <summary>
+    /// Optional. When it returns true, Cancelar asks before discarding. Left unset the modal closes
+    /// straight away, which is right for the read-only and single-action modals.
+    /// </summary>
+    [Parameter] public Func<bool>?                 IsDirty     { get; set; }
     [Parameter] public EventCallback               OnResetForm { get; set; }
 
     private string GetId(string action) => $"{Id}-modal-{action}";
@@ -69,6 +107,7 @@
     private bool _visible;
     private bool _saving;
     private bool _askAnother;
+    private bool _askDiscard;
 
     public bool IsSaving => _saving;
 
@@ -125,6 +164,24 @@
 
     private async Task HandleCancel()
     {
+        if (IsDirty?.Invoke() == true)
+        {
+            _askDiscard = true;
+            StateHasChanged();
+            return;
+        }
+
+        await CloseAndNotify();
+    }
+
+    private Task ConfirmDiscard()
+    {
+        _askDiscard = false;
+        return CloseAndNotify();
+    }
+
+    private async Task CloseAndNotify()
+    {
         _visible = false;
         await Task.WhenAll(
             _notification.Close(NotificationHelper.ErrorKey),
@@ -168,6 +225,20 @@
             {
                 _visible = false;
             }
+        }
+        catch (Exception ex)
+        {
+            // The write path's single catch-all. Reads throw now (Handler.ExecuteAsync), and a save
+            // reaches several of them — duplicate-name checks, and pre-steps inside service overrides
+            // such as AusenciasService.AddAsync. Guarding here rather than in BaseService covers every
+            // modal and every override, and keeps the modal open on the user's data instead of tearing
+            // down the circuit behind an unhandled exception.
+            //
+            // Logged, not just reported: swallowing this without a trace would trade an unhandled
+            // exception for a silent one.
+            _logger.LogError(ex, "Save failed in {Modal} ({Mode})", Id, IsAdding ? "add" : "update");
+            if (ShowSuccessFailsNotification)
+                _ = _message.Error(IsAdding ? "No se pudo guardar." : "No se pudo actualizar.");
         }
         finally
         {

@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="860">
 
     <Form Model="_model" @ref="_form" Layout="@FormLayout.Vertical">
@@ -90,6 +91,7 @@
     [Inject] private ISearchTagsServices _searchTagService  { get; set; } = default!;
     [Inject] private IUnitOfTypesService _unitOfTypes       { get; set; } = default!;
     [Inject] private SearchTagsState     _tagsState         { get; set; } = default!;
+    [Inject] private Microsoft.Extensions.Logging.ILogger<FormulaModal> _logger { get; set; } = default!;
 
     [Parameter] public EventCallback<Formula> OnAdded   { get; set; }
     [Parameter] public EventCallback<Formula> OnUpdated { get; set; }
@@ -147,6 +149,7 @@
         _allTags             = _tagsState.Tags;
         _cost                = 0;
         InitUnitType();
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
         _ = LoadForOpenAsync();
@@ -156,7 +159,7 @@
     {
         _editing             = formula;
         _model               = FormulaFormModel.From(formula);
-        _ingredients         = formula.Materials.ToList();
+        _ingredients         = formula.Materials.Select(m => m.Clone()).ToList();
         _selectedTagIds      = formula.SearchTagsIds.ToList();
         _newTagNames         = [];
         _selectedIngredient  = null;
@@ -165,10 +168,21 @@
         _allTags             = _tagsState.Tags;
         _unitSymbols         = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(formula.UnitOf) ?? []).ToUnitItems();
         _cost                = formula.Cost;
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
         _ = LoadForOpenAsync();
     }
+
+    // Ingredient Price/Name/UnitOf are recomputed after the modal opens, so only the stored fields
+    // count; including the derived ones would report every freshly opened fórmula as edited.
+    protected override IEnumerable<object?> DirtyState() =>
+    [
+        _model,
+        _ingredients.Select(i => new { i.MaterialId, i.UnitSymbol, i.Amount, i.Round }),
+        _selectedTagIds,
+        _newTagNames,
+    ];
 
     protected override List<string> Validate()
     {
@@ -228,6 +242,7 @@
         _ingredientTableKey++;
         _cost                = 0;
         _form!.Reset();
+        CaptureState();
     }
 
     private async Task LoadForOpenAsync()
@@ -238,16 +253,28 @@
         await Task.Delay(400);
         if (_ingredientTable is not null)
             await _ingredientTable.RecalculateAsync();
+
+        // Baseline only now: RecalculatePrices above rewrites each ingredient's Price.
+        CaptureState();
     }
 
     private async Task LoadMaterialsAsync()
     {
-        var materialsTask = _materialesService.GetListAsync();
-        var tagIdsTask    = _materialesService.GetAllTagsAsync();
-        await Task.WhenAll(materialsTask, tagIdsTask);
-        _allMaterials = materialsTask.Result;
-        var tagIds    = tagIdsTask.Result;
-        _materialTags = tagIds.Count == 0 ? [] : await _searchTagService.GetListAsync(tagIds);
+        try
+        {
+            var materialsTask = _materialesService.GetListAsync();
+            var tagIdsTask    = _materialesService.GetAllTagsAsync();
+            await Task.WhenAll(materialsTask, tagIdsTask);
+            _allMaterials = materialsTask.Result;
+            var tagIds    = tagIdsTask.Result;
+            _materialTags = tagIds.Count == 0 ? [] : await _searchTagService.GetListAsync(tagIds);
+        }
+        catch (Exception ex)
+        {
+            _allMaterials = [];
+            _materialTags = [];
+            _logger.LogError(ex, "Loading the material catalogue for FormulaModal failed");
+        }
     }
 
     private void InitUnitType()

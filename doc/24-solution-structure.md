@@ -10,7 +10,7 @@ Full map of every project in the solution.
 
 ## Project Map
 
-`Formula.Calculator.slnx` is the only solution — the modern XML format (`.slnx`), migrated from the legacy `.sln`. All 10 projects target **`net10.0`** from `Directory.Build.props` — no project overrides it.
+`Formula.Calculator.slnx` is the only solution — the modern XML format (`.slnx`), migrated from the legacy `.sln`. All 9 projects target **`net10.0`** from `Directory.Build.props` — no project overrides it. (It was 10 until `Filtec.Data.Json` was deleted on 2026-07-30.)
 
 Only **`Debug`** and **`Release`** configurations exist. The old `.sln` also declared `Test`, `x64` and `x86`, but no `.csproj` implemented them — and `Test|Any CPU` resolved inconsistently (to `Debug` for 10 projects, to `Test` for one). They were dropped in the migration.
 
@@ -24,7 +24,6 @@ Only **`Debug`** and **`Release`** configurations exist. The old `.sln` also dec
 │   ├── Filtec.Admin.Tests/        xunit + Moq + FluentAssertions — services, helpers, converters
 │   ├── Filtec.Models/             domain POCOs: Formula, Material, Product, Supplier, SearchTag
 │   ├── Filtec.Data.Interface/     IHandler<T>, IHandlerWitTags<T>, per-entity interfaces
-│   ├── Filtec.Data.Json/          JSON file handlers — live fallback via "DataSource": "Json"
 │   ├── Filtec.Data.Sql/           Dapper handlers — SQL Server
 │   ├── Filtec.Services.Interface/ IFormulasService, IMaterialesService, ServiceResult, etc.
 │   ├── Filtec.Services/           service implementations + ServicesRegistry + Resources.resx
@@ -42,7 +41,6 @@ Only **`Debug`** and **`Release`** configurations exist. The old `.sln` also dec
 ├── Directory.Build.props          net10.0, Nullable, ImplicitUsings, NoWarn
 ├── Directory.Packages.props       central package versions (CPM)
 ├── NuGet.Config                   nuget.org only
-├── DataBase/                      JSON seed data (gitignored)
 ├── qa/                            Playwright E2E suites
 └── doc/                           these planning docs
 ```
@@ -57,10 +55,10 @@ Only **`Debug`** and **`Release`** configurations exist. The old `.sln` also dec
 
 ```
 Filtec.Admin ──→ Filtec.Library, Filtec.Models, Filtec.Services.Interface,
-                 Filtec.Services, Filtec.Data.Sql, Filtec.Data.Json
+                 Filtec.Services, Filtec.Data.Sql
 Filtec.Admin.Tests ──→ Filtec.Services, Filtec.Services.Interface, Filtec.Converters
 Filtec.Services ──→ Filtec.Converters, Filtec.Data.Interface, Filtec.Data.Sql, Filtec.Services.Interface
-Filtec.Data.Sql / Filtec.Data.Json ──→ Filtec.Library, Filtec.Data.Interface
+Filtec.Data.Sql ──→ Filtec.Library, Filtec.Data.Interface
 Filtec.Data.Interface / Filtec.Services.Interface ──→ Filtec.Models
 Filtec.Library, Filtec.Models, Filtec.Converters ──→ (no project references)
 ```
@@ -76,15 +74,13 @@ All Dapper SQL handlers exist and are fully implemented:
 | Class | Interface | Status |
 |---|---|---|
 | `FormulasHandler` | `IFormulasHandler` | ✅ Full CRUD + sub-tables + tag filter + `GetByMaterialId` |
-| `MaterialsHandler` | `IMaterialsHandler` | ✅ Full CRUD + sub-tables + tag filter + `CanByDeleted` + `GetSuppliers` |
+| `MaterialsHandler` | `IMaterialsHandler` | ✅ Full CRUD + sub-tables + tag filter + save guards + `GetSuppliers` |
 | `ProductsHandler` | `IProductsHandler` | ✅ Full CRUD |
 | `SuppliersHandler` | `ISuppliersHandler` | ✅ Full CRUD |
 | `SearchTagsHandler` | `ISearchTagsHandler` | ✅ Full CRUD |
-| `Handler<T>` | base | ✅ `Execute`, `ExecuteTransaction`, `ParallelRequest` |
-| `HandlerWithTags<T>` | base | ✅ `GetAllTags`, `GetList(tags)` |
+| `Handler<T>` | base | ✅ CRUD, save guards, tag filtering, `ExecuteAsync`/`ExecuteTransactionAsync`/`ParallelRequestAsync` — `HandlerWithTags<T>` was folded into it 2026-07-30 |
 | `ServicesRegistry` | DI | ✅ `RegistryHandlers(services, config)` |
 | `SqlClientDbContext` | `IDbContext` | ✅ SQL Server — reads `SqlConfiguration` from appsettings |
-| `NpgsqlDbContext` | `IDbContext` | ✅ PostgreSQL — same interface, swap by config |
 
 ### NuGet packages (Filtec.Data.Sql.csproj)
 
@@ -94,7 +90,6 @@ Versions are centrally managed — `Directory.Packages.props` is the single sour
 |---|---|
 | `Dapper.Transaction` | 2.1.35 |
 | `Microsoft.EntityFrameworkCore.SqlServer` | 10.0.8 |
-| `Npgsql` | 10.0.3 |
 | `Microsoft.Extensions.DependencyInjection` | 10.0.8 |
 | `Microsoft.Extensions.Options` + `.ConfigurationExtensions` | 10.0.8 |
 | `Microsoft.Extensions.Logging` | 10.0.8 |
@@ -118,7 +113,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them du
 | `MaterialsHandler.cs` | `GetList(tags)` | `WHERE mst.MaterialId in @ids` | `WHERE mst.SearchTagId in @ids` |
 | `MaterialsHandler.cs` | `GetList(tags)` sub-table reads | Supplier IDs land in `SearchTagsIds`, tag IDs land in `Suppliers` — reads are in wrong order | Reorder reads to match `SelectSubTables` query order used by plain `GetList()` |
 | `SearchTagsHandler.cs` | `SqlDelete` | `DELETE FROM Formula_SearchTags` | `DELETE FROM Formulas_SearchTags` |
-| `ProductsHandler.cs` | `SqlGetMaterialsSuppliers` | `dbo.Products`, `dbo.Products_Suppliers` (SQL Server `dbo.` prefix) | Remove `dbo.` prefix — breaks PostgreSQL |
+| `ProductsHandler.cs` | `SqlGetMaterialsSuppliers` | `dbo.Products`, `dbo.Products_Suppliers` | Remove the `dbo.` prefix — unqualified names everywhere else (done) |
 
 ---
 
@@ -132,7 +127,6 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them du
 <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
 <ProjectReference Include="..\Filtec.Services\Filtec.Services.csproj" />
 <ProjectReference Include="..\Filtec.Data.Sql\Filtec.Data.Sql.csproj" />
-<ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
 ```
 
 **NuGet packages:**
@@ -218,13 +212,12 @@ Filtec.Admin (Blazor Server)
   ├── Filtec.Data.Sql            (Dapper handlers)
   │     ├── Filtec.Data.Interface
   │     └── Library
-  └── Filtec.Data.Json           (JSON fallback handlers)
-        └── Filtec.Data.Interface
 ```
 
 ---
 
-## How DataSource Switching Works
+## Handler registration — no switching
 
-`appsettings.json → "DataSource": "Sql"` or `"Json"` controls which handler set is registered in `Program.cs`.
-Unchanged from the original design — same pattern, now wired in Filtec.Admin's Program.cs instead of Filtec.Api's.
+There is no `DataSource` switch. `Program.cs` registers `Filtec.Data.Sql` unconditionally; the key, the
+branch that read it and `Filtec.Data.Json` were deleted on 2026-07-30. See `doc/39-app-behavior-map.md`
+§1.1 for what the switch used to look like and why it went.

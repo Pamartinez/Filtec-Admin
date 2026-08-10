@@ -39,4 +39,23 @@ DELETE FROM UserAccounts WHERE EmployeeId = @Id;
 DELETE FROM Employees    WHERE Id = @Id;";
 
     internal override string SqlDeleteSubQueries { get; }
+
+    // Blocked while the employee has absences. Ausencias FKs to Employees with no cascade, so without
+    // this the DELETE fails at the database — after the account above is already gone, leaving an
+    // employee who cannot sign in.
+    internal override string SqlCanBeDeleted =>
+        "SELECT COUNT(1) FROM Ausencias WHERE EmployeeId = @Id;";
+
+    // Employee identity is the cédula, not the name — two people genuinely share a name. Compared on
+    // digits only so "1-0479-0037" clashes with "104790037": a bare `=` would not, which is why this
+    // check used to sit in EmpleadosService over the whole employee list.
+    //
+    // The REPLACEs make it non-SARGable, so no index helps. That is fine on a table of a handful of
+    // employees, and it is still one COUNT instead of every row plus its account.
+    internal override string SqlCanAddUpdate => @"SELECT COUNT(1) FROM Employees
+WHERE REPLACE(REPLACE(Cedula, '-', ''), ' ', '') = REPLACE(REPLACE(@Cedula, '-', ''), ' ', '')
+  AND Id <> @Id;";
+
+    internal override string SqlGetAllTags => "";
+    internal override string SqlGetAllFilterByTags => "";
 }

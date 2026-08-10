@@ -19,28 +19,34 @@ public class ServiceAccessTests
 
     public ServiceAccessTests()
     {
-        _materials.Setup(h => h.GetListAsync()).ReturnsAsync([]);
+        // Every guard permits — this file is about access levels, not the guards. Stated rather than left
+        // to Moq's default, which is false and now means "refused".
+        _materials.Setup(h => h.CanAddUpdateAsync(It.IsAny<Material>())).ReturnsAsync(true);
+        _materials.Setup(h => h.CanBeDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(true);
         _materials.Setup(h => h.AddAsync(It.IsAny<Material>())).ReturnsAsync(true);
         _materials.Setup(h => h.UpdateAsync(It.IsAny<Material>())).ReturnsAsync(true);
         _materials.Setup(h => h.RemoveAsync(It.IsAny<Guid>())).ReturnsAsync(true);
-        _materials.Setup(h => h.CanByDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(true);
 
+        _ausencias.Setup(h => h.CanAddUpdateAsync(It.IsAny<Ausencia>())).ReturnsAsync(true);
+        _ausencias.Setup(h => h.CanBeDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(true);
         _ausencias.Setup(h => h.AddAsync(It.IsAny<Ausencia>())).ReturnsAsync(true);
         _ausencias.Setup(h => h.RemoveAsync(It.IsAny<Guid>())).ReturnsAsync(true);
-        _ausencias.Setup(h => h.IsEmployeeUsedAsync(It.IsAny<Guid>())).ReturnsAsync(false);
 
+        _employees.Setup(h => h.CanAddUpdateAsync(It.IsAny<Employee>())).ReturnsAsync(true);
         _employees.Setup(h => h.GetListAsync()).ReturnsAsync([]);
         _employees.Setup(h => h.AddAsync(It.IsAny<Employee>())).ReturnsAsync(true);
         _employees.Setup(h => h.RemoveAsync(It.IsAny<Guid>())).ReturnsAsync(true);
+        _employees.Setup(h => h.CanBeDeletedAsync(It.IsAny<Guid>())).ReturnsAsync(true);
         _accounts.Setup(h => h.GetListAsync()).ReturnsAsync([]);
 
         _tags.Setup(h => h.GetListAsync()).ReturnsAsync([]);
+        _tags.Setup(h => h.CanAddUpdateAsync(It.IsAny<SearchTag>())).ReturnsAsync(true);
         _tags.Setup(h => h.AddAsync(It.IsAny<SearchTag>())).ReturnsAsync(true);
     }
 
     private MaterialesService Materiales(AccessLevel level) => new(_materials.Object, TestAccess.As(level));
     private AusenciasService Ausencias(AccessLevel level) => new(_ausencias.Object, _employees.Object, TestAccess.As(level));
-    private EmpleadosService Empleados(AccessLevel level) => new(_employees.Object, _accounts.Object, _ausencias.Object, TestAccess.As(level));
+    private EmpleadosService Empleados(AccessLevel level) => new(_employees.Object, _accounts.Object, TestAccess.As(level));
 
     // ─── The verb checks, on a module every level may open ─────────────────────
 
@@ -77,7 +83,7 @@ public class ServiceAccessTests
         result.Success.Should().BeFalse();
         result.Error.Should().Be(AccessGuard.DeniedMessage);
         // Order matters: an unauthorised caller must not learn whether the record is referenced.
-        _materials.Verify(h => h.CanByDeletedAsync(It.IsAny<Guid>()), Times.Never);
+        _materials.Verify(h => h.CanBeDeletedAsync(It.IsAny<Guid>()), Times.Never);
         _materials.Verify(h => h.RemoveAsync(It.IsAny<Guid>()), Times.Never);
     }
 
@@ -133,7 +139,7 @@ public class ServiceAccessTests
         var result = await Empleados(AccessLevel.Editor).RemoveAsync(Guid.NewGuid());
 
         result.Success.Should().BeFalse();
-        _ausencias.Verify(h => h.IsEmployeeUsedAsync(It.IsAny<Guid>()), Times.Never);
+        _employees.Verify(h => h.CanBeDeletedAsync(It.IsAny<Guid>()), Times.Never);
         _employees.Verify(h => h.RemoveAsync(It.IsAny<Guid>()), Times.Never);
     }
 

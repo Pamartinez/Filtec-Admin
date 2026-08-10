@@ -3,9 +3,7 @@ using Filtec.Models;
 
 namespace Filtec.Data.Interface;
 
-public interface IPackingHandler : IHandlerWitTags<Packing>
+public interface IPackingHandler : IHandlerWitTags<Packing>, ISaveGuardHandler<Packing>
 {
-    Task<bool> CanBeDeletedAsync(Guid packingId);
-    Task<bool> IsSupplierUsedAsync(Guid supplierId);
     Task<List<SupplierInfo>> GetSuppliersAsync();
 }

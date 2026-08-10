@@ -12,3 +12,8 @@ qa/.run/
 
 # Machine-specific VS per-user project settings
 *.csproj.user
+
+# Local HTTPS certificates (mkcert). These carry a private key; the machine cert store holds the
+# copy the app actually uses. See doc/41-https-local-certificate.md.
+*.pfx
+*.p12

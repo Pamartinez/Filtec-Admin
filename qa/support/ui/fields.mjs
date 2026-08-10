@@ -5,6 +5,8 @@
 // inner input, so getByLabel is unreliable across the app. PlanillaModal is worse — its
 // <label for="Planilla-desde"> points at a div.ant-picker, which is not fillable at all.
 import { expect } from '@playwright/test';
+import { TAB } from './modules.mjs';
+import { clickPastOverlays } from './overlays.mjs';
 
 /** Matches a field's visible label exactly, tolerating the trailing colon some modals add. */
 const labelRe = label => new RegExp(`^\\s*${escapeRe(label)}\\s*:?\\s*$`, 'i');
@@ -209,35 +211,62 @@ export function datePicker(root, label) {
 }
 
 /**
- * 12-hour TimePicker (Proveedores De/Hasta).
+ * Set AM/PM on a Proveedores working-hours picker (De / Hasta), then confirm.
  *
- * Typing into the input shows the text but NEVER fires ValueChanged, so the bound model keeps its
- * old value and validation that depends on it silently never runs. Only panel cells + Aceptar
- * commit. `hour` is "1".."12" unpadded, `minute` "0".."59", `ampm` 'AM' | 'PM'.
+ * These are NOT AntDesign pickers — they are the vendored `TimepickerUI.Blazor.TimePicker` in
+ * `src/Filtec.Admin/Components/TimePickerUI/`. An earlier helper here drove `.ant-picker-*` and could
+ * never match, so the only test that needed it sat as a `test.fixme` for months.
+ *
+ * What CAN be driven: the trigger input, the AM/PM buttons and Aceptar are all plain elements carrying
+ * Blazor `@onclick`, and `ConfirmAsync` is what invokes `ValueChanged` — so nothing commits until Aceptar.
+ * The panel is a `div.tp-ui-modal`, not a native `<dialog>`; it gains `.show` only after the open
+ * animation, which is why that is the readiness signal rather than mere visibility.
+ *
+ * What CANNOT: the hour and minute inputs render `readonly` unless `Editable` is passed (it is not), and
+ * the clock face is driven by pointer angle math over `pointer-events:none` tips. Changing the meridiem is
+ * enough to invert a range, so no clock dragging is needed — 05:00 PM becomes 05:00 AM with one click.
  */
-export async function setTime(page, picker, hour, minute, ampm) {
-  await picker.locator('input').first().click();
-  const panel = page.locator('.ant-picker-dropdown:visible').last();
+export async function setMeridiem(page, root, label, ampm) {
+  await formItem(root, label).locator('.tp-ui-input').first().click();
+
+  // Both pickers stay mounted once opened, so address the one that is actually open.
+  const panel = page.locator('.tp-ui-modal.show');
   await expect(panel).toBeVisible();
 
-  const pick = async (columnIndex, cellText) => {
-    const cell = panel.locator('.ant-picker-time-panel-column').nth(columnIndex)
-      .locator('.ant-picker-time-panel-cell')
-      .filter({ hasText: new RegExp(`^\\s*${escapeRe(cellText)}\\s*$`) }).first();
-    await cell.click();
-    await page.waitForTimeout(60);            // let Blazor re-render between column picks
-  };
+  await panel.locator(ampm.toUpperCase() === 'AM' ? '.tp-ui-am' : '.tp-ui-pm').click();
+  await panel.locator('.tp-ui-ok-btn').click();
+  await expect(panel).toBeHidden({ timeout: 5_000 });
+}
 
-  await pick(0, hour);
-  await pick(1, String(minute).padStart(2, '0'));
-  // AM=0, PM=1 by index — matching on text breaks on the es-CR non-breaking space in "a. m."
-  const meridiem = panel.locator('.ant-picker-time-panel-column').nth(2)
-    .locator('.ant-picker-time-panel-cell').nth(ampm.toUpperCase() === 'AM' ? 0 : 1);
-  await meridiem.click();
+/**
+ * Add one contact to a Proveedor through the Contactos tab.
+ *
+ * Four steps that are easy to get subtly wrong, which is why they live here rather than inline: the
+ * Contactos tab has to be active before `#Contacto-list-add` exists, the contact form is its own
+ * AntDesign `<Modal>` addressed by title (several modals are in the DOM at once), and ContactModal is a
+ * BaseModal with the default `AutoReset=false` — so a successful add does NOT close it. The footer swaps to
+ * "¿Desea agregar otro?" and waits for Sí/No, and skipping that answer leaves the sub-modal covering the
+ * parent's save button.
+ *
+ * Leaves the parent on the Contactos tab, as the raw sequence did.
+ */
+export async function addContact(page, modal, { name, phone }) {
+  await modal.tab(TAB.contactos);
+  await modal.root.locator('#Contacto-list-add').click();
 
-  const ok = panel.locator('.ant-picker-ok button, .ant-btn-primary').first();
-  if (await ok.count()) await ok.click();
-  await expect(panel).toBeHidden({ timeout: 5_000 }).catch(() => {});
+  const contactModal = page.locator('.ant-modal-wrap').filter({
+    has: page.locator('.ant-modal-title', { hasText: /Agregar Contacto/i }),
+  }).first();
+  await expect(contactModal).toBeVisible();
+
+  await fillText(contactModal, 'Nombre', name);
+  await fillText(contactModal, 'Teléfono', phone);
+  await page.locator('#Contacto-modal-save').click();
+
+  const no = page.locator('#Contacto-modal-no');
+  await expect(no).toBeVisible({ timeout: 10_000 });
+  await no.click();
+  await expect(contactModal).toBeHidden({ timeout: 10_000 });
 }
 
 /**
@@ -259,8 +288,9 @@ export async function linkSupplier(root, name) {
   }).first();
   await expect(picker).toBeVisible();
 
+  // The parent modal's wrap can sit above the picker — see clickPastOverlays.
   const selector = picker.locator('.ant-select-selector').first();
-  await selector.click();
+  await clickPastOverlays(selector);
 
   // Pick the dropdown that actually offers this supplier rather than the last visible one: AntDesign
   // leaves earlier dropdowns in the DOM, and a Tipo/Medida select opened moments ago can win .last().
@@ -274,12 +304,11 @@ export async function linkSupplier(root, name) {
   // Mode="multiple" keeps the dropdown open after a pick, and it overlays the picker's own footer —
   // so the OK button is unclickable until the dropdown is toggled shut. Not Escape: that would close
   // the picker and discard the selection.
-  await selector.click();
+  await clickPastOverlays(selector);
   await expect(dropdown).toBeHidden({ timeout: 5_000 });
 
   const ok = picker.getByRole('button', { name: /^\s*Agregar\s*$/ }).first();
-  await expect(ok).toBeVisible();
-  await ok.click();
+  await clickPastOverlays(ok);
   await expect(picker).toBeHidden({ timeout: 10_000 });
 
   // The linker's own table is where the link becomes visible.

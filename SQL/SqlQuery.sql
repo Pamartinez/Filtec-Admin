@@ -1,7 +1,51 @@
-﻿-- ============================================================
--- Filtec Database Setup
--- Includes: Database, Login, Tables, Daily Backup at 8:00 AM
 -- ============================================================
+-- Filtec Database Setup
+-- Includes: Database, Login, Tables, Indexes
+--
+-- DbName is REQUIRED and has no default. Pass it with -v, and use -i rather
+-- than piped stdin:
+--   sqlcmd -S localhost -U sa -P '...' -C -f 65001 -i SqlQuery.sql -v DbName=Filtec
+--
+-- The QA suite gets its own database from this same script, so the schema has
+-- one source of truth and cannot drift between the two:
+--   sqlcmd ... -i SqlQuery.sql -v DbName=Filtec_QA
+--
+-- There is deliberately no ":setvar DbName" default here. sqlcmd gives an
+-- in-script :setvar precedence OVER -v, so a default would silently swallow
+-- -v DbName=Filtec_QA and re-target the primary database instead.
+--
+-- The nightly backup job is NOT here — see SqlBackupJob.sql. It only ever
+-- applies to the primary database, and an IF cannot span the GO batches the
+-- msdb stored procedures need.
+--
+-- NOT re-runnable: CREATE DATABASE has no guard. Run SqlQueryDestroy.sql first
+-- if the database already exists. The index section at the end IS guarded.
+-- ============================================================
+
+-- Abort on the first error rather than ploughing on through 23 CREATE TABLEs.
+--
+-- This line is also what protects against a forgotten -v. On its own, sqlcmd only
+-- *warns* about an undefined variable and carries on with the literal text
+-- "$(DbName)" in place — and that is a perfectly legal database name, so you end
+-- up with a database called $(DbName) rather than an error. With ":on error exit"
+-- set, sqlcmd instead reports "'DbName' scripting variable not defined." and
+-- exits 1 before any batch runs. Verified: exit code 1, no database created.
+:on error exit
+
+-- Defence in depth only — do NOT rely on this for the forgotten--v case. Because
+-- ":on error exit" aborts first, this batch never executes when the variable is
+-- undefined, so the friendlier message below is never actually printed. It still
+-- covers a variable that IS defined but whose value contains a dollar-paren, which
+-- sqlcmd passes through without complaint.
+--
+-- Built with CHAR(36) + CHAR(40) instead of writing those two characters literally:
+-- sqlcmd expands variables in a TEXT pass BEFORE the batch is parsed, and does not
+-- care that the text sits inside a string literal. The literal form made sqlcmd try
+-- to expand it and die with "Syntax error ... near command '%'" — which meant this
+-- script could not run at all from 833ced3 until 2026-07-30. Do not "simplify" it back.
+IF '$(DbName)' LIKE '%' + CHAR(36) + CHAR(40) + '%'
+    THROW 50000, 'DbName looks unexpanded. Re-run with -v DbName=Filtec', 1;
+GO
 
 
 -- ============================================================
@@ -9,15 +53,17 @@
 -- ============================================================
 
 -- Create the database
-CREATE DATABASE Filtec;
+CREATE DATABASE [$(DbName)];
 GO
 
--- Create the login (server level)
-CREATE LOGIN Filtec WITH PASSWORD = 'MyPass@word';
+-- Create the login (server level). Shared by both databases, so it may already
+-- exist when provisioning the second one.
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'Filtec')
+    CREATE LOGIN Filtec WITH PASSWORD = 'MyPass@word';
 GO
 
 -- Switch to the new database
-USE Filtec;
+USE [$(DbName)];
 GO
 
 -- Create the user mapped to the login
@@ -293,79 +339,211 @@ GO
 
 
 -- ============================================================
--- SECTION 3: DAILY AUTO-BACKUP — Every day at 08:00 AM
--- Docker path : /var/opt/mssql/backups/Filtec_YYYYMMDD.bak
--- Windows path: C:\SqlBackups\Filtec_YYYYMMDD.bak
+-- SECTION 2b: INDEXES
+--
+-- Every junction table was a heap with no index at all. Both of their
+-- columns are filtered in both directions, and GetListAsync runs the
+-- sub-table SELECT once per row (ParallelRequestAsync), so loading a list
+-- scanned each link table N times.
+--
+-- Nonclustered only. On the junction tables specifically, no PRIMARY KEY
+-- and no UNIQUE, deliberately: the handlers DELETE every child row and
+-- re-INSERT it inside one transaction (AddRowsAsync), so a uniqueness
+-- constraint would add nothing and a PK would change the physical layout.
+--
+-- Guarded individually so this section can be re-run on its own, or
+-- against a database that already has some of them. Unqualified table
+-- names per the no-dbo rule in .github/CODE_STANDARDS.md.
+--
+-- ------------------------------------------------------------
+-- CONSTRAINTS IN C#. PERFORMANCE IN SQL.
+--
+-- Every index in this file exists for speed, never to enforce a rule.
+-- Uniqueness -- supplier/material/packing/product/formula/presentacion
+-- names, UserName, cedula, one ausencia per employee per date -- is
+-- enforced ONLY in the service layer: BaseService.DuplicateNameAsync and
+-- EmpleadosService. Decided 2026-08-03.
+--
+-- A SECTION 2c used to add UNIQUE indexes underneath those checks as a
+-- backstop. It was removed: the app is single-user (doc/39 §15.9), so the
+-- race it guarded cannot happen, and duplicating one rule across two
+-- layers meant two places to read and keep in step.
+--
+-- So do NOT add a UNIQUE index here to "back up" a service check. If a
+-- uniqueness rule needs to change, it changes in C# and nowhere else.
 -- ============================================================
 
-USE msdb;
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Materials_SearchTags_MaterialId'
+                 AND object_id = OBJECT_ID('Materials_SearchTags'))
+    CREATE INDEX IX_Materials_SearchTags_MaterialId
+        ON Materials_SearchTags (MaterialId, SearchTagId);
 GO
 
--- Remove existing job if it already exists (for re-runs)
-IF EXISTS (
-    SELECT 1 FROM msdb.dbo.sysjobs WHERE name = N'Filtec_DailyBackup'
-)
-BEGIN
-    EXEC msdb.dbo.sp_delete_job @job_name = N'Filtec_DailyBackup';
-END
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Materials_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Materials_SearchTags'))
+    CREATE INDEX IX_Materials_SearchTags_SearchTagId
+        ON Materials_SearchTags (SearchTagId, MaterialId);
 GO
 
--- Create the job
-EXEC msdb.dbo.sp_add_job
-    @job_name              = N'Filtec_DailyBackup',
-    @enabled               = 1,
-    @description           = N'Daily full backup of Filtec at 08:00 AM. Docker: /var/opt/mssql/backups/ | Windows: C:\SqlBackups\',
-    @notify_level_eventlog = 2;  -- Log on failure
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Materials_Suppliers_MaterialId'
+                 AND object_id = OBJECT_ID('Materials_Suppliers'))
+    CREATE INDEX IX_Materials_Suppliers_MaterialId
+        ON Materials_Suppliers (MaterialId, SupplierId);
 GO
 
--- Add the backup step
-EXEC msdb.dbo.sp_add_jobstep
-    @job_name          = N'Filtec_DailyBackup',
-    @step_name         = N'BackupFiltecDB',
-    @step_id           = 1,
-    @subsystem         = N'TSQL',
-    @command           = N'
-DECLARE @BackupPath NVARCHAR(500);
-SET @BackupPath = N''/var/opt/mssql/backups/Filtec_''
-    + CONVERT(NVARCHAR(8), GETDATE(), 112)   -- YYYYMMDD
-    + N''.bak'';
-
-BACKUP DATABASE [Filtec]
-TO DISK = @BackupPath
-WITH
-    FORMAT,
-    INIT,
-    NAME        = N''Filtec Full Backup'',
-    COMPRESSION,
-    STATS       = 10;
-',
-    @on_success_action = 1,  -- Quit with success
-    @on_fail_action    = 2;  -- Quit with failure
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Materials_Suppliers_SupplierId'
+                 AND object_id = OBJECT_ID('Materials_Suppliers'))
+    CREATE INDEX IX_Materials_Suppliers_SupplierId
+        ON Materials_Suppliers (SupplierId, MaterialId);
 GO
 
--- Create the daily schedule at 08:00 AM
-EXEC msdb.dbo.sp_add_schedule
-    @schedule_name     = N'DailyAt8AM',
-    @freq_type         = 4,       -- Daily
-    @freq_interval     = 1,       -- Every 1 day
-    @active_start_time = 080000;  -- 08:00:00 AM
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Suppliers_SearchTags_SupplierId'
+                 AND object_id = OBJECT_ID('Suppliers_SearchTags'))
+    CREATE INDEX IX_Suppliers_SearchTags_SupplierId
+        ON Suppliers_SearchTags (SupplierId, SearchTagId);
 GO
 
--- Attach the schedule to the job
-EXEC msdb.dbo.sp_attach_schedule
-    @job_name      = N'Filtec_DailyBackup',
-    @schedule_name = N'DailyAt8AM';
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Suppliers_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Suppliers_SearchTags'))
+    CREATE INDEX IX_Suppliers_SearchTags_SearchTagId
+        ON Suppliers_SearchTags (SearchTagId, SupplierId);
 GO
 
--- Assign job to the local server
-EXEC msdb.dbo.sp_add_jobserver
-    @job_name    = N'Filtec_DailyBackup',
-    @server_name = N'(local)';
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Formulas_SearchTags_FormulaId'
+                 AND object_id = OBJECT_ID('Formulas_SearchTags'))
+    CREATE INDEX IX_Formulas_SearchTags_FormulaId
+        ON Formulas_SearchTags (FormulaId, SearchTagId);
 GO
 
--- ============================================================
--- Done! The job "Filtec_DailyBackup" will run every day at
--- 08:00 AM and save to:
---   Docker path : /var/opt/mssql/backups/Filtec_YYYYMMDD.bak
---   Windows path: C:\SqlBackups\Filtec_YYYYMMDD.bak
--- ============================================================
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Formulas_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Formulas_SearchTags'))
+    CREATE INDEX IX_Formulas_SearchTags_SearchTagId
+        ON Formulas_SearchTags (SearchTagId, FormulaId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Products_Suppliers_ProductId'
+                 AND object_id = OBJECT_ID('Products_Suppliers'))
+    CREATE INDEX IX_Products_Suppliers_ProductId
+        ON Products_Suppliers (ProductId, SupplierId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Products_Suppliers_SupplierId'
+                 AND object_id = OBJECT_ID('Products_Suppliers'))
+    CREATE INDEX IX_Products_Suppliers_SupplierId
+        ON Products_Suppliers (SupplierId, ProductId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Products_SearchTags_ProductId'
+                 AND object_id = OBJECT_ID('Products_SearchTags'))
+    CREATE INDEX IX_Products_SearchTags_ProductId
+        ON Products_SearchTags (ProductId, SearchTagId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Products_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Products_SearchTags'))
+    CREATE INDEX IX_Products_SearchTags_SearchTagId
+        ON Products_SearchTags (SearchTagId, ProductId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Packings_Suppliers_PackingId'
+                 AND object_id = OBJECT_ID('Packings_Suppliers'))
+    CREATE INDEX IX_Packings_Suppliers_PackingId
+        ON Packings_Suppliers (PackingId, SupplierId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Packings_Suppliers_SupplierId'
+                 AND object_id = OBJECT_ID('Packings_Suppliers'))
+    CREATE INDEX IX_Packings_Suppliers_SupplierId
+        ON Packings_Suppliers (SupplierId, PackingId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Packings_SearchTags_PackingId'
+                 AND object_id = OBJECT_ID('Packings_SearchTags'))
+    CREATE INDEX IX_Packings_SearchTags_PackingId
+        ON Packings_SearchTags (PackingId, SearchTagId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Packings_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Packings_SearchTags'))
+    CREATE INDEX IX_Packings_SearchTags_SearchTagId
+        ON Packings_SearchTags (SearchTagId, PackingId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Presentaciones_SearchTags_PresentacionId'
+                 AND object_id = OBJECT_ID('Presentaciones_SearchTags'))
+    CREATE INDEX IX_Presentaciones_SearchTags_PresentacionId
+        ON Presentaciones_SearchTags (PresentacionId, SearchTagId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Presentaciones_SearchTags_SearchTagId'
+                 AND object_id = OBJECT_ID('Presentaciones_SearchTags'))
+    CREATE INDEX IX_Presentaciones_SearchTags_SearchTagId
+        ON Presentaciones_SearchTags (SearchTagId, PresentacionId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Formulas_Materials_FormulaId'
+                 AND object_id = OBJECT_ID('Formulas_Materials'))
+    CREATE INDEX IX_Formulas_Materials_FormulaId
+        ON Formulas_Materials (FormulaId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Formulas_Materials_MaterialId'
+                 AND object_id = OBJECT_ID('Formulas_Materials'))
+    CREATE INDEX IX_Formulas_Materials_MaterialId
+        ON Formulas_Materials (MaterialId, FormulaId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Suppliers_Contact_SupplierId'
+                 AND object_id = OBJECT_ID('Suppliers_Contact'))
+    CREATE INDEX IX_Suppliers_Contact_SupplierId
+        ON Suppliers_Contact (SupplierId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Products_Discounts_ProductId'
+                 AND object_id = OBJECT_ID('Products_Discounts'))
+    CREATE INDEX IX_Products_Discounts_ProductId
+        ON Products_Discounts (ProductId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Presentaciones_Discounts_PresentacionId'
+                 AND object_id = OBJECT_ID('Presentaciones_Discounts'))
+    CREATE INDEX IX_Presentaciones_Discounts_PresentacionId
+        ON Presentaciones_Discounts (PresentacionId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Presentaciones_FormulaId'
+                 AND object_id = OBJECT_ID('Presentaciones'))
+    CREATE INDEX IX_Presentaciones_FormulaId
+        ON Presentaciones (FormulaId);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = 'IX_Presentaciones_PackingId'
+                 AND object_id = OBJECT_ID('Presentaciones'))
+    CREATE INDEX IX_Presentaciones_PackingId
+        ON Presentaciones (PackingId);
+GO

@@ -31,6 +31,13 @@ WHERE Id = @Id;";
     internal override string SqlDelete => "DELETE FROM UserAccounts WHERE Id = @Id;";
     internal override string SqlDeleteSubQueries { get; }
 
+    // No guards and no tags. IUserAccountsHandler does not declare ISaveGuardHandler: an account is
+    // created, edited and removed only through EmpleadosService, alongside its employee.
+    internal override string SqlCanAddUpdate => "";
+    internal override string SqlCanBeDeleted => "";
+    internal override string SqlGetAllTags => "";
+    internal override string SqlGetAllFilterByTags => "";
+
     private const string SqlSelectByEmployee = "SELECT * FROM UserAccounts WHERE EmployeeId = @EmployeeId;";
     // UPPER on both sides rather than a bare `=`, so the comparison does not depend on the column's
     // collation: a case-sensitive one made login behave differently here than on the JSON backend.

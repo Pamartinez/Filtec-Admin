@@ -2,6 +2,15 @@
 
 Identified during the third audit pass (2026-05-22). Split into **bugs** (wrong behavior today) and **design improvements** (correctness/consistency).
 
+> **Re-audited against the code on 2026-07-30, and again on 2026-08-03: every numbered item is closed and
+> nothing remains.** Five items were already fixed but still written as open, which is worse than
+> an empty backlog: each costs a real investigation before you discover there is nothing to do. Anything
+> closed here states *how* it was verified — if that evidence is missing, the entry has not been checked.
+>
+> Several items concerned `Filtec.Data.Json`, **deleted on 2026-07-30**. Those are marked closed-by-removal
+> rather than fixed, and the tests that pinned them (`JsonHandlerTests`) went with it. The distinction
+> matters: a defect that was deleted rather than fixed can return with the pattern, not just with the file.
+
 ---
 
 ## Bugs — Fix First
@@ -43,114 +52,61 @@ record's tags…"*. That test was verified against the **unfixed** component fir
 
 ---
 
-### 1. `CanByDeleted` logic inverted — `MaterialsHandler.cs` (JSON)
+### 1. `CanByDeleted` logic inverted — `MaterialsHandler.cs` (JSON) — ✅ CLOSED by removal 2026-07-30
 
-**File:** `src/Filtec.Data.Json/MaterialsHandler.cs`
+The file is gone with `Filtec.Data.Json`. The equivalent SQL guard is
+`MaterialsHandler.SqlCanBeDeleted` → `Formulas_Materials`, verified by `qa/specs/materiales.spec.mjs` in
+both directions.
 
-```csharp
-// ❌ Current — returns true when material IS used (cannot be deleted)
-var results = formulasHandler.GetList().Any(p => p.Materials.Any(f => f.MaterialId == materialId));
-return results;
-
-// ✅ Fix
-return !results;
-```
+**The lesson outlived the file.** An intermediate revision of the save-guard refactor inverted this a
+second time, in the opposite direction, by giving `CanAddUpdateAsync` and `CanBeDeletedAsync` opposite
+conventions behind identical `Can…` names. That is why "`true` = permitted, everywhere, never negate" is
+now a written rule in `.github/CODE_STANDARDS.md` rather than a convention.
 
 ---
 
-### 2. `Handler.Update()` crashes when item not found — `Handler.cs` (JSON)
+### 2. `Handler.Update()` crashes when item not found — `Handler.cs` (JSON) — ✅ CLOSED by removal
 
-**File:** `src/Filtec.Data.Json/Handlers/Handler.cs`
-
-`FindIndex` returns -1 when the item does not exist. `Repo[-1]` throws `IndexOutOfRangeException`.
-
-```csharp
-// ❌ Current
-var index = Repo.FindIndex(p => p.Id == item.Id);
-Repo[index] = item;
-
-// ✅ Fix
-var index = Repo.FindIndex(p => p.Id == item.Id);
-if (index < 0) return false;
-Repo[index] = item;
-```
+Was fixed with an `if (index < 0) return false;` guard and a test, then removed entirely with the backend.
+SQL never had the defect: an `UPDATE` that matches nothing affects 0 rows and reports `false`.
 
 ---
 
-### 3. `LogicalIdNumber` reassigned on every Update — `MaterialsHandler.cs` + `ProductsHandler.cs` (JSON)
+### 3. `LogicalIdNumber` reassigned on every Update — ✅ MOOT (never assigned by any handler)
 
-**Files:** `src/Filtec.Data.Json/MaterialsHandler.cs`, `src/Filtec.Data.Json/ProductsHandler.cs`
-
-Every `Update()` call generates a new `LogicalIdNumber` (max+1), breaking the stable logical ID. Should only be assigned once during `Add`.
-
-```csharp
-// ❌ Current — runs on Update too
-public override bool Update(Material item)
-{
-    item.LogicalIdNumber = GetList().Max(p => p.LogicalIdNumber) + 1;
-    return base.Update(item);
-}
-
-// ✅ Fix — move to Add only, remove from Update
-public override bool Add(Material item)
-{
-    item.LogicalIdNumber = (GetList().Max(p => (int?)p.LogicalIdNumber) ?? 0) + 1;
-    return base.Add(item);
-}
-
-public override bool Update(Material item) => base.Update(item);
-```
-
-Same fix applies to `ProductsHandler`.
-
-> Note: SQL handler is not affected — `SqlUpdate` does not include `LogicalIdNumber`.
+The assignment was gone before the JSON project was deleted, and no SQL handler ever wrote it. The property
+survives on `Material`, `Packing`, `Product` and `Supplier`, is carried through the modals
+(`_editing?.LogicalIdNumber ?? 0`) and is read by `ExportService` as a spreadsheet column — a display and
+export concern, not handler state.
 
 ---
 
-### 4. Null dereference in `Get()` — `ProductosService.cs` + `FormulasService.cs`
+### 4. Null dereference in `Get()` — ✅ FIXED
 
-**Files:** `src/Filtec.Services/ProductosService.cs`, `src/Filtec.Services/FormulasService.cs`
+**Files:** `src/Filtec.Services/ProductosService.cs:16`, `src/Filtec.Services/FormulasService.cs`
 
-`Handler.Get(id)` returns `null` when the id does not exist. Calling methods on the result without a null check crashes.
-
-```csharp
-// ❌ ProductosService — crashes if id not found
-var item = Handler.Get(id);
-item.SetCalculatePrices();
-
-// ✅ Fix
-var item = Handler.Get(id);
-if (item == null) return null;
-item.SetCalculatePrices();
-```
-
-```csharp
-// ❌ FormulasService — crashes if id not found
-var recipe = base.Get(id);
-SetMoreInformation(recipe, cache, products);
-
-// ✅ Fix
-var recipe = base.Get(id);
-if (recipe == null) return null;
-SetMoreInformation(recipe, cache, products);
-```
+`ProductosService` uses `item?.SetCalculatePrices()`; `FormulasService.GetAsync` returns early on
+`if (item is null)`. Both are covered by a "not found returns null" fact in their test classes.
 
 ---
 
-### 5. `SearchTagsHandler.SqlAdd` missing timestamp columns
+### 5. `SearchTagsHandler.SqlAdd` missing timestamp columns — ✅ FIXED 2026-07-30
 
 **File:** `src/Filtec.Data.Sql/SearchTagsHandler.cs`
 
-`SearchTag` extends `BaseItem` which has `CreateDateTime` and `UpdateDateTime`, but `SqlAdd` omits them — timestamps are never saved.
-
 ```sql
--- ❌ Current
-INSERT INTO SearchTags (Id, Name) VALUES (@Id, @Name)
-
--- ✅ Fix
-INSERT INTO SearchTags (Id, Name, CreateDateTime, UpdateDateTime)
-VALUES (@Id, @Name, @CreateDateTime, @UpdateDateTime)
+INSERT INTO SearchTags (Id,Name,CreateDateTime,UpdateDateTime) VALUES (@Id,@Name,@CreateDateTime,@UpdateDateTime)
 ```
+
+The original entry said "timestamps are never saved", which was not quite the failure. Both columns carry
+`DEFAULT GETUTCDATE()`, so the INSERT succeeded and the row got a value — just the **server** clock,
+while `Handler.AddAsync` had already stamped the object with the **app** clock. So the stored row and the
+instance handed back to the UI disagreed, this was the only handler that did that, its own `SqlUpdate`
+already persisted `UpdateDateTime`, and the JSON backend kept the app value — a backend divergence that a
+`DataSource` flip would surface.
+
+Also dropped `Id = @Id` from that `SqlUpdate`'s SET list: assigning a primary key to itself is a no-op that
+reads like an intent to allow re-keying.
 
 ---
 
@@ -163,9 +119,9 @@ The table name was corrected earlier, but two link tables were still missing: `P
 a presentación raised an FK violation that `ExecuteTransactionAsync` swallowed into a bare
 "Error al eliminar el registro."
 
-All six link tables are now listed. `src/Filtec.Data.Json/SearchTagsHandler` overrides `Remove` to do the
-same scrub, since the JSON store has no FKs and instead kept dangling ids in `SearchTagsIds`. Guarded by
-`qa/specs/searchtags.spec.mjs`.
+All six link tables are now listed. Guarded by `qa/specs/searchtags.spec.mjs`. The JSON handler used to
+need a hand-written equivalent, because that store had no FKs and instead kept dangling ids in
+`SearchTagsIds`; that went with the backend.
 
 ---
 
@@ -187,93 +143,48 @@ all. Now every referencing row goes first, `Packings_Suppliers` included.
 
 ## Design Improvements
 
-### 8. `IBaseService.Get()` should return `T?`
+### 8. `IBaseService.Get()` should return `T?` — ✅ FIXED
 
 **File:** `src/Filtec.Services.Interface/BaseServices/IBaseService.cs`
 
-Interface declares `T Get(Guid id)` (non-nullable) but the handler implementation returns `T?`. Callers assume the return is never null — a contract lie that hides bugs.
-
-```csharp
-// ❌ Current
-T Get(Guid id);
-
-// ✅ Fix
-T? Get(Guid id);
-```
+`Task<T?> GetAsync(Guid id)`. The sync `Get` this entry described no longer exists — the whole sync surface
+went with item 12.
 
 ---
 
-### 9. `SuppliersHandler.Add()` timestamp logic inverted — JSON handler
+### 9. `SuppliersHandler.Add()` timestamp logic inverted — JSON handler — ✅ CLOSED by removal
 
-**File:** `src/Filtec.Data.Json/SuppliersHandler.cs`
-
-When adding a brand-new supplier, all contacts are new (`IsUpdate = false`). The current `if (c.IsUpdate)` condition means timestamps are **never set** on Add. The SQL handler correctly uses `c.IsUpdate ? c.CreateDateTime : date`.
-
-```csharp
-// ❌ Current — condition is backwards for Add
-public override bool Add(Supplier item)
-{
-    item.SupplierContact.ForEach(c =>
-    {
-        if (c.IsUpdate)
-            c.CreateDateTime = c.UpdateDateTime = DateTime.UtcNow;
-    });
-    return base.Add(item);
-}
-
-// ✅ Fix
-public override bool Add(Supplier item)
-{
-    item.SupplierContact.ForEach(c =>
-    {
-        if (!c.IsUpdate)
-            c.CreateDateTime = c.UpdateDateTime = DateTime.UtcNow;
-    });
-    return base.Add(item);
-}
-```
+Was fixed (stamp every contact on Add; backfill one added mid-edit on Update) with two tests, then removed
+with the backend. The SQL handler stamps contacts in `AddRowsAsync` using
+`c.IsUpdate ? c.CreateDateTime : date`, which was always correct.
 
 ---
 
-### 10. CS9107 warning — `handler` captured twice in service constructors
+### 10. CS9107 warning — `handler` captured twice in service constructors — ✅ FIXED
 
 **Files:** `src/Filtec.Services/SuppliersServices.cs`, `src/Filtec.Services/SearchTagsServices.cs`
 
-The primary constructor parameter `handler` is both passed to the base class and stored as a field by the compiler, triggering CS9107. Use the base class `Handler` property instead of re-capturing the parameter.
-
-```csharp
-// ❌ Current — handler captured twice
-internal class SuppliersServices(ISuppliersHandler handler)
-    : BaseServiceWitTags<Supplier, ISuppliersHandler>(handler), ISuppliersServices
-{
-    public List<Supplier> GetByIds(List<Guid> ids)
-        => !ids.Any() ? [] : handler.GetByIds(ids);  // references the parameter
-}
-
-// ✅ Fix — use Handler (base property) instead
-public List<Supplier> GetByIds(List<Guid> ids)
-    => !ids.Any() ? [] : Handler.GetByIds(ids);
-```
+Both use the base `Handler` property. `dotnet build Formula.Calculator.slnx --no-incremental` reports
+**0 warnings**, which is the check — CS9107 is not suppressed anywhere.
 
 ---
 
-### 11. `dbo.` prefix in `ProductsHandler.SqlGetMaterialsSuppliers`
+### 11. `dbo.` prefix in `ProductsHandler.SqlGetProductsSuppliers` — ✅ FIXED
 
-**File:** `src/Filtec.Data.Sql/ProductsHandler.cs`
+**File:** `src/Filtec.Data.Sql/ProductsHandler.cs:93`
 
-Hard-coded `dbo.` schema prefix breaks PostgreSQL (which uses `public` schema by default).
+`git grep "dbo\." -- src` returns nothing; the rule is recorded in `.github/CODE_STANDARDS.md` under SQL
+Rules, with `msdb.dbo.sp_*` in the job scripts as the one exception.
 
-```sql
--- ❌ Current
-SELECT p.LogicalIdNumber, s.Name FROM dbo.Products AS p
-INNER JOIN dbo.Products_Suppliers AS ps ON p.Id = ps.ProductId
-INNER JOIN dbo.Suppliers AS s ON ps.SupplierId = s.Id
+**Also fixed:** the const inside `ProductsHandler` was named `SqlGetMaterialsSuppliers` while selecting
+from `Products`, colliding by name with the real one in `MaterialsHandler`. It is `SqlGetProductsSuppliers`
+now (`ProductsHandler.cs:93`).
 
--- ✅ Fix — remove dbo. prefix (matches all other SQL in the project)
-SELECT p.LogicalIdNumber, s.Name FROM Products AS p
-INNER JOIN Products_Suppliers AS ps ON p.Id = ps.ProductId
-INNER JOIN Suppliers AS s ON ps.SupplierId = s.Id
-```
+**Re-verified 2026-08-03 — the rename is done, and the Summary below used to deny it.** The one
+surviving `SqlGetMaterialsSuppliers` is in `MaterialsHandler.cs:98`, which genuinely does select
+materials with their suppliers, so that name is correct and must not be "fixed". Check with
+`git grep -n SqlGetMaterialsSuppliers -- src`: one hit, in `MaterialsHandler`. This entry is fully
+closed; nothing is owed.
 
 ---
 
@@ -309,52 +220,56 @@ Playwright pass against the JSON data source.
 
 ---
 
-### 13. `NpgsqlDbContext` is implemented but never registered
-
-**Priority: Low** — `src/Filtec.Data.Sql/Database/NpgsqlDbContext.cs` implements `IDbContext`, but `Dependency/ServicesRegistry.cs:21` only ever registers `SqlClientDbContext`:
-
-```csharp
-services.AddSingleton<IDbContext, SqlClientDbContext>();   // Npgsql variant never wired
-```
-
-So PostgreSQL support is **unreachable at runtime today**.
-
-**The "drop it" path is now partly taken:** `SQL/SqlCreateDB.postgresql.sql` and `SQL/SqlQuery.postgresql.sql` are deleted, along with their `Formula.Calculator.slnx` entries and the `doc/24-solution-structure.md` listing. PostgreSQL is explicitly out of scope.
-
-Still to remove to finish the job: `NpgsqlDbContext.cs`, the `Npgsql` package reference, and the `PostgreSqlConnection` setting in `appsettings.json`.
-
----
-
 ### 14. Authentication — what's actually left
 
 **Priority: High before production.** `26-authentication.md` was deleted because it described a design that was never built (ASP.NET Core Identity, 4 seeded roles, credentials in AWS SSM Parameter Store). What exists instead is custom cookie auth: `AccountEndpoints`, `LoginModal`, `UserAccount`, and `AccessPolicy` — now enforced in the service layer. See `doc/39-app-behavior-map.md` §16 for the full doc-vs-code diff.
 
 The genuinely open items, preserved here so they aren't lost with that doc:
 
-- **Passwords are stored in plaintext.** `UserAccounts.Password` is `NVARCHAR(50)` in `SQL/SqlQuery.sql` — too short for any real hash (bcrypt needs 60, PBKDF2-base64 more), so adding hashing means widening the column too.
+- ~~**Passwords are stored in plaintext.**~~ — **DECIDED, not open.** Plaintext is accepted for this
+  product; do not raise hashing as a defect again. `UserAccounts.Password` stays `NVARCHAR(50)`.
 - **No CSRF protection on login.** Worth reading alongside the two antiforgery mechanisms already in play — `[ValidateAntiForgeryToken]` on controllers vs Minimal API auto-validation on `[FromForm]` binding.
 - **`AllowedHosts` is `"*"`** in `appsettings.json` — a deployment decision, not a code one.
-- **No `UNIQUE` on `UserAccounts.UserName`** in either backend. Both currently fail *closed* rather than picking a winner — SQL uses `QuerySingleOrDefaultAsync` (`src/Filtec.Data.Sql/UserAccountsHandler.cs:48`), which throws when two rows match, and the JSON handler takes 2 and returns `null` unless exactly one matched (`src/Filtec.Data.Json/UserAccountsHandler.cs:20-28`). Safe, but the failure mode is an exception or a silent "bad credentials" rather than a clear error, so the constraint still belongs in the schema.
+- ~~**No `UNIQUE` on `UserAccounts.UserName`**~~ — **not owed, but the reason changed on 2026-08-03.**
+  This was first closed by pointing at `UX_UserAccounts_UserName` in `SQL/SqlQuery.sql`. That index no
+  longer exists: all of SECTION 2c was dropped in favour of *constraints in C#, performance in SQL*
+  (`doc/40-sql-server-docker.md`). What closes it now is the service check in `EmpleadosService` plus
+  login failing closed — `QuerySingleOrDefaultAsync` (`src/Filtec.Data.Sql/UserAccountsHandler.cs`)
+  throws when two rows match rather than signing in as one of them. Deliberately **not** a schema
+  constraint; do not re-add one.
 
 ---
 
 ## Summary
 
-| # | File | Type | Priority |
-|---|------|------|----------|
-| 1 | `MaterialsHandler.cs` (JSON) | Bug — inverted logic | High |
-| 2 | `Handler.cs` (JSON) | Bug — crash on Update | High |
-| 3 | `MaterialsHandler/ProductsHandler.cs` (JSON) | Bug — data corruption | High |
-| 4 | `ProductosService/FormulasService.cs` | Bug — null crash | High |
-| 5 | `SearchTagsHandler.cs` (SQL) | Bug — data loss | High |
-| 6 | `SearchTagsHandler.cs` (SQL) | Bug — orphan rows | High |
-| 7 | `SuppliersHandler.cs` (SQL) | Bug — orphan rows | High |
-| 8 | `IBaseService.cs` | Design — null contract | Medium |
-| 9 | `SuppliersHandler.cs` (JSON) | Bug — timestamps never set | Medium |
-| 10 | `SuppliersServices/SearchTagsServices.cs` | Design — CS9107 warning | Low |
-| 11 | `ProductsHandler.cs` (SQL) | Bug — PostgreSQL compat | Low (SQL Server only) |
-| 12 | `IBaseService.cs` + 4 projects | Design — dead sync API surface | Medium |
-| 13 | `NpgsqlDbContext.cs` | Design — implemented but never DI-registered | Low |
+Every numbered item is closed. **Read the entry, not just the row** — several closed because the code moved
+out from under them rather than by the fix as written, and #5 and #11 closed with a *different diagnosis*
+than the one originally recorded.
+
+| # | File | Type | Status |
+|---|------|------|--------|
+| 0 | `TagSelector.razor` | Bug — stale tags across records | ✅ Fixed 2026-07-27 |
+| 1 | `MaterialsHandler.cs` (JSON) | Bug — inverted logic | ✅ Closed by removal 2026-07-30 |
+| 2 | `Handler.cs` (JSON) | Bug — crash on Update | ✅ Closed by removal (fixed first) |
+| 3 | `MaterialsHandler/ProductsHandler.cs` (JSON) | Bug — data corruption | ✅ Moot — no handler assigns `LogicalIdNumber` |
+| 4 | `ProductosService/FormulasService.cs` | Bug — null crash | ✅ Fixed — `?.` and early return |
+| 5 | `SearchTagsHandler.cs` (SQL) | Bug — **app vs server clock**, not data loss | ✅ Fixed 2026-07-30 |
+| 6 | `SearchTagsHandler.cs` (SQL) | Bug — orphan rows | ✅ Fixed |
+| 7 | `SuppliersHandler.cs` (SQL) | Bug — orphan rows | ✅ Fixed — the fix proposed here would have been worse |
+| 8 | `IBaseService.cs` | Design — null contract | ✅ Fixed — `Task<T?> GetAsync` |
+| 9 | `SuppliersHandler.cs` (JSON) | Bug — timestamps never set | ✅ Closed by removal (fixed first) |
+| 10 | `SuppliersServices/SearchTagsServices.cs` | Design — CS9107 | ✅ Fixed — build is 0 warnings |
+| 11 | `ProductsHandler.cs` (SQL) | Design — `dbo.` prefix | ✅ Prefix gone **and** const renamed |
+| 12 | `IBaseService.cs` + 4 projects | Design — dead sync API surface | ✅ Done |
+| 14 | auth | Status note, not a bug | Open by decision — see the entry |
+
+**Still genuinely open: nothing.** The last entry standing here was #11's const rename, and re-checking
+the code on 2026-08-03 showed it had already been done — the backlog had been advertising a fix that was
+in the tree, which is the exact failure this file's header warns about. If you are looking for remaining
+work, this document is not where it is; see `doc/00-progress.md`.
+
+The JSON `Repo` thread-safety item that stood here was closed on 2026-07-30 by deleting the backend (§E),
+not by fixing it.
 
 ---
 
@@ -368,10 +283,10 @@ These areas have not been audited. Each could surface additional bugs or migrati
 
 **`ToRoundUp` always ceiling-rounds — intentional by design.** Every price is always rounded up (never down). This is a deliberate business decision so the company never loses money on rounding. Do not change this to `Math.Round`.
 
-**Remaining cleanup (cosmetic only):**
-- Dead variable `priceValue` + stray `;` on line 31–32 — remove
-- Redundant `ganancia != 0` branch — both paths produce the same result mathematically
-- `discount.Discount.ToType<double>()` — `Discount` is already `double`; replace with `discount.Discount` directly
+**Cleanup — ✅ all done.** The dead `priceValue` variable, the redundant `ganancia != 0` branch and the
+pointless `discount.Discount.ToType<double>()` are all gone; `FormulaHelper.cs` is 0 warnings and the
+`ganancia` branch that remains (`price * (1 + ganancia)` vs `price + ganancia`) is the real
+percentage-vs-neto distinction, not redundancy.
 
 **What to verify:**
 - Revenue calculation: flat vs percentage (`IsProfitPercentage`) branch ✅
@@ -384,14 +299,20 @@ These areas have not been audited. Each could surface additional bugs or migrati
 
 ---
 
-### B. SQL Handler Base Class (`Handler.cs` — SQL side)
+### B. SQL Handler Base Class (`Handler.cs` — SQL side) — ✅ AUDITED 2026-07-30
 
-**Priority: Medium** — the JSON handler base was audited and had a `FindIndex -1` bug. The SQL base class (`Execute`, `ExecuteTransaction`, `GetDetails`) has not been read.
+All three questions now have answers, and the class was rewritten in the save-guard refactor
+(`doc/27-service-layer.md`):
 
-**What to verify:**
-- `ExecuteTransaction` rollback path — does it call `transaction.Rollback()` or rely on `using` + exception?
-- `GetDetails` — is it called after multi-row `SqlSelectSingle` queries for all entity types?
-- `Execute` error handling — does it swallow exceptions or rethrow?
+- **`ExecuteTransactionAsync` rollback** — explicit `await transaction.RollbackAsync()` in the `catch`,
+  then `return false`. Writes report failure rather than throwing, because the `bool` becomes a failed
+  `ServiceResult` the UI already surfaces. `.github/CODE_STANDARDS.md` forbids calling
+  `transaction.Rollback()` from inside the delegate — `throw` to trigger it.
+- **Child-row loading** — `EnrichAsync` is the single hook, called from BOTH `GetListAsync()` and
+  `GetListAsync(tags)`. It used to be done in per-handler `GetListAsync` overrides only, so a tag-filtered
+  list returned empty child collections and saving such an item destroyed its real rows.
+- **`ExecuteAsync` error handling** — logs and **rethrows**. It used to swallow and return `default`, which
+  made a failed query indistinguishable from an empty table.
 
 ---
 
@@ -405,23 +326,27 @@ below 1 while the spec said `> 0`. The Blazor implementation uses `> 0`.
 
 ---
 
-### D. Dependency Injection Registry
+### D. Dependency Injection Registry — ✅ AUDITED 2026-07-30
 
-**Priority: Medium** — `RegistryHandlers()` and `RegistryServices()` wire the entire app. If a handler or service is missing, the app crashes at startup with a hard-to-diagnose DI exception.
-
-**What to verify:**
-- Every `IHandler` and `IService` has a registration
-- SQL vs JSON data-source switch is complete — both branches register all the same interfaces
-- `IHistoryHandler` registration (planned addition per doc/27) is not forgotten
-- Singleton vs Scoped vs Transient lifetimes are correct
+- **Registrations complete in both branches** — 10 handlers per data source, same 10 interfaces
+  (`Filtec.Data.Sql/Dependency/ServicesRegistry.cs:24-33`,
+  `Filtec.Data.Json/Dependency/ServicesRegistry.cs:19-28`).
+- **Lifetimes** — handlers `Singleton`, services `Scoped`. Scoped-depends-on-singleton is the allowed
+  direction; the reverse would capture a scope.
+- **Cycles** — the reason the save guards are one read per handler rather than a composition of other
+  handlers. Three JSON handlers inject `ISuppliersHandler`, so a Suppliers guard built from them would be
+  three fatal singleton cycles. Verified by starting the app on `DataSource: "Json"`, where Development
+  enables `ValidateOnBuild` and therefore validates the whole container: reaches "Application started".
 
 ---
 
-### E. JSON Handler Base Classes (`HandlerWitTags<T>`)
+### E. JSON Handler Base Classes — ✅ CLOSED by deleting the backend (2026-07-30)
 
-**Priority: Low** — `GetList(List<Guid> tags)` in the JSON base was not read. If the tag-filter logic is wrong there, every tag-filtered list view returns wrong results across all entities in the JSON (dev) data source.
+`Filtec.Data.Json` no longer exists, so all three questions are moot. Recorded because one of them was a
+real defect that this closed rather than fixed:
 
-**What to verify:**
-- `GetList(List<Guid> tags)` filters by tag correctly
-- `GetAllTags()` returns distinct IDs, not duplicates
-- Thread safety of the in-memory `Repo` list (multiple concurrent SignalR circuits in Blazor Server will share the singleton JSON handler)
+- **`Repo` thread safety** — every JSON handler was a singleton holding a mutable `List<T>` shared across
+  every SignalR circuit, with no lock around the read-modify-`Save()` sequence. Two concurrent writers
+  could interleave and lose a record, or tear a `File.WriteAllText`. SQL was never affected: it holds no
+  state between calls.
+- `GetList(List<Guid> tags)` and `GetAllTags()` were both correct when audited.

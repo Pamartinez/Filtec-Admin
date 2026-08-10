@@ -1,16 +1,16 @@
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text.Json.Serialization;
 using Filtec.Models.BaseItems;
 
 namespace Filtec.Models;
 
 /// <summary>
-/// A person in the organization. <see cref="BaseItem.Name"/> holds the composed full
-/// name (set on save) so the shared table/export/delete plumbing works unchanged.
 /// An employee may optionally have a linked <see cref="UserAccount"/> (1:1).
 /// </summary>
 public class Employee : BaseItem
 {
+    public override string Name => string.Join(' ',
+        new[] { FirstName, LastName, SecondLastName }
+            .Where(p => !string.IsNullOrWhiteSpace(p)));
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string? SecondLastName { get; set; }
@@ -42,13 +42,7 @@ public class Employee : BaseItem
     /// Populated on read; never persisted with the employee row.
     /// </summary>
     [NotMapped]
-    [JsonIgnore]
     public UserAccount? Account { get; set; }
 
-    /// <summary>Composes and stores <see cref="BaseItem.Name"/> from the name parts.</summary>
-    public string ComposeName() =>
-        Name = string.Join(' ',
-            new[] { FirstName, LastName, SecondLastName }
-                .Where(p => !string.IsNullOrWhiteSpace(p)))
-            .Trim();
+    public string ComposeName() => Name;
 }

@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="760">
 
     <Form Model="_model" @ref="_form">
@@ -131,6 +132,7 @@
     [Inject] private IConverterService      _converterSvc { get; set; } = default!;
     [Inject] private IUnitOfTypesService    _unitTypes    { get; set; } = default!;
     [Inject] private SearchTagsState        _tagsState    { get; set; } = default!;
+    [Inject] private Microsoft.Extensions.Logging.ILogger<PresentacionModal> _logger { get; set; } = default!;
 
     [Parameter] public EventCallback<Presentacion> OnAdded   { get; set; }
     [Parameter] public EventCallback<Presentacion> OnUpdated { get; set; }
@@ -191,11 +193,20 @@
 
     private async Task LoadOptionsAsync()
     {
-        var formulasTask = _formulasSvc.GetListAsync([]);
-        var empaquesTask = _packingSvc.GetListAsync([]);
-        await Task.WhenAll(formulasTask, empaquesTask);
-        _formulas = formulasTask.Result;
-        _empaques = empaquesTask.Result;
+        try
+        {
+            var formulasTask = _formulasSvc.GetListAsync([]);
+            var empaquesTask = _packingSvc.GetListAsync([]);
+            await Task.WhenAll(formulasTask, empaquesTask);
+            _formulas = formulasTask.Result;
+            _empaques = empaquesTask.Result;
+        }
+        catch (Exception ex)
+        {
+            _formulas = [];
+            _empaques = [];
+            _logger.LogError(ex, "Loading the fórmula/empaque options for PresentacionModal failed");
+        }
         BuildOptions();
     }
 
@@ -208,6 +219,10 @@
         RecalculateCostoFormula();
         RecalculatePrices();
         StateHasChanged();
+
+        // Baseline only now: ApplyEmpaqueFilter can rewrite _model.PackingId and the recalcs above
+        // rewrite the tier prices.
+        CaptureState();
     }
 
     private void BuildOptions()
@@ -301,6 +316,7 @@
         _newTagNames        = [];
         _allTags            = _tagsState.Tags;
         ApplyEmpaqueFilter(Guid.Empty);
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
         _ = LoadForOpenAsync(Guid.Empty);
@@ -327,17 +343,27 @@
         _costoEmpaque              = _selectedEmpaque?.Price ?? 0;
         ApplyEmpaqueFilter(p.PackingId);
         RecalculateCostoFormula();
-        _discounts                 = p.Discounts.ToList();
+        _discounts                 = p.Discounts.Select(d => d.Clone()).ToList();
         _selectedTagIds            = p.SearchTagsIds.ToList();
         _newTagNames               = [];
         _allTags                   = _tagsState.Tags;
         RecalculatePrices();
+        CaptureState();
         StateHasChanged();
         _baseModal!.Open();
         _ = LoadForOpenAsync(p.PackingId);
     }
 
     // ── Validate ──────────────────────────────────────────────────────────────
+
+    // Costo/SalePrice and DiscountItem.Price are all recomputed after open — excluded on purpose.
+    protected override IEnumerable<object?> DirtyState() =>
+    [
+        _model,
+        _discounts.Select(d => new { d.FromQuantity, d.ToQuantity, d.Discount }),
+        _selectedTagIds,
+        _newTagNames,
+    ];
 
     protected override List<string> Validate()
     {
@@ -424,6 +450,7 @@
         _newTagNames        = [];
         ApplyEmpaqueFilter(Guid.Empty);
         _form!.Reset();
+        CaptureState();
     }
 
     // ── Selectors ─────────────────────────────────────────────────────────────

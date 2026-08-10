@@ -1,43 +1,24 @@
-// Writes the QA dataset to the isolated JSON database for this run.
+// Writes the QA dataset to the isolated database for this run.
 //
-// TIMING IS LOAD-BEARING: src/Filtec.Data.Json/Handlers/Handler.cs:23-31 reads each file ONCE in its
-// constructor, and every handler is registered AddSingleton. So the files must be on disk before
-// the server process starts — re-seeding a running app is invisible to it. Callers must therefore
-// seed, then start; never the other way round.
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { DB_DIR, ensureDirs } from './env.mjs';
-import { buildDataset } from './dataset.mjs';
-
-/** File name per dataset key, matching each JSON handler's hard-coded file. */
-const FILES = {
-  searchtags:     'searchtags.json',
-  suppliers:      'suppliers.json',
-  materiales:     'materiales.json',
-  empaques:       'empaques.json',
-  formulas:       'formulas.json',
-  productos:      'productos.json',
-  presentaciones: 'presentaciones.json',
-  empleados:      'empleados.json',
-  useraccounts:   'useraccounts.json',
-  ausencias:      'ausencias.json',
-};
+// A thin pass-through to sql.mjs since the JSON backend was removed (2026-07-30). It stays as its own
+// module because every spec imports seedDatabase/readTable from here, and because the seed-then-start
+// ordering below is a rule about the harness, not about SQL.
+//
+// Callers must seed, then start the app — never the other way round. That mattered absolutely on the old
+// JSON backend, whose singleton handlers read each file once in their constructor, so re-seeding a
+// running app was invisible to it. SQL queries live and does not care, but the order is kept so there is
+// one code path and so a future cache cannot reintroduce the bug quietly.
+import { seedSqlDatabase, readSqlTable } from './sql.mjs';
 
 /**
- * Write a full, known dataset to the run's DB folder, replacing whatever was there.
+ * Replace the run's database with a full, known dataset.
  * Returns the dataset so a caller can assert against the same objects the app will load.
  */
-export function seedDatabase(today = new Date()) {
-  ensureDirs();
-  const data = buildDataset(today);
-  for (const [key, file] of Object.entries(FILES)) {
-    writeFileSync(resolve(DB_DIR, file), JSON.stringify(data[key] ?? [], null, 2), 'utf8');
-  }
-  return data;
+export async function seedDatabase(today = new Date()) {
+  return seedSqlDatabase(today);
 }
 
-/** Read back what the app has persisted — the only way to assert storage without a DB client. */
+/** Read back what the app has persisted. */
 export async function readTable(key) {
-  const { readFileSync } = await import('node:fs');
-  return JSON.parse(readFileSync(resolve(DB_DIR, FILES[key]), 'utf8'));
+  return readSqlTable(key);
 }

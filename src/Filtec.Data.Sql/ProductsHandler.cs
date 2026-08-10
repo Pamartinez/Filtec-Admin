@@ -11,17 +11,27 @@ using Microsoft.Extensions.Logging;
 namespace Filtec.Data.Sql;
 
 internal class ProductsHandler(IDbContext applicationDbContext, ILogger<ProductsHandler> logger)
-    : HandlerWithTags<Product>(applicationDbContext, logger), IProductsHandler
+    : Handler<Product>(applicationDbContext, logger), IProductsHandler
 {
     #region Queries
     internal override string SqlSelectAll => "SELECT * FROM Products ORDER BY Name";
 
+    internal override string SqlCanAddUpdate =>
+        "SELECT COUNT(1) FROM Products WHERE Name = @Name AND Id <> @Id;";
+
+    // Nothing references a producto — it is priced and sold on its own.
+    internal override string SqlCanBeDeleted => "";
+
     internal override string SqlSelectSingle => $"SELECT * FROM Products WHERE Id = @Id;{SelectSubTables}";
 
+    // Every child select is ordered. These tables are heaps, so without ORDER BY the row order is
+    // whatever the access path happens to yield — and the discount tiers are semantically ordered by
+    // quantity, so an unordered read renders the price bands out of sequence. The JSON backend
+    // preserved insertion order for free, which is why this only shows up on SQL.
     private string SelectSubTables = @"
-SELECT * FROM Products_Discounts where ProductId = @Id;
-SELECT SearchTagId FROM Products_SearchTags where ProductId = @Id;
-SELECT SupplierId FROM Products_Suppliers where ProductId = @Id;
+SELECT * FROM Products_Discounts where ProductId = @Id ORDER BY FromQuantity;
+SELECT SearchTagId FROM Products_SearchTags where ProductId = @Id ORDER BY SearchTagId;
+SELECT SupplierId FROM Products_Suppliers where ProductId = @Id ORDER BY SupplierId;
 ";
 
     internal override string SqlAdd => @"INSERT INTO Products
@@ -76,48 +86,38 @@ DELETE FROM Products_SearchTags WHERE ProductId = @Id;
 DELETE FROM Products_Suppliers WHERE ProductId = @Id;";
 
     internal override string SqlGetAllTags => "SELECT st.Id FROM SearchTags AS st INNER JOIN Products_SearchTags AS pst ON st.Id = pst.SearchTagId";
-    internal override string SqlGetAllFilterByTags => "SELECT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
+    internal override string SqlGetAllFilterByTags => "SELECT DISTINCT p.* FROM  Products_SearchTags AS pst INNER JOIN Products AS p ON pst.ProductId = p.Id WHERE pst.SearchTagId in @ids  ORDER BY p.Name";
 
     #endregion
 
-    private const string SqlGetMaterialsSuppliers = @"SELECT p.Id, p.Name, s.Name AS SupplierName
+    private const string SqlGetProductsSuppliers = @"SELECT p.Id, p.Name, s.Name AS SupplierName
 FROM Products AS p
 INNER JOIN Products_Suppliers AS ps ON p.Id = ps.ProductId
 INNER JOIN Suppliers AS s ON ps.SupplierId = s.Id
 ORDER BY p.Name, s.Name";
 
-    public async Task<bool> IsSupplierUsedAsync(Guid supplierId)
-    {
-        var count = await ExecuteAsync(async connection => await connection.ExecuteScalarAsync<int>(
-            "SELECT COUNT(*) FROM Products_Suppliers WHERE SupplierId = @Id", new { Id = supplierId }));
-        return count > 0;
-    }
-
     public async Task<List<SupplierInfo>> GetSuppliersAsync()
     {
         return await ExecuteAsync(async connection =>
-            (await connection.QueryAsync<SupplierInfo>(SqlGetMaterialsSuppliers)).ToList()) ?? [];
+            (await connection.QueryAsync<SupplierInfo>(SqlGetProductsSuppliers)).ToList()) ?? [];
     }
 
-    public override async Task<List<Product>> GetListAsync()
-    {
-        var items = await base.GetListAsync();
-        await ParallelRequestAsync(items, async (connection, item) =>
+    protected override Task EnrichAsync(List<Product> items) =>
+        ParallelRequestAsync(items, async (connection, item) =>
         {
             await using var multi = await connection.QueryMultipleAsync(SelectSubTables, new { Id = item.Id });
             item.Discounts     = (await multi.ReadAsync<DiscountItem>()).ToList();
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             item.Suppliers     = (await multi.ReadAsync<Guid>()).ToList();
         });
-        return items;
-    }
 
     public override async Task<Product?> GetAsync(Guid id)
     {
         return await ExecuteAsync(async connection =>
         {
             await using var multi = await connection.QueryMultipleAsync(SqlSelectSingle, new { Id = id });
-            var item           = await multi.ReadFirstAsync<Product>();
+            var item           = await multi.ReadFirstOrDefaultAsync<Product>();
+            if (item is null) return null;
             item.Discounts     = (await multi.ReadAsync<DiscountItem>()).ToList();
             item.SearchTagsIds = (await multi.ReadAsync<Guid>()).ToList();
             item.Suppliers     = (await multi.ReadAsync<Guid>()).ToList();

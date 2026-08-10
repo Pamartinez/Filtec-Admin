@@ -186,6 +186,15 @@ body {
     box-shadow: 0 0 0 2px var(--ant-primary-color-outline, rgba(106, 90, 205, 0.2));
 }
 
+/* The app's input radius is 8px, but that lives in BaseInput.razor.css scoped to
+   .base-input — so any control that doesn't go through BaseInput falls back to
+   Ant's --ant-border-radius-base (4px) and looks squarer than the field above it.
+   The five "Descripción" TextAreas are raw AntDesign, hence this. (.tp-ui-input
+   above hardcodes the same 8px for the same reason.) */
+.ant-modal textarea {
+    border-radius: 8px;
+}
+
 /* Ensure popovers/popconfirms always paint above modal scroll containers */
 .ant-popover { z-index: 1200 !important; }
 
@@ -356,6 +365,17 @@ body {
 .price-stat.is-sale  { --stat-color: #52C41A; }
 .price-stat.is-info  { --stat-color: #1677FF; }
 
+/* ── Modal form density ──────────────────────────────────────────────────────
+   AntDesign ships .ant-form-item with margin-bottom: 24px, which is generous for
+   the dense edit modals here — a form with four stacked fields wastes almost a
+   whole field's worth of height on gaps. 12px keeps the 4px rhythm and still
+   reads as separate fields. Global, not scoped: FormItem is a child component,
+   so a scoped rule in any *.razor.css would need ::deep in every modal.
+   Scoped to .ant-modal so page-level forms keep Ant's default. */
+.ant-modal .ant-form-item {
+    margin-bottom: 12px;
+}
+
 /* ── Inline radio groups (Porcentaje / Neto) ────────────────────────────────── */
 .radio-wrap .ant-radio-group {
     display: flex !important;
@@ -396,4 +416,18 @@ body {
     line-height: 1.3;
     color: #757575;
     font-variant-numeric: tabular-nums;
+}
+
+/* Delete confirmation, shared by ListToolbar (every list + nested grid) and SupplierLinker. Global
+   rather than scoped: two components emit this markup, and both render it inside a portaled
+   AntDesign Modal. */
+.confirm-message {
+    margin: 0 0 16px;
+    font-size: 14px;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
 }

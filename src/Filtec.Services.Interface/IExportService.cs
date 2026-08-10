@@ -1,4 +1,4 @@
-namespace Filtec.Admin.Services;
+namespace Filtec.Services.Interface;
 
 public interface IExportService
 {

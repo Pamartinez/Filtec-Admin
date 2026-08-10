@@ -7,6 +7,25 @@ import { test, expect, list, fields, BASE, ROLES, NAME, MODULES, GROUPS, EXPECTE
 import { loginThroughUi, waitForApp, waitForSignedIn } from '../support/auth.mjs';
 
 // ── anonymous ────────────────────────────────────────────────────────────────────────────────────
+/**
+ * Fetch an antiforgery cookie + its matching request token, the way login.js does.
+ *
+ * The cookie must be replayed by hand: Playwright's `request` fixture keeps its own cookie jar, and
+ * the double-submit check compares the cookie against the form field, so sending one without the
+ * other is indistinguishable from a forgery.
+ */
+async function antiforgeryPair(request) {
+  const response = await request.get(`${BASE}/Account/antiforgery`);
+  expect(response.status()).toBe(200);
+
+  const setCookie = response.headersArray()
+    .filter(h => h.name.toLowerCase() === 'set-cookie')
+    .map(h => h.value.split(';')[0]);
+  expect(setCookie.length, 'the endpoint must issue an antiforgery cookie').toBeGreaterThan(0);
+
+  return { token: (await response.json()).token, cookie: setCookie.join('; ') };
+}
+
 test.describe('anonymous visitor', () => {
   test('sees only Catálogo, and it is read-only', async ({ anonPage: page }) => {
     // The menu offers one destination — no Precios/Producción/Gestión/Administración groups.
@@ -66,16 +85,36 @@ test.describe('login', () => {
     await expect(page.locator('.app-user-name')).toHaveCount(0);
   });
 
+  test('login cannot be forced without an antiforgery token', async ({ request }) => {
+    // /Account/login binds [FromForm], so UseAntiforgery validates it. A cross-site form post cannot
+    // read the antiforgery cookie to forge the matching field, so it never reaches the credentials.
+    expect((await request.post(`${BASE}/Account/login`, {
+      form: { userName: ROLES.admin.user, password: ROLES.admin.password },
+    })).status()).toBe(400);
+
+    expect((await request.post(`${BASE}/Account/login`, {
+      form: { userName: ROLES.admin.user, password: ROLES.admin.password, __RequestVerificationToken: 'forged' },
+    })).status()).toBe(400);
+  });
+
   test('the login endpoint answers 401 — not 400 — for bad credentials', async ({ request }) => {
     // Regression guard: UseStatusCodePagesWithReExecute used to re-run the failed POST against
     // /not-found, a Razor component endpoint requiring antiforgery, rewriting the 401 into a 400
     // with an HTML antiforgery body.
+    //
+    // The token has to be real now, and this is also what proves antiforgery did not simply swallow
+    // the endpoint: with a valid pair the credentials are still what decides 401 vs 200.
+    const { token, cookie } = await antiforgeryPair(request);
+    const headers = { cookie };
+
     expect((await request.post(`${BASE}/Account/login`, {
-      form: { userName: ROLES.admin.user, password: 'nope' },
+      headers,
+      form: { userName: ROLES.admin.user, password: 'nope', __RequestVerificationToken: token },
     })).status()).toBe(401);
 
     expect((await request.post(`${BASE}/Account/login`, {
-      form: { userName: ROLES.admin.user, password: ROLES.admin.password },
+      headers,
+      form: { userName: ROLES.admin.user, password: ROLES.admin.password, __RequestVerificationToken: token },
     })).status()).toBe(200);
   });
 

@@ -132,4 +132,21 @@ public class ProductosServiceTests
         // Assert
         results.Should().HaveCount(2);
     }
+
+    // ─── The uniqueness override exists and forwards ───────────────────────────
+    //
+    // CanAddUpdateAsync defaults to `true` on BaseService, so a module that wants uniqueness and forgets
+    // the override silently gets none — the compiler cannot catch it. This fact is that guard. Asserted
+    // through AddAsync because the override is protected.
+    [Fact]
+    public async Task AddAsync_NameTaken_RefusedByTheGuard()
+    {
+        _handlerMock.Setup(h => h.CanAddUpdateAsync(It.IsAny<Product>())).ReturnsAsync(false);
+
+        var result = await CreateService().AddAsync(new Product { Name = "Guantes" });
+
+        result.Success.Should().BeFalse("the service must forward to the handler's CanAddUpdateAsync");
+        result.Error.Should().Contain("producto");
+        _handlerMock.Verify(h => h.AddAsync(It.IsAny<Product>()), Times.Never);
+    }
 }

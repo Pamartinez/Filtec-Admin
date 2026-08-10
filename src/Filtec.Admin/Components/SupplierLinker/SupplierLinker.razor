@@ -2,7 +2,7 @@
 
     <div class="supplier-linker-toolbar">
         <BtnAgregar Id="supplier-linker-add" OnClick="OpenPicker" />
-        <BtnBorrar  Id="supplier-linker-delete" Disabled="@(_selectedSupplier is null)" OnClick="RemoveSelected" />
+        <BtnBorrar  Id="supplier-linker-delete" Disabled="@(_selectedSupplier is null)" OnClick="AskRemove" />
         <ActionButton CssClass="btn-cancel" Disabled="@(_selectedSupplier is null)" ImageSrc="@Images.InfoNote" OnClick="OpenDetails">
             Detalles
         </ActionButton>
@@ -38,10 +38,29 @@
             Style="width:100%;" />
 </Modal>
 
+@* Mirrors ListToolbar's confirmation. This grid is a raw AntDesign Table rather than a BaseTable, so
+   it does not inherit that dialog and used to unlink on a single click. *@
+<Modal Title="Confirmar eliminación"
+       @bind-Visible="_confirmVisible"
+       OnCancel="@(() => _confirmVisible = false)"
+       Footer="@((RenderFragment?)null)"
+       Width="400">
+    <p class="confirm-message">
+        @(_supplierToRemove is not null
+            ? $"¿Eliminar \"{_supplierToRemove.Name}\"?"
+            : "¿Está seguro que desea eliminar este elemento?")
+    </p>
+    <div class="confirm-actions">
+        <BtnBorrar   Id="supplier-linker-delete-confirm" OnClick="ConfirmRemove" />
+        <BtnCancelar Id="supplier-linker-delete-cancel"  OnClick="@(() => _confirmVisible = false)" />
+    </div>
+</Modal>
+
 <ProveedorModal @ref="_proveedorModal" OnUpdated="HandleSupplierUpdated" />
 
 @code {
     [Inject] private ISuppliersServices _suppliersService { get; set; } = default!;
+    [Inject] private Microsoft.Extensions.Logging.ILogger<SupplierLinker> _logger { get; set; } = default!;
 
     [Parameter] public List<Guid>                  SelectedIds        { get; set; } = [];
     [Parameter] public EventCallback<List<Guid>>   SelectedIdsChanged { get; set; }
@@ -52,10 +71,20 @@
     private bool                _pickerVisible;
     private IEnumerable<Guid>   _pickerSelection  = [];
     private ProveedorModal?     _proveedorModal;
+    private bool                _confirmVisible;
+    private Supplier?           _supplierToRemove;
 
     protected override async Task OnInitializedAsync()
     {
-        _allSuppliers = await _suppliersService.GetListAsync();
+        try
+        {
+            _allSuppliers = await _suppliersService.GetListAsync();
+        }
+        catch (Exception ex)
+        {
+            _allSuppliers = [];
+            _logger.LogError(ex, "Loading the supplier list for SupplierLinker failed");
+        }
     }
 
     protected override void OnParametersSet()
@@ -84,10 +113,20 @@
         await SelectedIdsChanged.InvokeAsync(_linkedSuppliers.Select(s => s.Id).ToList());
     }
 
-    private async Task RemoveSelected()
+    private void AskRemove()
     {
         if (_selectedSupplier is null) return;
-        _linkedSuppliers.Remove(_selectedSupplier);
+        _supplierToRemove = _selectedSupplier;
+        _confirmVisible   = true;
+    }
+
+    private async Task ConfirmRemove()
+    {
+        _confirmVisible = false;
+        if (_supplierToRemove is null) return;
+
+        _linkedSuppliers.Remove(_supplierToRemove);
+        _supplierToRemove = null;
         _selectedSupplier = null;
         await SelectedIdsChanged.InvokeAsync(_linkedSuppliers.Select(s => s.Id).ToList());
     }

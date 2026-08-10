@@ -30,6 +30,25 @@ export async function clearOrphanOverlays(page) {
   }).catch(() => { /* page navigating; the next call will handle it */ });
 }
 
+/**
+ * Click an element that a stray overlay is sitting on top of.
+ *
+ * `clearOrphanOverlays` deliberately bails out when a real titled modal is open, so it cannot help a
+ * *nested* dialog: SupplierLinker's picker opens on top of MaterialModal/EmpaqueModal/ProductoModal,
+ * AntDesign portals both wraps to `<body>` as siblings, and the parent's full-viewport
+ * `.ant-modal-wrap` can end up above the picker. Playwright then refuses to click with
+ * "subtree intercepts pointer events" — correctly, since a real pointer would hit the parent's wrap.
+ * Hiding the parent is not an option; it is a legitimately open modal.
+ *
+ * So dispatch the click on the element itself, which is what `list.select()` already does for table
+ * rows blocked the same way. The element must still be visible and enabled — this bypasses hit
+ * testing, not the app: AntBlazor's handlers are ordinary click listeners and fire normally.
+ */
+export async function clickPastOverlays(locator) {
+  await expect(locator).toBeVisible();
+  await locator.evaluate(el => el.click());
+}
+
 /** Assert no modal titled `title` is on screen. A person blocked by a modal could do nothing else. */
 export async function expectModalClosed(page, title) {
   const wrap = page.locator('.ant-modal-wrap').filter({

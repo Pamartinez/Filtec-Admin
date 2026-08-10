@@ -7,6 +7,14 @@ Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHu
 ## File Organization and Structure
 
 - **Business Logic Location**: All business logic lives in `Filtec.Services` and `Filtec.Services.Interface` — never in `Filtec.Admin` components or controllers.
+- **`IHandler<T>` is a CRUD contract, and nothing else.** Exactly five members: `GetListAsync`, `GetAsync`, `AddAsync`, `UpdateAsync`, `RemoveAsync`. Never add a guard, a validation, or a cross-entity question to it.
+- **A save guard is ONE read owned by the handler.** One SQL statement — `SqlCanAddUpdate` / `SqlCanBeDeleted` on `Handler<T>`, `abstract`, `""` = no restriction. The read may cross into tables another handler writes; that is the point. **A handler never injects another handler:** the Suppliers guard reads three link tables in a single statement rather than composing three handlers, which is what previously made the container circular.
+- **Both handler guards return `true` = PERMITTED.** Nothing negates at that boundary. Mixing the conventions once inverted material deletion. The one exception is the *service-side* `CanAddUpdateAsync`, which returns `ServiceResult?` — `null` = permitted — so it composes with `DenyCreateAsync`/`DenyEditAsync` and can carry the entity's own message. Its sibling `CanBeDeletedAsync` stays `bool`.
+- **The uniqueness key is not always `Name`.** `ISaveGuardHandler<T>.CanAddUpdateAsync(T item)` takes the whole item and Dapper binds by property, so each entity's `SqlCanAddUpdate` names its own columns: `Name` for the six tagged entities, `(EmployeeId, Date)` for Ausencias, the cédula's digits for Empleados.
+- **Never override `AddAsync` / `UpdateAsync` on a `BaseService`.** State the rule as `CanAddUpdateAsync` + `DuplicateMessage` and any pre-write step as `BeforeSaveAsync`. As of 2026-07-31 no service overrides either method; an override means two copies of the access-check-then-write pipeline to keep in step. If you need something the hooks don't cover, add a hook.
+- **Never validate against `Handler.GetListAsync()`.** A rule is one query. Loading the table to filter it in C# is how name uniqueness once cost ~401 queries to save one of 400 materials.
+- **Opting in has exactly two halves, and they must agree.** The per-entity handler interface declares `ISaveGuardHandler<T>`, and the service derives `SaveGuardService` / `SaveGuardServiceWithTags` and supplies only `DuplicateMessage` / `CanDeleteMessage`. A handler that declares the guards while its service stays on plain `BaseService` gets no guard and no compiler error — `SaveGuardDriftTests` is what catches it, so keep it.
+- **Never shadow a `BaseItem` member.** `public new string Name` on a derived model silently disables anything in `BaseService<T,H>`, because `item.Name` binds through the `T : BaseItem` constraint and reads the base property while the rest of the app writes the shadow. This cost Presentaciones its uniqueness check for the whole life of the feature.
 - **Controller Scope**: `ExportController` handles only HTTP file downloads (`File(bytes, contentType, filename)`). No business logic inside it — delegate entirely to `IExportServices`.
 - **Namespaces**: Use file-scoped namespace declarations (`namespace Foo;` not `namespace Foo { }`).
 - **Access Modifiers**: Use the most restrictive access modifier possible. Prefer `internal` over `public` for service and handler implementations. Use `private` for all fields.
@@ -18,7 +26,7 @@ Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHu
 - **PascalCase**: All public members, methods, types, and properties.
 - **camelCase**: All private fields and local variables. Prefix private fields with `_` (e.g., `_handlerMock`, `_items`).
 - **Interfaces**: Always prefix with `I` (e.g., `IMaterialesService`, `IFormulasHandler`).
-- **Async methods**: Always suffix with `Async` (e.g., `GetListAsync`, `AddAsync`). In `Filtec.Data.Json` the async members are thin wrappers over sync ones that hold the real implementation (`Handlers/Handler.cs:94-98`) — those sync names are kept, not deprecated.
+- **Async methods**: Always suffix with `Async` (e.g., `GetListAsync`, `AddAsync`). Every handler and service member is async all the way down — the sync bodies that used to sit behind the async surface belonged to `Filtec.Data.Json`, which was deleted on 2026-07-30.
 - **`nameof`**: Use `nameof` instead of string literals when referencing member names.
 
 ---
@@ -70,7 +78,7 @@ Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHu
   ```csharp
   // ✅
   internal class FormulasService(IFormulasHandler handler, IMaterialesService materialesService)
-      : BaseServiceWitTags<Formula, IFormulasHandler>(handler), IFormulasService
+      : SaveGuardServiceWithTags<Formula, IFormulasHandler>(handler, access), IFormulasService
   ```
 
 - **Generic Type Constraints**: Place each `where` constraint on its own line.
@@ -105,7 +113,9 @@ Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHu
 
 ## SQL Rules
 
-- **No `dbo.` prefix.** All SQL strings use unqualified table names for PostgreSQL compatibility.
+- **No `dbo.` prefix.** All SQL strings use unqualified table names — SQL Server resolves them against
+  the default schema, so the prefix adds nothing and every handler stays consistent. The one exception
+  is `msdb.dbo.sp_*` in the job scripts, where the system procedures require it.
 - **No SQL Server-specific types.** Use `DbConnection` and `DbTransaction` (not `SqlConnection`/`SqlTransaction`).
 - **Parameterized queries only.** Never concatenate user input into SQL strings.
 - **Table naming**: junction tables follow `EntityA_EntityB` pattern (e.g., `Materials_Suppliers`, `Formulas_Materials`). No singular prefixes.
@@ -128,7 +138,9 @@ Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHu
 
 - **Test Scope**:
   - Unit tests: `Filtec.Services` business logic — mock `IHandler` at the handler boundary; never hit a real DB.
-  - Integration tests: `ExportController` — use `WebApplicationFactory<Program>` with `DataSource=Json`.
+  - Anything that needs a database — `ExportController`, the SQL guard statements, tag filtering — is covered
+    by the Playwright suite against `Filtec_QA` (`qa/specs/`), not by xUnit. There is no
+    `WebApplicationFactory` test; an earlier version of this rule described one, and it never existed.
 
 - **Focused Assertions**: Assert only what is necessary to verify the expected result. Do not snapshot entire objects.
 

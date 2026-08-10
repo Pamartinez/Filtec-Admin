@@ -1,8 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <!-- ExportService lives here rather than in the web project: it is business logic that returns
+         byte[] and touches no web type, and here it is directly reachable from Filtec.Admin.Tests. -->
+    <PackageReference Include="ClosedXML" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Filtec.Converters\Filtec.Converters.csproj" />
-    <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj" />
-    <ProjectReference Include="..\Filtec.Data.Sql\Filtec.Data.Sql.csproj" />
+    <!-- PrivateAssets: the data layer is an implementation detail of this project and must NOT flow to
+         consumers as a compile reference. Without this, Filtec.Admin sees IMaterialsHandler transitively
+         and a component can inject a handler directly, skipping the AccessPolicy checks that live in the
+         services. The assemblies are still copied to the output, so DI resolves them at run time.
+         Guarded by ServiceBoundaryTests. -->
+    <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj"
+                      PrivateAssets="compile" />
+    <ProjectReference Include="..\Filtec.Data.Sql\Filtec.Data.Sql.csproj"
+                      PrivateAssets="compile" />
     <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />
   </ItemGroup>
   <ItemGroup>

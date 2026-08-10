@@ -22,15 +22,24 @@ public static class AccountEndpoints
     {
         var account = app.MapGroup("/Account");
 
+        // Issues an antiforgery cookie + matching request token to an anonymous visitor, which is what
+        // the login POST needs to pair against. Blazor renders with prerender:false, so no component
+        // ever emits a token for a signed-out visitor and login.js has nothing to read from the DOM —
+        // it calls this first. GetAndStoreTokens sets the cookie on this response; only the request
+        // token is returned in the body, which is the whole point of the double-submit pair.
+        account.MapGet("/antiforgery", (HttpContext http, IAntiforgery antiforgery) =>
+        {
+            var tokens = antiforgery.GetAndStoreTokens(http);
+            return Results.Ok(new { token = tokens.RequestToken });
+        });
+
         // AJAX login: LoginModal posts here through login.js. On success SignInAsync writes the auth
         // cookie on this response (200) and the browser reloads to pick up the new identity; on
         // failure the 401 lets the popup show an inline error without a page reload.
         //
-        // DisableAntiforgery is deliberate. UseAntiforgery would otherwise validate this endpoint
-        // because it binds form values — but with prerender:false an anonymous visitor is never
-        // issued an antiforgery cookie/token, so there is nothing to pair against and every login
-        // would 400. Closing that gap means issuing one for anonymous visitors, which is a change to
-        // the auth surface, tracked alongside password hashing.
+        // No DisableAntiforgery: a Minimal API endpoint that binds [FromForm] is validated by
+        // UseAntiforgery automatically, so the token login.js posts is checked here. A forged
+        // cross-site POST cannot read the cookie to forge the matching field, so it 400s.
         account.MapPost("/login", async (
                 HttpContext http,
                 ILoginService login,
@@ -55,8 +64,7 @@ public static class AccountEndpoints
                     new ClaimsPrincipal(identity));
 
                 return Results.Ok();
-            })
-            .DisableAntiforgery();
+            });
 
         // Logout is a full-page POST from the header form, tearing down the circuit, because
         // SignOutAsync also writes a Set-Cookie header. Validated by hand rather than by

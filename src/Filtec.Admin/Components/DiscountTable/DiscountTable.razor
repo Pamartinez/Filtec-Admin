@@ -1,5 +1,19 @@
 <div class="discount-table">
 
+    @* Read-only: which tier an order of N items lands in, and what that costs. Nothing is saved. It
+       lives in DiscountTable rather than in each modal because Producto and Presentación both embed
+       this component, so putting it here keeps one copy of the markup. *@
+    <div class="discount-preview">
+        <IntegerInput Value="_previewQuantity"
+                      ValueChanged="@((int v) => _previewQuantity = v)"
+                      ValueExpression="@(() => _previewQuantity)"
+                      Label="Cantidad" />
+
+        <PriceStat Label="Precio por unidad" Value="@PreviewPrice" />
+
+        <span class="discount-preview-note">@PreviewNote</span>
+    </div>
+
     <BaseTable TItem="DiscountItem"
                Id="Discount"
                Columns="_columns"
@@ -85,6 +99,40 @@
     }
 
     [Parameter] public List<DiscountItem> Discounts { get; set; } = [];
+
+    // Preview state only. Deliberately NOT part of any modal's DirtyState: typing a quantity to look at
+    // a price is not an edit, and treating it as one would make Cancelar ask about nothing.
+    private int _previewQuantity;
+
+    /// <summary>
+    /// Tier price for the typed quantity, falling back to the undiscounted unit price when no tier
+    /// covers it. "—" while there is nothing to compute, per the null-vs-zero rule.
+    /// </summary>
+    private string PreviewPrice =>
+        _previewQuantity <= 0 || Product is null
+            ? "—"
+            : Discounts.UnitPriceForQuantity(_previewQuantity, Product.UnitPrice).AsCRC();
+
+    /// <summary>
+    /// Says which tier applied, in words. The tier is not highlighted by colour alone — a row tint would
+    /// be invisible to anyone who cannot distinguish it, and unreadable once printed.
+    /// </summary>
+    private string PreviewNote
+    {
+        get
+        {
+            if (Product is null)          return "Guarde el registro para calcular precios.";
+            if (Discounts.Count == 0)     return "Sin tramos: se cobra el precio unitario.";
+            if (_previewQuantity <= 0)    return "Indique una cantidad para ver el precio.";
+
+            var tier = Discounts.ResolveForQuantity(_previewQuantity);
+            if (tier is null)
+                return "Ningún tramo cubre esa cantidad: se cobra el precio unitario.";
+
+            var hasta = tier.ToQuantity is null ? "en adelante" : $"a {tier.ToQuantity}";
+            return $"Tramo {tier.FromQuantity} {hasta} · {tier.Discount.AsPercentage()} de descuento.";
+        }
+    }
     [Parameter] public IProduct?          Product   { get; set; }
     [Parameter] public EventCallback      OnChanged { get; set; }
 

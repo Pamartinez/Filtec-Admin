@@ -7,6 +7,7 @@
            OnValidate="Validate"
            OnSave="SaveAsync"
            OnResetForm="ResetForm"
+           IsDirty="IsDirty"
            Width="480">
 
     <Form Model="_model" @ref="_form">
@@ -51,6 +52,7 @@
 @code {
     [Inject] private IAusenciasService _service          { get; set; } = default!;
     [Inject] private IEmpleadosService _empleadosService { get; set; } = default!;
+    [Inject] private Microsoft.Extensions.Logging.ILogger<AusenciasModal> _logger { get; set; } = default!;
 
     [Parameter] public EventCallback<Ausencia> OnAdded   { get; set; }
     [Parameter] public EventCallback<Ausencia> OnUpdated { get; set; }
@@ -63,9 +65,22 @@
     // dropdown once in OnInitializedAsync never sees an employee hired afterwards. Reload on open —
     // fire-and-forget because the ModalBase open hooks are synchronous, the same way
     // PresentacionModal refreshes its Fórmula and Empaque lists.
+    //
+    // Active only: an absence for someone who has left is not a thing the user can mean, so the guard
+    // is the absent option rather than an error after the fact. Edit is unaffected — it renders
+    // _editing.EmployeeName as a label, not this Select, so an absence belonging to an employee since
+    // deactivated stays editable.
     private async Task LoadEmployeesAsync()
     {
-        _employees = await _empleadosService.GetListAsync();
+        try
+        {
+            _employees = (await _empleadosService.GetListAsync()).Where(e => e.IsActive).ToList();
+        }
+        catch (Exception ex)
+        {
+            _employees = [];
+            _logger.LogError(ex, "Loading the employee list for AusenciasModal failed");
+        }
         StateHasChanged();
     }
 
