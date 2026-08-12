@@ -7,6 +7,7 @@ using Filtec.Admin.State;
 using Filtec.Services.Dependency;
 using Filtec.Services.Interface;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Diagnostics;
 
 // es-CR, with "." forced as the thousands separator for both numbers and currency
@@ -39,6 +40,16 @@ builder.Services.RegistryServices(builder.Configuration);
 // circuit's AuthenticationStateProvider (interactive components).
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAccessContext, AccessContext>();
+
+// Unset locally so the framework default applies; the container points this at a volume, or every
+// redeploy would discard the keys and sign everyone out.
+var dataProtectionKeysPath = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(dataProtectionKeysPath))
+{
+    builder.Services.AddDataProtection()
+        .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeysPath))
+        .SetApplicationName("Filtec.Admin");
+}
 
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
 
@@ -130,6 +141,25 @@ app.Use(async (context, next) =>
 
 app.UseCors();
 app.UseHttpsRedirection();
+
+// The auth cookie is host-only, so www and the apex would be separate login sessions. Must stay
+// after UseHttpsRedirection: this 301 is permanent and browsers cache it, so the scheme has to be
+// https by the time it is emitted.
+app.Use(async (context, next) =>
+{
+    var host = context.Request.Host;
+    if (host.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
+    {
+        var apexName = host.Host["www.".Length..];
+        var apex = host.Port.HasValue ? new HostString(apexName, host.Port.Value) : new HostString(apexName);
+        context.Response.Redirect(
+            $"{context.Request.Scheme}://{apex}{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}",
+            permanent: true);
+        return;
+    }
+    await next();
+});
+
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();

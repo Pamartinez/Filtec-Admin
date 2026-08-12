@@ -1,0 +1,85 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Una sola maquina: dos despliegues simultaneos se pisarian.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+
+  # En runner hospedado para que compilar y probar nunca toque la maquina de produccion.
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build Formula.Calculator.slnx -warnaserror
+
+      - name: Tests
+        run: dotnet test Formula.Calculator.slnx --no-build
+
+  deploy:
+    needs: build-and-test
+    # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub.
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, windows, filtec-prod]
+    timeout-minutes: 30
+    # powershell, no pwsh: la maquina no tiene PowerShell 7.
+    defaults:
+      run:
+        shell: powershell
+    env:
+      # Fuera del workspace, que el runner reemplaza en cada job.
+      ENV_FILE: C:\filtec\.env
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que exista el archivo de entorno
+        run: |
+          if (-not (Test-Path $env:ENV_FILE)) {
+            Write-Host "::error::No existe $env:ENV_FILE. Corra scripts\init-infra.ps1 primero."
+            exit 1
+          }
+
+      # Nunca "down -v": eso borraria la base de datos.
+      - name: Levantar el stack
+        run: docker compose --env-file $env:ENV_FILE up -d --build
+
+      # "up -d" devuelve 0 en cuanto el contenedor arranca y restart:always esconde un ciclo de
+      # reinicios, asi que sin esto un CERT_PASSWORD malo da despliegue verde y sitio caido.
+      - name: Verificar que la aplicacion arranco
+        run: |
+          $ok = $false
+          foreach ($i in 1..24) {
+            Start-Sleep -Seconds 5
+            if ((docker logs filtec-web 2>&1 | Out-String) -match 'Application started') { $ok = $true; break }
+          }
+          if (-not $ok) {
+            Write-Host "::error::filtec-web no llego a arrancar."
+            docker logs --tail 40 filtec-web 2>&1
+            docker inspect -f 'Running={{.State.Running}} RestartCount={{.RestartCount}} ExitCode={{.State.ExitCode}}' filtec-web 2>&1
+            exit 1
+          }
+
+      - name: Estado de los servicios
+        run: docker compose --env-file $env:ENV_FILE ps
+
+      # image prune no toca el cache de BuildKit, que es lo que crece con --build.
+      - name: Podar imagenes y cache de build
+        run: |
+          docker image prune -f
+          docker builder prune -f --filter until=168h

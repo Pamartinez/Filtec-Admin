@@ -17,3 +17,7 @@ qa/.run/
 # copy the app actually uses. See doc/41-https-local-certificate.md.
 *.pfx
 *.p12
+
+# Compose environment file: SQL credentials and the certificate password. The deploy machine
+# keeps its own copy at C:\filtec\.env, outside the repo. Only .env.example is committed.
+.env

@@ -1,0 +1,21 @@
+# Los patrones no cruzan directorios sin el prefijo **/.
+**/bin/
+**/obj/
+
+.git/
+.github/
+**/.vs/
+**/node_modules/
+
+doc/
+qa/
+qa-screenshots/
+SQL/
+**/*.md
+*.slnx
+
+**/.env
+**/*.pfx
+**/*.p12
+**/*.csproj.user
+New folder/

@@ -1,0 +1,108 @@
+# Nombre fijo: Compose lo derivaria de la carpeta, y si la ruta del checkout cambia crearia un
+# proyecto nuevo y abandonaria los volumenes — SQL levantaria sano y vacio.
+name: filtec
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: filtec-sqlserver
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?falta MSSQL_SA_PASSWORD en el .env}
+      MSSQL_PID: developer
+      # Sin esto el job de SqlBackupJob.sql se crea pero nunca dispara.
+      MSSQL_AGENT_ENABLED: "true"
+    ports:
+      - "127.0.0.1:${SQL_PORT:-1433}:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+      # Un bind mount no se puede agregar a un contenedor ya creado, asi que va desde el inicio.
+      - ${BACKUPS_PATH:-C:/filtec/backups}:/var/opt/mssql/backups
+    healthcheck:
+      # SQL Server solo lee MSSQL_SA_PASSWORD al inicializar el volumen. Si el .env cambia despues,
+      # esto falla para siempre y web nunca arranca: hay que hacer ALTER LOGIN sa en el servidor.
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  web:
+    build:
+      context: .
+    container_name: filtec-web
+    restart: always
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Puertos altos porque el contenedor corre como no-root; el mapeo expone 443 y 80 reales.
+      Kestrel__Endpoints__Http__Url: http://+:8080
+      Kestrel__Endpoints__Https__Url: https://+:8443
+      Kestrel__Endpoints__Https__Certificate__Path: /certs/site.p12
+      Kestrel__Endpoints__Https__Certificate__Password: ${CERT_PASSWORD:?falta CERT_PASSWORD en el .env}
+      # Sin esto UseHttpsRedirection descubre el puerto del contenedor y redirige a :8443.
+      ASPNETCORE_HTTPS_PORT: 443
+      DataProtection__KeysPath: /app/keys
+      SqlConfiguration__ConnectionStrings__SqlServerConnection: "Server=sqlserver,1433;Database=Filtec;User Id=Filtec;Password=${FILTEC_DB_PASSWORD:?falta FILTEC_DB_PASSWORD en el .env};TrustServerCertificate=True;MultipleActiveResultSets=True;"
+    ports:
+      - "443:8443"
+      - "80:8080"
+    volumes:
+      # Montado, no copiado a la imagen: la llave privada no debe viajar dentro de la imagen.
+      - ${CERT_PATH:?falta CERT_PATH en el .env}:/certs/site.p12:ro
+      - dpkeys:/app/keys
+      - weblogs:/app/Logs
+    # Sin healthcheck: AllowedHosts rechaza localhost con 400 y la imagen no trae curl.
+
+  # Provision de una sola vez:
+  #   docker compose --env-file C:\filtec\.env --profile init up db-init
+  db-init:
+    profiles: ["init"]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: filtec-db-init
+    restart: "no"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?falta MSSQL_SA_PASSWORD en el .env}
+      FILTEC_DB_PASSWORD: ${FILTEC_DB_PASSWORD:?falta FILTEC_DB_PASSWORD en el .env}
+    volumes:
+      - ./SQL:/sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        S=/opt/mssql-tools18/bin/sqlcmd
+        run() { "$$S" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b "$$@"; }
+
+        # Solo el paso 1 se omite si la base existe: es el unico que no tolera re-ejecucion.
+        # Los otros tres son idempotentes y corren siempre, para que un fallo parcial se
+        # arregle volviendo a correr el profile.
+        EXISTE=$$(run -h -1 -W -Q "SET NOCOUNT ON; SELECT CASE WHEN DB_ID('Filtec') IS NULL THEN 0 ELSE 1 END")
+        if [ "$$EXISTE" = "1" ]; then
+          echo "== 1/4 Esquema: la base Filtec ya existe, se omite =="
+        else
+          echo "== 1/4 Esquema (SqlQuery.sql) =="
+          run -f 65001 -i /sql/SqlQuery.sql -v DbName=Filtec
+        fi
+
+        echo "== 2/4 Contrasena del login Filtec =="
+        run -Q "ALTER LOGIN Filtec WITH PASSWORD = '$$FILTEC_DB_PASSWORD';"
+
+        echo "== 3/4 Datos minimos (SqlSeed.sql) =="
+        run -f 65001 -i /sql/SqlSeed.sql
+
+        echo "== 4/4 Job de respaldo (SqlBackupJob.sql) =="
+        run -f 65001 -i /sql/SqlBackupJob.sql
+
+        echo "== Provision completa =="
+
+volumes:
+  sqldata:
+  dpkeys:
+  weblogs:

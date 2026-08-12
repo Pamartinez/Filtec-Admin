@@ -1,0 +1,8 @@
+* text=auto
+
+# Archivos que consume Linux. YAML normaliza los saltos de linea de sus bloques escalares, asi
+# que el command: de db-init tolera CRLF, pero un .sh no.
+docker-compose.yml text eol=lf
+Dockerfile         text eol=lf
+.dockerignore      text eol=lf
+*.sh               text eol=lf

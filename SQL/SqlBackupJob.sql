@@ -1,12 +1,11 @@
 -- ============================================================
 -- DAILY AUTO-BACKUP — Every day at 08:00 AM
 --
--- Writes to /var/opt/mssql/backups/Filtec_YYYYMMDD.bak, which is inside the
--- sqldata volume — so backups survive a restart but are NOT visible from
--- Windows. Copy them out with:
+-- Writes to /var/opt/mssql/backups/Filtec_YYYYMMDD.bak, which is bind-mounted to the host in
+-- both environments: BACKUPS_PATH by docker-compose.yml, C:\filtec\backups by the local
+-- `docker run` container. A container without that mount keeps the .bak inside the sqldata
+-- volume instead — get them out with:
 --   docker cp sqlserver:/var/opt/mssql/backups D:\SqlBackups
--- A bind mount would make them visible live, but cannot be added to a running
--- container. See doc/40-sql-server-docker.md.
 --
 -- Lives in its own file rather than in SqlQuery.sql because the msdb stored
 -- procedures each need their own batch, and an IF cannot span GO — so there is
@@ -44,7 +43,7 @@ GO
 EXEC msdb.dbo.sp_add_job
     @job_name              = N'Filtec_DailyBackup',
     @enabled               = 1,
-    @description           = N'Daily full backup of Filtec at 08:00 AM to /var/opt/mssql/backups/ inside the container. Copy out with docker cp.',
+    @description           = N'Daily full backup of Filtec at 08:00 AM to /var/opt/mssql/backups/, bind-mounted to BACKUPS_PATH on the host by docker-compose.yml.',
     @notify_level_eventlog = 2;  -- Log on failure
 GO
 

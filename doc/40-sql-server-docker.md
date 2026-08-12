@@ -20,7 +20,8 @@ Created by a bare `docker run` — there is no compose file and no labels.
 | Version | 16.0.4260.1, SQL Server 2022 RTM-CU25-GDR, **Developer Edition**, Ubuntu 22.04.5 LTS |
 | Container name | `sqlserver` |
 | Port | `1433:1433`, bound on `0.0.0.0` and `::` |
-| Volume | one named volume `sqldata` → `/var/opt/mssql` (read-write) |
+| Volume | named volume `sqldata` → `/var/opt/mssql` (read-write) |
+| Bind mount | `C:/filtec/backups` → `/var/opt/mssql/backups` (added 2026-08-12) |
 | Restart policy | `always` |
 | Server collation | `SQL_Latin1_General_CP1_CI_AS` |
 
@@ -35,6 +36,32 @@ MSSQL_AGENT_ENABLED=true
 
 `MSSQL_RPC_PORT=135` and `CONFIG_EDGE_BUILD=` also appear in `docker inspect` — those come from the
 image, not from the run command, so a deployment does not need to set them.
+
+### Recreating it (the only way to change a mount)
+
+A bind mount cannot be added to an existing container, so the backups mount required a full
+stop/remove/recreate on 2026-08-12. **No data is lost** — the databases live in the `sqldata` volume,
+not in the container. Copy the existing `.bak` files out first: the bind mount *shadows*
+`/var/opt/mssql/backups` in the volume, so anything already there disappears from view and looks
+deleted.
+
+```powershell
+docker cp sqlserver:/var/opt/mssql/backups/. C:\filtec\backups
+docker stop sqlserver; docker rm sqlserver
+docker run -d --name sqlserver --restart always -p 1433:1433 `
+    -v sqldata:/var/opt/mssql `
+    -v C:/filtec/backups:/var/opt/mssql/backups `
+    -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=Admin@1234 `
+    -e MSSQL_PID=developer -e MSSQL_AGENT_ENABLED=true `
+    mcr.microsoft.com/mssql/server:2022-latest
+```
+
+Forward slashes in the Windows path — `C:\filtec\backups` is parsed as a volume name, not a path.
+
+**On the deploy machine this is never run by hand.** `docker-compose.yml` declares the same mount from
+the first `up`, and `scripts/init-infra.ps1` creates `C:\filtec\backups`. The shadowing trap still
+applies there if the mount is ever *changed* later: `docker compose up -d` recreates the container when
+the spec changes, so copy the volume-side files out before editing that line.
 
 **The container clock is UTC; Windows here is UTC−6.** This is not cosmetic — see §5 for what it does
 to the backup schedule.
@@ -247,25 +274,19 @@ wrapped in `IF '$(DbName)' = 'Filtec'`.
 
 ## 5. The backups folder
 
-The job hardcodes `/var/opt/mssql/backups/Filtec_YYYYMMDD.bak`, so the directory has to exist:
+The job hardcodes `/var/opt/mssql/backups/Filtec_YYYYMMDD.bak`. Since 2026-08-12 that path is a bind
+mount to **`C:\filtec\backups`**, so the `.bak` files are visible live from Windows and no `docker cp`
+is needed. Docker creates the target directory itself, and the mount presents as `drwxrwxrwx`, so uid
+10001 can write to it — there is nothing to `mkdir` or `chown`.
+
+Before the mount existed the directory had to be created inside the volume, without `-u root` and
+without `chown`: `docker exec` defaults to user `mssql` (uid 10001) and `/var/opt/mssql` is
+`drwxrwx--- root:mssql`, so it came out owned by the right account. That still applies to any container
+running **without** the mount, where the only way out is a copy:
 
 ```powershell
-docker exec sqlserver mkdir -p /var/opt/mssql/backups
+docker cp sqlserver:/var/opt/mssql/backups D:\SqlBackups
 ```
-
-**No `-u root` and no `chown`.** `docker exec` defaults to user `mssql` (uid 10001) on this image and
-`/var/opt/mssql` is `drwxrwx--- root:mssql`, so the directory is created already owned by the account
-SQL Server runs as. Verified: `drwxr-xr-x mssql mssql`, and a write probe succeeded.
-
-It persists across restarts because `/var/opt/mssql` *is* the `sqldata` volume — but it is **not** a
-Windows folder. Getting backups onto Windows today needs no container change:
-
-```powershell
-docker cp sqlserver:/var/opt/mssql/backups/Filtec_20260729.bak D:\SqlBackups\
-```
-
-`D:\SqlBackups` is the chosen destination. Earlier comments in `SqlQuery.sql` referenced
-`C:\SqlBackups\`, which was never wired to anything; those have been corrected.
 
 ### The schedule fires at 02:00 local, not 08:00
 
@@ -284,13 +305,33 @@ currently unset.
 
 ### Verified end to end
 
-`sp_start_job` → job succeeded → `Filtec_20260729.bak` (557,056 bytes, `mssql:mssql`) → `docker cp` to
-`D:\SqlBackups` byte-for-byte → `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid."*
-`RESTORE HEADERONLY` confirms compression is working (4,349,952 → 538,867) and
-`HasBackupChecksums = 0`, i.e. no checksum verification — see §7.
+Re-verified 2026-08-12 through the bind mount: `Filtec_20260812.bak` was deleted from Windows,
+`sp_start_job` recreated it at `C:\filtec\backups\Filtec_20260812.bak` (573,440 bytes), job history
+reports `run_status = 1`, and `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid."*
+
+**Always check `run_status` or `RESTORE VERIFYONLY`, never the file's existence or size.** A failed
+`BACKUP` leaves a plausible-looking `.bak` behind — this is exactly how the SQL Server 2025 image was
+caught writing a 573,440-byte corpse while erroring with `DiskChangeFileSize` (Error 3634), which is why
+the image stays pinned to `2022-latest`.
+
+`RESTORE HEADERONLY` confirms compression is working (4,349,952 → 538,867) and `HasBackupChecksums = 0`,
+i.e. no checksum verification — see §7.
 
 No equivalent job exists for `Filtec_QA`, confirmed: `sysjobs` holds exactly one row, and its step
 hardcodes `BACKUP DATABASE [Filtec]`.
+
+### If `Jobs` is empty in SSMS
+
+The job lives in `msdb`, which is inside the `sqldata` volume — but it is only there if
+`SqlBackupJob.sql` was actually run against *that* container. On 2026-08-12 this container had
+`MSSQL_AGENT_ENABLED=true`, the Agent running, and still zero jobs, because the script had never been
+applied; the `.bak` files present were from manual `BACKUP DATABASE` runs. Check before assuming a
+scheduling problem, and connect as `sa` — the `Filtec` login has no rights in `msdb`, so under that
+account SSMS shows the Agent node with no jobs under it.
+
+```sql
+SELECT name, enabled FROM msdb.dbo.sysjobs;
+```
 
 ---
 
@@ -307,14 +348,16 @@ is inert: the password is already baked into the existing volume. So the deploym
 `Admin@1234` to match reality, and changing that variable will *not* change the password. Use
 `ALTER LOGIN` for that.
 
-**3 — A bind mount cannot be added to a running container.** To get `D:/SqlBackups` →
-`/var/opt/mssql/backups` visible live on Windows, the container has to be stopped, removed and
-recreated. Nesting a bind mount under the `sqldata` mount point is supported, and Docker creates the
-target directory.
+**3 — A bind mount cannot be added to a running container — done 2026-08-12.** Nesting a bind mount
+under the `sqldata` mount point is supported and Docker creates the target directory, but the container
+must be stopped, removed and recreated; see §1 for the command and the shadowing trap. The deploy path
+carries the same mount in `docker-compose.yml` from the first `up`, so it is never a manual step there.
 
-**4 — Open question: bind mount permissions.** SQL Server writes as uid 10001 (`mssql`). WSL2 mounts are
-normally world-writable, but if `BACKUP` starts failing with `Access is denied` the cause is here, not
-in the SQL script. Probe with `touch` before assuming the DDL is at fault.
+**4 — Bind mount permissions: resolved 2026-08-11.** SQL Server writes as uid 10001 (`mssql`), and the
+bind mount presents as `drwxrwxrwx`, so it is writable. Verified end to end against
+`docker-compose.yml`: the mount was writable from inside the container, `Filtec_DailyBackup` ran with
+`run_status = 1`, and the `.bak` appeared on the Windows side. If `BACKUP` ever does fail with
+`Access is denied`, probe with `touch` before assuming the DDL is at fault.
 
 **5 — `MSSQL_AGENT_ENABLED=true` is required**, or the job is created successfully and then never fires.
 
