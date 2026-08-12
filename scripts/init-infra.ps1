@@ -83,6 +83,5 @@ Get-Content $envFile | ForEach-Object {
 }
 
 Write-Host "`nSigue:" -ForegroundColor Cyan
-Write-Host "  docker compose --env-file $envFile up -d sqlserver"
-Write-Host "  docker compose --env-file $envFile --profile init up db-init"
-Write-Host "  docker compose --env-file $envFile up -d"
+Write-Host "  docker compose --env-file $envFile --profile init run --rm db-init"
+Write-Host "  docker compose --env-file $envFile up -d --build"

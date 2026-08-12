@@ -11,7 +11,10 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?falta MSSQL_SA_PASSWORD en el .env}
-      MSSQL_PID: developer
+      # express, no developer: Developer solo tiene licencia para desarrollo y pruebas. Express si
+      # permite produccion, y en esta imagen de Linux trae SQL Agent (a diferencia de Express en
+      # Windows), asi que el job de respaldo funciona igual. Lo unico que pierde es COMPRESSION.
+      MSSQL_PID: express
       # Sin esto el job de SqlBackupJob.sql se crea pero nunca dispara.
       MSSQL_AGENT_ENABLED: "true"
     ports:
@@ -58,8 +61,9 @@ services:
       - weblogs:/app/Logs
     # Sin healthcheck: AllowedHosts rechaza localhost con 400 y la imagen no trae curl.
 
-  # Provision de una sola vez:
-  #   docker compose --env-file C:\filtec\.env --profile init up db-init
+  # Provision:
+  #   docker compose --env-file C:\filtec\.env --profile init run --rm db-init
+  # "run", no "up": up devuelve 0 aunque esto falle.
   db-init:
     profiles: ["init"]
     image: mcr.microsoft.com/mssql/server:2022-latest

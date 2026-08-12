@@ -310,10 +310,11 @@ Re-verified 2026-08-12 through the bind mount: `Filtec_20260812.bak` was deleted
 reports `run_status = 1`, and `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid."*
 
 **Always check `run_status`, never the file's existence or size** — and be aware that on the 2025 image
-not even `RESTORE VERIFYONLY` is a reliable signal (see §5b).
+not even `RESTORE VERIFYONLY` is a reliable signal (see §5c).
 
-`RESTORE HEADERONLY` confirms compression is working (4,349,952 → 538,867) and `HasBackupChecksums = 0`,
-i.e. no checksum verification — see §7.
+`RESTORE HEADERONLY` reports `HasBackupChecksums = 0`, i.e. no checksum verification — see §7. Backups
+are **not** compressed; that was dropped when the deployment moved to Express, which rejects
+`COMPRESSION` outright — see §5b.
 
 No equivalent job exists for `Filtec_QA`, confirmed: `sysjobs` holds exactly one row, and its step
 hardcodes `BACKUP DATABASE [Filtec]`.
@@ -375,7 +376,48 @@ SELECT name, enabled FROM msdb.dbo.sysjobs;
 
 ---
 
-## 5b. Why the image is pinned to `2022-latest`
+## 5b. Edition: Express for the deployment
+
+`docker-compose.yml` sets `MSSQL_PID: express`, decided 2026-08-12. **Developer Edition is licensed for
+development and test only**, so it cannot back the business running on this app — nothing enforces that
+technically (no timer, no nag, no disabled feature; Developer is functionally identical to Enterprise),
+but the terms are the terms. Express is free *and* licensed for production.
+
+**Express in this Linux container has a working SQL Server Agent.** This contradicts the well-known
+Windows behaviour and was verified rather than assumed, because the whole backup design depends on it:
+
+```
+sys.dm_server_services  →  SQL Server Agent (MSSQLSERVER) = Running
+sp_add_job / sp_add_jobstep / sp_add_jobserver  →  all succeed
+sp_start_job                                   →  run_status = 1
+attached schedule, left to fire on its own     →  "The Job was invoked by Schedule 8 (Sch1)", run_status = 1
+```
+
+Manual start and scheduled start are different subsystems, so both were tested. `SqlQuery.sql`,
+`SqlSeed.sql` and `SqlBackupJob.sql` all provision cleanly, and both job steps run green — including the
+purge, since `sys.dm_os_enumerate_filesystem` and `xp_delete_file` are both available.
+
+**The one real loss is backup compression:**
+
+```
+Msg 1844: BACKUP DATABASE WITH COMPRESSION is not supported on Express Edition (64-bit).
+Msg 3013: BACKUP DATABASE is terminating abnormally.
+```
+
+Note it *fails the whole backup* rather than silently ignoring the option, so `COMPRESSION` had to come
+out of `SqlBackupJob.sql`. Cost: roughly 5–7x the file size (552 KB → 2.9 MB on the same database),
+so ~90 MB for 30 days of retention. Irrelevant here.
+
+The other Express limits are far from binding: 10 GB per database against a 4 MB one, and 1 socket /
+1410 MB against a single-user app. Nothing else in `SQL/` uses an edition-gated feature — checked.
+
+**The local container is still Developer**, which is correct for a development machine and harmless now
+that the script no longer compresses. The divergence is worth remembering only in one direction: an
+Enterprise-only feature added locally would pass here and fail on the deployment.
+
+---
+
+## 5c. Why the image is pinned to `2022-latest`
 
 `mcr.microsoft.com/mssql/server:2025-latest` was evaluated twice, on 2026-08-11 in an isolated project
 and again on 2026-08-12 against the real `sqldata` volume and bind mount. **It cannot back up to a

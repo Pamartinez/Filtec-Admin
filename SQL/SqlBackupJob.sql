@@ -59,13 +59,14 @@ SET @BackupPath = N''/var/opt/mssql/backups/Filtec_''
     + CONVERT(NVARCHAR(8), GETDATE(), 112)   -- YYYYMMDD
     + N''.bak'';
 
+-- No COMPRESSION: Express rejects it outright with Msg 1844 and the whole BACKUP fails.
+-- Costs about 5x the file size (552 KB -> 2.9 MB when measured), which at 30 days is ~88 MB.
 BACKUP DATABASE [Filtec]
 TO DISK = @BackupPath
 WITH
     FORMAT,
     INIT,
     NAME        = N''Filtec Full Backup'',
-    COMPRESSION,
     STATS       = 10;
 ',
     @on_success_action = 3,  -- Go to the next step (retention)

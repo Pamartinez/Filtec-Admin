@@ -2,7 +2,9 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    # TEMPORAL: pmartinez/deployment esta aqui solo para probar el despliegue end to end antes de
+    # cerrar la migracion. Quitarla y dejar solo main cuando la prueba pase.
+    branches: [main, pmartinez/deployment]
   workflow_dispatch:
 
 # Una sola maquina: dos despliegues simultaneos se pisarian.
@@ -34,8 +36,9 @@ jobs:
 
   deploy:
     needs: build-and-test
-    # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub.
-    if: github.ref == 'refs/heads/main'
+    # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub, y este guard es lo
+    # que evita desplegar desde una rama cualquiera. TEMPORAL: pmartinez/deployment, ver el trigger.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pmartinez/deployment'
     runs-on: [self-hosted, windows, filtec-prod]
     timeout-minutes: 30
     # powershell, no pwsh: la maquina no tiene PowerShell 7.
@@ -54,6 +57,17 @@ jobs:
             Write-Host "::error::No existe $env:ENV_FILE. Corra scripts\init-infra.ps1 primero."
             exit 1
           }
+
+      # Antes de web, o la app arranca contra una base que todavia no existe.
+      #
+      # "run --rm", no "up": up devuelve 0 aunque la provision falle, y --exit-code-from implica
+      # --abort-on-container-exit, que apagaria sqlserver al terminar db-init. run arranca las
+      # dependencias, espera el healthcheck y devuelve el codigo de salida del contenedor.
+      #
+      # Solo aplica login, seed y job de respaldo: el paso 1 se omite si la base ya existe, asi que
+      # un cambio de esquema en SqlQuery.sql NO llega por aqui — eso exige destruir y recrear a mano.
+      - name: Aplicar login, datos minimos y job de respaldo
+        run: docker compose --env-file $env:ENV_FILE --profile init run --rm db-init
 
       # Nunca "down -v": eso borraria la base de datos.
       - name: Levantar el stack
