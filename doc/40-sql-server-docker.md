@@ -309,16 +309,56 @@ Re-verified 2026-08-12 through the bind mount: `Filtec_20260812.bak` was deleted
 `sp_start_job` recreated it at `C:\filtec\backups\Filtec_20260812.bak` (573,440 bytes), job history
 reports `run_status = 1`, and `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid."*
 
-**Always check `run_status` or `RESTORE VERIFYONLY`, never the file's existence or size.** A failed
-`BACKUP` leaves a plausible-looking `.bak` behind — this is exactly how the SQL Server 2025 image was
-caught writing a 573,440-byte corpse while erroring with `DiskChangeFileSize` (Error 3634), which is why
-the image stays pinned to `2022-latest`.
+**Always check `run_status`, never the file's existence or size** — and be aware that on the 2025 image
+not even `RESTORE VERIFYONLY` is a reliable signal (see §5b).
 
 `RESTORE HEADERONLY` confirms compression is working (4,349,952 → 538,867) and `HasBackupChecksums = 0`,
 i.e. no checksum verification — see §7.
 
 No equivalent job exists for `Filtec_QA`, confirmed: `sysjobs` holds exactly one row, and its step
 hardcodes `BACKUP DATABASE [Filtec]`.
+
+### Retention: 30 days, step 2 of the job
+
+`PurgeOldBackups` runs after every successful backup and deletes `Filtec_YYYYMMDD.bak` files whose
+**filename date** is older than `@RetentionDays` (30). Filename, not the file's mtime, so a `.bak`
+copied or restored into the folder keeps the age its name claims. Files not matching
+`Filtec_<8 digits>.bak` are never touched.
+
+**Subfolders are safe, but only because of an explicit `level = 0`.** Passing a search pattern makes
+`sys.dm_os_enumerate_filesystem` **recurse**, and `full_filesystem_path` is the item's full path, so
+without that predicate a `.bak` moved into `C:\filtec\backups\archive\` — the obvious way to keep one
+past the cutoff — would be deleted right there. Confirmed on the live container: a file in a subfolder
+comes back at `level = 1` alongside the flat ones. That is also why archiving belongs *outside* the
+backups folder anyway; the subfolder guard is a safety net, not the recommended workflow.
+
+Three things about `xp_delete_file` that the implementation depends on, all verified on this image:
+
+- **It works on Linux and on the Windows bind mount.** Both were probed before the step was written,
+  since the bind mount is a different filesystem and is where the 2025 image failed.
+- **Its failures cannot be trapped.** On a refusal, `TRY/CATCH` never fires and `@@ERROR` stays `0` —
+  the error goes straight to the message stream. A first version wrapped it in `TRY/CATCH` and reported
+  `deleted 3` when it had deleted 2. So the step re-lists the folder afterwards and derives the count
+  from what is actually gone; **never infer success from the absence of an error here.**
+- **It refuses any file whose header is not a SQL Server backup**, which is a useful second guard on top
+  of the name pattern — a hand-made `Filtec_20260101.bak` containing text was left in place.
+
+That last point has a consequence worth knowing before it happens at 02:00: a corpse `.bak` from a
+failed backup matches the name pattern, cannot be deleted, and therefore **fails the job every night
+until someone removes it by hand.** The step raises that explicitly rather than leaving the cryptic
+`Error 22049`:
+
+```
+Retention 30 days, cutoff 2026-07-13, candidates 1, deleted 0
+1 file(s) past the cutoff could not be deleted. xp_delete_file refuses anything whose header is not
+a SQL Server backup, so this is normally a corpse left by a failed BACKUP. Remove it by hand.
+```
+
+Step 1 still reports `run_status = 1` in that case — the backup itself is fine, only the purge is stuck.
+
+Verified 2026-08-12 with dated fixtures: files at `-72d` and `-31d` deleted, the file exactly *at* the
+cutoff kept (the comparison is strict `<`), `Filtec_manual.bak` ignored for not matching the pattern,
+and the non-backup file refused and reported. Happy path: `candidates 1, deleted 1`, job `run_status = 1`.
 
 ### If `Jobs` is empty in SSMS
 
@@ -332,6 +372,52 @@ account SSMS shows the Agent node with no jobs under it.
 ```sql
 SELECT name, enabled FROM msdb.dbo.sysjobs;
 ```
+
+---
+
+## 5b. Why the image is pinned to `2022-latest`
+
+`mcr.microsoft.com/mssql/server:2025-latest` was evaluated twice, on 2026-08-11 in an isolated project
+and again on 2026-08-12 against the real `sqldata` volume and bind mount. **It cannot back up to a
+Windows bind mount.** Every attempt ends:
+
+```
+The operating system returned the error '31(A device attached to the system is not functioning.)'
+while attempting 'DiskChangeFileSize' on '/var/opt/mssql/backups/Filtec_20260812.bak'. (Error 3634)
+BACKUP DATABASE is terminating abnormally. (Error 3013)
+```
+
+Backing up to the named volume (`/var/opt/mssql/data/`) succeeds every time; the same command to the
+bind mount fails every time. 2022 does neither — it succeeds in both. Ruled out along the way:
+
+- **Not `COMPRESSION`.** The plausible theory was that compression pre-allocates and then trims the file,
+  and that the trim *is* `DiskChangeFileSize`. Tested: `WITH FORMAT, INIT` alone fails identically.
+- **Not the upgrade path.** Both databases came up `ONLINE` on the existing volume, 23 tables, compat
+  level unchanged at 160, and the Agent job survived.
+- **Not a stale volume.** A completely fresh volume with an empty backups folder and a database built
+  from `SqlQuery.sql` fails on its very first backup. Starting from zero does not help — the failure is
+  in the write operation, not in inherited state.
+- **Not this laptop.** The deploy machine is the same Docker Desktop / WSL2 / Windows bind-mount stack,
+  so it would fail there too.
+
+**What makes it dangerous rather than merely broken:** the file left behind is not corrupt. It restores
+completely — `RESTORE DATABASE` succeeded, row counts matched the source, `DBCC CHECKDB` came back clean
+— `RESTORE VERIFYONLY` reports *"The backup set on file 1 is valid"*, and `msdb.dbo.backupset` records it
+as a finished backup. The failure happens at the very end, after all data is written, while resizing the
+file. So every signal an operator would normally trust says the backup is fine, and only the job's
+`run_status` says otherwise.
+
+**And the decisive part:** step 1 fails with `@on_fail_action = 2`, so **step 2 never runs.** On 2025 the
+30-day retention would never execute — files accumulate forever while the job goes red nightly.
+
+Do not change the tag. Reconsidering it needs a CU that fixes `DiskChangeFileSize` on Docker Desktop
+bind mounts; note also that the engine upgrade is one-way, since 2022 cannot reopen data files 2025 has
+touched.
+
+**It is not impossible, only not worth it.** `BACKUP` to a folder inside the volume works, and a `cp`
+from there to the bind mount works (verified from inside the container). So 2025 could be made to work
+with a `CmdExec` job step doing the copy — at the price of writing every backup twice, a retention pass
+in two locations with two different criteria, and a job subsystem this project uses nowhere else.
 
 ---
 
@@ -381,8 +467,8 @@ image, since terminating TLS at a proxy instead removes most of the work.
   are throwaway credentials for a container on one developer's machine, and the committed value is what
   makes `dotnet run` and the QA harness work with no setup. **Anything shared must override them
   instead of editing the tracked file** — see SECTION 9.
-- **No backup retention.** `FORMAT, INIT` with a `YYYYMMDD` name keeps one file per day, forever.
-  Nothing prunes, and `CHECKSUM` is not used, so corruption is only caught at restore time.
+- **`CHECKSUM` is not used**, so corruption is only caught at restore time. Retention *is* solved as of
+  2026-08-12 — see §5.
 - **`Filtec_QA` is unprotected by anything but convention** — a wrong connection string is all it takes
   to point the wiping harness at `Filtec`.
 - Schema-level issues still open (money as `FLOAT`, `UnitOf`/`UnitSymbol` declared three different ways)

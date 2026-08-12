@@ -1,5 +1,5 @@
 -- ============================================================
--- DAILY AUTO-BACKUP — Every day at 08:00 AM
+-- DAILY AUTO-BACKUP — Every day at 08:00 AM, keeping the last 30 days
 --
 -- Writes to /var/opt/mssql/backups/Filtec_YYYYMMDD.bak, which is bind-mounted to the host in
 -- both environments: BACKUPS_PATH by docker-compose.yml, C:\filtec\backups by the local
@@ -68,6 +68,79 @@ WITH
     COMPRESSION,
     STATS       = 10;
 ',
+    @on_success_action = 3,  -- Go to the next step (retention)
+    @on_fail_action    = 2;  -- Quit with failure
+GO
+
+-- Retention: keep 30 days, delete older
+--
+-- Deletes by the YYYYMMDD in the filename, not by the file's mtime, so a .bak copied or restored
+-- into the folder keeps the age its name claims. Only Filtec_<8 digits>.bak directly in the folder
+-- is ever considered — other names, and subfolders, are left alone.
+--
+-- xp_delete_file is undocumented but verified on this image (2022-latest, Linux) and, importantly,
+-- on the Windows bind mount. It refuses files whose header is not a backup, which is a second
+-- guard on top of the name pattern. It needs sysadmin, which the Agent account has.
+--
+-- Its failures cannot be trapped: on a refusal TRY/CATCH does not fire and @@ERROR stays 0,
+-- because the error goes straight to the message stream. So success is measured by re-listing the
+-- folder afterwards, never by the absence of an error.
+EXEC msdb.dbo.sp_add_jobstep
+    @job_name          = N'Filtec_DailyBackup',
+    @step_name         = N'PurgeOldBackups',
+    @step_id           = 2,
+    @subsystem         = N'TSQL',
+    @command           = N'
+DECLARE @RetentionDays INT = 30;
+
+DECLARE @Cutoff DATE = CAST(DATEADD(DAY, -@RetentionDays, GETDATE()) AS DATE);
+DECLARE @Path   NVARCHAR(500);
+DECLARE @Name   NVARCHAR(260);
+
+CREATE TABLE #Viejos (RutaCompleta NVARCHAR(500), Nombre NVARCHAR(260));
+
+INSERT INTO #Viejos (RutaCompleta, Nombre)
+SELECT full_filesystem_path, file_or_directory_name
+FROM   sys.dm_os_enumerate_filesystem(N''/var/opt/mssql/backups'', N''Filtec_*.bak'')
+WHERE  is_directory = 0
+  -- Passing a pattern makes dm_os_enumerate_filesystem recurse. Without level = 0 a .bak moved
+  -- into a subfolder to keep it past the cutoff gets deleted there.
+  AND  level = 0
+  AND  file_or_directory_name LIKE ''Filtec[_][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].bak''
+  AND  TRY_CONVERT(DATE, SUBSTRING(file_or_directory_name, 8, 8), 112) < @Cutoff;
+
+DECLARE @Candidatos INT = (SELECT COUNT(*) FROM #Viejos);
+
+DECLARE archivos CURSOR LOCAL FAST_FORWARD FOR SELECT RutaCompleta, Nombre FROM #Viejos;
+OPEN archivos;
+FETCH NEXT FROM archivos INTO @Path, @Name;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    PRINT ''Deleting '' + @Name;
+    EXEC master.sys.xp_delete_file 0, @Path;
+    FETCH NEXT FROM archivos INTO @Path, @Name;
+END
+
+CLOSE archivos;
+DEALLOCATE archivos;
+DROP TABLE #Viejos;
+
+DECLARE @Quedan INT = (
+    SELECT COUNT(*)
+    FROM   sys.dm_os_enumerate_filesystem(N''/var/opt/mssql/backups'', N''Filtec_*.bak'')
+    WHERE  is_directory = 0
+      AND  level = 0
+      AND  file_or_directory_name LIKE ''Filtec[_][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].bak''
+      AND  TRY_CONVERT(DATE, SUBSTRING(file_or_directory_name, 8, 8), 112) < @Cutoff);
+
+PRINT ''Retention '' + CAST(@RetentionDays AS VARCHAR(10)) + '' days, cutoff ''
+    + CONVERT(VARCHAR(10), @Cutoff, 120) + '', candidates '' + CAST(@Candidatos AS VARCHAR(10))
+    + '', deleted '' + CAST(@Candidatos - @Quedan AS VARCHAR(10));
+
+IF @Quedan > 0
+    RAISERROR(N''%d file(s) past the cutoff could not be deleted. xp_delete_file refuses anything whose header is not a SQL Server backup, so this is normally a corpse left by a failed BACKUP. Remove it by hand from the backups folder.'', 16, 1, @Quedan);
+',
     @on_success_action = 1,  -- Quit with success
     @on_fail_action    = 2;  -- Quit with failure
 GO
@@ -97,8 +170,8 @@ GO
 --   /var/opt/mssql/backups/Filtec_YYYYMMDD.bak
 --
 -- FORMAT, INIT plus a YYYYMMDD name means one file per day, overwritten only if
--- the job runs twice the same day. Nothing prunes old files and there is no
--- CHECKSUM verify — retention is unsolved (doc/40-sql-server-docker.md).
+-- the job runs twice the same day. Step 2 keeps the last 30. There is still no
+-- CHECKSUM verify (doc/40-sql-server-docker.md).
 --
 -- Run it on demand with:
 --   EXEC msdb.dbo.sp_start_job @job_name = N'Filtec_DailyBackup';
