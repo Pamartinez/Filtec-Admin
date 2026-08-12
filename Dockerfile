@@ -1,4 +1,6 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+# Versiones fijas, no sdk:10.0 / aspnet:10.0: esos tags flotan a "lo ultimo de hoy", asi que el
+# mismo commit compilaria distinto segun el dia. Subirlas es un cambio deliberado, no un accidente.
+FROM mcr.microsoft.com/dotnet/sdk:10.0.400 AS build
 WORKDIR /src
 
 # Solo los .csproj primero para que la capa de restore quede en cache. Agregar un proyecto
@@ -16,10 +18,15 @@ COPY src/Filtec.Services.Interface/Filtec.Services.Interface.csproj src/Filtec.S
 RUN dotnet restore src/Filtec.Admin/Filtec.Admin.csproj
 
 COPY src/ src/
-RUN dotnet publish src/Filtec.Admin/Filtec.Admin.csproj -c Release -o /app --no-restore
+
+# Sin --no-restore, a proposito. Con el restore hecho arriba cuando solo existian los .csproj, un
+# publish --no-restore no registra los static web assets del framework: wwwroot/_framework queda
+# vacio, /_framework/blazor.web.js da 404 y la pagina sale en blanco sin un solo error en el log.
+# El restore de aqui es barato porque los paquetes ya estan en la capa anterior.
+RUN dotnet publish src/Filtec.Admin/Filtec.Admin.csproj -c Release -o /app
 
 # No usar Alpine ni InvariantGlobalization: la app construye un CultureInfo("es-CR") y necesita ICU.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.11
 WORKDIR /app
 COPY --from=build /app ./
 

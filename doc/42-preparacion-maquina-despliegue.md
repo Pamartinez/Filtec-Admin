@@ -1,16 +1,18 @@
-# 42 — Preparación de la máquina de despliegue (Paso 1)
+# 42 — Preparar la máquina de despliegue y desplegar por primera vez
 
 Pasos para dejar una computadora Windows limpia lista para hospedar Filtec.Admin.
 
-**Al terminar el sitio NO funciona todavía.** Eso es el Paso 2 en adelante. Aquí solo se instalan los
-prerrequisitos.
+**De cero hasta el sitio andando.** Las secciones 1 a 10 instalan los prerrequisitos, la 11 crea lo que
+Compose no puede crear, y la 13 lanza el primer despliegue. Al terminar el sitio responde.
+
+Las secciones 11 y 13 son **una sola vez por máquina**. Después de eso, cada push a `main` despliega solo.
 
 **Necesita:** permisos de administrador, la contraseña de Windows del usuario, internet, y acceso a la
 cuenta de GitHub `Pamartinez`. Son **2 reinicios** obligatorios (🔄). Tiempo: 60–90 min, casi todo
 descargas.
 
 Todos los comandos van en **PowerShell como administrador** (Windows → `powershell` → clic derecho →
-*Ejecutar como administrador*). Si sale texto **rojo**, deténgase y vea la sección 12.
+*Ejecutar como administrador*). Si sale texto **rojo**, deténgase y vea la sección 14.
 
 ---
 
@@ -19,12 +21,70 @@ Todos los comandos van en **PowerShell como administrador** (Windows → `powers
 ```powershell
 (Get-CimInstance Win32_OperatingSystem) | Select-Object Caption, Version, OSArchitecture
 (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 2)
 winget --version
 ```
 
-Debe ver: Windows 10 (10.0.19045+) u 11, **64-bit**, `True`, y una versión de winget.
+Debe ver: Windows 10 (10.0.19045+) u 11, **64-bit**, `True`, **8 GB o más** de RAM, y una versión de
+winget.
 
 ⚠️ Si `HypervisorPresent` es `False`: reinicie a la BIOS (F2/F10/Del) y active **Intel VT-x** / **AMD-V**.
+
+### 8 GB no es una recomendación, es un mínimo
+
+**SQL Server se niega a arrancar con menos de 2000 MB** y lo dice así, en bucle porque `restart: always`
+lo reintenta:
+
+```
+sqlservr: This program requires a machine with at least 2000 megabytes of memory.
+```
+
+El problema es que **WSL2 toma la mitad de la RAM de la máquina por defecto**, así que una máquina de 4 GB
+le da ~1.7 GB al motor de Docker y SQL Server nunca levanta. El despliegue falla en *"Aplicar login,
+datos minimos..."* con `container filtec-sqlserver is unhealthy`, que no menciona la memoria — hay que
+leer `docker logs filtec-sqlserver` para verlo. Pasó en la VM de prueba el 2026-08-12.
+
+Con 8 GB, fije el límite de WSL2 explícitamente en lugar de confiar en la mitad automática:
+
+```powershell
+@"
+[wsl2]
+memory=4GB
+processors=2
+"@ | Set-Content "$env:USERPROFILE\.wslconfig" -Encoding ascii
+wsl --shutdown
+```
+
+Reinicie Docker Desktop y confirme que el motor tiene la memoria:
+
+```powershell
+docker info --format '{{.MemTotal}}'
+```
+
+Debe superar `3800000000` (un `memory=4GB` reporta ~96% de lo asignado, no los 4e9 exactos). Los 4 GB alcanzan para SQL Server (2 GB), la app y el `docker build`.
+
+📌 **En una máquina virtual** la RAM se sube desde el anfitrión con la VM apagada (Hyper-V Manager →
+Settings → Memory), y tiene que ser **memoria estática**: la virtualización anidada que Docker necesita
+no funciona con *Dynamic Memory*.
+
+Si al encenderla el anfitrión responde:
+
+```
+Unable to allocate 8192 MB of RAM: Insufficient system resources exist to complete
+the requested service. (0x800705AA)
+```
+
+no es que falte RAM instalada, es que **la memoria estática se reserva completa al arrancar** y en ese
+momento no hay tanto libre. Mirar el total no sirve; hay que mirar lo disponible:
+
+```powershell
+[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB, 1)
+Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 8 ProcessName, @{n='GB';e={[math]::Round($_.WorkingSet64/1GB,2)}}
+```
+
+Cerrar el navegador suele liberar varios GB de una (en la prueba del 2026-08-12 pasó de 6.7 a 12.5 GB
+disponibles y los 8192 MB entraron sin problema). Si no alcanza, `wsl --shutdown` en el anfitrión, o
+reiniciarlo y arrancar la VM **antes** de abrir todo lo demás.
 
 ---
 
@@ -200,7 +260,7 @@ certutil -p changeit -dump "C:\filtec\certs\filtectcr.admin.com+1.p12" | Select-
 Get-ChildItem Cert:\CurrentUser\Root, Cert:\LocalMachine\Root | Where-Object { $_.Subject -like "*mkcert*" } | Select-Object Subject, NotAfter
 ```
 
-📌 **Anote para el Paso 3:** ruta `C:\filtec\certs\filtectcr.admin.com+1.p12`, contraseña `changeit`.
+📌 **Anote para la sección 11:** ruta `C:\filtec\certs\filtectcr.admin.com+1.p12`, contraseña `changeit`.
 📌 **Anote la fecha `NotAfter` en un calendario.** Dura ~2 años 3 meses y no se renueva solo.
 
 ---
@@ -257,7 +317,31 @@ Debe ver: `Runner successfully added` y `Runner connection is good`.
 📌 **Sin `--runasservice`** a propósito: un servicio arranca antes del login y no podría hablar con Docker
 Desktop, que necesita una sesión abierta. Así tampoco pide contraseña de Windows.
 
-### 10.4 Arrancarlo al iniciar sesión
+### 10.4 Permitir scripts de PowerShell
+
+Sin esto **ningún paso del workflow corre**. Cada paso con `shell: powershell` se escribe como un `.ps1`
+temporal en `_work\_temp\` y se invoca, así que con la política en `Restricted` —el valor por omisión de
+Windows— falla antes de leer su propio contenido:
+
+```
+File C:\actions-runner\_work\_temp\....ps1 cannot be loaded because running scripts
+is disabled on this system.   (FullyQualifiedErrorId : UnauthorizedAccess)
+```
+
+El error apunta a un archivo temporal con nombre aleatorio y no menciona la política, así que se lee
+como un problema del workflow. No lo es. Con el **mismo usuario que corre el runner**, sin administrador:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+Get-ExecutionPolicy -List
+```
+
+`RemoteSigned` alcanza: el `.ps1` del runner es local y sin marca de zona. No hace falta reiniciar el
+runner — cada paso arranca un `powershell.exe` nuevo que lee la política al iniciar. Si `CurrentUser`
+queda en `Restricted` porque una política de grupo lo fuerza, hágalo en `LocalMachine` como
+administrador.
+
+### 10.5 Arrancarlo al iniciar sesión
 
 Cree un acceso directo en la carpeta de Inicio, para que el runner se levante solo cuando alguien inicie
 sesión:
@@ -268,6 +352,7 @@ $ws = New-Object -ComObject WScript.Shell
 $lnk = $ws.CreateShortcut("$startup\actions-runner.lnk")
 $lnk.TargetPath       = "C:\actions-runner\run.cmd"
 $lnk.WorkingDirectory = "C:\actions-runner"
+$lnk.WindowStyle      = 7   # minimizada: sigue corriendo, no estorba
 $lnk.Save()
 Get-ChildItem $startup
 ```
@@ -289,9 +374,123 @@ Get-Process -Name "Runner.Listener" -ErrorAction SilentlyContinue | Select-Objec
 
 Debe devolver un proceso.
 
+### 10.6 Que quede corriendo solo, sin que nadie toque nada
+
+`run.cmd` **es** el runner, no un lanzador — cerrar la ventana lo detiene. Y no se instala como servicio a
+propósito (10.3), porque un servicio arranca antes del login y Docker Desktop todavía no existe. Así que
+la cadena es siempre **sesión abierta → Docker Desktop → runner**, y "siempre corriendo" significa
+"sesión siempre abierta".
+
+Con la cuenta local **sin contraseña** de esta máquina eso sale gratis: Windows no tiene credencial que
+pedir y arranca directo al escritorio. **Verificado 2026-08-12** — se reinició la VM sin tocar el teclado
+y el runner volvió a `Idle` por su cuenta.
+
+Por eso **no hace falta Autologon de Sysinternals**, que además falla acá con
+`AutoLogon does not support NULL passwords`. Solo tiene sentido si algún día se le pone contraseña a la
+cuenta.
+
+Faltan tres ajustes, ninguno depende de la contraseña:
+
+1. **Docker Desktop** → Settings → General → ✅ *Start Docker Desktop when you sign in*. Desmarque
+   *Open Docker Dashboard at startup* para que no tape la pantalla.
+2. **El acceso directo de 10.5**, con `WindowStyle = 7` para que arranque minimizada.
+3. **Que la máquina no se suspenda.** El olvido más común, y tira el sitio entero:
+
+   ```powershell
+   powercfg /change standby-timeout-ac 0
+   powercfg /change hibernate-timeout-ac 0
+   ```
+
+   La pantalla puede apagarse; suspenderse no. Una máquina dormida es un sitio caído.
+
+Con eso: enciende → entra sola → Docker levanta → runner minimizado → los contenedores vuelven por
+`restart: always`.
+
+⚠ **No bloquee la sesión** en esta máquina. Sin contraseña, desbloquear es trivial y no protege nada;
+en cambio cualquiera con acceso a la consola de la VM entra. Aceptable para una VM local — pero no la
+exponga por escritorio remoto.
+
+Para operación desatendida de verdad, sin depender de una sesión, el camino es **Docker Engine dentro de
+WSL2 sin Docker Desktop**: ahí el runner sí puede ser servicio. Es rehacer la base de la máquina, así que
+no se hizo aquí.
+
 ---
 
-## 11. Verificación final
+## 11. Crear la infraestructura (`C:\filtec` y `.env`)
+
+**Una sola vez por máquina, no por despliegue.** Es el único paso que pide contraseñas, y por eso no está
+en el workflow: no pueden vivir en el repo. Una vez hecho, cada push despliega solo.
+
+Clone el repositorio. **No dentro de `C:\filtec`**, que es la carpeta de datos — el runner y los
+contenedores usan esa ruta y mezclarlas termina en un `.env` borrado:
+
+```powershell
+Set-Location C:\
+git clone https://github.com/Pamartinez/Filtec.Admin.git filtec-repo
+Set-Location C:\filtec-repo
+```
+
+Corra el script en una ventana **de administrador** (crea carpetas en la raíz de `C:\`), con **la misma
+cuenta** que hizo la sección 10.4 — si eleva a otro usuario, su política de ejecución no aplica y esto
+falla con `UnauthorizedAccess`. Si eso pasa, el `-ExecutionPolicy Bypass` lo salta sin cambiar nada
+permanente:
+
+```powershell
+.\scripts\init-infra.ps1
+# o, si la politica lo bloquea:
+powershell -ExecutionPolicy Bypass -File .\scripts\init-infra.ps1
+```
+
+Pide tres contraseñas, en este orden. **No se ven al escribir**:
+
+| | Qué es | Valor |
+|---|---|---|
+| 1 | `sa` de SQL Server | La elige usted. 8+ caracteres con mayúscula, minúscula, número y símbolo, o SQL Server no arranca |
+| 2 | El login `Filtec` que usa la aplicación | La elige usted, mismas reglas, y **no puede contener la palabra `Filtec`** |
+| 3 | La del certificado | **No la elige usted.** Es la de la sección 8: `changeit`. Enter usa ese valor |
+
+⚠ **La segunda no puede contener `Filtec`.** La política de SQL Server rechaza cualquier contraseña que
+contenga el nombre de la cuenta, y el error solo habla de complejidad, así que `Filtec@2026` parece válida
+y no lo es:
+
+```
+Msg 33064: Password validation failed. The password does not meet SQL Server password policy
+requirements because it is not complex enough.
+```
+
+⚠ **La tercera es la que se equivoca.** Si no coincide con la del `.p12`, Kestrel no puede abrir el
+certificado y el despliegue falla recién en *"Verificar que la aplicacion arranco"*, con un error que
+nunca menciona la contraseña. Confirme antes:
+
+```powershell
+certutil -p changeit -dump "C:\filtec\certs\filtectcr.admin.com+1.p12" | Select-String "filtectcr"
+```
+
+El script escribe `C:\filtec\.env` con 5 variables y **no lo vuelve a tocar** si ya existe. Para corregir
+un valor, no use Notepad: el archivo tiene que quedar UTF-8 **sin BOM**, y `Set-Content -Encoding utf8`
+en 5.1 escribe BOM, lo que rompe la primera variable.
+
+```powershell
+$f = 'C:\filtec\.env'
+$t = [IO.File]::ReadAllText($f) -replace '(?m)^CERT_PASSWORD=.*$', 'CERT_PASSWORD=changeit'
+[IO.File]::WriteAllText($f, $t, (New-Object System.Text.UTF8Encoding($false)))
+```
+
+⚠ **Un `$` en una contraseña va duplicado dentro del `.env`.** Compose interpola el contenido del
+`--env-file`, así que `Ab$word1!X` llega al contenedor como `Ab!X` — se come `$word1` como si fuera una
+variable vacía. Escrito `Ab$$word1!X`, el contenedor recibe `Ab$word1!X`. Verificado en ambos sentidos.
+
+El script ya lo duplica solo, así que en el prompt se escribe la contraseña normal. Pero **al editar el
+`.env` a mano hay que duplicarlo**, y ojo también con el `-replace` de arriba: en el texto de reemplazo,
+`$` es una sustitución de expresión regular. Para un valor con `$`, use `[Regex]::Escape` o asigne la
+línea completa en lugar de `-replace`.
+
+📌 Anote las dos primeras contraseñas: la de `sa` es la que usará para conectarse con SSMS, y la del
+login `Filtec` es la que usa la aplicación.
+
+---
+
+## 12. Verificación final
 
 ```powershell
 $ok = 0; $bad = 0
@@ -308,7 +507,14 @@ Check "hosts apex"              (Select-String -Path "$env:SystemRoot\System32\d
 Check "hosts www"               (Select-String -Path "$env:SystemRoot\System32\drivers\etc\hosts" -SimpleMatch "127.0.0.1 www.filtectcr.admin.com" -Quiet)
 Check "Runner corriendo"        ($null -ne (Get-Process -Name "Runner.Listener" -ErrorAction SilentlyContinue))
 Check "Runner en Inicio"        (Test-Path (Join-Path ([Environment]::GetFolderPath('Startup')) "actions-runner.lnk"))
+Check "Scripts permitidos"      ((Get-ExecutionPolicy) -notin @('Restricted','AllSigned','Undefined'))
+# Por posicion, no por texto: los rotulos de powercfg estan traducidos. Las dos ultimas lineas
+# hexadecimales son el indice de CA y el de CC, en ese orden.
+$sleep = @(powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE | Where-Object { $_ -match '0x[0-9a-fA-F]{8}\s*$' })
+Check "No se suspende"          ($sleep.Count -ge 2 -and $sleep[-2] -match '0x00000000\s*$')
 Check "Usuario en docker-users" ((Get-LocalGroupMember -Group docker-users -ErrorAction SilentlyContinue).Name -match [regex]::Escape($env:USERNAME))
+Check ".env con 5 variables"    ((Test-Path C:\filtec\.env) -and @(Get-Content C:\filtec\.env | Where-Object { $_ -match '^\w+=.+' }).Count -eq 5)
+Check ".env sin BOM"            ((Test-Path C:\filtec\.env) -and ([IO.File]::ReadAllBytes('C:\filtec\.env')[0] -ne 0xEF))
 ""; "Correctos: $ok    Fallas: $bad"
 ```
 
@@ -320,20 +526,74 @@ Todas deben decir `OK`.
 
 ---
 
-## 12. Problemas comunes
+## 13. Primer despliegue
+
+Aquí el sitio todavía no existe: la máquina está lista, pero nunca corrió la aplicación. Este es el
+primer despliegue de verdad, y **no se hace a mano** — lo hace el workflow.
+
+### Antes de lanzarlo
+
+| | Cómo se ve bien |
+|---|---|
+| El runner | En GitHub, **Idle**. Si dice `Offline`, `C:\actions-runner\run.cmd` |
+| Sus etiquetas | `self-hosted`, `Windows`, `X64`, **`filtec-prod`**. Si le falta la última el job queda **en cola para siempre, sin error** |
+| Docker | `docker info --format '{{.MemTotal}}'` por encima de `3800000000` |
+| El `.env` | Existe, 5 variables, y su `FILTEC_DB_PASSWORD` no contiene `Filtec` |
+
+### Lanzarlo
+
+Un push a `main` lo dispara solo. Para lanzarlo sin cambios: **Actions → Deploy → Run workflow**. Si una
+corrida anterior falló, **Re-run failed jobs** reintenta solo el job `deploy`, sin recompilar.
+
+📌 El botón *Run workflow* solo aparece si `deploy.yml` existe en la **rama por defecto** del repositorio.
+Si no lo ve, es eso y no un problema del archivo.
+
+### Qué hace, en orden
+
+| Paso | Qué verifica |
+|---|---|
+| `build-and-test` | Compila con `-warnaserror` y corre las pruebas **en un runner de GitHub**, no en esta máquina. Si falla, no se despliega nada |
+| Verificar el `.env` | Que exista `C:\filtec\.env`. Falla aquí = falta la sección 11 |
+| Aplicar login, datos mínimos y job de respaldo | Levanta `sqlserver`, espera su healthcheck y provisiona. **No aplica cambios de esquema** — eso exige destruir y recrear la base a mano |
+| Levantar el stack | `up -d --build`. **El paso largo:** compila la app dentro de Docker y baja el SDK de .NET (~1.5 GB). La primera vez, varios minutos |
+| Verificar que la aplicación arrancó | Busca `Application started` en el log. Existe porque `up -d` devuelve 0 en cuanto el contenedor arranca, y `restart: always` esconde un ciclo de reinicios — sin esto, una contraseña de certificado mala da despliegue **verde** y sitio caído |
+| Estado y poda | `compose ps`, y limpia imágenes y caché de build |
+
+La primera corrida además baja la imagen de SQL Server (~700 MB). Todo eso queda en caché: los
+despliegues siguientes son mucho más rápidos.
+
+### Cuando termine
+
+En un navegador **de esa máquina**, con la misma cuenta que corrió `mkcert -install`:
+
+- `https://filtectcr.admin.com` con candado verde.
+- `https://www.filtectcr.admin.com` redirige al nombre corto.
+- `http://filtectcr.admin.com` redirige a `https` **sin puerto** en la URL. Si aparece `:8443`,
+  `ASPNETCORE_HTTPS_PORT` no está tomando.
+- El login funciona, y la sesión **sobrevive** un `docker compose restart web`. Si desloguea, las llaves
+  de Data Protection no están persistiendo en su volumen.
+
+---
+
+## 14. Problemas comunes
 
 | Síntoma | Causa / arreglo |
 |---|---|
 | `winget` no se reconoce | Falta *App Installer*: instálelo desde Microsoft Store |
 | Falla con `0x80370102` | Virtualización apagada en la BIOS — vea la sección 1 |
+| `container filtec-sqlserver is unhealthy` en el despliegue | Casi siempre memoria. `docker logs filtec-sqlserver` → `requires a machine with at least 2000 megabytes`. Vea la sección 1 |
+| `Msg 33064 ... not complex enough` al aplicar el login | La contraseña de `FILTEC_DB_PASSWORD` **contiene** la palabra `Filtec`. La política de SQL Server rechaza una contraseña que contenga el nombre de la cuenta, y el mensaje solo habla de complejidad |
 | `docker version` muestra solo `Client` | Docker Desktop no está corriendo. Ábralo y espere el verde |
 | `hello-world` falla | Settings → Resources → **WSL Integration** activado → Apply & restart |
 | `mkcert -install` sin permisos | La ventana no es de administrador |
 | `ping` no da 127.0.0.1 | Revise la línea del hosts (sin `#`, sin espacios raros) y `ipconfig /flushdns` |
 | Runner: `Invalid registration token` | Venció (~1 h). Copie uno nuevo y repita 10.3 |
 | Runner corre pero no encuentra Docker | Abra Docker Desktop y espere el verde. El runner debe correr en la **misma sesión** que Docker; no lo instale como servicio |
-| El runner no volvió tras el reinicio | Falta el acceso directo de 10.4 en la carpeta de Inicio, o la ventana del runner se cerró |
-| El sitio no vuelve tras un reinicio | Alguien tiene que iniciar sesión para que Docker y el runner arranquen |
+| El runner no volvió tras el reinicio | Falta el acceso directo de 10.5 en la carpeta de Inicio, o la ventana del runner se cerró |
+| Todo paso del workflow falla con `...ps1 cannot be loaded` / `UnauthorizedAccess` | Política de ejecución en `Restricted` — vea 10.4. El error nombra un archivo temporal y no la política |
+| Un `.ps1` del repo da `ParserError` en líneas que se ven bien | Un carácter no ASCII. PowerShell 5.1 lee sin BOM como ANSI, y un `—` en UTF-8 se decodifica como `â€”`, cuya `”` cierra la cadena. Los `.ps1` van **solo en ASCII**: `[IO.File]::ReadAllBytes($f) \| Where-Object { $_ -gt 127 }` no debe devolver nada |
+| El sitio no vuelve tras un reinicio | La sesión no se abrió sola — vea 10.6. Con la cuenta sin contraseña debería llegar al escritorio sin tocar nada |
+| El runner se cae de madrugada sin motivo | La máquina se suspendió. `powercfg`, vea 10.6 |
 | Otra PC dice "No es seguro" | Instale `rootCA.pem` (de `mkcert -CAROOT`) en esa PC. Firefox necesita instalación aparte |
 
 **Deshacer todo:**
@@ -350,7 +610,7 @@ Y borre las dos líneas del archivo hosts.
 
 ---
 
-## 13. Documentos relacionados
+## 15. Documentos relacionados
 
 - `doc/40-sql-server-docker.md` — SQL Server en Docker y provisión de las bases
 - `doc/41-https-local-certificate.md` — detalles del certificado local y mkcert

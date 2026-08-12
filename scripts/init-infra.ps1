@@ -1,10 +1,16 @@
 # Preparacion de una sola vez de la maquina de despliegue: carpetas del host y C:\filtec\.env,
-# que es lo unico que Compose no puede crear. Se corre despues de doc/42 y antes del primer
-# "docker compose up". No necesita permisos de administrador.
+# que es lo unico que Compose no puede crear. Es la seccion 11 de doc/42, y despues de esto el
+# despliegue lo hace el workflow, no se levanta nada a mano.
+#
+# Necesita administrador: crea carpetas en la raiz de C:\.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\init-infra.ps1
 #
 # Escrito para Windows PowerShell 5.1: doc/42 no instala PowerShell 7.
+#
+# SOLO ASCII, sin excepciones. 5.1 lee un .ps1 sin BOM como ANSI, y un guion largo en UTF-8
+# (E2 80 94) se decodifica como ...", cuya comilla tipografica PowerShell acepta como delimitador
+# de cadena. Un solo caracter acentuado rompe el archivo entero desde ahi hacia abajo.
 
 [CmdletBinding()]
 param(
@@ -34,7 +40,7 @@ foreach ($d in @($Root, $certDir, $bakDir)) {
     else { New-Item -ItemType Directory -Force -Path $d | Out-Null; Ok "creada     $d" }
 }
 
-Paso "Certificado del Paso 1"
+Paso "Certificado de la seccion 8"
 $cert = Get-ChildItem -Path (Join-Path $certDir '*') -Include '*.p12', '*.pfx' -ErrorAction SilentlyContinue |
         Select-Object -First 1
 if ($cert) {
@@ -46,7 +52,7 @@ if ($cert) {
 
 Paso "Archivo de entorno $envFile"
 if (Test-Path $envFile) {
-    Aviso "Ya existe. No se toca — borrelo a mano si quiere regenerarlo."
+    Aviso "Ya existe. No se toca. Borrelo a mano si quiere regenerarlo."
 } else {
     # Se piden en pantalla para que no queden en el historial ni en la lista de procesos.
     $sa = ConvertTo-PlainText (Read-Host -AsSecureString -Prompt '   Contrasena para "sa" de SQL Server (8+, mayus/minus/numero/simbolo)')
@@ -62,12 +68,16 @@ if (Test-Path $envFile) {
     $certPath = if ($cert) { $cert.FullName.Replace('\', '/') }
                 else { ($certDir.Replace('\', '/')) + '/filtectcr.admin.com+1.p12' }
 
+    # Compose interpola el contenido del --env-file, asi que un "$" sin duplicar se come el resto de
+    # la palabra: Ab$word1!X llega al contenedor como Ab!X. Verificado. Duplicarlo lo deja literal.
+    $esc = { param($v) $v.Replace('$', '$$') }
+
     $contenido = @"
-MSSQL_SA_PASSWORD=$sa
-FILTEC_DB_PASSWORD=$db
+MSSQL_SA_PASSWORD=$(& $esc $sa)
+FILTEC_DB_PASSWORD=$(& $esc $db)
 BACKUPS_PATH=$($bakDir.Replace('\', '/'))
 CERT_PATH=$certPath
-CERT_PASSWORD=$certPwd
+CERT_PASSWORD=$(& $esc $certPwd)
 "@
 
     # UTF-8 sin BOM: Set-Content -Encoding utf8 en 5.1 escribe BOM y eso rompe la primera variable.
@@ -82,6 +92,5 @@ Get-Content $envFile | ForEach-Object {
     else { Write-Host "     $_" -ForegroundColor Gray }
 }
 
-Write-Host "`nSigue:" -ForegroundColor Cyan
-Write-Host "  docker compose --env-file $envFile --profile init run --rm db-init"
-Write-Host "  docker compose --env-file $envFile up -d --build"
+Write-Host "`nSigue: lance el workflow Deploy en GitHub (seccion 13 de doc/42)." -ForegroundColor Cyan
+Write-Host "  El despliegue provisiona la base y levanta el sitio. No hay que correr compose a mano."
