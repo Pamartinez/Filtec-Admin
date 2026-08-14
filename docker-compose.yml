@@ -33,6 +33,12 @@ services:
       start_period: 30s
 
   web:
+    # La imagen la construye y publica el workflow; el servidor solo hace pull. IMAGE_TAG viene del
+    # entorno del job (el shell le gana al --env-file en la interpolacion), asi que el .env de la
+    # maquina no lo declara.
+    image: ghcr.io/pamartinez/filtec-admin:${IMAGE_TAG:-latest}
+    # build se queda para el desarrollo local: "up --build" sigue funcionando y etiqueta la misma
+    # imagen. En produccion nunca se dispara porque el pull previo ya la trajo.
     build:
       context: .
     container_name: filtec-web
@@ -81,27 +87,62 @@ services:
     command:
       - |
         set -e
+        # Sin nullglob, una carpeta migrations vacia deja el glob literal y el bucle intenta
+        # aplicar un archivo llamado "*.sql".
+        shopt -s nullglob
         S=/opt/mssql-tools18/bin/sqlcmd
         run() { "$$S" -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b "$$@"; }
+        val() { run -h -1 -W -Q "SET NOCOUNT ON; $$1"; }
+        # -d Filtec, y NO un "USE Filtec" dentro de la consulta: USE imprime "Changed database
+        # context to..." y eso entra en la captura, asi que la comparacion contra "0" daba siempre
+        # distinto y el bucle se saltaba TODAS las migraciones en silencio. Verificado.
+        vdb() { run -d Filtec -h -1 -W -Q "SET NOCOUNT ON; $$1"; }
 
         # Solo el paso 1 se omite si la base existe: es el unico que no tolera re-ejecucion.
-        # Los otros tres son idempotentes y corren siempre, para que un fallo parcial se
-        # arregle volviendo a correr el profile.
-        EXISTE=$$(run -h -1 -W -Q "SET NOCOUNT ON; SELECT CASE WHEN DB_ID('Filtec') IS NULL THEN 0 ELSE 1 END")
+        # Los demas son idempotentes y corren siempre, para que un fallo parcial se arregle
+        # volviendo a correr el profile.
+        EXISTE=$$(val "SELECT CASE WHEN DB_ID('Filtec') IS NULL THEN 0 ELSE 1 END")
         if [ "$$EXISTE" = "1" ]; then
-          echo "== 1/4 Esquema: la base Filtec ya existe, se omite =="
+          echo "== 1/6 Esquema: la base Filtec ya existe, se omite =="
         else
-          echo "== 1/4 Esquema (SqlQuery.sql) =="
+          echo "== 1/6 Esquema (SqlQuery.sql) =="
           run -f 65001 -i /sql/SqlQuery.sql -v DbName=Filtec
         fi
 
-        echo "== 2/4 Contrasena del login Filtec =="
+        # Antes de las migraciones y aparte de SqlQuery.sql: las bases creadas antes de que
+        # existieran las migraciones tambien necesitan la tabla, y recrearlas no es opcion.
+        echo "== 2/6 Tabla de versiones (SqlSchemaVersion.sql) =="
+        run -f 65001 -i /sql/SqlSchemaVersion.sql -v DbName=Filtec
+
+        # Se consulta version por version, no MAX(Version): con MAX, una migracion agregada
+        # despues con un numero mas bajo que otra ya aplicada se saltaria para siempre y en
+        # silencio. El orden del glob ya es el numerico porque los nombres van con ceros.
+        echo "== 3/6 Migraciones =="
+        APLICADAS=0
+        for f in /sql/migrations/*.sql; do
+          NOMBRE=$$(basename "$$f")
+          # 10# fuerza base 10: sin eso "008" se lee como octal y revienta.
+          N=$$((10#$${NOMBRE:0:3}))
+          YA=$$(vdb "SELECT COUNT(*) FROM dbo.SchemaVersion WHERE Version = $$N")
+          if [ "$$YA" != "0" ]; then
+            echo "-- ya aplicada: $$NOMBRE"
+            continue
+          fi
+          echo "-- aplicando: $$NOMBRE"
+          run -f 65001 -d Filtec -i "$$f"
+          run -d Filtec -Q "INSERT dbo.SchemaVersion (Version, Script) VALUES ($$N, '$$NOMBRE');"
+          APLICADAS=$$((APLICADAS + 1))
+        done
+        echo "-- migraciones aplicadas en esta corrida: $$APLICADAS"
+        echo "-- version del esquema: $$(vdb "SELECT MAX(Version) FROM dbo.SchemaVersion")"
+
+        echo "== 4/6 Contrasena del login Filtec =="
         run -Q "ALTER LOGIN Filtec WITH PASSWORD = '$$FILTEC_DB_PASSWORD';"
 
-        echo "== 3/4 Datos minimos (SqlSeed.sql) =="
+        echo "== 5/6 Datos minimos (SqlSeed.sql) =="
         run -f 65001 -i /sql/SqlSeed.sql
 
-        echo "== 4/4 Job de respaldo (SqlBackupJob.sql) =="
+        echo "== 6/6 Job de respaldo (SqlBackupJob.sql) =="
         run -f 65001 -i /sql/SqlBackupJob.sql
 
         echo "== Provision completa =="

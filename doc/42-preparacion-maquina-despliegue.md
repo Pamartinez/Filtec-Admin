@@ -7,7 +7,7 @@ Compose no puede crear, y la 13 lanza el primer despliegue. Al terminar el sitio
 
 Las secciones 11 y 13 son **una sola vez por máquina**. Después de eso, cada push a `main` despliega solo.
 
-**Necesita:** permisos de administrador, la contraseña de Windows del usuario, internet, y acceso a la
+**Necesita:** permisos de administrador, una cuenta local (con o sin contraseña, ver 10.6), internet, y acceso a la
 cuenta de GitHub `Pamartinez`. Son **2 reinicios** obligatorios (🔄). Tiempo: 60–90 min, casi todo
 descargas.
 
@@ -16,21 +16,32 @@ Todos los comandos van en **PowerShell como administrador** (Windows → `powers
 
 ---
 
-## 1. Verificar la máquina
+## 1. Requisitos mínimos del servidor
+
+| | Mínimo | Por qué ese número |
+|---|---|---|
+| **Sistema** | Windows 10 (10.0.19045+) u 11, **64-bit** | Docker Desktop con motor WSL2 |
+| **RAM** | **8 GB** | SQL Server exige 2 GB y se niega a arrancar con menos; WSL2 se lleva 4 GB. Ver abajo |
+| **CPU** | 2 núcleos, con **virtualización activada en la BIOS** | Sin VT-x / AMD-V, WSL2 no arranca. La máquina **no compila**: la imagen llega ya construida |
+| **Disco** | **30 GB libres** antes de empezar | Imagen de SQL Server 2.3 GB, imagen de la app ~0.3 GB (más las de los últimos 7 días, que la poda conserva), volumen de datos, y Docker Desktop ~2 GB de instalación |
+| **Red** | Salida HTTPS a `github.com`, `ghcr.io`, `mcr.microsoft.com` | El runner baja el compose y los scripts SQL; Docker baja las imágenes |
+| **Uso** | **Dedicada a esto** | Con 8 GB, 4 son del motor de Docker. No queda margen para navegadores ni herramientas abiertas todo el día |
+| **Encendido** | Permanente, sin suspensión, con sesión de Windows abierta | Docker Desktop necesita una sesión; ver la sección 10.6 |
+
+Verifíquelo:
 
 ```powershell
 (Get-CimInstance Win32_OperatingSystem) | Select-Object Caption, Version, OSArchitecture
-(Get-CimInstance Win32_ComputerSystem).HypervisorPresent
-[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 2)
+(Get-CimInstance Win32_ComputerSystem) | Select-Object HypervisorPresent, NumberOfLogicalProcessors,
+    @{n='RAM_GB';e={[math]::Round($_.TotalPhysicalMemory/1GB,1)}}
+Get-PSDrive C | Select-Object @{n='Libre_GB';e={[math]::Round($_.Free/1GB,1)}}
 winget --version
 ```
 
-Debe ver: Windows 10 (10.0.19045+) u 11, **64-bit**, `True`, **8 GB o más** de RAM, y una versión de
-winget.
+⚠️ Si `HypervisorPresent` es `False`: reinicie a la BIOS (F2/F10/Del) y active **Intel VT-x** /
+**AMD-V**. Si está activado y sigue en `False`, revise que no lo esté bloqueando otro hipervisor.
 
-⚠️ Si `HypervisorPresent` es `False`: reinicie a la BIOS (F2/F10/Del) y active **Intel VT-x** / **AMD-V**.
-
-### 8 GB no es una recomendación, es un mínimo
+### Los 8 GB no son una recomendación, son un mínimo
 
 **SQL Server se niega a arrancar con menos de 2000 MB** y lo dice así, en bucle porque `restart: always`
 lo reintenta:
@@ -40,9 +51,9 @@ sqlservr: This program requires a machine with at least 2000 megabytes of memory
 ```
 
 El problema es que **WSL2 toma la mitad de la RAM de la máquina por defecto**, así que una máquina de 4 GB
-le da ~1.7 GB al motor de Docker y SQL Server nunca levanta. El despliegue falla en *"Aplicar login,
-datos minimos..."* con `container filtec-sqlserver is unhealthy`, que no menciona la memoria — hay que
-leer `docker logs filtec-sqlserver` para verlo. Pasó en la VM de prueba el 2026-08-12.
+le da ~1.7 GB al motor de Docker y SQL Server nunca levanta. `Deploy DB` falla en *"Aplicar login, datos
+minimos..."* con `container filtec-sqlserver is unhealthy`, que no menciona la memoria — hay que leer
+`docker logs filtec-sqlserver` para verlo. Comprobado el 2026-08-12.
 
 Con 8 GB, fije el límite de WSL2 explícitamente en lugar de confiar en la mitad automática:
 
@@ -61,30 +72,10 @@ Reinicie Docker Desktop y confirme que el motor tiene la memoria:
 docker info --format '{{.MemTotal}}'
 ```
 
-Debe superar `3800000000` (un `memory=4GB` reporta ~96% de lo asignado, no los 4e9 exactos). Los 4 GB alcanzan para SQL Server (2 GB), la app y el `docker build`.
+Debe superar `3800000000` (un `memory=4GB` reporta ~96% de lo asignado, no los 4e9 exactos). Los 4 GB alcanzan para SQL Server (2 GB) y la app.
 
-📌 **En una máquina virtual** la RAM se sube desde el anfitrión con la VM apagada (Hyper-V Manager →
-Settings → Memory), y tiene que ser **memoria estática**: la virtualización anidada que Docker necesita
-no funciona con *Dynamic Memory*.
-
-Si al encenderla el anfitrión responde:
-
-```
-Unable to allocate 8192 MB of RAM: Insufficient system resources exist to complete
-the requested service. (0x800705AA)
-```
-
-no es que falte RAM instalada, es que **la memoria estática se reserva completa al arrancar** y en ese
-momento no hay tanto libre. Mirar el total no sirve; hay que mirar lo disponible:
-
-```powershell
-[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB, 1)
-Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 8 ProcessName, @{n='GB';e={[math]::Round($_.WorkingSet64/1GB,2)}}
-```
-
-Cerrar el navegador suele liberar varios GB de una (en la prueba del 2026-08-12 pasó de 6.7 a 12.5 GB
-disponibles y los 8192 MB entraron sin problema). Si no alcanza, `wsl --shutdown` en el anfitrión, o
-reiniciarlo y arrancar la VM **antes** de abrir todo lo demás.
+📌 Esta máquina no debe hacer nada más. Con 8 GB, 4 para el motor de Docker y el resto para Windows, no
+sobra para navegadores ni herramientas de desarrollo abiertos todo el día.
 
 ---
 
@@ -260,6 +251,16 @@ certutil -p changeit -dump "C:\filtec\certs\filtectcr.admin.com+1.p12" | Select-
 Get-ChildItem Cert:\CurrentUser\Root, Cert:\LocalMachine\Root | Where-Object { $_.Subject -like "*mkcert*" } | Select-Object Subject, NotAfter
 ```
 
+📌 **Genere el certificado en esta máquina, no lo copie de otra.** El `.p12` se puede copiar, pero la CA
+raíz que lo firma vive en el almacén de quien corrió `mkcert -install`. Sin esa CA instalada aquí, el
+navegador muestra `ERR_CERT_AUTHORITY_INVALID` y el `.p12` se ve perfectamente válido. Si de todas formas
+lo copia, traiga también `rootCA.pem` (de `mkcert -CAROOT`) e instálelo en *Entidades de certificación
+raíz de confianza*.
+
+⚠️ **No reutilice un certificado comodín** `*.filtectcr.admin.com`. Un comodín **no** cubre el nombre
+corto `filtectcr.admin.com`, solo sus subdominios. El de `doc/41` sirve para desarrollo local, donde el
+nombre es `localhost.filtectcr.admin.com` y sí es un subdominio.
+
 📌 **Anote para la sección 11:** ruta `C:\filtec\certs\filtectcr.admin.com+1.p12`, contraseña `changeit`.
 📌 **Anote la fecha `NotAfter` en un calendario.** Dura ~2 años 3 meses y no se renueva solo.
 
@@ -381,20 +382,17 @@ propósito (10.3), porque un servicio arranca antes del login y Docker Desktop t
 la cadena es siempre **sesión abierta → Docker Desktop → runner**, y "siempre corriendo" significa
 "sesión siempre abierta".
 
-Con la cuenta local **sin contraseña** de esta máquina eso sale gratis: Windows no tiene credencial que
-pedir y arranca directo al escritorio. **Verificado 2026-08-12** — se reinició la VM sin tocar el teclado
-y el runner volvió a `Idle` por su cuenta.
-
-Por eso **no hace falta Autologon de Sysinternals**, que además falla acá con
-`AutoLogon does not support NULL passwords`. Solo tiene sentido si algún día se le pone contraseña a la
-cuenta.
-
-Faltan tres ajustes, ninguno depende de la contraseña:
+Cuatro ajustes, en este orden:
 
 1. **Docker Desktop** → Settings → General → ✅ *Start Docker Desktop when you sign in*. Desmarque
    *Open Docker Dashboard at startup* para que no tape la pantalla.
+
 2. **El acceso directo de 10.5**, con `WindowStyle = 7` para que arranque minimizada.
-3. **Que la máquina no se suspenda.** El olvido más común, y tira el sitio entero:
+
+3. **Que la sesión se abra al arrancar.** Dos opciones, y las dos son válidas. Vea 10.7 — es una
+   decisión, no un paso.
+
+4. **Que la máquina no se suspenda.** El olvido más común, y tira el sitio entero:
 
    ```powershell
    powercfg /change standby-timeout-ac 0
@@ -406,13 +404,62 @@ Faltan tres ajustes, ninguno depende de la contraseña:
 Con eso: enciende → entra sola → Docker levanta → runner minimizado → los contenedores vuelven por
 `restart: always`.
 
-⚠ **No bloquee la sesión** en esta máquina. Sin contraseña, desbloquear es trivial y no protege nada;
-en cambio cualquiera con acceso a la consola de la VM entra. Aceptable para una VM local — pero no la
-exponga por escritorio remoto.
+Para operación desatendida sin depender de una sesión, el camino es **Docker Engine dentro de WSL2 sin
+Docker Desktop**: ahí el runner sí puede instalarse como servicio. Es rehacer la base de la máquina, así
+que no se hizo aquí.
 
-Para operación desatendida de verdad, sin depender de una sesión, el camino es **Docker Engine dentro de
-WSL2 sin Docker Desktop**: ahí el runner sí puede ser servicio. Es rehacer la base de la máquina, así que
-no se hizo aquí.
+### 10.7 La decisión: ¿la cuenta de Windows lleva contraseña?
+
+Las dos opciones funcionan y el sitio queda igual de disponible. Lo que cambia es **cómo se administra el
+servidor de aquí en adelante**, así que conviene decidirlo ahora y no cuando haga falta entrar de urgencia.
+
+| | **A — sin contraseña** | **B — con contraseña** |
+|---|---|---|
+| Sesión al arrancar | Sola, nada que configurar | **Requiere Autologon** |
+| Escritorio Remoto | **No funciona** | Sí |
+| PowerShell remoto | No | Sí |
+| Consola de Hyper-V | Sí, sesión básica | Sí, básica y mejorada |
+| Portapapeles y copiar archivos | No | Sí |
+| Bloquear la sesión | Inútil, no protege nada | Sí, y conviene |
+| Contraseña en el registro | No | **Sí**, recuperable por un administrador |
+| Mantenimiento | Sentado frente a la máquina, o por consola de Hyper-V | Desde cualquier parte |
+
+#### Opción A — la cuenta no tiene contraseña
+
+No hay nada que hacer. Windows no tiene credencial que pedir y arranca directo al escritorio. **Autologon
+no sirve aquí** — falla con `AutoLogon does not support NULL passwords`.
+
+El costo real: Windows limita las cuentas sin contraseña al **inicio de sesión de consola**, así que no
+hay Escritorio Remoto ni PowerShell remoto. Para ver un log o correr algo hay que estar frente a la
+máquina — o llegar por la consola de Hyper-V si es una máquina virtual
+(`doc/43-conectarse-al-servidor-hyper-v.md`).
+
+⚠️ **No desactive** la política de contraseñas en blanco para habilitar RDP. Sería abrir escritorio remoto
+a una cuenta sin contraseña, peor que el problema que resuelve. Y no bloquee la sesión: desbloquear no
+pide nada.
+
+#### Opción B — la cuenta tiene contraseña
+
+Necesita **Autologon** de Sysinternals, o la sesión no se abre y el sitio no levanta tras un reinicio:
+
+```powershell
+winget install --source winget --id Microsoft.Sysinternals.Autologon
+```
+
+Ejecútelo, ponga usuario y contraseña, y **Enable**. Después **bloquee la sesión** con una tarea
+programada al iniciar sesión: `rundll32.exe user32.dll,LockWorkStation`. Docker y el runner siguen
+corriendo con la sesión bloqueada, así que se gana desatendido *y* pantalla bloqueada.
+
+El costo real: la contraseña queda en el registro, ofuscada pero recuperable por un administrador de la
+máquina. Use una **cuenta local dedicada** a esto, no una con acceso a otros sistemas.
+
+#### Si cambia de opinión
+
+Es reversible en los dos sentidos, con una sola trampa: **al ponerle contraseña a una cuenta que no la
+tenía, configure Autologon en el mismo momento.** Si no, el próximo reinicio deja el sitio caído esperando
+que alguien inicie sesión — y sin RDP todavía habilitado, esa espera puede ser larga.
+
+Al quitarla, desactive Autologon: queda apuntando a una contraseña que ya no existe.
 
 ---
 
@@ -421,8 +468,10 @@ no se hizo aquí.
 **Una sola vez por máquina, no por despliegue.** Es el único paso que pide contraseñas, y por eso no está
 en el workflow: no pueden vivir en el repo. Una vez hecho, cada push despliega solo.
 
-Clone el repositorio. **No dentro de `C:\filtec`**, que es la carpeta de datos — el runner y los
-contenedores usan esa ruta y mezclarlas termina en un `.env` borrado:
+Clone el repositorio. **No dentro de `C:\filtec`**, que es la carpeta de datos. Y esta es la razón por la
+que el `.env` vive en `C:\filtec\` y no junto al `docker-compose.yml`: **el runner reemplaza su carpeta de
+trabajo en cada job** (`C:\actions-runner\_work\Filtec.Admin\Filtec.Admin`), así que cualquier cosa que
+quede ahí se pierde en el siguiente despliegue. Por eso el workflow lo pasa con `--env-file`.
 
 ```powershell
 Set-Location C:\
@@ -540,6 +589,17 @@ primer despliegue de verdad, y **no se hace a mano** — lo hace el workflow.
 | Docker | `docker info --format '{{.MemTotal}}'` por encima de `3800000000` |
 | El `.env` | Existe, 5 variables, y su `FILTEC_DB_PASSWORD` no contiene `Filtec` |
 
+📌 **El repositorio y el paquete son privados, y no hay nada que configurar a mano para eso.** La máquina
+no construye la imagen: la baja de `ghcr.io/pamartinez/filtec-admin` autenticándose con el `GITHUB_TOKEN`
+del propio job. Ese token dura lo que dura el job y la acción hace `logout` al terminar, así que **en el
+servidor no queda ninguna credencial de registro guardada** — no hace falta ningún PAT en la máquina.
+
+⚠️ Lo que sí hace falta, y es invisible: la imagen lleva la etiqueta
+`org.opencontainers.image.source`, que es **lo que vincula el paquete a este repositorio**. Esa
+vinculación es la única razón por la que el token del job tiene permiso de lectura sobre un paquete
+privado. Si alguien quita esa etiqueta del workflow, el paquete queda huérfano y el `pull` empieza a
+fallar con `denied` aunque el push haya funcionado perfectamente.
+
 ### Lanzarlo
 
 Un push a `main` lo dispara solo. Para lanzarlo sin cambios: **Actions → Deploy → Run workflow**. Si una
@@ -548,30 +608,137 @@ corrida anterior falló, **Re-run failed jobs** reintenta solo el job `deploy`, 
 📌 El botón *Run workflow* solo aparece si `deploy.yml` existe en la **rama por defecto** del repositorio.
 Si no lo ve, es eso y no un problema del archivo.
 
+⚠️ **Cada máquina necesita su propio runner**, registrado con su propio token. Y si dos máquinas están
+en línea con la etiqueta `filtec-prod`, GitHub manda el job **a cualquiera de las dos** — la primera
+disponible. Al reemplazar una máquina, borre su runner en Settings → Actions → Runners antes de encender
+la nueva, o use una etiqueta distinta.
+
+📌 **Solo `main` despliega.** El disparador escucha `main`, y el job `deploy` tiene además un guard que
+lo salta para cualquier otra rama — así `workflow_dispatch`, que permite elegir rama en la interfaz, no
+puede desplegar desde una rama de trabajo. Si lanza el workflow desde otra rama, `build-and-test` corre y
+`deploy` aparece **omitido**, no fallido.
+
 ### Qué hace, en orden
 
 | Paso | Qué verifica |
 |---|---|
-| `build-and-test` | Compila con `-warnaserror` y corre las pruebas **en un runner de GitHub**, no en esta máquina. Si falla, no se despliega nada |
+| `build-and-test` | Compila con `-warnaserror`, corre las pruebas, **construye y publica la imagen** en GHCR (etiquetada con la versión de esquema que espera) y poda las versiones viejas del paquete, todo **en un runner de GitHub**, no en esta máquina. Si algo falla, no se despliega nada |
 | Verificar el `.env` | Que exista `C:\filtec\.env`. Falla aquí = falta la sección 11 |
-| Aplicar login, datos mínimos y job de respaldo | Levanta `sqlserver`, espera su healthcheck y provisiona. **No aplica cambios de esquema** — eso exige destruir y recrear la base a mano |
-| Levantar el stack | `up -d --build`. **El paso largo:** compila la app dentro de Docker y baja el SDK de .NET (~1.5 GB). La primera vez, varios minutos |
+| Traer la imagen | `pull` del tag de este commit. Está separado del `up` para que un fallo aquí deje el sitio actual en pie en lugar de tumbarlo |
+| Verificar que la base esté al día | Compara la etiqueta `com.filtec.schema-version` de la imagen contra `MAX(Version)` de `dbo.SchemaVersion`. Si la base va atrás, aborta **antes** de reemplazar el sitio. Falla aquí = lance `Deploy DB` y reintente |
+| Levantar el stack | `up -d`. Rápido: la imagen ya está en disco |
 | Verificar que la aplicación arrancó | Busca `Application started` en el log. Existe porque `up -d` devuelve 0 en cuanto el contenedor arranca, y `restart: always` esconde un ciclo de reinicios — sin esto, una contraseña de certificado mala da despliegue **verde** y sitio caído |
-| Estado y poda | `compose ps`, y limpia imágenes y caché de build |
+| Estado y poda | `compose ps`, y borra las imágenes de más de 7 días |
 
-La primera corrida además baja la imagen de SQL Server (~700 MB). Todo eso queda en caché: los
-despliegues siguientes son mucho más rápidos.
+La primera corrida baja además la imagen de SQL Server (~700 MB). De ahí en adelante cada despliegue solo
+baja la capa de la aplicación.
+
+📌 **Esta máquina no compila y no guarda el código fuente.** El job de despliegue hace un checkout
+*parcial*: solo `docker-compose.yml`. Si viene de una versión anterior del workflow, que sí bajaba todo,
+borre una vez `C:\actions-runner\_work` con el runner detenido para dejar limpio lo que quedó.
+
+### La base de datos va en su propio workflow
+
+**`Deploy` no toca la base de datos.** Eso vive en **`Deploy DB`** (`.github/workflows/deploy-db.yml`), que
+**solo se lanza a mano** — Actions → *Deploy DB* → **Run workflow**, escribiendo `Filtec` en el campo de
+confirmación. Un cambio de base no se deshace volviendo a desplegar la versión anterior, así que tiene que
+ser una decisión de alguien y no la consecuencia de un commit.
+
+Qué hace `Deploy DB`, en orden: confirma, verifica el `.env`, **respalda `Filtec`** a
+`Filtec_predeploy_<fecha>.bak` (el job diario puede haber corrido hace 23 horas, y este es el único punto
+de retorno), y luego los seis pasos de provisión: línea base → tabla de versiones → **migraciones** →
+contraseña del login → datos mínimos → job de respaldo.
+
+| Cuándo | Qué correr |
+|---|---|
+| Máquina nueva, base que no existe | **`Deploy DB` primero**, después `Deploy` |
+| Cambio de código solamente | `Deploy` (lo dispara el push) |
+| Cambio de código con una migración nueva | **`Deploy DB` primero**, después `Deploy` |
+| Commit que solo toca `SQL/` | No dispara nada. Lance `Deploy DB` a mano |
+
+**Los dos caminos no se cruzan.** `Deploy` no aplica migraciones ni baja un solo archivo SQL a la máquina;
+`Deploy DB` no toca la aplicación. Lo único que `Deploy` hace respecto a la base es **leer** una
+precondición, igual que lee que exista el `.env`.
+
+Esa precondición es el freno contra el orden invertido: cada imagen lleva, en la etiqueta
+`com.filtec.schema-version`, la versión de esquema que ese commit necesita. `Deploy` la compara contra
+`MAX(Version)` de `dbo.SchemaVersion` y **aborta si la base va atrás**, con el sitio anterior todavía en
+pie. Sin ese freno el fallo sería silencioso: despliegue **verde** y la aplicación muriendo con
+`Invalid column name` en la primera pantalla que toque el cambio.
+
+Para escribir una migración, vea `SQL/migrations/README.md`. Las reglas cortas: un archivo nuevo por
+cambio, numerado, **idempotente**, y `SqlQuery.sql` no se toca.
 
 ### Cuando termine
 
 En un navegador **de esa máquina**, con la misma cuenta que corrió `mkcert -install`:
 
-- `https://filtectcr.admin.com` con candado verde.
-- `https://www.filtectcr.admin.com` redirige al nombre corto.
-- `http://filtectcr.admin.com` redirige a `https` **sin puerto** en la URL. Si aparece `:8443`,
-  `ASPNETCORE_HTTPS_PORT` no está tomando.
+- `https://www.filtectcr.admin.com` con candado verde. **Ese es el nombre canónico** — es donde termina
+  cualquier visita, y se configura con `CanonicalHost` en `appsettings.Production.json`.
+- `https://filtectcr.admin.com` responde **301** hacia el `www`, preservando ruta y query.
+- `http://filtectcr.admin.com` termina en `https://www.filtectcr.admin.com` **sin puerto** en la URL. Si
+  aparece `:8443`, `ASPNETCORE_HTTPS_PORT` no está tomando.
 - El login funciona, y la sesión **sobrevive** un `docker compose restart web`. Si desloguea, las llaves
   de Data Protection no están persistiendo en su volumen.
+
+### Volver a una versión anterior
+
+Cada imagen queda etiquetada con el SHA de su commit, así que revertir es levantar el tag viejo — no hay
+que recompilar nada ni tocar el repositorio. En la máquina, en la carpeta donde está el compose
+(`C:\actions-runner\_work\Filtec.Admin\Filtec.Admin`):
+
+```powershell
+$env:IMAGE_TAG = "el_sha_completo_del_commit_que_funcionaba"
+docker compose --env-file C:\filtec\.env pull web
+docker compose --env-file C:\filtec\.env up -d
+```
+
+Tres advertencias:
+
+- Es **temporal**. El próximo despliegue vuelve a poner el tag de `main`. El arreglo de verdad es revertir
+  el commit en el repositorio.
+- **No revierte la base de datos.** Si la versión nueva cambió el esquema, volver atrás la aplicación deja
+  una app vieja contra un esquema nuevo.
+- Hay **dos** podas, y las dos limitan cuánto atrás puede volver: la máquina conserva **7 días** de
+  imágenes en disco, y GHCR conserva las **últimas 5 versiones** (para no agotar la cuota de Packages del
+  repositorio privado). Más atrás que eso, la imagen ya no existe en ninguna parte y hay que reconstruirla
+  desde el commit.
+
+### Costo: cómo garantizar que nunca haya un cargo
+
+Con el repositorio **privado**, Actions y Packages pasan a ser productos medidos. Nada de esto cuesta hoy,
+y estas son las tres razones por las que no puede costar mañana tampoco.
+
+**1. El límite de gasto por defecto es $0.** En una cuenta facturada mensualmente, GitHub trae un límite de
+cero: al agotarse la cuota incluida, **bloquea el uso en lugar de cobrarlo**. Verifíquelo una vez en
+Settings → Billing, y de paso ponga una alerta al 75% para enterarse antes de que algo se bloquee. Mientras
+ese límite siga en $0, el peor escenario posible es un workflow que falla — nunca una factura.
+
+**2. El consumo real está muy por debajo de lo incluido.**
+
+| Recurso | Incluido en el plan gratuito | Lo que usa esto |
+|---|---|---|
+| Minutos de Actions (repo privado) | 2,000 / mes | ~10 min por despliegue → unos 200 despliegues |
+| Runner autohospedado | Ilimitado, siempre gratis | El job `deploy` completo |
+| Caché de Actions | 10 GB por repositorio, con desalojo automático | El caché de capas del `docker build` |
+| Almacenamiento de Packages | Compartido con los artifacts de Actions | 5 versiones de la imagen |
+
+El caché de compilación **no se factura**: solo se cobra si alguien sube el límite de 10 GB a mano, y eso
+requiere un plan de pago. Lo que sobra se desaloja solo, empezando por lo menos usado.
+
+**3. El workflow está escrito para no gastar de gusto.** Tres frenos, y conviene no quitarlos:
+
+- **`paths-ignore`** — un commit que solo toca `doc/`, `.md` o `.claude/` no dispara el despliegue. Antes de
+  esto, corregir una tilde en un documento gastaba 10 minutos de Actions y creaba una versión más del
+  paquete. Para desplegar sin cambios de código, use **Run workflow**.
+- **La poda a 5 versiones** — es lo único que evita que el almacenamiento crezca sin techo. Si la sube,
+  suba también la vigilancia.
+- **`provenance: false` / `sbom: false`** — sin esto, `buildx` publica manifests de atestación extra que
+  aparecen como versiones «untagged» del paquete y consumen cuota sin aportar nada aquí.
+
+⚠️ Y el freno más importante de todos: **nunca agregue un disparador `pull_request`** a este workflow. Con
+un runner autohospedado eso es además un problema de seguridad, pero incluso sin eso, cada PR pasaría a
+consumir minutos y a publicar una imagen.
 
 ---
 
@@ -591,6 +758,17 @@ En un navegador **de esa máquina**, con la misma cuenta que corrió `mkcert -in
 | Runner corre pero no encuentra Docker | Abra Docker Desktop y espere el verde. El runner debe correr en la **misma sesión** que Docker; no lo instale como servicio |
 | El runner no volvió tras el reinicio | Falta el acceso directo de 10.5 en la carpeta de Inicio, o la ventana del runner se cerró |
 | Todo paso del workflow falla con `...ps1 cannot be loaded` / `UnauthorizedAccess` | Política de ejecución en `Restricted` — vea 10.4. El error nombra un archivo temporal y no la política |
+| *Traer la imagen* falla con `denied` o `unauthorized` | El paquete no está **vinculado** al repositorio, así que el token del job no lo alcanza. Revise que el workflow siga poniendo la etiqueta `org.opencontainers.image.source` (vea 13), y que el job `deploy` declare `permissions: packages: read` |
+| *Podar versiones viejas del paquete* falla siempre (el despliegue sigue verde) | En paquetes de una **cuenta personal**, el `GITHUB_TOKEN` a veces no alcanza para borrar versiones. Pase un PAT con scope `delete:packages` en un secreto del repositorio y úselo en el `token:` de ese paso. El despliegue no depende de esto — pero sin poda la cuota de Packages se agota y entonces **falla el push**, no el pull |
+| `build-and-test` falla al publicar la imagen, hablando de cuota o de billing | Se agotó el almacenamiento de Packages del plan (compartido con los artifacts de Actions). Borre versiones viejas del paquete a mano y revise por qué la poda no está corriendo |
+| *Traer la imagen* falla con `manifest unknown` | El tag no existe en GHCR. O `build-and-test` no llegó a publicar, o está reintentando un `deploy` de un commit anterior a este cambio de workflow. Vuelva a lanzar el workflow completo, no solo el job fallido |
+| El despliegue queda verde pero el sitio muestra la versión **anterior** | Alguien dejó `IMAGE_TAG` fijo en `C:\filtec\.env`. Esa variable la pone el workflow; **no debe estar en el `.env`** |
+| `invalid reference format` al hacer `pull` | El nombre de la imagen lleva mayúsculas. `ghcr.io` solo acepta minúsculas: `pamartinez`, no `Pamartinez` |
+| El disco se llena con el tiempo | `docker image prune -a -f --filter until=168h`. El `prune -f` sin `-a` **no sirve** aquí: las imágenes viejas están etiquetadas por SHA y por lo tanto no son huérfanas |
+| `Deploy` falla en *Verificar que la base esté al día* | Es lo que tiene que pasar: este commit trae una migración que la base no tiene. Lance **`Deploy DB`** y reintente el despliegue. El sitio anterior siguió corriendo todo el tiempo |
+| `Deploy DB` falla en *Migraciones* | La migración tiene un error de SQL. El número **no** quedó registrado, así que corregirla y volver a lanzar la reintenta desde el principio — por eso tienen que ser idempotentes (`SQL/migrations/README.md`) |
+| Una migración parece aplicarse y no cambia nada | Revise que no lleve un `USE` dentro de una consulta capturada: imprime `Changed database context to...` y contamina la comparación. Se usa `-d`, no `USE` |
+| El sitio carga **en blanco**, con candado verde y sin errores en `docker logs` | F12 → Console. Si dice `404` en `/_framework/blazor.web.js`, el publish no incluyó los static web assets del framework y Blazor no arranca. Pasó el 2026-08-12 por un `--no-restore` en el `Dockerfile`; está arreglado y comentado ahí. **No** vuelva a agregarlo |
 | Un `.ps1` del repo da `ParserError` en líneas que se ven bien | Un carácter no ASCII. PowerShell 5.1 lee sin BOM como ANSI, y un `—` en UTF-8 se decodifica como `â€”`, cuya `”` cierra la cadena. Los `.ps1` van **solo en ASCII**: `[IO.File]::ReadAllBytes($f) \| Where-Object { $_ -gt 127 }` no debe devolver nada |
 | El sitio no vuelve tras un reinicio | La sesión no se abrió sola — vea 10.6. Con la cuenta sin contraseña debería llegar al escritorio sin tocar nada |
 | El runner se cae de madrugada sin motivo | La máquina se suspendió. `powercfg`, vea 10.6 |
@@ -614,4 +792,6 @@ Y borre las dos líneas del archivo hosts.
 
 - `doc/40-sql-server-docker.md` — SQL Server en Docker y provisión de las bases
 - `doc/41-https-local-certificate.md` — detalles del certificado local y mkcert
+- `doc/43-conectarse-al-servidor-hyper-v.md` — administrar el servidor si corre como máquina virtual, y
+  las dos opciones de cuenta de Windows con su detalle completo
 

@@ -146,11 +146,49 @@ The collation is `SQL_Latin1_General_CP1_CI_AS` — case-**in**sensitive, which 
 `StringComparison.OrdinalIgnoreCase`. Verified: an insert differing only in case is rejected. Moving the
 database to a CS collation would put the two layers out of step.
 
-**Changing the schema: destroy and recreate, do not append.** The app is in development and the database
-exists nowhere but this machine — no client, no deployment. So a schema change means editing
-`SqlQuery.sql` and rebuilding, never an `ALTER TABLE` or a migration script. `SqlQuery.sql` is the truth;
-if it and the live database disagree, the database is wrong. There is correspondingly no need to worry
-about legacy data, because no row survives a rebuild.
+**Changing the schema: add a migration. `SqlQuery.sql` is frozen.**
+
+The old rule here was "destroy and recreate, do not append", and it rested on an explicit premise:
+*the database exists nowhere but this machine — no client, no deployment*. **That premise expired on
+2026-08-13**, when the deployment machine went live. Destroying and recreating is data loss now, and
+`Deploy DB` could not do it anyway: it skips the schema step whenever `Filtec` exists, because
+`SqlQuery.sql` has no guard on its `CREATE DATABASE`.
+
+So the truth is no longer `SqlQuery.sql` alone. **It is the baseline plus the migrations**, and a fresh
+database is built by replaying both. That is deliberate: it makes drift between the two impossible by
+construction, which the previous arrangement — a hand-written `ALTER` in production and a `CREATE` in
+`SqlQuery.sql`, with nothing comparing them — did not.
+
+| Piece | Role |
+|---|---|
+| `SqlQuery.sql` | Baseline, version **0**. Frozen; not edited for a schema change |
+| `SqlSchemaVersion.sql` | Creates `dbo.SchemaVersion` and records the baseline. **Idempotent**, so databases that predate migrations get the table without being recreated |
+| `SQL/migrations/NNN-*.sql` | One file per change, applied in numeric order, recorded once. Conventions in `SQL/migrations/README.md` |
+
+`db-init` now runs six steps: baseline (skipped if the database exists) → version table → migrations →
+login password → seed → backup job.
+
+**Two implementation details worth keeping:**
+
+- **The loop checks each version individually, not `MAX(Version)`.** With `MAX`, a migration added later
+  with a *lower* number than one already applied would be skipped forever and in silence. Verified: with
+  `MAX = 3` and version 2 missing, the per-version check re-applies exactly `002` and nothing else.
+- **`-d Filtec`, never `USE Filtec` inside the query.** `USE` prints `Changed database context to...`,
+  which lands in the captured output, so the comparison against `"0"` was always unequal and the loop
+  skipped **every** migration while reporting success. This was a real bug, caught in testing.
+
+**Migrations must be idempotent.** A migration that fails halfway does not get its version recorded, so
+the next run re-applies it from the top. Guard everything with `IF COL_LENGTH(...) IS NULL` /
+`IF OBJECT_ID(...) IS NULL`. Verified: a deliberately broken migration aborts with exit 1 and leaves the
+recorded version untouched.
+
+**The code deploy refuses to run against a stale schema.** `deploy.yml` compares the highest migration
+number in the commit against `MAX(Version)` in the database and fails with a clear message if the database
+is behind — because that failure is otherwise silent: green deploy, then `Invalid column name` on the first
+page that touches the change.
+
+**Re-baselining** — regenerating `SqlQuery.sql` from a live database and emptying `migrations/` — is a
+deliberate act, never automatic, and requires every machine to be up to date first. See the README.
 
 ```
 SqlQueryDestroy.sql -v DbName=Filtec_QA      # DbName is REQUIRED, no default
@@ -557,9 +595,14 @@ AllowedHosts="filtec.example.com"
 ```
 
 `AllowedHosts` is `"*"` in the **root** `appsettings.json` because a wildcard is correct for localhost
-and for the QA harness — and it has to stay that way. The production hostname is pinned one layer up, in
-`appsettings.Production.json` (`filtectcr.admin.com`, set 2026-08-03), with the env var above still
-winning over it.
+and for the QA harness — and it has to stay that way. The production hostnames are pinned one layer up,
+in `appsettings.Production.json` (both `filtectcr.admin.com` and `www.filtectcr.admin.com`), with the env
+var above still winning over it.
+
+That file also sets **`CanonicalHost`** (`www.filtectcr.admin.com`, 2026-08-12). Any allowed host that is
+not the canonical one gets a 301 to it, preserving path and query, because the auth cookie is host-only —
+without it each hostname would be its own login session. The key is deliberately **absent** outside
+Production, so `localhost` and the QA harness never redirect.
 
 ⚠ **Do not move that hostname into the root `appsettings.json`.** Every environment inherits the root
 file, and only *Development* loads `appsettings.https.json` — the one file that lists `localhost`

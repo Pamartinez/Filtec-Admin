@@ -1,0 +1,102 @@
+name: Deploy DB
+
+# Solo a mano, nunca por push. Un cambio en la base de datos no se revierte con volver a desplegar la
+# version anterior, asi que tiene que ser una decision de alguien y no la consecuencia de un commit.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacion:
+        description: 'Escriba Filtec para confirmar que va a tocar la base de produccion'
+        required: true
+        type: string
+
+# El mismo grupo que Deploy: si los dos se lanzan casi juntos, hacen fila en vez de pisarse.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+
+  db:
+    runs-on: [self-hosted, windows, filtec-prod]
+    timeout-minutes: 30
+    # powershell, no pwsh: la maquina no tiene PowerShell 7.
+    defaults:
+      run:
+        shell: powershell
+    env:
+      # Fuera del workspace, que el runner reemplaza en cada job.
+      ENV_FILE: C:\filtec\.env
+    steps:
+      # Un workflow_dispatch se lanza con dos clics desde el telefono. Este paso es el unico freno
+      # entre eso y la base de produccion.
+      - name: Confirmar
+        run: |
+          if ($env:CONFIRMACION -cne 'Filtec') {
+            Write-Host "::error::Escriba exactamente Filtec para confirmar. Recibido: '$env:CONFIRMACION'"
+            exit 1
+          }
+        env:
+          CONFIRMACION: ${{ inputs.confirmacion }}
+
+      # Solo el compose y los scripts SQL: el codigo fuente de la app no baja a la maquina.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docker-compose.yml
+            SQL
+          sparse-checkout-cone-mode: false
+
+      - name: Verificar que exista el archivo de entorno
+        run: |
+          if (-not (Test-Path $env:ENV_FILE)) {
+            Write-Host "::error::No existe $env:ENV_FILE. Corra scripts\init-infra.ps1 primero."
+            exit 1
+          }
+
+      # Respaldo antes de tocar nada. El job diario existe, pero puede haber corrido hace 23 horas y
+      # este es el unico punto de retorno si la provision sale mal.
+      #
+      # La contrasena no se lee ni se pasa desde aqui: se usa la que el contenedor ya tiene en su
+      # entorno. El .env guarda los "$" duplicados para la interpolacion de Compose, asi que leerlo
+      # crudo daria una contrasena equivocada y un fallo de login que no explicaria por que.
+      - name: Respaldar Filtec antes de tocarla
+        run: |
+          $corriendo = docker ps -q -f name=^filtec-sqlserver$
+          if (-not $corriendo) {
+            Write-Host "filtec-sqlserver no esta corriendo: maquina nueva, no hay nada que respaldar."
+            exit 0
+          }
+
+          $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
+          $cmd = 'S=/opt/mssql-tools18/bin/sqlcmd; "$S" -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -b -Q "IF DB_ID(''Filtec'') IS NULL PRINT ''La base Filtec no existe todavia.'' ELSE BACKUP DATABASE Filtec TO DISK = ''/var/opt/mssql/backups/Filtec_predeploy_' + $stamp + '.bak'' WITH INIT, CHECKSUM;"'
+          docker exec filtec-sqlserver /bin/bash -c $cmd
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error::No se pudo respaldar. No se aplica nada."
+            exit 1
+          }
+
+      # "run --rm", no "up": up devuelve 0 aunque la provision falle, y --exit-code-from implica
+      # --abort-on-container-exit, que apagaria sqlserver al terminar db-init. run arranca las
+      # dependencias, espera el healthcheck y devuelve el codigo de salida del contenedor.
+      #
+      # Seis pasos: linea base (se omite si la base ya existe, porque SqlQuery.sql no tolera
+      # re-ejecucion) -> tabla de versiones -> migraciones -> contrasena del login -> datos minimos ->
+      # job de respaldo. Todo menos la linea base es idempotente, asi que un fallo parcial se arregla
+      # volviendo a lanzar este workflow.
+      #
+      # Una migracion que falla NO registra su numero, de modo que el reintento la reaplica desde el
+      # principio: por eso tienen que ser idempotentes. Ver SQL/migrations/README.md.
+      - name: Provisionar la base (esquema, migraciones, seed, respaldo)
+        run: docker compose --env-file $env:ENV_FILE --profile init run --rm db-init
+
+      - name: Version del esquema resultante
+        run: |
+          $q = 'S=/opt/mssql-tools18/bin/sqlcmd; "$S" -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d Filtec -b -Q "SELECT Version, Script, AppliedUtc FROM dbo.SchemaVersion ORDER BY Version;"'
+          docker exec filtec-sqlserver /bin/bash -c $q
+
+      - name: Estado de los servicios
+        run: docker compose --env-file $env:ENV_FILE ps

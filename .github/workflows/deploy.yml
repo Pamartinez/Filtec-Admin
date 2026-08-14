@@ -2,9 +2,19 @@ name: Deploy
 
 on:
   push:
-    # TEMPORAL: pmartinez/deployment esta aqui solo para probar el despliegue end to end antes de
-    # cerrar la migracion. Quitarla y dejar solo main cuando la prueba pase.
-    branches: [main, pmartinez/deployment]
+    branches: [main]
+    # Un commit que solo toca documentacion no cambia la imagen, asi que desplegarlo solo gasta
+    # minutos de Actions y crea una version mas del paquete que hay que podar. Si necesita desplegar
+    # sin cambios de codigo, use workflow_dispatch.
+    paths-ignore:
+      - 'doc/**'
+      - '**/*.md'
+      - '.claude/**'
+      - '.gitignore'
+      # Un commit que solo toca SQL se aplica con deploy-db.yml, a mano. Ojo: paths-ignore descarta
+      # el push solo si TODOS los archivos cambiados caen aqui, asi que un commit con SQL y codigo
+      # junto si despliega el codigo.
+      - 'SQL/**'
   workflow_dispatch:
 
 # Una sola maquina: dos despliegues simultaneos se pisarian.
@@ -15,12 +25,20 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # En minusculas a proposito: la cuenta es "Pamartinez" pero ghcr.io rechaza mayusculas con
+  # "invalid reference format".
+  IMAGE: ghcr.io/pamartinez/filtec-admin
+
 jobs:
 
   # En runner hospedado para que compilar y probar nunca toque la maquina de produccion.
   build-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
 
@@ -34,13 +52,89 @@ jobs:
       - name: Tests
         run: dotnet test Formula.Calculator.slnx --no-build
 
+      # La version de esquema que este commit necesita viaja DENTRO de la imagen, como etiqueta. Asi
+      # el despliegue de codigo puede verificar la precondicion sin bajar ni un archivo SQL a la
+      # maquina: el codigo y la base siguen siendo dos caminos separados.
+      - name: Calcular la version de esquema que espera este commit
+        id: esquema
+        shell: bash
+        run: |
+          n=0
+          for f in SQL/migrations/*.sql; do
+            [ -e "$f" ] || continue
+            b=$(basename "$f")
+            # El glob viene ordenado y los nombres llevan ceros, asi que el ultimo es el mayor.
+            # 10# fuerza base 10: sin eso "008" se lee como octal.
+            n=$((10#${b:0:3}))
+          done
+          echo "Version de esquema esperada: $n"
+          echo "version=$n" >> "$GITHUB_OUTPUT"
+
+      # build-push-action necesita buildx; el driver por defecto de docker no publica.
+      - uses: docker/setup-buildx-action@v3
+
+      # GITHUB_TOKEN, no el PAT personal: el permiso packages:write de arriba ya alcanza.
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Etiquetada por SHA para poder volver a una version exacta, y latest para el desarrollo local.
+      # El cache de Actions evita que cada build arranque en frio.
+      #
+      # La etiqueta image.source no es cosmetica: es lo que vincula el paquete a este repositorio, y
+      # con el repositorio privado esa vinculacion es lo unico que le da al GITHUB_TOKEN del job de
+      # despliegue permiso para hacer pull. Sin ella el paquete queda huerfano y el pull da "denied"
+      # aunque el push haya funcionado.
+      - name: Construir y publicar la imagen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            com.filtec.schema-version=${{ steps.esquema.outputs.version }}
+          # Sin attestations: por defecto buildx publica un manifest extra de provenance que aparece
+          # como una version "untagged" mas del paquete y consume cuota sin darnos nada aqui.
+          provenance: false
+          sbom: false
+          # El cache de Actions son 10 GB gratis por repositorio, con desalojo automatico de lo menos
+          # usado. Solo se factura si alguien sube ese limite a mano, y eso exige plan de pago.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # En repositorio privado el almacenamiento de Packages tiene cuota (compartida con los
+      # artifacts de Actions), y una imagen por commit la llena en pocas semanas. Al agotarse, el
+      # push falla y el sintoma no menciona la cuota.
+      #
+      # 5 versiones, no 10: alcanza para revertir varios despliegues y deja el paquete en menos de la
+      # mitad de la cuota del plan gratuito. Subirlo es lo primero que hay que revisar si aparece un
+      # aviso de facturacion.
+      #
+      # continue-on-error porque esto es limpieza, no parte del despliegue: si falla, el sitio se
+      # despliega igual. Si falla siempre, vea doc/42 seccion 14 — puede necesitar un PAT.
+      - name: Podar versiones viejas del paquete
+        uses: actions/delete-package-versions@v5
+        continue-on-error: true
+        with:
+          package-name: filtec-admin
+          package-type: container
+          min-versions-to-keep: 5
+
   deploy:
     needs: build-and-test
-    # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub, y este guard es lo
-    # que evita desplegar desde una rama cualquiera. TEMPORAL: pmartinez/deployment, ver el trigger.
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pmartinez/deployment'
+    # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub, y este guard es lo que
+    # evita desplegar desde una rama cualquiera.
+    if: github.ref == 'refs/heads/main'
     runs-on: [self-hosted, windows, filtec-prod]
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
     # powershell, no pwsh: la maquina no tiene PowerShell 7.
     defaults:
       run:
@@ -48,8 +142,15 @@ jobs:
     env:
       # Fuera del workspace, que el runner reemplaza en cada job.
       ENV_FILE: C:\filtec\.env
+      IMAGE_TAG: ${{ github.sha }}
     steps:
+      # Checkout parcial: la maquina ya no compila y este workflow ya no toca SQL, asi que lo unico
+      # que necesita es el compose. Sin esto el codigo fuente completo queda en el disco del servidor
+      # entre despliegues, indefinidamente.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docker-compose.yml
+          sparse-checkout-cone-mode: false
 
       - name: Verificar que exista el archivo de entorno
         run: |
@@ -58,20 +159,65 @@ jobs:
             exit 1
           }
 
-      # Antes de web, o la app arranca contra una base que todavia no existe.
+      # El paquete es privado, asi que el pull necesita credenciales. Con el token del job, no con un
+      # "docker login" a mano: el token vive solo lo que dura el job y la accion hace logout sola al
+      # terminar (su comportamiento por defecto), asi que no queda nada en el config.json de la
+      # maquina. En un runner autohospedado eso importa: ahi el config.json persiste entre jobs.
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Separado del "up" a proposito: si el pull falla, el paso falla y el sitio actual sigue en
+      # pie. Un "up" solo, con build definido en el compose, intentaria construir en el servidor.
+      - name: Traer la imagen
+        run: docker compose --env-file $env:ENV_FILE pull web
+
+      # Este workflow NO aplica migraciones: eso es exclusivo de deploy-db.yml, a mano. Aqui solo se
+      # LEE una precondicion, igual que se lee que exista el .env, y no baja ningun archivo SQL a la
+      # maquina: la version esperada viene en una etiqueta de la propia imagen.
       #
-      # "run --rm", no "up": up devuelve 0 aunque la provision falle, y --exit-code-from implica
-      # --abort-on-container-exit, que apagaria sqlserver al terminar db-init. run arranca las
-      # dependencias, espera el healthcheck y devuelve el codigo de salida del contenedor.
+      # Va despues del pull (necesita la imagen) y antes del up: asi el despliegue se aborta con el
+      # sitio anterior todavia en pie, en vez de dejarlo caido reintentando arrancar.
       #
-      # Solo aplica login, seed y job de respaldo: el paso 1 se omite si la base ya existe, asi que
-      # un cambio de esquema en SqlQuery.sql NO llega por aqui — eso exige destruir y recrear a mano.
-      - name: Aplicar login, datos minimos y job de respaldo
-        run: docker compose --env-file $env:ENV_FILE --profile init run --rm db-init
+      # Sin esto el fallo seria silencioso: despliegue VERDE y la app muriendo en tiempo de ejecucion
+      # con "Invalid column name" en la primera pantalla que toque el cambio.
+      - name: Verificar que la base este al dia
+        run: |
+          $imagen = "ghcr.io/pamartinez/filtec-admin:$env:IMAGE_TAG"
+          $espera = docker image inspect --format '{{ index .Config.Labels "com.filtec.schema-version" }}' $imagen
+          if ($LASTEXITCODE -ne 0) { Write-Host "::error::No se pudo inspeccionar $imagen."; exit 1 }
+          # Una imagen construida antes de que existiera la etiqueta la reporta vacia: se trata como 0.
+          if ([string]::IsNullOrWhiteSpace($espera) -or $espera -eq '<no value>') { $espera = '0' }
+          $espera = [int]$espera
+
+          if (-not (docker ps -q -f name=^filtec-sqlserver$)) {
+            Write-Host "::error::filtec-sqlserver no esta corriendo. Lance el workflow 'Deploy DB' primero."
+            exit 1
+          }
+
+          $q = 'S=/opt/mssql-tools18/bin/sqlcmd; "$S" -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -d Filtec -h -1 -W -b -Q "SET NOCOUNT ON; SELECT ISNULL(MAX(Version), -1) FROM dbo.SchemaVersion"'
+          $salida = docker exec filtec-sqlserver /bin/bash -c $q 2>&1
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error::No se pudo leer dbo.SchemaVersion. Si la base viene de antes de las migraciones, lance 'Deploy DB' primero."
+            Write-Host ($salida | Out-String)
+            exit 1
+          }
+          $tiene = [int](($salida | Where-Object { $_ -match '^\s*-?\d+\s*$' } | Select-Object -Last 1).Trim())
+
+          Write-Host "Esquema que espera la imagen: $espera. Version en la base: $tiene."
+          if ($tiene -lt $espera) {
+            Write-Host "::error::La base esta en la version $tiene y esta imagen necesita la $espera. Lance el workflow 'Deploy DB' y reintente este despliegue."
+            exit 1
+          }
+          if ($tiene -gt $espera) {
+            Write-Host "::warning::La base ($tiene) va por delante de esta imagen ($espera). Normal al revertir codigo; confirme que la version vieja tolere el esquema nuevo."
+          }
 
       # Nunca "down -v": eso borraria la base de datos.
       - name: Levantar el stack
-        run: docker compose --env-file $env:ENV_FILE up -d --build
+        run: docker compose --env-file $env:ENV_FILE up -d
 
       # "up -d" devuelve 0 en cuanto el contenedor arranca y restart:always esconde un ciclo de
       # reinicios, asi que sin esto un CERT_PASSWORD malo da despliegue verde y sitio caido.
@@ -92,8 +238,8 @@ jobs:
       - name: Estado de los servicios
         run: docker compose --env-file $env:ENV_FILE ps
 
-      # image prune no toca el cache de BuildKit, que es lo que crece con --build.
-      - name: Podar imagenes y cache de build
-        run: |
-          docker image prune -f
-          docker builder prune -f --filter until=168h
+      # -a, no solo huerfanas: cada despliegue trae una imagen etiquetada por SHA, que nunca queda
+      # huerfana y por lo tanto "prune -f" no borraria jamas. Las que estan en uso se saltan solas.
+      # Ya no hace falta podar el cache de BuildKit: la maquina no construye.
+      - name: Podar imagenes viejas
+        run: docker image prune -a -f --filter until=168h
