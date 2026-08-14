@@ -142,23 +142,29 @@ app.Use(async (context, next) =>
 app.UseCors();
 app.UseHttpsRedirection();
 
-// The auth cookie is host-only, so www and the apex would be separate login sessions. Must stay
-// after UseHttpsRedirection: this 301 is permanent and browsers cache it, so the scheme has to be
-// https by the time it is emitted.
-app.Use(async (context, next) =>
+// One canonical hostname, or every name in AllowedHosts is its own login session: the auth cookie is
+// host-only. Unset outside Production so localhost and the QA harness are left alone. Must stay after
+// UseHttpsRedirection: this 301 is permanent and browsers cache it, so the scheme has to be https by
+// the time it is emitted.
+var canonicalHost = app.Configuration["CanonicalHost"];
+if (!string.IsNullOrWhiteSpace(canonicalHost))
 {
-    var host = context.Request.Host;
-    if (host.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase))
+    app.Use(async (context, next) =>
     {
-        var apexName = host.Host["www.".Length..];
-        var apex = host.Port.HasValue ? new HostString(apexName, host.Port.Value) : new HostString(apexName);
-        context.Response.Redirect(
-            $"{context.Request.Scheme}://{apex}{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}",
-            permanent: true);
-        return;
-    }
-    await next();
-});
+        var host = context.Request.Host;
+        if (!host.Host.Equals(canonicalHost, StringComparison.OrdinalIgnoreCase))
+        {
+            var target = host.Port.HasValue
+                ? new HostString(canonicalHost, host.Port.Value)
+                : new HostString(canonicalHost);
+            context.Response.Redirect(
+                $"{context.Request.Scheme}://{target}{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}",
+                permanent: true);
+            return;
+        }
+        await next();
+    });
+}
 
 app.UseStaticFiles();
 app.UseAuthentication();

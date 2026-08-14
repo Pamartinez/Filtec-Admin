@@ -83,7 +83,7 @@ Catálogo · Proveedores · Materiales · Empaques · Presentaciones · Producto
 - [x] `doc/10-test-cases.md` — xUnit + bUnit test cases
 - [x] `doc/archive/16-main-navigation.md` — main layout + tabs nav
 - [x] `doc/23-ui-conventions.md` — ActionButton, CSS architecture, no inline styles rule
-- [x] `doc/24-solution-structure.md` — full project map, NuGet packages, known SQL bugs
+- [x] `doc/archive/24-solution-structure.md` (archived 2026-08-12) — full project map, NuGet packages, known SQL bugs
 - [x] `doc/archive/25-web-scaffold.md` — Filtec.Admin scaffold setup guide
 - [x] `doc/27-service-layer.md` — ServiceResult pattern
 - [x] `doc/29-adaptive-ui.md` — adaptive UI requirements, modal sizing, table scroll, CSS isolation, per-phase QA checklist
@@ -93,7 +93,7 @@ Catálogo · Proveedores · Materiales · Empaques · Presentaciones · Producto
 
 ---
 
-## Known SQL Bugs — Fix Before Any Blazor Code (`doc/24-solution-structure.md`)
+## Known SQL Bugs — Fix Before Any Blazor Code (`doc/archive/24-solution-structure.md`)
 
 These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them first.
 
