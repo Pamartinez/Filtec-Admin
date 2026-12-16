@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1116" height="496" viewBox="0 0 1116 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="module-connections-title module-connections-desc" id="d-44-module-connections-root">
+      <title id="module-connections-title">Product chain · how the modules connect</title>
+      <desc id="module-connections-desc">Entity diagram: Materiales feed Fórmulas, Fórmulas and Empaques meet only in Presentaciones, Proveedores supply Materiales, Empaques and Productos, and Productos and Presentaciones both feed the read-only Catálogo.</desc>
+      <defs>
+      <style>#d-44-module-connections-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #d-44-module-connections-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-44-module-connections-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-44-module-connections-root .diagram-container { overflow-x: visible; }
+}</style>
+        <pattern id="d-44-module-connections-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/>
+        </pattern>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect width="100%" height="100%" fill="url(#d-44-module-connections-dots)" opacity="0.55"/>
+
+      <!-- Relationship lines (drawn first) -->
+      <path d="M 224,104 H 324" fill="none" stroke="#4f5d75" stroke-width="1"/>
+      <path d="M 508,104 H 608" fill="none" stroke="#4f5d75" stroke-width="1"/>
+      <path d="M 792,104 H 892" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+      <path d="M 700,168 V 232" fill="none" stroke="#4f5d75" stroke-width="1"/>
+      <path d="M 984,148 V 232" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+      <path d="M 132,168 V 232" fill="none" stroke="#4f5d75" stroke-width="1"/>
+      <path d="M 224,296 H 608" fill="none" stroke="#4f5d75" stroke-width="1"/>
+      <path d="M 132,360 V 376 Q 132,384 140,384 H 976 Q 984,384 984,376 V 360" fill="none" stroke="#4f5d75" stroke-width="1"/>
+
+      <!-- Cardinality and relationship labels -->
+      <rect x="228" y="84" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="236" y="94" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">M</text>
+      <rect x="304" y="84" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="312" y="94" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="240" y="112" width="68" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="274" y="122" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">INGREDIENT</text>
+      <rect x="512" y="84" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="520" y="94" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
+      <rect x="588" y="84" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="596" y="94" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="530" y="112" width="56" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="558" y="122" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BASED ON</text>
+      <rect x="812" y="112" width="60" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="842" y="122" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">LISTED IN</text>
+      <rect x="708" y="172" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="716" y="182" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="708" y="216" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="716" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">1</text>
+      <rect x="710" y="194" width="60" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="740" y="204" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">PACKED IN</text>
+      <rect x="994" y="183" width="60" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="1024" y="193" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">LISTED IN</text>
+      <rect x="140" y="172" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="148" y="182" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="140" y="216" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="148" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">M</text>
+      <rect x="140" y="194" width="56" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="168" y="204" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">SUPPLIES</text>
+      <rect x="228" y="276" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="236" y="286" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">M</text>
+      <rect x="588" y="276" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="596" y="286" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="388" y="274" width="56" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="416" y="284" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">SUPPLIES</text>
+      <rect x="140" y="362" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="148" y="372" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">M</text>
+      <rect x="960" y="362" width="16" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="968" y="372" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" font-weight="600">N</text>
+      <rect x="530" y="392" width="56" height="14" rx="2" fill="#f5f5f5"/>
+        <text x="558" y="402" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">SUPPLIES</text>
+
+      <!-- Callout -->
+      <text x="324" y="208" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">Fórmulas and Empaques never link directly.</text>
+        <text x="324" y="226" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">They only meet inside a Presentación.</text>
+        <path d="M 580 204 Q 640 204 640 172" fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.40"/>
+        <circle cx="640" cy="170" r="2" fill="#2d3142"/>
+
+      <!-- Entities -->
+      <!-- Materiales -->
+        <rect x="40" y="40" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="40" width="184" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="40" y="40" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.04"/>
+        <rect x="40" y="72" width="184" height="8" fill="#2d3142" fill-opacity="0.04"/>
+        <line x1="40" y1="80" x2="224" y2="80" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="56" y="56" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · MATERIAL</text>
+        <text x="56" y="72" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Materiales</text>
+        <text x="56" y="100" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="208" y="100" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="56" y="120" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="208" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="56" y="140" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">amount · unit</text>
+        <text x="208" y="140" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+        <text x="56" y="160" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">price</text>
+        <text x="208" y="160" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+      <!-- Fórmulas -->
+        <rect x="324" y="40" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="324" y="40" width="184" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="324" y="40" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.04"/>
+        <rect x="324" y="72" width="184" height="8" fill="#2d3142" fill-opacity="0.04"/>
+        <line x1="324" y1="80" x2="508" y2="80" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="340" y="56" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · FORMULA</text>
+        <text x="340" y="72" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Fórmulas</text>
+        <text x="340" y="100" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="492" y="100" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="340" y="120" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="492" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="340" y="140" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">amount · unit</text>
+        <text x="492" y="140" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+        <text x="340" y="160" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">ingredients</text>
+        <text x="492" y="160" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">Material × N</text>
+      <!-- Presentaciones -->
+        <rect x="608" y="40" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="608" y="40" width="184" height="128" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.04"/>
+        <rect x="608" y="40" width="184" height="40" rx="6" fill="#bf4520" stroke="none" fill-opacity="0.10"/>
+        <rect x="608" y="72" width="184" height="8" fill="#bf4520" fill-opacity="0.10"/>
+        <line x1="608" y1="80" x2="792" y2="80" stroke="#bf4520" stroke-width="1" stroke-opacity="0.40"/>
+        <text x="624" y="56" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · WHERE THEY MEET</text>
+        <text x="624" y="72" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Presentaciones</text>
+        <text x="624" y="100" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="776" y="100" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="624" y="120" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">→ formula_id</text>
+        <text x="776" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="624" y="140" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">→ packing_id</text>
+        <text x="776" y="140" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="624" y="160" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">sale_price</text>
+        <text x="776" y="160" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">computed</text>
+      <!-- Catálogo -->
+        <rect x="892" y="40" width="184" height="108" rx="6" fill="#f5f5f5"/>
+        <rect x="892" y="40" width="184" height="108" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" fill-opacity="0.04"/>
+        <rect x="892" y="40" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.06"/>
+        <rect x="892" y="72" width="184" height="8" fill="#2d3142" fill-opacity="0.06"/>
+        <line x1="892" y1="80" x2="1076" y2="80" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="908" y="56" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">VIEW · READ-ONLY</text>
+        <text x="908" y="72" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Catálogo</text>
+        <text x="908" y="100" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">tipo</text>
+        <text x="1060" y="100" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">discriminator</text>
+        <text x="908" y="120" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="1060" y="120" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="908" y="140" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">sale_price</text>
+        <text x="1060" y="140" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+      <!-- Proveedores -->
+        <rect x="40" y="232" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="232" width="184" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="40" y="232" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.04"/>
+        <rect x="40" y="264" width="184" height="8" fill="#2d3142" fill-opacity="0.04"/>
+        <line x1="40" y1="272" x2="224" y2="272" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="56" y="248" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · SUPPLIER</text>
+        <text x="56" y="264" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Proveedores</text>
+        <text x="56" y="292" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="208" y="292" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="56" y="312" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="208" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="56" y="332" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">schedule</text>
+        <text x="208" y="332" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">hours · days</text>
+        <text x="56" y="352" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">contacts</text>
+        <text x="208" y="352" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">1:N</text>
+      <!-- Empaques -->
+        <rect x="608" y="232" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="608" y="232" width="184" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="608" y="232" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.04"/>
+        <rect x="608" y="264" width="184" height="8" fill="#2d3142" fill-opacity="0.04"/>
+        <line x1="608" y1="272" x2="792" y2="272" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="624" y="248" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · PACKING</text>
+        <text x="624" y="264" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Empaques</text>
+        <text x="624" y="292" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="776" y="292" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="624" y="312" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="776" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="624" y="332" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">capacity · unit</text>
+        <text x="776" y="332" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+        <text x="624" y="352" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">price</text>
+        <text x="776" y="352" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+      <!-- Productos -->
+        <rect x="892" y="232" width="184" height="128" rx="6" fill="#f5f5f5"/>
+        <rect x="892" y="232" width="184" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="892" y="232" width="184" height="40" rx="6" fill="#2d3142" stroke="none" fill-opacity="0.04"/>
+        <rect x="892" y="264" width="184" height="8" fill="#2d3142" fill-opacity="0.04"/>
+        <line x1="892" y1="272" x2="1076" y2="272" stroke="#2d3142" stroke-width="1" stroke-opacity="0.22"/>
+        <text x="908" y="248" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">ENTITY · PRODUCT</text>
+        <text x="908" y="264" fill="#2d3142" font-size="14" font-family="'Geist', sans-serif" font-weight="600">Productos</text>
+        <text x="908" y="292" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+        <text x="1060" y="292" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">uuid</text>
+        <text x="908" y="312" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">name</text>
+        <text x="1060" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+        <text x="908" y="332" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">gross_price</text>
+        <text x="1060" y="332" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">decimal</text>
+        <text x="908" y="352" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace">ingredients</text>
+        <text x="1060" y="352" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">none</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="432" x2="1076" y2="432" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="448" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="456" width="14" height="10" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.04"/>
+        <text x="60" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Hub: Fórmula meets Empaque</text>
+        <rect x="228" y="456" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="248" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Entity</text>
+        <rect x="316" y="456" width="14" height="10" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2" fill-opacity="0.04"/>
+        <text x="336" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Read-only view (dashed links)</text>
+        <text x="520" y="464" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" font-weight="600">#</text>
+        <text x="536" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Primary key</text>
+        <text x="624" y="464" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" font-weight="600">→</text>
+        <text x="640" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Foreign key</text>
+        <text x="728" y="464" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" font-weight="600">M / N</text>
+        <text x="764" y="464" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Cardinality (M:N = join table)</text>
+    </svg>
