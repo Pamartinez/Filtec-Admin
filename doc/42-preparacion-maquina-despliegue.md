@@ -728,7 +728,7 @@ requiere un plan de pago. Lo que sobra se desaloja solo, empezando por lo menos 
 
 **3. El workflow está escrito para no gastar de gusto.** Tres frenos, y conviene no quitarlos:
 
-- **`paths-ignore`** — un commit que solo toca `doc/`, `.md` o `.claude/` no dispara el despliegue. Antes de
+- **`paths-ignore`** — un commit que solo toca `doc/` o `.md` no dispara el despliegue. Antes de
   esto, corregir una tilde en un documento gastaba 10 minutos de Actions y creaba una versión más del
   paquete. Para desplegar sin cambios de código, use **Run workflow**.
 - **La poda a 5 versiones** — es lo único que evita que el almacenamiento crezca sin techo. Si la sube,
@@ -791,7 +791,6 @@ Y borre las dos líneas del archivo hosts.
 ## 15. Documentos relacionados
 
 - `doc/40-sql-server-docker.md` — SQL Server en Docker y provisión de las bases
-- `doc/41-https-local-certificate.md` — detalles del certificado local y mkcert
 - `doc/43-conectarse-al-servidor-hyper-v.md` — administrar el servidor si corre como máquina virtual, y
   las dos opciones de cuenta de Windows con su detalle completo
 

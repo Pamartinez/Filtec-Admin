@@ -535,7 +535,7 @@ as `sa`, with `-f 65001` and `-i`. `SqlQueryDestroy.sql` first if a database alr
 **8 — HTTPS does not survive containerisation as configured.** The app resolves its certificate from the
 *Windows* store by Subject, which does not exist in a Linux container, and the mkcert root CA is trusted
 only for the current user. Both, plus the `extra_hosts` mapping the hostname needs inside a container, are
-worked through in `doc/41-https-local-certificate.md` §8 — read it before wiring certificates into an
+worth settling before wiring certificates into an
 image, since terminating TLS at a proxy instead removes most of the work.
 
 ---

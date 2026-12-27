@@ -89,7 +89,6 @@ Catálogo · Proveedores · Materiales · Empaques · Presentaciones · Producto
 - [x] `doc/29-adaptive-ui.md` — adaptive UI requirements, modal sizing, table scroll, CSS isolation, per-phase QA checklist
 - [x] `doc/30-code-improvements.md` — code improvements backlog
 - [x] `doc/31-list-modal-pattern.md` — list page + modal component patterns from Phase 3; reuse guide for Phases 4–7
-- [x] `CLAUDE.md` — project rules and quality guidelines
 
 ---
 
@@ -841,8 +840,7 @@ The desktop projects, the dead `Prices.Calculation/` tree, the two extra `.sln` 
 carrying only `Debug` and `Release` (the old `Test`/`x64`/`x86` configurations were never implemented
 by any `.csproj`). `Directory.Build.props` dropped `CA1416` and
 `GenerateResourceWarnOnBinaryFormatterUse` at the same time. Verified then with 0 build errors and
-172/172 tests passing. The durable rules that came out of this live in `.claude/CLAUDE.md`; the
-removed code is in git history.
+172/172 tests passing. The removed code is in git history.
 
 - [x] Follow-up: remove the now-unused sync service/handler overloads — **done**, see
   `doc/30-code-improvements.md` item 12 (~30 overloads across 5 projects)

@@ -1,6 +1,6 @@
 # Filtec — Mandatory Code Standards
 
-Applies to all code in this repository. Both Claude Code (`CLAUDE.md`) and GitHub Copilot (`.github/copilot-instructions.md`) reference this file.
+Applies to all code in this repository. GitHub Copilot (`.github/copilot-instructions.md`) references this file.
 
 ---
 

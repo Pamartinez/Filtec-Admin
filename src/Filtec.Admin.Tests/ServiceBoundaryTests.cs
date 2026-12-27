@@ -70,7 +70,7 @@ public class ServiceBoundaryTests
 
     /// <summary>
     /// Walks up from the test binaries to the repo root. Every project lives directly under <c>src/</c>,
-    /// flat, which is an invariant recorded in <c>.claude/CLAUDE.md</c>.
+    /// flat.
     /// </summary>
     private static string ProjectPath(string project)
     {

@@ -1852,7 +1852,7 @@ guard, which is where the per-entity delete rules of §4.3 live.
   `qa/specs/security.spec.mjs`: a tokenless or forged post 400s, and with a valid pair the *credentials*
   still decide 401 vs 200 (which is what proves antiforgery did not just swallow the endpoint).
 - ~~`AllowedHosts: "*"`~~ — **set 2026-07-31.** The app now runs on a real hostname over HTTPS locally
-  (`localhost.filtectcr.admin.com`, mkcert wildcard — `doc/41-https-local-certificate.md`), so
+  (`localhost.filtectcr.admin.com`, mkcert wildcard), so
   `appsettings.https.json` pins `AllowedHosts` to that name plus `localhost`. The root `appsettings.json`
   keeps `"*"`, which is what the QA harness needs on `localhost:7100`; a real deployment overrides it by
   environment variable (`doc/40` §9).

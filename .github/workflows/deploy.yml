@@ -9,7 +9,6 @@ on:
     paths-ignore:
       - 'doc/**'
       - '**/*.md'
-      - '.claude/**'
       - '.gitignore'
       # Un commit que solo toca SQL se aplica con deploy-db.yml, a mano. Ojo: paths-ignore descarta
       # el push solo si TODOS los archivos cambiados caen aqui, asi que un commit con SQL y codigo

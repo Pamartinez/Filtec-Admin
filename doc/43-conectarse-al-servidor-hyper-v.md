@@ -223,4 +223,3 @@ elevación, que fuera `hypervisorlaunchtype`, y que fuera la versión del módul
 
 - `doc/42-preparacion-maquina-despliegue.md` — preparar el servidor y desplegar por primera vez
 - `doc/40-sql-server-docker.md` — SQL Server, respaldos y retención
-- `doc/41-https-local-certificate.md` — certificado y mkcert
