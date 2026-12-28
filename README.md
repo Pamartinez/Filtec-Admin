@@ -12,22 +12,22 @@
 | **Size** | About 190 C# files and 61 Razor components across 9 projects |
 | **Tests** | 281 unit and component tests (xUnit, Moq, bUnit), all passing, plus 22 Playwright browser spec files |
 | **History** | Migrated from a Windows Forms desktop app to the web, now SQL Server only |
-| **Docs** | [A user-facing wiki](wiki/Home.md) with screenshots, plus engineering notes in [`doc/`](doc) |
+| **Docs** | [A user-facing wiki](https://github.com/Pamartinez/Filtec-Admin/wiki) with screenshots, plus engineering notes in [`doc/`](doc) |
 
 ## What it shows I can do
 
-- **Model a real domain.** Materials feed formulas, formulas and containers become presentations, and presentations and products fill the catalogue. Deleting something that is still in use is blocked. The [wiki](wiki/Purpose-and-Big-Picture.md) explains the chain in plain language.
-- **Get the arithmetic right.** Unit conversion within mass, volume and units, margin as a percentage or a flat amount, tax, always-round-up pricing and open-ended discount tiers. Prices are recalculated on every read, so nothing goes stale. The exact rules are in the [price calculation reference](wiki/Price-Calculation-Reference.md).
+- **Model a real domain.** Materials feed formulas, formulas and containers become presentations, and presentations and products fill the catalogue. Deleting something that is still in use is blocked. The [wiki](https://github.com/Pamartinez/Filtec-Admin/wiki/Purpose-and-Big-Picture) explains the chain in plain language.
+- **Get the arithmetic right.** Unit conversion within mass, volume and units, margin as a percentage or a flat amount, tax, always-round-up pricing and open-ended discount tiers. Prices are recalculated on every read, so nothing goes stale. The exact rules are in the [price calculation reference](https://github.com/Pamartinez/Filtec-Admin/wiki/Price-Calculation-Reference).
 - **Layer the code.** Web app, services, data interfaces, SQL data access, models and converters live in separate projects behind interfaces, so the services are tested without a database.
 - **Test at two levels.** Fast unit and component tests, and a Playwright suite that drives the real UI against a separate, reseeded QA database.
 - **Control access.** Four access levels (administrator, editor, viewer, catalogue-only), enforced per module.
-- **Document it.** A [step-by-step walkthrough](wiki/How-the-Catalogue-Is-Built.md) follows one product from supplier to catalogue, using screenshots of the running app.
+- **Document it.** A [step-by-step walkthrough](https://github.com/Pamartinez/Filtec-Admin/wiki/How-the-Catalogue-Is-Built) follows one product from supplier to catalogue, using screenshots of the running app.
 
 ## How the pieces connect
 
 ![How the pieces connect](wiki/images/connections.png)
 
-The app also manages employees, absences and fortnight payroll with Costa Rican social-security rates ([details](wiki/Administracion.md)).
+The app also manages employees, absences and fortnight payroll with Costa Rican social-security rates ([details](https://github.com/Pamartinez/Filtec-Admin/wiki/Administracion)).
 
 ## Stack
 
