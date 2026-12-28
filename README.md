@@ -1,15 +1,33 @@
 # Filtec.Admin
 
-A web admin app for managing materials, formulas, packaging, presentations and suppliers, and for calculating the cost and price of each product. It also covers employees, absences and payroll.
+**A pricing and catalogue web app for a small chemical-products business.** The administrator types each raw-material price once. The app works out the cost of every formula, the selling price of every product and its volume-discount tiers, and publishes them in a read-only catalogue for sellers. When a supplier changes a price, one edit updates everything downstream.
 
-It started as a Windows Forms desktop app and was migrated to the web. The migration is complete, and the app runs on SQL Server only.
+![Catalogue detail: price breakdown and volume-discount tiers, all calculated from the material prices](wiki/images/catalogo-detalle.png)
 
-## What it does
+## At a glance
 
-- **Product chain:** materials go into formulas, formulas and packaging into presentations, and presentations and products into a catalogue. Suppliers link to materials, packaging and products. The diagram under "How the modules connect" shows every link.
-- **Cost and price:** costs and prices are calculated through the whole chain, from raw material to catalogue.
-- **People:** employees, absences and payroll.
-- **Reports:** exports to Excel.
+| | |
+|---|---|
+| **Built with** | C#, .NET 10, ASP.NET Core, Blazor Server, Ant Design for Blazor, SQL Server 2022, Docker |
+| **Size** | About 190 C# files and 61 Razor components across 9 projects |
+| **Tests** | 281 unit and component tests (xUnit, Moq, bUnit), all passing, plus 22 Playwright browser spec files |
+| **History** | Migrated from a Windows Forms desktop app to the web, now SQL Server only |
+| **Docs** | [A user-facing wiki](wiki/Home.md) with screenshots, plus engineering notes in [`doc/`](doc) |
+
+## What it shows I can do
+
+- **Model a real domain.** Materials feed formulas, formulas and containers become presentations, and presentations and products fill the catalogue. Deleting something that is still in use is blocked. The [wiki](wiki/Purpose-and-Big-Picture.md) explains the chain in plain language.
+- **Get the arithmetic right.** Unit conversion within mass, volume and units, margin as a percentage or a flat amount, tax, always-round-up pricing and open-ended discount tiers. Prices are recalculated on every read, so nothing goes stale. The exact rules are in the [price calculation reference](wiki/Price-Calculation-Reference.md).
+- **Layer the code.** Web app, services, data interfaces, SQL data access, models and converters live in separate projects behind interfaces, so the services are tested without a database.
+- **Test at two levels.** Fast unit and component tests, and a Playwright suite that drives the real UI against a separate, reseeded QA database.
+- **Control access.** Four access levels (administrator, editor, viewer, catalogue-only), enforced per module.
+- **Document it.** A [step-by-step walkthrough](wiki/How-the-Catalogue-Is-Built.md) follows one product from supplier to catalogue, using screenshots of the running app.
+
+## How the pieces connect
+
+![How the pieces connect](wiki/images/connections.png)
+
+The app also manages employees, absences and fortnight payroll with Costa Rican social-security rates ([details](wiki/Administracion.md)).
 
 ## Stack
 
@@ -61,7 +79,7 @@ Some of it is in Spanish.
 | `doc/42-preparacion-maquina-despliegue.md` | Preparing a machine for deployment |
 | `doc/00-progress.md` | The migration progress log |
 
-## How the modules connect
+## Module relationships (technical)
 
 ![Product chain: how the modules connect](doc/44-module-connections.svg)
 
