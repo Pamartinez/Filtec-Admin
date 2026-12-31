@@ -4,7 +4,7 @@ services:
     name: filtec-demo
     runtime: docker
     plan: free
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: commit
     healthCheckPath: /
     envVars:
       # Not Production: appsettings.Production.json selects SQL and only accepts the real hostname.
