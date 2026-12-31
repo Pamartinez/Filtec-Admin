@@ -1,0 +1,51 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject SearchTagsState TagsState
+@inject ModalCoordinator Modals
+
+<div class="module-page">
+
+    <div class="module-header"><h2>Catálogo React</h2></div>
+
+    <div class="react-host" @ref="_host"></div>
+
+</div>
+
+@code {
+    private ElementReference    _host;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _app;
+    private IDisposable?        _navRegistration;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", $"./{Assets["catalogo-react/catalogo-react.js"]}");
+        _app    = await _module.InvokeAsync<IJSObjectReference>("mount", _host);
+
+        // The React popup is portalled to <body> like the AntBlazor ones, so it has to close on navigation too.
+        _navRegistration = Modals.Register(() => _ = _app.InvokeVoidAsync("closeModal"));
+        TagsState.OnChange += ReloadTags;
+    }
+
+    private void ReloadTags() => _ = _app?.InvokeVoidAsync("reloadTags");
+
+    public async ValueTask DisposeAsync()
+    {
+        TagsState.OnChange -= ReloadTags;
+        _navRegistration?.Dispose();
+
+        try
+        {
+            if (_app is not null)
+            {
+                await _app.InvokeVoidAsync("unmount");
+                await _app.DisposeAsync();
+            }
+
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

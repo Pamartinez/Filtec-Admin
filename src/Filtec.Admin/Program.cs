@@ -174,7 +174,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
 app.MapAccountEndpoints();
-app.MapControllers();   // ExportController only
+app.MapControllers();
 app.MapStaticAssets();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

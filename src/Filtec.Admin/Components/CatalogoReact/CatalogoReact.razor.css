@@ -1,0 +1,10 @@
+.module-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.react-host {
+    flex: 1;
+    min-height: 0;
+}

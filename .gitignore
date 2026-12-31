@@ -21,3 +21,6 @@ DataBase/
 # Compose environment file: SQL credentials and the certificate password. The deploy machine
 # keeps its own copy at C:\filtec\.env, outside the repo. Only .env.example is committed.
 .env
+
+# Built from src/Filtec.Admin/ClientApp
+src/Filtec.Admin/wwwroot/catalogo-react/

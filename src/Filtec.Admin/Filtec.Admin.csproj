@@ -7,6 +7,8 @@
     <!-- Lets the SQL credential be overridden outside source control: `dotnet user-secrets set` in
          Development, environment variables anywhere else. See doc/40-sql-server-docker.md. -->
     <UserSecretsId>filtec-admin-8f2c1d64</UserSecretsId>
+    <!-- Otherwise the web SDK publishes the .json files under ClientApp/node_modules. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,5 +30,23 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <ItemGroup>
+    <ReactSource Include="ClientApp\src\**;ClientApp\*.json;ClientApp\*.ts;ClientApp\index.html" />
+  </ItemGroup>
+
+  <Target Name="BuildCatalogoReact" Inputs="@(ReactSource)" Outputs="wwwroot\catalogo-react\catalogo-react.js">
+    <!-- use-system-ca: without it npm fails behind a proxy whose certificate only Windows trusts. -->
+    <Exec WorkingDirectory="ClientApp" Command="npm ci --no-audit --no-fund" Condition="!Exists('ClientApp\node_modules')" EnvironmentVariables="NODE_OPTIONS=--use-system-ca" />
+    <Exec WorkingDirectory="ClientApp" Command="npm run build" />
+  </Target>
+
+  <!-- Files created during the build are not in the wwwroot glob yet, so they are added here. -->
+  <Target Name="IncludeCatalogoReact" DependsOnTargets="BuildCatalogoReact" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets">
+    <ItemGroup>
+      <Content Remove="wwwroot\catalogo-react\**" />
+      <Content Include="wwwroot\catalogo-react\**" />
+    </ItemGroup>
+  </Target>
 
 </Project>
