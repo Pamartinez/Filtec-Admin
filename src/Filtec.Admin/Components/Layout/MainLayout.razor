@@ -4,7 +4,10 @@
 <div class="app-layout">
 
     <div class="app-header">
-        <span class="app-title">Filtec</span>
+        <div class="app-header-left">
+            <button type="button" class="app-nav-toggle" id="nav-toggle" aria-label="Menú" @onclick="OpenNav">☰</button>
+            <span class="app-title">Filtec</span>
+        </div>
         <div class="app-header-right">
             @if (AccessPolicy.CanExport(_access.Current))
             {
@@ -39,43 +42,24 @@
           TriggerSubMenuAction="Trigger.Click"
           AutoCloseDropdown="true">
 
-        @* TopLevel emits the data-menu-key marker nav.js needs — see NavMenuItem. *@
-        <NavMenuItem Key="catalogo" Icon="@Images.Catalog" Label="Catálogo" TopLevel="true" />
-
-        @if (CanAccessAny("productos", "presentaciones"))
-        {
-            <NavSubMenu Key="precios" Icon="@Images.Productos" Label="Precios">
-                <NavMenuItem Key="productos"      Icon="@Images.Productos" Label="Productos" />
-                <NavMenuItem Key="presentaciones" Icon="@Images.Package"   Label="Presentaciones" />
-            </NavSubMenu>
-        }
-
-        @if (CanAccessAny("materiales", "empaques", "formulas"))
-        {
-            <NavSubMenu Key="produccion" Icon="@Images.Materiales" Label="Producción">
-                <NavMenuItem Key="materiales" Icon="@Images.Materiales" Label="Materiales" />
-                <NavMenuItem Key="empaques"   Icon="@Images.Package"    Label="Empaques" />
-                <NavMenuItem Key="formulas"   Icon="@Images.Formulas"   Label="Fórmulas" />
-            </NavSubMenu>
-        }
-
-        @if (CanAccessAny("proveedores", "etiquetas"))
-        {
-            <NavSubMenu Key="gestion" Icon="@Images.Proveedores" Label="Gestión">
-                <NavMenuItem Key="proveedores" Icon="@Images.Proveedores" Label="Proveedores" />
-                <NavMenuItem Key="etiquetas"   Icon="@Images.Etiquetas"   Label="Search Tags" />
-            </NavSubMenu>
-        }
-
-        @if (CanAccessAny("empleados", "ausencias"))
-        {
-            <NavSubMenu Key="administracion" Icon="@Images.Administracion" Label="Administración">
-                <NavMenuItem Key="empleados" Icon="@Images.Empleados" Label="Empleados" />
-                <NavMenuItem Key="ausencias" Icon="@Images.Ausencias" Label="Ausencias" />
-            </NavSubMenu>
-        }
+        @NavEntries(true)
 
     </Menu>
+
+    @* Phones and upright tablets: the same entries in a panel behind the ☰ button. *@
+    <Drawer Title='"Filtec"'
+            Placement="Placement.Left"
+            Width="280"
+            WrapClassName="app-nav-drawer"
+            Visible="_navOpen"
+            OnClose="() => _navOpen = false">
+        <Menu Mode="MenuMode.Inline"
+              SelectedKeys="@([_activeModule])"
+              @bind-OpenKeys="_openGroups"
+              OnMenuItemClicked="HandleMenuClick">
+            @NavEntries(false)
+        </Menu>
+    </Drawer>
 
     <div class="app-content">
 
@@ -118,6 +102,62 @@
         AccessLevel.Viewer   => "Viewer",
         AccessLevel.Catalogo => "Catálogo",
         _                    => ""
+    };
+
+    private bool     _navOpen;
+    private string[] _openGroups = [];
+
+    // Only the group of the current page starts open.
+    private void OpenNav()
+    {
+        _openGroups = _activeModule switch
+        {
+            "productos" or "presentaciones"            => ["precios"],
+            "materiales" or "empaques" or "formulas"   => ["produccion"],
+            "proveedores" or "etiquetas"               => ["gestion"],
+            "empleados" or "ausencias"                 => ["administracion"],
+            _                                          => []
+        };
+        _navOpen = true;
+    }
+
+    private RenderFragment NavEntries(bool topBar) => __builder =>
+    {
+        @* TopLevel emits the data-menu-key marker nav.js needs — see NavMenuItem. *@
+        <NavMenuItem Key="catalogo" Icon="@Images.Catalog" Label="Catálogo" TopLevel="topBar" />
+
+        if (CanAccessAny("productos", "presentaciones"))
+        {
+            <NavSubMenu Key="precios" Icon="@Images.Productos" Label="Precios">
+                <NavMenuItem Key="productos"      Icon="@Images.Productos" Label="Productos" />
+                <NavMenuItem Key="presentaciones" Icon="@Images.Package"   Label="Presentaciones" />
+            </NavSubMenu>
+        }
+
+        if (CanAccessAny("materiales", "empaques", "formulas"))
+        {
+            <NavSubMenu Key="produccion" Icon="@Images.Materiales" Label="Producción">
+                <NavMenuItem Key="materiales" Icon="@Images.Materiales" Label="Materiales" />
+                <NavMenuItem Key="empaques"   Icon="@Images.Package"    Label="Empaques" />
+                <NavMenuItem Key="formulas"   Icon="@Images.Formulas"   Label="Fórmulas" />
+            </NavSubMenu>
+        }
+
+        if (CanAccessAny("proveedores", "etiquetas"))
+        {
+            <NavSubMenu Key="gestion" Icon="@Images.Proveedores" Label="Gestión">
+                <NavMenuItem Key="proveedores" Icon="@Images.Proveedores" Label="Proveedores" />
+                <NavMenuItem Key="etiquetas"   Icon="@Images.Etiquetas"   Label="Search Tags" />
+            </NavSubMenu>
+        }
+
+        if (CanAccessAny("empleados", "ausencias"))
+        {
+            <NavSubMenu Key="administracion" Icon="@Images.Administracion" Label="Administración">
+                <NavMenuItem Key="empleados" Icon="@Images.Empleados" Label="Empleados" />
+                <NavMenuItem Key="ausencias" Icon="@Images.Ausencias" Label="Ausencias" />
+            </NavSubMenu>
+        }
     };
 
     private bool CanAccessAny(params string[] keys) =>
@@ -235,6 +275,7 @@
     private void HandleMenuClick(MenuItem item)
     {
         CloseOverlays();
+        _navOpen = false;
         var key = item.Key ?? "catalogo";
         _activeModule = key;
         _loaded.Add(key);

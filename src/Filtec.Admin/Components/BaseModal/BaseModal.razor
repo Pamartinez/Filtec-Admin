@@ -11,7 +11,9 @@
        Centered="true">
 
     <div>
-        @ChildContent
+        <CascadingValue Value="this">
+            @ChildContent
+        </CascadingValue>
     </div>
 
 </Modal>
@@ -111,6 +113,15 @@
 
     public bool IsSaving => _saving;
 
+    /// <summary>True after a save was refused. Fields show their red border only while it is set.</summary>
+    public bool ShowErrors { get; private set; }
+
+    public void SetShowErrors(bool value)
+    {
+        ShowErrors = value;
+        StateHasChanged();
+    }
+
     private RenderFragment _closeIcon => __builder =>
     {
         <img src="@Images.Cancel" alt="close" class="modal-close-icon" />
@@ -149,6 +160,7 @@
 
     public void Open()
     {
+        ShowErrors  = false;
         _visible    = true;
         _askAnother = false;
         StateHasChanged();
@@ -191,6 +203,7 @@
     private async Task HandleSave()
     {
         var errors = OnValidate?.Invoke() ?? [];
+        SetShowErrors(errors.Any());
         if (errors.Any())
         {
             await _notification.ShowErrorsAsync("Errores de validación", errors);

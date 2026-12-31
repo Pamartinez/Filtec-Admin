@@ -15,6 +15,7 @@
         @if (_editing is null)
         {
             <FormItem Label="Empleado" Required>
+                <div class="@(ShowErrors && NoEmployee ? "field-error" : "")">
                 <Select TItem="Employee"
                         TItemValue="Guid"
                         DataSource="@_employees"
@@ -22,6 +23,7 @@
                         ValueName="@nameof(Employee.Id)"
                         @bind-Value="_model.EmployeeId"
                         Placeholder="Seleccione un empleado..." />
+                </div>
             </FormItem>
         }
         else
@@ -39,10 +41,12 @@
         </FormItem>
 
         <FormItem Label="Fecha" Required>
-            <DatePicker TValue="DateTime?"
-                        @bind-Value="_model.Date"
-                        Format="dd/MM/yyyy"
-                        Class="ausencia-datepicker" />
+            <div class="@(ShowErrors && NoDate ? "field-error" : "")">
+                <DatePicker TValue="DateTime?"
+                            @bind-Value="_model.Date"
+                            Format="dd/MM/yyyy"
+                            Class="ausencia-datepicker" />
+            </div>
         </FormItem>
 
     </Form>
@@ -97,14 +101,17 @@
         _ = LoadEmployeesAsync();
     }
 
+    private bool NoEmployee => _editing is null && _model.EmployeeId == Guid.Empty;
+    private bool NoDate     => _model.Date is null;
+
     protected override List<string> Validate()
     {
         var errors = new List<string>();
 
-        if (_editing is null && _model.EmployeeId == Guid.Empty)
+        if (NoEmployee)
             errors.Add("El empleado es requerido.");
 
-        if (_model.Date is null)
+        if (NoDate)
             errors.Add("La fecha es requerida.");
 
         return errors;

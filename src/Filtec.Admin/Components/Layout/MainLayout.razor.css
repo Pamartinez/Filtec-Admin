@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
 }
 
@@ -13,6 +14,23 @@
     background: #ffffff;
     border-bottom: 1px solid #e8e8e8;
     flex-shrink: 0;
+}
+
+.app-header-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.app-nav-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: var(--ant-primary-color);
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .app-title {
@@ -139,4 +157,25 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+}
+
+/* The menu bar needs a tablet held sideways; below that it is the ☰ panel. */
+@media (max-width: 1023px) {
+    .app-nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    ::deep .app-nav-menu { display: none; }
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+    .app-header { padding: 6px 8px; gap: 8px; }
+    .app-header-right { gap: 8px; }
+    .app-user { gap: 8px; }
+    .app-user-name { display: none; }
+    .app-logout-btn { height: 40px; }
+}
+
+/* A phone held sideways is too short for a fixed shell: scroll the page instead. */
+@media (max-height: 500px) {
+    .app-layout { height: auto; min-height: 100dvh; overflow: clip visible; }
+    .app-content,
+    .module-pane { overflow: visible; }
 }

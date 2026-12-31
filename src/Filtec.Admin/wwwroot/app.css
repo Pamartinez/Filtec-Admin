@@ -279,6 +279,47 @@ body {
 }
 
 
+.app-nav-tabs .ant-tabs-tabpane {
+    padding: 12px 8px;
+}
+
+.required-mark {
+    color: #ff4d4f;
+}
+
+/* Red on the purple of the selected tab is unreadable. */
+.app-nav-tabs .ant-tabs-tab-active:not(:has(.tab-error)) .required-mark {
+    color: inherit;
+}
+
+.app-nav-tabs .ant-tabs-tab:has(.tab-error) {
+    background: #fff1f0 !important;
+    border-color: #ff4d4f !important;
+}
+
+.app-nav-tabs .ant-tabs-tab:has(.tab-error) .ant-tabs-tab-btn {
+    color: #cf1322 !important;
+}
+
+/* ── Invalid controls that are not a BaseInput ──────────────────────────── */
+.field-error .ant-select-selector,
+.field-error .ant-picker,
+.field-error .tp-ui-input {
+    border-color: #ff4d4f !important;
+    box-shadow: none !important;
+}
+
+.group-box {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.group-box.has-error {
+    border-color: #ff4d4f;
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+}
+
 /* ── Validation error notification — ripple pulse via ::after ───────────────── */
 @keyframes error-pulse {
     0%   { box-shadow: 0 0 0 0px  rgba(220, 38, 38, 0.6); }
@@ -376,6 +417,12 @@ body {
     margin-bottom: 12px;
 }
 
+.form-hint {
+    margin: -4px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
 /* ── Inline radio groups (Porcentaje / Neto) ────────────────────────────────── */
 .radio-wrap .ant-radio-group {
     display: flex !important;
@@ -430,4 +477,237 @@ body {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
+}
+
+/* ── Phones and tablets ──────────────────────────────────────────────────── */
+/* Phone = narrow, or too short (held sideways). */
+
+/* AntBlazor leaves a closed Drawer in place behind the page, where it shows through. */
+.ant-drawer:not(.ant-drawer-open):has(.app-nav-drawer) {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+}
+
+/* It writes its own inline height, 256px, even on a side panel. */
+.ant-drawer-content-wrapper.app-nav-drawer {
+    width: min(280px, 85vw) !important;
+    height: 100% !important;
+}
+
+.app-nav-drawer .ant-drawer-content,
+.app-nav-drawer .ant-drawer-wrapper-body {
+    width: 100%;
+    height: 100%;
+}
+
+.app-nav-drawer .ant-drawer-body {
+    padding: 8px 0;
+}
+
+.app-nav-drawer .ant-menu {
+    border: none;
+}
+
+.app-nav-drawer .ant-menu-item,
+.app-nav-drawer .ant-menu-submenu-title {
+    height: 48px !important;
+    line-height: 48px !important;
+    font-size: 16px;
+}
+
+/* iPhone zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+    input,
+    textarea,
+    .tp-ui-input {
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 1199px) {
+    .ant-modal-content {
+        max-height: calc(100dvh - 40px);
+    }
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+    .btn-button {
+        font-size: 15px !important;
+        height: 40px !important;
+        padding: 0 12px !important;
+    }
+
+    .btn-button .btn-icon {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    /* Icon only; the text stays as the button's accessible name. */
+    .app-header .btn-export {
+        font-size: 0 !important;
+    }
+
+    .app-header .btn-export .btn-icon {
+        margin: 0;
+    }
+
+    .ant-modal {
+        max-width: calc(100vw - 8px) !important;
+        top: 4px !important;
+        margin: 0 auto;
+    }
+
+    .ant-modal-content {
+        max-height: calc(100dvh - 8px);
+    }
+
+    .ant-modal-header {
+        padding: 12px 16px;
+    }
+
+    .ant-modal-body {
+        padding: 12px;
+        overflow-x: hidden;
+    }
+
+    .ant-modal-footer {
+        padding: 8px 12px;
+    }
+
+    .app-nav-tabs .ant-tabs-nav {
+        padding: 6px 6px 0;
+    }
+
+    .app-nav-tabs .ant-tabs-tab {
+        padding: 6px 10px !important;
+        margin-left: 2px !important;
+    }
+
+    .app-nav-tabs .ant-tabs-tab-btn {
+        font-size: 14px;
+    }
+
+    .app-nav-tabs .tab-icon {
+        display: none;
+    }
+
+    .app-nav-tabs .ant-tabs-tabpane {
+        padding: 10px 2px;
+    }
+
+    /* Every tab stays on screen: wrap instead of collapsing into "···". */
+    .app-nav-tabs .ant-tabs-nav-wrap {
+        overflow: visible;
+    }
+
+    .app-nav-tabs .ant-tabs-nav-list {
+        flex-wrap: wrap;
+        row-gap: 4px;
+        transform: none !important;
+        width: 100%;
+    }
+
+    .app-nav-tabs .ant-tabs-nav-operations,
+    .app-nav-tabs .ant-tabs-ink-bar {
+        display: none;
+    }
+
+    .ant-notification {
+        max-width: calc(100vw - 16px);
+        margin-right: 8px !important;
+    }
+
+    .ant-notification-notice {
+        width: 320px;
+        max-width: 100%;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .ant-notification-notice-description {
+        max-height: 30dvh;
+        overflow-y: auto;
+        font-size: 12px;
+    }
+
+    /* Agregar, Actualizar and Borrar on one row inside a popup tab. */
+    .ant-modal .btn-button {
+        font-size: 14px !important;
+        padding: 0 8px !important;
+    }
+
+    .ant-modal .ant-modal-body .btn-button .btn-icon {
+        width: 18px !important;
+        height: 18px !important;
+        margin-right: 2px;
+    }
+
+    .module-header {
+        padding: 4px 12px 2px;
+    }
+}
+
+@media (max-height: 500px) {
+    body {
+        overflow: auto !important;
+    }
+
+    /* The calendar is nearly as tall as the screen, so beside its field it runs off the top. */
+    .ant-picker-dropdown {
+        position: fixed !important;
+        top: 4px !important;
+    }
+}
+
+/* The clock library's sideways layout expects classes our copied TimePicker does not set; the face stays 256px for its hit-testing. */
+@media (max-height: 500px) and (orientation: landscape) {
+    .tp-ui-modal .tp-ui-wrapper.expanded {
+        display: grid;
+        grid-template-areas: "label clock" "header clock" "footer clock";
+        grid-template-columns: auto auto;
+        align-items: center;
+        column-gap: 20px;
+        width: auto;
+        height: auto;
+        padding: 16px 20px;
+    }
+
+    .tp-ui-modal .tp-ui-select-time {
+        grid-area: label;
+        position: static;
+    }
+
+    .tp-ui-modal .tp-ui-header {
+        grid-area: header;
+        padding: 0;
+    }
+
+    .tp-ui-modal .tp-ui-mobile-clock-wrapper.expanded {
+        grid-area: clock;
+        width: 256px;
+        height: 256px !important;
+    }
+
+    .tp-ui-modal .tp-ui-body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .tp-ui-modal .tp-ui-footer {
+        grid-area: footer;
+        position: static;
+        padding: 0;
+    }
+}
+
+/* The list toolbar and supplier buttons as they sit inside a popup on a phone. */
+@media (max-width: 767px), (max-height: 500px) {
+    .ant-modal .ant-modal-body .list-toolbar {
+        padding: 6px 0;
+    }
+
+    .ant-modal .ant-modal-body .list-toolbar-row,
+    .ant-modal .ant-modal-body .supplier-linker-toolbar {
+        gap: 6px;
+    }
 }

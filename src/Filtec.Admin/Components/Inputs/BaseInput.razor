@@ -1,11 +1,10 @@
 @using System.Reflection
-@implements IDisposable
-
 @{
+    var errors = ShownErrors;
     RenderFragment? activeSuffix;
-    if (_errors.Any())
+    if (errors.Any())
     {
-        activeSuffix = @<Tooltip Title="@_errorsText">  <AppIcon Src="@Images.Info" Class="input-error-icon" Alt="Error de validación" /></Tooltip>;
+        activeSuffix = @<Tooltip Title="@string.Join(" | ", errors)">  <AppIcon Src="@Images.Info" Class="input-error-icon" Alt="Error de validación" /></Tooltip>;
     }
     else
     {
@@ -13,7 +12,7 @@
     }
 }
 
-<div class="base-input @(_errors.Any() ? "has-error" : "")">
+<div class="base-input @(errors.Any() ? "has-error" : "")">
 <FormItem Label="@Label" Required="@Required">
     @if (Type == "password")
     {
@@ -73,46 +72,34 @@
     public EventCallback<FocusEventArgs> OnBlur { get; set; }
     [Parameter]
     public EventCallback<FocusEventArgs> OnFocus { get; set; }
-    [CascadingParameter] private EditContext?     _editContext    { get; set; }
+    /// <summary>A rule the model's annotations cannot express. Shown with them once a save is refused.</summary>
+    [Parameter] public string?                         Error           { get; set; }
+    [CascadingParameter] private Filtec.Admin.Components.BaseModal.BaseModal? Modal { get; set; }
 
-    private EditContext?          _prevEditContext;
-    private bool                  _submitted  = false;
-    private List<string>          _errors     = [];
-    private string                _errorsText => string.Join(" | ", _errors);
+    private List<string> _errors = [];
 
-    public IReadOnlyList<string>  Errors      => _errors;
+    public IReadOnlyList<string> Errors => _errors;
 
-    protected override void OnParametersSet()
-    {
-        if (_prevEditContext == _editContext) return;
+    private bool ShowsErrors => Modal?.ShowErrors == true;
 
-        if (_prevEditContext is not null)
-            _prevEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
+    private IReadOnlyList<string> ShownErrors =>
+        ShowsErrors && Error is not null ? [.. _errors.Where(e => e != Error), Error] : _errors;
 
-        if (_editContext is not null)
-            _editContext.OnValidationStateChanged += HandleValidationStateChanged;
-
-        _prevEditContext = _editContext;
-    }
-
-    private void HandleValidationStateChanged(object? sender, ValidationStateChangedEventArgs _)
-    {
-        if (!_submitted) return;
-        var expr = OuterExpression ?? (LambdaExpression?)ValueExpression;
-        if (expr?.Body is not MemberExpression memberExpr) return;
-        var targetValue = OuterExpression is not null ? OuterValue : (object?)Value;
-        _errors = GetReflectionErrors(memberExpr, targetValue);
-        StateHasChanged();
-    }
+    // Re-checked on every change, so a fixed field loses its red border straight away.
+    protected override void OnParametersSet() => _errors = ShowsErrors ? Check() : [];
 
     public void Validate()
     {
-        _submitted = true;
-        var expr = OuterExpression ?? (LambdaExpression?)ValueExpression;
-        if (expr?.Body is not MemberExpression memberExpr) return;
-        var targetValue = OuterExpression is not null ? OuterValue : (object?)Value;
-        _errors = GetReflectionErrors(memberExpr, targetValue);
+        _errors = Check();
         StateHasChanged();
+    }
+
+    private List<string> Check()
+    {
+        var expr = OuterExpression ?? (LambdaExpression?)ValueExpression;
+        if (expr?.Body is not MemberExpression memberExpr) return [];
+        var targetValue = OuterExpression is not null ? OuterValue : (object?)Value;
+        return GetReflectionErrors(memberExpr, targetValue);
     }
 
     private static List<string> GetReflectionErrors(MemberExpression memberExpr, object? value)
@@ -147,20 +134,7 @@
 
     public void Reset()
     {
-        _submitted = false;
         _errors = [];
         StateHasChanged();
-    }
-
-    public void SetErrors(List<string> errors)
-    {
-        _errors = errors;
-        StateHasChanged();
-    }
-
-    public void Dispose()
-    {
-        if (_editContext is not null)
-            _editContext.OnValidationStateChanged -= HandleValidationStateChanged;
     }
 }

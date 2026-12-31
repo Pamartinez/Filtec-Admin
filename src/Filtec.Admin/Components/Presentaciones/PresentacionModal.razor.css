@@ -13,13 +13,6 @@
 
 /* ── Fórmula + Empaque selects ──────────────────────────────────────────────── */
 
-.select-field, .select-field-error { display: contents; }
-
-.select-field-error ::deep .ant-select-selector {
-    border-color: #ff4d4f !important;
-    box-shadow: 0 0 0 2px rgba(255,77,79,.2) !important;
-}
-
 .pres-selects-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -68,4 +61,8 @@
     .pres-selects-row,
     .ganancia-row { grid-template-columns: 1fr; }
     .cost-panel   { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px), (max-height: 500px) {
+    .cost-panel { gap: 8px; }
 }

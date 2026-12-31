@@ -26,12 +26,15 @@
                                Symbol="₡"
                                Required="true"
                                Value="@_model.GrossPrice"
+                               ValueExpression="@(() => _model.GrossPrice)"
                                ValueChanged="@(v => { _model.GrossPrice = v; RecalculatePrices(); })"
                                @ref="_grossPriceInput" />
             </div>
             <div class="cantidad-wrap">
                 <DoubleInput Label="Cantidad:"
+                             Required
                              Value="@_model.Amount"
+                             ValueExpression="@(() => _model.Amount)"
                              ValueChanged="@(v => { _model.Amount = v; RecalculatePrices(); })" />
             </div>
             <FormItem Label="Tipo:">
@@ -85,11 +88,13 @@
                 <div class="param-field">
                     <IntegerInput Label="Impuesto (%):"
                                   Value="@_model.Tax"
+                                  ValueExpression="@(() => _model.Tax)"
                                   ValueChanged="@(v => { _model.Tax = v; RecalculatePrices(); })" />
                 </div>
                 <div class="param-field">
                     <IntegerInput Label="Redondeo:"
                                   Value="@_model.Round"
+                                  ValueExpression="@(() => _model.Round)"
                                   ValueChanged="@(v => { _model.Round = v; RecalculatePrices(); })" />
                 </div>
             </div>
@@ -108,10 +113,13 @@
                                Product="_productForDiscount"
                                OnChanged="OnDiscountChanged" />
             </TabPane>
-            <TabPane Key="proveedores" Tab="Proveedores">
-                <div class="supplier-group @(_suppliersHasError ? "has-error" : "")">
+            <TabPane Key="proveedores">
+                <TabTemplate><RequiredTabTitle Text="Proveedores" HasError="@(ShowErrors && NoSuppliers)" /></TabTemplate>
+                <ChildContent>
+                <div class="group-box @(ShowErrors && NoSuppliers ? "has-error" : "")">
                     <SupplierLinker @bind-SelectedIds="_supplierIds" />
                 </div>
+                </ChildContent>
             </TabPane>
             <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
                 <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
@@ -157,15 +165,14 @@
             results,
             validateAllProperties: true);
         var errors = results.Select(r => r.ErrorMessage ?? "").ToList();
-        _suppliersHasError = _supplierIds.Count == 0;
-        if (_suppliersHasError)
+        if (NoSuppliers)
             errors.Add("Debe agregar al menos un proveedor.");
         return errors;
     }
 
     private List<DiscountItem>      _discounts          = [];
     private List<Guid>              _supplierIds        = [];
-    private bool                    _suppliersHasError;
+    private bool                    NoSuppliers => _supplierIds.Count == 0;
     private List<Guid>              _selectedTagIds     = [];
     private List<string>            _newTagNames        = [];
     private TagSelector?            _tagSelector;
@@ -190,7 +197,6 @@
         _model              = new ProductFormModel();
         _discounts          = [];
         _supplierIds        = [];
-        _suppliersHasError  = false;
         _selectedTagIds     = [];
         _newTagNames        = [];
         _allTags            = _tagsState.Tags;
@@ -209,7 +215,6 @@
         _model              = ProductFormModel.From(product);
         _discounts          = product.Discounts.Select(d => d.Clone()).ToList();
         _supplierIds        = product.Suppliers.ToList();
-        _suppliersHasError  = false;
         _selectedTagIds     = product.SearchTagsIds.ToList();
         _newTagNames        = [];
         _allTags            = _tagsState.Tags;
@@ -273,7 +278,6 @@
         };
         _discounts          = [];
         _supplierIds        = [];
-        _suppliersHasError  = false;
         _selectedTagIds     = [];
         _newTagNames        = [];
         _salePrice          = 0;

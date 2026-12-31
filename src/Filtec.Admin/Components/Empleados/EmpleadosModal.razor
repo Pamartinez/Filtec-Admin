@@ -15,7 +15,7 @@
         <BaseInput @bind-Value="_model.FirstName" Label="Nombre" Required MaxLength="100" @ref="_firstNameInput" />
         <BaseInput @bind-Value="_model.LastName" Label="Primer Apellido" Required MaxLength="100" @ref="_lastNameInput" />
         <BaseInput @bind-Value="_model.SecondLastName" Label="Segundo Apellido" Required MaxLength="100" @ref="_secondLastNameInput" />
-        <CedulaInput @bind-Value="_model.Cedula" Label="Cédula" Required Placeholder="1-0479-0037" @ref="_cedulaInput" />
+        <CedulaInput @bind-Value="_model.Cedula" Label="Cédula" Required Placeholder="1-0479-0037" Error="@CedulaError" @ref="_cedulaInput" />
         <BaseInput @bind-Value="_model.Celular" Label="Celular" Required MaxLength="20" @ref="_celularInput" />
         <CurrencyInput TValue="decimal" @bind-Value="_model.Salary" Label="Salario" Required @ref="_salaryInput" />
 
@@ -30,18 +30,22 @@
         </FormItem>
 
         <FormItem Label="Fecha de ingreso" Required>
-            <DatePicker TValue="DateTime?"
-                        @bind-Value="_model.HireDate"
-                        Format="dd/MM/yyyy"
-                        Class="emp-datepicker" />
+            <div class="@(ShowErrors && NoHireDate ? "field-error" : "")">
+                <DatePicker TValue="DateTime?"
+                            @bind-Value="_model.HireDate"
+                            Format="dd/MM/yyyy"
+                            Class="emp-datepicker" />
+            </div>
         </FormItem>
 
         <FormItem Label="Fecha de salida" Required="@(!_model.IsActive)">
-            <DatePicker TValue="DateTime?"
-                        @bind-Value="_model.ExitDate"
-                        Format="dd/MM/yyyy"
-                        Disabled="@_model.IsActive"
-                        Class="@($"emp-datepicker {(_model.IsActive ? "is-disabled" : "")}")" />
+            <div class="@(ShowErrors && NoExitDate ? "field-error" : "")">
+                <DatePicker TValue="DateTime?"
+                            @bind-Value="_model.ExitDate"
+                            Format="dd/MM/yyyy"
+                            Disabled="@_model.IsActive"
+                            Class="@($"emp-datepicker {(_model.IsActive ? "is-disabled" : "")}")" />
+            </div>
         </FormItem>
 
         <div class="emp-ccss-toggle">
@@ -60,18 +64,18 @@
 
         <div class="emp-access @(_model.HasAdminAccess ? "" : "is-disabled")">
             <BaseInput @bind-Value="_model.UserName" Label="Usuario" Required="_model.HasAdminAccess"
-                       MaxLength="100" Disabled="@(!_model.HasAdminAccess)" @ref="_userNameInput" />
+                       MaxLength="100" Disabled="@(!_model.HasAdminAccess)" Error="@UserNameError" />
 
             <BaseInput @bind-Value="_model.Password" Label="Contraseña" Type="password"
                        Required="_model.HasAdminAccess"
-                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" @ref="_passwordInput" />
+                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" Error="@PasswordError" />
 
             <BaseInput @bind-Value="_model.Confirm" Label="Confirmar contraseña" Type="password"
                        Required="_model.HasAdminAccess"
-                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" @ref="_confirmInput" />
+                       MaxLength="50" Disabled="@(!_model.HasAdminAccess)" Error="@ConfirmError" />
 
             <FormItem Label="Acceso" Required="_model.HasAdminAccess">
-                <div class="emp-access-select @(_accessHasError ? "has-error" : "")">
+                <div class="@(ShowErrors && NoAccess ? "field-error" : "")">
                     <Select TItem="AccessOption"
                             TItemValue="AccessLevel?"
                             DataSource="_accessOptions"
@@ -103,11 +107,28 @@
     private BaseInput?             _secondLastNameInput;
     private CedulaInput?           _cedulaInput;
     private BaseInput?             _celularInput;
-    private BaseInput?             _userNameInput;
-    private BaseInput?             _passwordInput;
-    private BaseInput?             _confirmInput;
     private CurrencyInput<decimal>? _salaryInput;
-    private bool                   _accessHasError;
+
+    private string? CedulaError =>
+        !string.IsNullOrWhiteSpace(_model.Cedula) && !Library.CedulaHelper.IsValidCedula(_model.Cedula)
+            ? "La cédula no tiene un formato válido (ej. 1-0479-0037 o 155-815958029)."
+            : null;
+
+    private bool NoHireDate => _model.HireDate is null;
+    private bool NoExitDate => !_model.IsActive && _model.ExitDate is null;
+    private bool NoAccess   => _model.HasAdminAccess && _model.Access is null;
+
+    private string? UserNameError =>
+        _model.HasAdminAccess && string.IsNullOrWhiteSpace(_model.UserName) ? "El usuario es requerido." : null;
+
+    private string? PasswordError =>
+        _model.HasAdminAccess && string.IsNullOrWhiteSpace(_model.Password) ? "La contraseña es requerida." : null;
+
+    private string? ConfirmError =>
+        !_model.HasAdminAccess                  ? null
+        : string.IsNullOrWhiteSpace(_model.Confirm) ? "Confirme la contraseña."
+        : _model.Password != _model.Confirm     ? "Las contraseñas no coinciden."
+        : null;
 
     /// <summary>Estado change: keep IsActive in sync and clear the exit date when going active.</summary>
     private void OnEstadoChanged(bool isActive)
@@ -142,8 +163,6 @@
         [AccessLevel.Catalogo] = "Solo el módulo Catálogo.",
     };
 
-    protected override void OnOpenAdd() => _accessHasError = false;
-
     protected override void OnOpenEdit(Employee e)
     {
         _model = new()
@@ -165,7 +184,6 @@
             Password       = e.Account?.Password ?? "",
             Confirm        = e.Account?.Password ?? ""
         };
-        _accessHasError = false;
     }
 
     protected override List<string> Validate()
@@ -185,54 +203,17 @@
             .Concat(_salaryInput?.Errors ?? [])
             .ToList();
 
-        // Cédula format (only when a value was entered — the [Required] check above covers empty).
-        if (!string.IsNullOrWhiteSpace(_model.Cedula) && !Library.CedulaHelper.IsValidCedula(_model.Cedula))
-        {
-            var msg = "La cédula no tiene un formato válido (ej. 1-0479-0037 o 155-815958029).";
-            _cedulaInput?.SetErrors([msg]);
-            errors.Add(msg);
-        }
+        // Format only when a value was entered; the [Required] check above covers empty.
+        if (CedulaError is { } cedula) errors.Add(cedula);
+        if (NoHireDate) errors.Add("La fecha de ingreso es requerida.");
+        if (NoExitDate) errors.Add("La fecha de salida es requerida para empleados inactivos.");
+        if (UserNameError is { } userName) errors.Add(userName);
 
-        if (_model.HireDate is null)
-            errors.Add("La fecha de ingreso es requerida.");
+        if (PasswordError is { } password) errors.Add(password);
+        else if (_model.HasAdminAccess && _model.Password != _model.Confirm)
+            errors.Add("Las contraseñas no coinciden.");
 
-        if (!_model.IsActive && _model.ExitDate is null)
-            errors.Add("La fecha de salida es requerida para empleados inactivos.");
-
-        if (_model.HasAdminAccess)
-        {
-            _userNameInput?.SetErrors([]);
-            _passwordInput?.SetErrors([]);
-            _confirmInput?.SetErrors([]);
-
-            if (string.IsNullOrWhiteSpace(_model.UserName))
-            {
-                _userNameInput?.SetErrors(["El usuario es requerido."]);
-                errors.Add("El usuario es requerido.");
-            }
-
-            if (string.IsNullOrWhiteSpace(_model.Password))
-            {
-                _passwordInput?.SetErrors(["La contraseña es requerida."]);
-                errors.Add("La contraseña es requerida.");
-            }
-            else if (_model.Password != _model.Confirm)
-            {
-                _confirmInput?.SetErrors(["Las contraseñas no coinciden."]);
-                errors.Add("Las contraseñas no coinciden.");
-            }
-
-            _accessHasError = _model.Access is null;
-            if (_accessHasError)
-                errors.Add("El acceso es requerido.");
-        }
-        else
-        {
-            _userNameInput?.SetErrors([]);
-            _passwordInput?.SetErrors([]);
-            _confirmInput?.SetErrors([]);
-            _accessHasError = false;
-        }
+        if (NoAccess) errors.Add("El acceso es requerido.");
 
         return errors;
     }
@@ -293,11 +274,7 @@
         _secondLastNameInput?.Reset();
         _cedulaInput?.Reset();
         _celularInput?.Reset();
-        _userNameInput?.Reset();
-        _passwordInput?.Reset();
-        _confirmInput?.Reset();
         _salaryInput?.Reset();
-        _accessHasError = false;
         base.ResetForm();
     }
 }

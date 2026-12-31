@@ -18,11 +18,15 @@
 
             <BaseInput @bind-Value="_model.UserName"
                        Label="Usuario"
+                       Required
+                       Error="@(string.IsNullOrWhiteSpace(_model.UserName) ? "El usuario es requerido." : null)"
                        MaxLength="100"
                        OnKeyDown="HandleKeyDown" />
 
             <BaseInput @bind-Value="_model.Password"
                        Label="Contraseña"
+                       Required
+                       Error="@(string.IsNullOrEmpty(_model.Password) ? "La contraseña es requerida." : null)"
                        Type="password"
                        MaxLength="50"
                        OnKeyDown="HandleKeyDown" />
@@ -73,6 +77,10 @@
     private async Task DoLogin()
     {
         if (_loading) return;
+
+        var blank = string.IsNullOrWhiteSpace(_model.UserName) || string.IsNullOrEmpty(_model.Password);
+        _baseModal!.SetShowErrors(blank);
+        if (blank) return;
 
         _error   = null;
         _loading = true;

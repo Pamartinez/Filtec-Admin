@@ -1,18 +1,5 @@
 ::deep textarea { resize: none; }
 
-/* Red border on the Proveedores tab content when no supplier is added —
-   matches the ingredients-group / contacts-group error highlight. */
-.supplier-group {
-    border: 1px solid transparent;
-    border-radius: 6px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.supplier-group.has-error {
-    border-color: #ff4d4f;
-    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
-}
-
 /* ── Section label ──────────────────────────────────────────────────────────── */
 .row-label {
     font-size: 11px;
@@ -93,3 +80,11 @@
 }
 
 /* .price-stat / -label / -value come from the global base in app.css. */
+
+@media (max-width: 767px), (max-height: 500px) {
+    .precio-row { flex-wrap: wrap; gap: 10px; }
+    .precio-row .gross-price-wrap,
+    .precio-row .cantidad-wrap { flex: 1 1 130px; }
+    .ganancia-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .prices-block { flex-wrap: wrap; }
+}

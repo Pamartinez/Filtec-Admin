@@ -14,7 +14,11 @@ window.tableHeight = (function () {
                 var modalRect = modalBody.getBoundingClientRect();
                 available = modalRect.height - (rect.top - modalRect.top) - 8;
             } else {
-                available = window.innerHeight - rect.top - 32;
+                // On a short screen the page scrolls, so the table gets the whole screen rather than what is left below the toolbar.
+                var toolbar = container.querySelector('.list-toolbar');
+                available = window.matchMedia('(max-height: 500px)').matches
+                    ? window.innerHeight - 8 + (toolbar ? toolbar.getBoundingClientRect().height : 0)
+                    : window.innerHeight - rect.top - 32;
             }
 
             var toolbarEl     = container.querySelector('.list-toolbar');

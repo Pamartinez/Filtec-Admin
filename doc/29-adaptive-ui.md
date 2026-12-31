@@ -2,19 +2,36 @@
 
 ## Scope
 
-Filtec.Admin is a **desktop business app** — it does not need to support phones or small tablets. The requirements here cover the range a desktop user is likely to encounter: from a 1280px laptop screen to a 1920px+ monitor. No layout should **break** at any width inside that range, even if it doesn't look perfect at 1280px.
+Filtec.Admin is designed for the desktop and must also be fully usable on phones and tablets, held either way. No layout may **break** between 360px and 1920px+.
 
 ---
 
 ## Target Viewport Range
 
-| Target | Width | Notes |
+| Target | Size | Notes |
 |---|---|---|
-| Minimum supported | 1280px | Laptop with browser chrome open. Must be fully usable. |
-| Comfortable | 1440px | Standard widescreen laptop. The "design target." |
-| Wide | 1920px+ | Monitor. Extra whitespace is acceptable; nothing should stretch dangerously. |
+| Phone | width ≤ 767px, or height ≤ 500px | Compact rules below. Smallest tested: 360×740. |
+| Tablet | 768px – 1199px | Desktop layout; ☰ menu below 1024px. |
+| Desktop | 1280px+ | 1440px is the design target. |
 
-**Mobile (< 1024px):** out of scope. No responsive breakpoints needed below 1280px.
+---
+
+## Phones and tablets
+
+Phone rules use `@media (max-width: 767px), (max-height: 500px)`, so a phone held sideways counts. Global rules live in `wwwroot/app.css`, the rest in each component's `.razor.css`.
+
+| Area | Rule |
+|---|---|
+| Menu | Below 1024px, ☰ opens a side panel. Only the current page's group starts open. Entries are written once in `MainLayout.NavEntries`. |
+| Header | Phone: Exportar shows its icon only; the user name is hidden. |
+| Buttons | Phone: 40px high, smaller text and icon, wrapping. |
+| Short screens | The page scrolls, and tables take a full screen's height. |
+| Tables | Swipe sideways. Catálogo pins only Nombre on phones. |
+| Popups | Phone: nearly full screen, fields in one or two columns, no sideways scroll, tabs wrap. |
+| Touch | Text fields are 16px, so iPhone does not zoom on focus. |
+| Pickers | Short screens: the calendar is pinned to the top; the sideways clock sits beside the time, its face kept at 256px for hit-testing. |
+
+iPhone and iPad send no click for a tap on an element without its own handler, and Blazor listens only at the document. `wwwroot/js/touch.js` gives the touched top-level element one, which covers rows, sort headers, menus and popups.
 
 ---
 
@@ -250,7 +267,7 @@ Use `agent-browser` to capture screenshots at multiple viewport sizes for adapti
 
 Use `agent-browser set viewport <width> <height>` — this is equivalent to Chrome DevTools **"Dimensions: Responsive"** mode. It sets the CSS viewport to the given size without enabling full device emulation (no touch, no deviceScaleFactor change). This matches exactly what you see when you manually type 375×812 in Chrome's Responsive toolbar.
 
-> **Do NOT use `agent-browser set device "iPhone 14"`** for this app — that enables mobile user-agent and touch emulation which is out of scope for a desktop admin app.
+> For phones and tablets also turn on touch and the device pixel ratio: touch changes input sizes and table headers.
 
 ### Target Resolutions
 
@@ -299,7 +316,7 @@ For each viewport, capture **every list page and every modal** in the app:
 
 **Total: 11 files per resolution × 4 resolutions = 44 files**
 
-Close each modal before opening the next. For mobile (375×812) add the same 11 files to `375x812/`.
+Close each modal before opening the next. For phones and tablets use a browser profile with touch (see the next section).
 
 Naming: `{resolution}/{name}.png`  
 Example: `1920x1080/materiales.png`, `1920x1080/modal_agregar_material.png`

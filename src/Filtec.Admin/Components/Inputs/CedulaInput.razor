@@ -14,6 +14,7 @@
                MaxLength="20"
                Placeholder="@Placeholder"
                Disabled="@Disabled"
+               Error="@Error"
                @ref="_baseInput" />
 </div>
 
@@ -25,6 +26,7 @@
     [Parameter] public bool                      Required        { get; set; }
     [Parameter] public string?                   Placeholder     { get; set; }
     [Parameter] public bool                      Disabled        { get; set; }
+    [Parameter] public string?                   Error           { get; set; }
 
     private BaseInput? _baseInput;
     private string     _displayValue = string.Empty;
@@ -47,8 +49,6 @@
     }
 
     public void Validate() => _baseInput?.Validate();
-
-    public void SetErrors(List<string> errors) => _baseInput?.SetErrors(errors);
 
     public void Reset()
     {
