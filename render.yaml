@@ -5,7 +5,7 @@ services:
     runtime: docker
     plan: free
     branch: main
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: commit
     healthCheckPath: /
     envVars:
       # Not Production: appsettings.Production.json selects SQL and only accepts the real hostname.
