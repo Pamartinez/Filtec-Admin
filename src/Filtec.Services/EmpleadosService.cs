@@ -142,7 +142,7 @@ internal class EmpleadosService(
 
     /// <summary>
     /// UserName has no UNIQUE constraint in the schema, so two employees sharing a login would make
-    /// sign-in ambiguous — <c>doc/30</c> item 14 still owns the constraint itself.
+    /// sign-in ambiguous — <c>doc/archive/30</c> item 14 still owns the constraint itself.
     /// <para>
     /// Reuses <c>GetByUserNameAsync</c> rather than scanning every account. On SQL that is a
     /// <c>QuerySingleOrDefault</c>, so it throws instead of answering if two rows ALREADY share a

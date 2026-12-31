@@ -1,0 +1,25 @@
+[
+  {
+    "Id": "77770000-0000-4000-8000-000000000001",
+    "Name": "Desengrasante 20 L",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Desengrasante industrial en bidón de 20 L.",
+    "Revenue": 0.3,
+    "IsProfitPercentage": true,
+    "Tax": 0.13,
+    "Round": 2,
+    "Discounts": [
+      {
+        "FromQuantity": 1,
+        "ToQuantity": null,
+        "Discount": 0
+      }
+    ],
+    "FormulaId": "55550000-0000-4000-8000-000000000001",
+    "PackingId": "44440000-0000-4000-8000-000000000001",
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000002"
+    ]
+  }
+]

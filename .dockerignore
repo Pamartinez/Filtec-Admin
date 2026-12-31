@@ -1,6 +1,7 @@
 # Los patrones no cruzan directorios sin el prefijo **/.
 **/bin/
 **/obj/
+**/DataBase/
 
 .git/
 .github/

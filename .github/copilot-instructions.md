@@ -12,7 +12,8 @@
 **Projects:**
 - `Filtec.Models` — domain models
 - `Filtec.Data.Interface` — handler interfaces
-- `Filtec.Data.Sql` — Dapper SQL handlers (SQL Server) — the ONLY backend; `Filtec.Data.Json` was deleted 2026-07-30
+- `Filtec.Data.Sql` — Dapper SQL handlers (SQL Server), used with `DataSource=Sql` (production, QA)
+- `Filtec.Data.Json` — JSON file handlers, the default for local development; must behave like the SQL ones
 - `Filtec.Services.Interface` — service interfaces
 - `Filtec.Services` — business logic (price calculation, validation, export)
 - `Filtec.Admin` — Blazor Server app (migration target)
@@ -31,4 +32,4 @@ Search Tags → Proveedores → Materiales → Productos → Fórmulas
 | Shared components | `doc/03-shared-datatable-component.md` |
 | Service layer | `doc/27-service-layer.md` |
 | Async patterns | `doc/archive/09-async-migration.md` |
-| Test cases | `doc/10-test-cases.md` |
+| Test cases | `doc/archive/10-test-cases.md` |

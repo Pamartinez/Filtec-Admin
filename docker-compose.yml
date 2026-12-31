@@ -48,6 +48,8 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      # Sin esto la app usa los archivos JSON de ejemplo en vez de la base.
+      DataSource: Sql
       # Puertos altos porque el contenedor corre como no-root; el mapeo expone 443 y 80 reales.
       Kestrel__Endpoints__Http__Url: http://+:8080
       Kestrel__Endpoints__Https__Url: https://+:8443

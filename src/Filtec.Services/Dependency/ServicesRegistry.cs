@@ -1,25 +1,44 @@
 ﻿using Filtec.Services.Interface;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
-using Filtec.Data.Sql.Dependency;
+using JsonData = Filtec.Data.Json.Dependency.ServicesRegistry;
+using SqlData = Filtec.Data.Sql.Dependency.ServicesRegistry;
 
 namespace Filtec.Services.Dependency;
 
 public static class ServicesRegistry
 {
+    /// <summary>Which store <see cref="RegistryServices"/> picks, for the startup log.</summary>
+    public static string DescribeDataSource(IConfiguration configuration)
+        => UsesSql(configuration) ? "SQL Server" : $"JSON files in {JsonData.ResolveFolder(configuration)}";
+
+    // An unknown value stops startup: a typo must not silently switch to the other store.
+    private static bool UsesSql(IConfiguration configuration)
+    {
+        var source = configuration["DataSource"];
+        if (string.IsNullOrWhiteSpace(source) || source.Equals("Json", StringComparison.OrdinalIgnoreCase)) return false;
+        if (source.Equals("Sql", StringComparison.OrdinalIgnoreCase)) return true;
+
+        throw new InvalidOperationException($"Unknown DataSource '{source}'. Use 'Json' or 'Sql'.");
+    }
+
     /// <summary>
-    /// Registers the service layer <b>and</b> the SQL handlers it sits on.
+    /// Registers the service layer <b>and</b> the data handlers it sits on: JSON files by default, SQL Server
+    /// with <c>DataSource=Sql</c>.
     /// </summary>
     /// <remarks>
     /// The handler registration lives here rather than in <c>Program.cs</c> so that the web project does
-    /// not need a reference to <c>Filtec.Data.Sql</c> — and therefore cannot see
+    /// not need a reference to the data projects — and therefore cannot see
     /// <c>Filtec.Data.Interface</c> transitively either. That is what makes "every write goes through a
     /// service" a compile-time fact instead of a convention: a component cannot inject
     /// <c>IMaterialsHandler</c>, because the type is not in scope. <c>ServiceBoundaryTests</c> guards it.
     /// </remarks>
     public static void RegistryServices(this IServiceCollection service, IConfiguration configuration)
     {
-        service.RegistryHandlers(configuration);
+        if (UsesSql(configuration))
+            SqlData.RegistryHandlers(service, configuration);
+        else
+            JsonData.RegistryHandlers(service, configuration);
 
         // Stateless and caller-agnostic: no IAccessContext, so they stay singletons.
         service.AddSingleton<IUnitOfTypesService, UnitOfTypesService>();

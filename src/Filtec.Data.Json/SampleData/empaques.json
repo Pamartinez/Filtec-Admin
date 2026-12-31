@@ -1,0 +1,66 @@
+[
+  {
+    "Id": "44440000-0000-4000-8000-000000000001",
+    "Name": "Bidón 20 L",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UnitOf": "Volume",
+    "UnitSymbol": "L",
+    "Capacidad": 20,
+    "Price": 2500,
+    "Description": "Bidón plástico con tapa de rosca.",
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000002"
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000003"
+    ]
+  },
+  {
+    "Id": "44440000-0000-4000-8000-000000000002",
+    "Name": "Saco 25 KG",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UnitOf": "Mass",
+    "UnitSymbol": "KG",
+    "Capacidad": 25,
+    "Price": 800,
+    "Description": "",
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000002"
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000003"
+    ]
+  },
+  {
+    "Id": "44440000-0000-4000-8000-000000000003",
+    "Name": "Garrafa 5 L",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UnitOf": "Volume",
+    "UnitSymbol": "L",
+    "Capacidad": 5,
+    "Price": 1200,
+    "Description": "",
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000002"
+    ],
+    "SearchTagsIds": []
+  },
+  {
+    "Id": "44440000-0000-4000-8000-000000000009",
+    "Name": "Bolsa 5 KG",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UnitOf": "Mass",
+    "UnitSymbol": "KG",
+    "Capacidad": 5,
+    "Price": 300,
+    "Description": "",
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000002"
+    ],
+    "SearchTagsIds": []
+  }
+]

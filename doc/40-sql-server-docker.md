@@ -338,7 +338,7 @@ currently unset.
 > by the **app**, via `DateTime.UtcNow` in `Filtec.Data.Sql/Handlers/Handler.cs` — not by the container
 > clock, and not by the columns' `DEFAULT GETUTCDATE()`. Every `SqlAdd` passes both values explicitly, so
 > the default only fires for a manual INSERT that omits them (`SqlSeed.sql` does). `SearchTagsHandler` used
-> to omit them too, which let the server clock win there and only there — see `doc/30` item 5. The UI
+> to omit them too, which let the server clock win there and only there — see `doc/archive/30` item 5. The UI
 > renders these UTC values without converting to local, which predates this work.
 
 ### Verified end to end
@@ -552,16 +552,15 @@ image, since terminating TLS at a proxy instead removes most of the work.
 - **`Filtec_QA` is unprotected by anything but convention** — a wrong connection string is all it takes
   to point the wiping harness at `Filtec`.
 - Schema-level issues still open (money as `FLOAT`, `UnitOf`/`UnitSymbol` declared three different ways)
-  are tracked in `doc/30-code-improvements.md`, not here. The missing `UNIQUE` on
+  are tracked in `doc/archive/30-code-improvements.md`, not here. The missing `UNIQUE` on
   `UserAccounts.UserName` that used to be listed here is **fixed** — see SECTION 2c above.
 
 ---
 
 ## 8. Confirming the app is really on SQL
 
-There is no backend switch any more. `Filtec.Data.Json`, the `"DataSource"` config key and the JSON
-fallback branch in `Program.cs` were all deleted on 2026-07-30 — SQL Server is the only backend, so the
-handlers cannot silently be anything else. What remains worth checking is that the app connected at all:
+SQL Server is used only with `DataSource=Sql`; without it the app runs on JSON files. The startup log
+says which: `Data source: SQL Server`. To check that the app actually connected:
 
 ```sql
 SELECT session_id, login_name, DB_NAME(database_id), program_name

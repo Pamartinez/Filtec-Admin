@@ -13,6 +13,8 @@
          Guarded by ServiceBoundaryTests. -->
     <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj"
                       PrivateAssets="compile" />
+    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj"
+                      PrivateAssets="compile" />
     <ProjectReference Include="..\Filtec.Data.Sql\Filtec.Data.Sql.csproj"
                       PrivateAssets="compile" />
     <ProjectReference Include="..\Filtec.Services.Interface\Filtec.Services.Interface.csproj" />

@@ -9,6 +9,7 @@ COPY Directory.Build.props Directory.Packages.props ./
 COPY src/Filtec.Admin/Filtec.Admin.csproj                           src/Filtec.Admin/
 COPY src/Filtec.Converters/Filtec.Converters.csproj                 src/Filtec.Converters/
 COPY src/Filtec.Data.Interface/Filtec.Data.Interface.csproj         src/Filtec.Data.Interface/
+COPY src/Filtec.Data.Json/Filtec.Data.Json.csproj                   src/Filtec.Data.Json/
 COPY src/Filtec.Data.Sql/Filtec.Data.Sql.csproj                     src/Filtec.Data.Sql/
 COPY src/Filtec.Library/Filtec.Library.csproj                       src/Filtec.Library/
 COPY src/Filtec.Models/Filtec.Models.csproj                         src/Filtec.Models/

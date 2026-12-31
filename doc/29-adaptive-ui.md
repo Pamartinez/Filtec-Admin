@@ -312,7 +312,7 @@ Screenshots taken with `set viewport` must match what Chrome DevTools "Responsiv
 
 ## Adaptive UI — Phase-by-Phase QA Gates
 
-These are **in addition** to the functional QA items in each phase of `doc/00-progress.md`.
+These are **in addition** to the functional QA items in each phase of `doc/archive/00-progress.md`.
 
 ### Phase 1 (App Shell)
 - [ ] Full-height layout — no body scrollbar at 1280px

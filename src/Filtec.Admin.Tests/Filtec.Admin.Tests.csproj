@@ -26,6 +26,7 @@
          every service test mocks one. The web project must NOT gain these references — see
          ServiceBoundaryTests. -->
     <ProjectReference Include="..\Filtec.Data.Interface\Filtec.Data.Interface.csproj" />
+    <ProjectReference Include="..\Filtec.Data.Json\Filtec.Data.Json.csproj" />
     <ProjectReference Include="..\Filtec.Library\Filtec.Library.csproj" />
     <ProjectReference Include="..\Filtec.Models\Filtec.Models.csproj" />
   </ItemGroup>

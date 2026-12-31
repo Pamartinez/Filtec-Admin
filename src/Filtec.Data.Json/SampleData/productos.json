@@ -1,0 +1,60 @@
+[
+  {
+    "Id": "66660000-0000-4000-8000-000000000001",
+    "Name": "Guantes Nitrilo Talla M",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Caja de 100 unidades.",
+    "GrossPrice": 3500,
+    "Revenue": 0.25,
+    "IsProfitPercentage": true,
+    "Tax": 0.13,
+    "Round": 2,
+    "Amount": 100,
+    "UnitOf": "Units",
+    "UnitSymbol": "UNIT",
+    "Discounts": [
+      {
+        "FromQuantity": 1,
+        "ToQuantity": 10,
+        "Discount": 0
+      },
+      {
+        "FromQuantity": 11,
+        "ToQuantity": 50,
+        "Discount": 0.05
+      },
+      {
+        "FromQuantity": 51,
+        "ToQuantity": null,
+        "Discount": 0.1
+      }
+    ],
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000003"
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000002"
+    ]
+  },
+  {
+    "Id": "66660000-0000-4000-8000-000000000002",
+    "Name": "Producto Sin Descuentos",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "",
+    "GrossPrice": 1200,
+    "Revenue": 500,
+    "IsProfitPercentage": false,
+    "Tax": 0,
+    "Round": 0,
+    "Amount": 1,
+    "UnitOf": "Units",
+    "UnitSymbol": "UNIT",
+    "Discounts": [],
+    "Suppliers": [
+      "22220000-0000-4000-8000-000000000003"
+    ],
+    "SearchTagsIds": []
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "Id": "55550000-0000-4000-8000-000000000001",
+    "Name": "Desengrasante Industrial",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Desengrasante para piso industrial.",
+    "Amount": 200,
+    "UnitOf": "Volume",
+    "UnitSymbol": "L",
+    "Cost": 0,
+    "Materials": [
+      {
+        "MaterialId": "33330000-0000-4000-8000-000000000001",
+        "UnitSymbol": "KG",
+        "Amount": 10,
+        "Round": 2
+      },
+      {
+        "MaterialId": "33330000-0000-4000-8000-000000000003",
+        "UnitSymbol": "KG",
+        "Amount": 5,
+        "Round": 2
+      }
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000002"
+    ]
+  },
+  {
+    "Id": "55550000-0000-4000-8000-000000000002",
+    "Name": "Limpiador Multiuso",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Limpiador multiuso diluido.",
+    "Amount": 200,
+    "UnitOf": "Volume",
+    "UnitSymbol": "L",
+    "Cost": 0,
+    "Materials": [
+      {
+        "MaterialId": "33330000-0000-4000-8000-000000000002",
+        "UnitSymbol": "L",
+        "Amount": 15,
+        "Round": 2
+      }
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000001"
+    ]
+  },
+  {
+    "Id": "55550000-0000-4000-8000-000000000003",
+    "Name": "Jabón Abrasivo en Polvo",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Jabón en polvo para manos de taller.",
+    "Amount": 50,
+    "UnitOf": "Mass",
+    "UnitSymbol": "KG",
+    "Cost": 0,
+    "Materials": [
+      {
+        "MaterialId": "33330000-0000-4000-8000-000000000001",
+        "UnitSymbol": "KG",
+        "Amount": 5,
+        "Round": 2
+      }
+    ],
+    "SearchTagsIds": [
+      "11110000-0000-4000-8000-000000000002"
+    ]
+  },
+  {
+    "Id": "55550000-0000-4000-8000-000000000009",
+    "Name": "Polvo Limpiador Básico",
+    "CreateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "UpdateDateTime": "2026-01-15T08:00:00.0000000Z",
+    "Description": "Polvo limpiador de uso general.",
+    "Amount": 10,
+    "UnitOf": "Mass",
+    "UnitSymbol": "KG",
+    "Cost": 0,
+    "Materials": [
+      {
+        "MaterialId": "33330000-0000-4000-8000-000000000001",
+        "UnitSymbol": "KG",
+        "Amount": 1,
+        "Round": 2
+      }
+    ],
+    "SearchTagsIds": []
+  }
+]

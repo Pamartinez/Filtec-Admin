@@ -103,7 +103,7 @@ result.Should().BeEquivalentTo(expected);
 
 **Tests are written alongside implementation — not after.**
 
-When you implement a service method, write its tests in the same session before moving to the next task. The test checkboxes in each phase of `doc/00-progress.md` are part of the implementation work for that phase, not a separate step at the end.
+When you implement a service method, write its tests in the same session before moving to the next task. The test checkboxes in each phase of `doc/archive/00-progress.md` are part of the implementation work for that phase, not a separate step at the end.
 
 **Rule:** A feature is not done until its tests pass. `dotnet test` must show 0 failures before the `⏸ User QA` gate opens for that phase.
 

@@ -17,7 +17,7 @@ caller that has since been removed, which made them dead API surface.
 behind the async surface belonged to `Filtec.Data.Json`, deleted 2026-07-30 along with the
 `"DataSource"` key — so there is no longer a live JSON data source, and nothing wraps a synchronous
 call in `Task.FromResult`. Dapper is genuinely async. The dead sync overloads went with
-`doc/30-code-improvements.md` item 12.
+`doc/archive/30-code-improvements.md` item 12.
 
 ---
 
@@ -148,7 +148,7 @@ public interface ISuppliersHandler : IHandlerWitTags<Supplier>
 }
 ```
 
-The `GeList` typo was preserved only to avoid churning call sites that no longer exist. Fix the spelling when the sync overloads are removed (see the follow-up in `doc/30-code-improvements.md`).
+The `GeList` typo was preserved only to avoid churning call sites that no longer exist. Fix the spelling when the sync overloads are removed (see the follow-up in `doc/archive/30-code-improvements.md`).
 
 ---
 
@@ -628,7 +628,7 @@ public interface IBaseService<T> where T : BaseItem
 >    external caller compiling; that caller was removed, so the sync members were dropped from
 >    `IHandler`/`IBaseService` and their tag variants, along with every sync sibling on the concrete
 >    handlers and services. `Filtec.Data.Json` keeps synchronous bodies as `protected` implementation
->    detail. See `doc/30-code-improvements.md` item 12.
+>    detail. See `doc/archive/30-code-improvements.md` item 12.
 > 2. **`userId` is gone** — never read, never passed. It existed for an audit trail that was never built
 >    and is now dropped rather than deferred (`doc/39-app-behavior-map.md` §15.13), so the history writes
 >    in the `BaseService` block below are **not** part of the implementation.

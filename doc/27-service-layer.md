@@ -76,7 +76,7 @@ Same service method. Zero duplication.
 ## Async Interface Pattern
 
 **Everything is async, interfaces and implementations alike.** The sync overloads that once sat alongside
-the interfaces went with `doc/30-code-improvements.md` item 12, and the sync *bodies* that survived behind
+the interfaces went with `doc/archive/30-code-improvements.md` item 12, and the sync *bodies* that survived behind
 them belonged to `Filtec.Data.Json`, deleted 2026-07-30. Dapper is genuinely async, so nothing wraps a
 synchronous call in `Task.FromResult` any more.
 

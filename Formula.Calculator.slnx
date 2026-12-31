@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/Data/">
     <Project Path="src/Filtec.Data.Interface/Filtec.Data.Interface.csproj" />
+    <Project Path="src/Filtec.Data.Json/Filtec.Data.Json.csproj" />
     <Project Path="src/Filtec.Data.Sql/Filtec.Data.Sql.csproj" />
   </Folder>
   <Folder Name="/Service/">

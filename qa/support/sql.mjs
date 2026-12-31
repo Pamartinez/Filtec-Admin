@@ -86,7 +86,7 @@ const SCHEMA = {
     Cost: sql.Float, ...STAMPS,
   },
   // UnitSymbol is NVARCHAR(50) here but VARCHAR(10) on Formulas — the schema declares the same
-  // concept three different ways (doc/30-code-improvements.md).
+  // concept three different ways (doc/archive/30-code-improvements.md).
   Formulas_Materials: {
     MaterialId: ID, FormulaId: ID, UnitSymbol: sql.NVarChar(50), Amount: sql.Float, Round: sql.Int,
   },

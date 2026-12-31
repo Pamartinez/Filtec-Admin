@@ -47,7 +47,10 @@ async function waitForReady(timeoutMs = 60_000) {
  * point at Filtec_QA, so the suite cannot reach Filtec even if this env var is dropped.
  */
 function backendEnv() {
-  return { SqlConfiguration__ConnectionStrings__SqlServerConnection: SQL_CONNECTION_STRING };
+  return {
+    DataSource: 'Sql',
+    SqlConfiguration__ConnectionStrings__SqlServerConnection: SQL_CONNECTION_STRING,
+  };
 }
 
 export async function startApp() {

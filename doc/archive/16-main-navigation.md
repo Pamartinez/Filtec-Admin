@@ -7,7 +7,7 @@
 | `Filtec/Filtec.Admin/Shared/MainLayout.razor` | App shell — tab bar + header Exportar button |
 | `Filtec/Filtec.Admin/Shared/MainLayout.razor.css` | Full-height layout, header strip, tab styles |
 
-**Phase:** Phase 1 in `doc/00-progress.md` — the first thing built.
+**Phase:** Phase 1 in `doc/archive/00-progress.md` — the first thing built.
 
 **WinForms visual reference:** `doc/ui-screenshots/00-main-form.md` — main form layout, button sizes, colors, Exportar position.
 

@@ -249,7 +249,7 @@ Every FK, from `SQL/SqlQuery.sql:41-292`:
 Schema gaps: **no join table has a PK or unique constraint** (duplicate rows are possible; the
 handlers rely on delete-then-reinsert). **No `ON DELETE CASCADE` anywhere** — every cascade is
 hand-written SQL in the handlers, which is exactly where the orphan bugs live (§15.4).
-`Formulas_Discounts` is referenced by `doc/00-progress.md` but does **not exist** — formulas
+`Formulas_Discounts` is referenced by `doc/archive/00-progress.md` but does **not exist** — formulas
 carry no discounts, removed by design per `doc/archive/32-formula-rework.md`. `Employees.SecondLastName` is
 `NOT NULL` in SQL (`SqlQuery.sql:256`) but `string?` in the model — a null second surname fails the
 INSERT.
@@ -369,7 +369,7 @@ Then discount tiers (`:41-60`): `d.Price = ToRoundUp(UnitPrice * (1 - d.Discount
 
 **`ToRoundUp` always ceilings** — `Math.Ceiling(v * 10^p) / 10^p`
 (`src/Filtec.Library/RoundingHelper.cs:5`). A deliberate business rule ("the company never loses money on
-rounding", `doc/30-code-improvements.md:318`). Consequence: `UnitPrice` is **ceilinged twice**, so it
+rounding", `doc/archive/30-code-improvements.md:318`). Consequence: `UnitPrice` is **ceilinged twice**, so it
 is systematically ≥ the exact unit price.
 
 `FromQuantity`/`ToQuantity` are **not used in the math at all** — display metadata only. Nothing in
@@ -858,7 +858,7 @@ same `MaterialId + UnitSymbol` already exists it **merges** (`Amount +=`, `Price
 rather than duplicating. Validate: name + amount reflection + `!_ingredients.Any()` → `"Debe agregar
 al menos un ingrediente."`
 
-Tabs: **Materiales** · **Etiquetas**. Note `doc/00-progress.md` claims a "Descuento por
+Tabs: **Materiales** · **Etiquetas**. Note `doc/archive/00-progress.md` claims a "Descuento por
 volumen" tab here — **there is none**; formulas have no discounts.
 
 ### 10.4 `IngredientModal` — standalone `BaseModal`, Width 680, `AutoReset=true`
@@ -1303,12 +1303,13 @@ surface has since been removed (§15.6).
 `SqlClientDbContext` is the only `IDbContext` implementation and the only one registered. SQL Server is
 the only supported database.
 
-### 14.2 JSON backend — DELETED 2026-07-30
+### 14.2 JSON backend
 
-`Filtec.Data.Json` is gone, along with the `DataSource` switch (§1.1) and `JsonHandlerTests` (30 test
-cases). SQL Server is the only backend.
+`Filtec.Data.Json` is the default; `DataSource=Sql` selects SQL Server (production and QA set it). It was
+deleted on 2026-07-30 and later rebuilt: `JsonStore` is the only code touching files, every call reads
+from disk, and the handlers follow the SQL handlers' sorting, guards and cascades.
 
-Kept because it explains the shape of code that is still here: the JSON store loaded a whole file into an
+The history of the original store is kept because it explains the shape of code that is still here: the JSON store loaded a whole file into an
 `internal List<T> Repo` at construction and rewrote it entirely on `Save()`, every handler was
 `AddSingleton`, and **the async surface was `Task.FromResult(sync)` over blocking file I/O on the render
 thread**. Two consequences outlived it:
@@ -1317,7 +1318,7 @@ thread**. Two consequences outlived it:
   when the file was read once in a constructor; SQL does not care, but the order is kept so one code path
   serves both and so a future cache cannot reintroduce the bug quietly.
 - **A shared, unlocked `Repo`** across every SignalR circuit was a real corruption risk, tracked as an open
-  item in `doc/30` §E. Deleting the backend closed it.
+  item in `doc/archive/30` §E. Deleting the backend closed it.
 
 ### 14.3 Parity — no longer applicable
 
@@ -1334,7 +1335,7 @@ class of bug is now structurally impossible rather than merely watched for.
 ### 14.4 `ServiceResult`
 
 `src/Filtec.Services.Interface/ServiceResult.cs:3` — `record ServiceResult(bool Success, string? Error)`
-with `Ok()` / `Fail(error)`. **There is no `ServiceResult<T>`**, despite `doc/00-progress.md`.
+with `Ok()` / `Fail(error)`. **There is no `ServiceResult<T>`**, despite `doc/archive/00-progress.md`.
 Reads return raw types and signal failure by returning `null`/empty, so **a load failure is
 indistinguishable from an empty table** at the service boundary — components catch exceptions instead.
 
@@ -1353,7 +1354,7 @@ implementation** — it was reserved for the `HistoryHandler` audit trail that w
 
 ⚠ **No component navigates to `/api/export/*`.** Every export button calls `IExportService` in-process
 and streams bytes through JS interop (`exportHelpers.downloadBytes(base64, name, mime)`) —
-contradicting `doc/00-progress.md`. The controller also has no route for
+contradicting `doc/archive/00-progress.md`. The controller also has no route for
 Packings, Presentaciones or Planilla. Base64-encoding a whole workbook over the SignalR circuit is
 memory-heavy.
 
@@ -1779,8 +1780,8 @@ guard, which is where the per-entity delete rules of §4.3 live.
   **the Medida dropdown under Peso now offers KG/MG/LB/G only.** Kitchen units stay under Volumen, where
   `VolumeConverter` handles them through the real `UnitOf` library.
 - **No audit trail, and none is planned.** `History` / `IHistoryHandler` / `HistoryHandler` were
-  specified in the pre-code docs and never built. The spec has been removed from `doc/00-progress.md`,
-  `doc/archive/09-async-migration.md`, `doc/27-service-layer.md` and `doc/30-code-improvements.md`; the
+  specified in the pre-code docs and never built. The spec has been removed from `doc/archive/00-progress.md`,
+  `doc/archive/09-async-migration.md`, `doc/27-service-layer.md` and `doc/archive/30-code-improvements.md`; the
   original design survives only in `doc/archive/06-data-models-csharp.md` as a historical record.
   `CreateDateTime`/`UpdateDateTime` remain the only change tracking. The `string? userId` write
   parameter that existed for it is already gone (§14.4, §15.12).
@@ -1942,7 +1943,7 @@ concern and now lives only in `Program.cs`.
 | `00-progress.md` `GetSuppliersAsync(Guid)` → `IEnumerable<Supplier>` | parameterless → `List<SupplierInfo>` |
 | `00-progress.md` "bUnit", "65 passed" | no bUnit reference; 245 facts/theories |
 | ~~`00-progress.md` Authentication "⬜ Not started"~~ | cookie auth, `AccountEndpoints`, `LoginModal` and `AccessPolicy` all exist, and `AccessPolicy` is now enforced in the service layer (§15.14). What's *actually* missing: password hashing and login CSRF, plus `AllowedHosts` as a deployment decision — **tracker corrected 2026-07-28** |
-| ~~`26-authentication.md` specifies **ASP.NET Core Identity**~~ | custom cookie + `UserAccount` was built — **doc deleted 2026-07-28**; the remaining auth work is item 14 in `doc/30-code-improvements.md` |
+| ~~`26-authentication.md` specifies **ASP.NET Core Identity**~~ | custom cookie + `UserAccount` was built — **doc deleted 2026-07-28**; the remaining auth work is item 14 in `doc/archive/30-code-improvements.md` |
 | `archive/33-productos-qa-plan.md` header "In progress — awaiting browser QA sign-off" | tracker marks Phase 7 complete — **archived 2026-07-28** |
 | `archive/34-packing.md` header "not started" | Empaques is shipped — **archived 2026-07-28** |
 

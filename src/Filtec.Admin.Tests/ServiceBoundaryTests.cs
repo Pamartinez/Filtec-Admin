@@ -45,7 +45,7 @@ public class ServiceBoundaryTests
             .ToList();
 
         // Assert
-        dataReferences.Should().HaveCount(2, "Filtec.Services references Data.Interface and Data.Sql");
+        dataReferences.Should().HaveCount(3, "Filtec.Services references Data.Interface, Data.Json and Data.Sql");
 
         foreach (var reference in dataReferences)
         {

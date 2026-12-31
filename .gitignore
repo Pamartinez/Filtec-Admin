@@ -8,7 +8,7 @@ qa-screenshots/
 qa/test-results/
 qa/qa-report/
 qa/.run/
-/DataBase/
+DataBase/
 
 # Machine-specific VS per-user project settings
 *.csproj.user

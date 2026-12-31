@@ -57,7 +57,7 @@ GO
 -- Access = 1 is AccessLevel.Admin (Filtec.Models/AccessLevel.cs) — full access
 -- to every module including Administración, so one account exercises every
 -- screen. Password is plaintext, matching the JSON backend; hashing is still
--- open (doc/30-code-improvements.md item 14).
+-- open (doc/archive/30-code-improvements.md item 14).
 IF NOT EXISTS (SELECT 1 FROM UserAccounts WHERE Id = 'c3333333-3333-3333-3333-333333333333')
 BEGIN
     INSERT INTO UserAccounts

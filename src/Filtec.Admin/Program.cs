@@ -121,6 +121,9 @@ builder.WebHost.UseStaticWebAssets();
 
 var app = builder.Build();
 
+app.Logger.LogInformation("Data source: {DataSource}",
+    Filtec.Services.Dependency.ServicesRegistry.DescribeDataSource(app.Configuration));
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);

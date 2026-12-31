@@ -24,7 +24,7 @@ use another database, which is what the QA harness does.
 | Dev database | `Filtec` — one employee + one login (`pmartinez`/`pmartinez`), every catalogue empty by design |
 | QA database | `Filtec_QA` — wiped and reseeded by every suite run. **Never point the harness at `Filtec`.** |
 | Schema | `SQL/SqlQuery.sql -v DbName=…` builds both; `SqlQueryDestroy.sql` drops, `SqlSeed.sql` seeds `Filtec` |
-| Suites | `dotnet test` (xUnit) and `npx playwright test` (browser) — both SQL-only |
+| Suites | `dotnet test` (xUnit) and `npx playwright test` (browser) — the browser suite runs on SQL |
 
 ⚠ **Never use `--repeat-each` on the Playwright suite.** `Filtec_QA` is seeded **once per invocation**
 (`qa/support/sql.mjs` — `DELETE FROM` every table at setup), not once per test, so repeated executions of
@@ -73,22 +73,22 @@ Catálogo · Proveedores · Materiales · Empaques · Presentaciones · Producto
 
 ## Planning & Documentation ✅ Complete
 
-- [x] `doc/00-progress.md` — this file
+- [x] `doc/archive/00-progress.md` — this file
 - [x] `doc/archive/01-backend-api.md` — ExportController plan
 - [x] `doc/archive/02-frontend-architecture.md` — Blazor Server + AntBlazor stack, architecture decisions
 - [x] `doc/03-shared-datatable-component.md` — BaseTable + ListToolbar component plan
 - [x] `doc/archive/06-data-models-csharp.md` — C# model reference
 - [x] `doc/archive/08-icons.md` — icon files and usage
 - [x] `doc/archive/09-async-migration.md` — async migration plan for data and service layers
-- [x] `doc/10-test-cases.md` — xUnit + bUnit test cases
+- [x] `doc/archive/10-test-cases.md` — xUnit + bUnit test cases
 - [x] `doc/archive/16-main-navigation.md` — main layout + tabs nav
 - [x] `doc/23-ui-conventions.md` — ActionButton, CSS architecture, no inline styles rule
 - [x] `doc/archive/24-solution-structure.md` (archived 2026-08-12) — full project map, NuGet packages, known SQL bugs
 - [x] `doc/archive/25-web-scaffold.md` — Filtec.Admin scaffold setup guide
 - [x] `doc/27-service-layer.md` — ServiceResult pattern
 - [x] `doc/29-adaptive-ui.md` — adaptive UI requirements, modal sizing, table scroll, CSS isolation, per-phase QA checklist
-- [x] `doc/30-code-improvements.md` — code improvements backlog
-- [x] `doc/31-list-modal-pattern.md` — list page + modal component patterns from Phase 3; reuse guide for Phases 4–7
+- [x] `doc/archive/30-code-improvements.md` — code improvements backlog
+- [x] `doc/archive/31-list-modal-pattern.md` — list page + modal component patterns from Phase 3; reuse guide for Phases 4–7
 
 ---
 
@@ -364,7 +364,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
   - [x] `.base-table-footer` — flex, border-top, font-weight: 600
 - [x] `Components/BaseTable/TableSkeleton.razor` — loading placeholder rows
 
-### Tests — Phase 2 (`doc/10-test-cases.md`)
+### Tests — Phase 2 (`doc/archive/10-test-cases.md`)
 
 - [x] `src/Filtec.Admin.Tests/` project created — xUnit + Moq + FluentAssertions + bUnit
 - [x] `FormulaHelperTests` — implemented
@@ -390,7 +390,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 
 ---
 
-## Phase 3 — Search Tags Module (`doc/31-list-modal-pattern.md`)
+## Phase 3 — Search Tags Module (`doc/archive/31-list-modal-pattern.md`)
 
 ### SearchTagsList
 
@@ -431,7 +431,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] **Adaptive UI** — modal (400px) fits at 1280px; Nombre field fills modal width
 - [x] ⏸ **User QA — SearchTagModal** — approved ✅
 
-### Tests — Phase 3 (`doc/10-test-cases.md`)
+### Tests — Phase 3 (`doc/archive/10-test-cases.md`)
 
 - [x] `SearchTagsServiceTests` — implemented
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -489,7 +489,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 640px width; modal fits at 1280px ✅
 - [x] ⏸ **User QA — SupplierModal** — covered by `qa/specs/proveedores.spec.mjs` (Add/Edit/Delete, Contactos tab, Etiquetas tab) ✅
 
-### Tests — Phase 4 (`doc/10-test-cases.md`)
+### Tests — Phase 4 (`doc/archive/10-test-cases.md`)
 
 - [x] `SuppliersServiceTests` — implemented
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -552,7 +552,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 560px width confirmed in CSS ✅
 - [x] ⏸ **User QA — MaterialModal** — covered by `qa/specs/materiales.spec.mjs` (Add/Edit/AddAnother, Proveedores tab, Etiquetas tab) ✅
 
-### Tests — Phase 5 (`doc/10-test-cases.md`)
+### Tests — Phase 5 (`doc/archive/10-test-cases.md`)
 
 - [x] `MaterialesServiceTests` — implemented
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -688,7 +688,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] Close UnionListModal → reopen → list loads correctly — confirmed by `qa/specs/materiales.spec.mjs` ✅
 - [x] ⏸ **User QA — UnionListModal integration** — `@onclick` wired in `UnionListModal.razor`; `FormulaModal` added to `MaterialesList.razor`; `RemoveFormula()` called on save ✅ covered by `qa/specs/materiales.spec.mjs`
 
-### Tests — Phase 6 (`doc/10-test-cases.md`)
+### Tests — Phase 6 (`doc/archive/10-test-cases.md`)
 
 - [x] `FormulasServiceTests` — implemented
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -733,7 +733,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] **Adaptive UI** — `max-width: 95vw` guard + 760px width confirmed ✅
 - [x] ⏸ **User QA — ProductoModal** — covered by `qa/specs/productos.spec.mjs` (Add/Edit/Delete/AddAnother, all 3 tabs) ✅
 
-### Tests — Phase 7 (`doc/10-test-cases.md`)
+### Tests — Phase 7 (`doc/archive/10-test-cases.md`)
 
 - [x] `ProductosServiceTests` — implemented
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -763,7 +763,7 @@ These bugs exist in `Filtec.Data.Sql` and will cause runtime errors. Fix them fi
 - [x] All 6 exports verified — covered by `qa/specs/exports.spec.mjs` (sheets, headers, known values) ✅
 - [x] ⏸ **User QA** — covered by `qa/specs/exports.spec.mjs` ✅
 
-### Tests — Phase 8 (`doc/10-test-cases.md`)
+### Tests — Phase 8 (`doc/archive/10-test-cases.md`)
 
 - [x] `ExportControllerTests` — covered by `qa/specs/exports.spec.mjs` (HTTP 200, correct content-type, sheets verified, known values spot-checked) ✅
 - [x] `dotnet test Filtec.Admin.Tests` — 65 passed, 0 failures ✅
@@ -843,11 +843,11 @@ by any `.csproj`). `Directory.Build.props` dropped `CA1416` and
 172/172 tests passing. The removed code is in git history.
 
 - [x] Follow-up: remove the now-unused sync service/handler overloads — **done**, see
-  `doc/30-code-improvements.md` item 12 (~30 overloads across 5 projects)
+  `doc/archive/30-code-improvements.md` item 12 (~30 overloads across 5 projects)
 
 ---
 
-## Pre-Go-Live — Authentication (`doc/30-code-improvements.md` item 14)
+## Pre-Go-Live — Authentication (`doc/archive/30-code-improvements.md` item 14)
 
 - [x] Auth scheme decided — custom cookie auth + `UserAccount` + `AccessPolicy` (not ASP.NET Identity)
 - [x] Implement auth middleware — cookie auth in `Program.cs:54-70`, `UseAuthentication()` +

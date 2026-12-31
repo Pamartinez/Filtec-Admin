@@ -266,7 +266,7 @@ than the one originally recorded.
 **Still genuinely open: nothing.** The last entry standing here was #11's const rename, and re-checking
 the code on 2026-08-03 showed it had already been done — the backlog had been advertising a fix that was
 in the tree, which is the exact failure this file's header warns about. If you are looking for remaining
-work, this document is not where it is; see `doc/00-progress.md`.
+work, this document is not where it is; see `doc/archive/00-progress.md`.
 
 The JSON `Repo` thread-safety item that stood here was closed on 2026-07-30 by deleting the backend (§E),
 not by fixing it.
