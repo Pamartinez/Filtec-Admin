@@ -32,7 +32,7 @@ WORKDIR /app
 COPY --from=build /app ./
 
 # Antes del USER, o la app no-root no puede escribir y los volumenes heredan dueño root.
-RUN mkdir -p /app/Logs /app/keys && chown -R $APP_UID:$APP_UID /app/Logs /app/keys
+RUN mkdir -p /app/Logs /app/keys /app/DataBase && chown -R $APP_UID:$APP_UID /app/Logs /app/keys /app/DataBase
 
 USER $APP_UID
 ENTRYPOINT ["dotnet", "Filtec.Admin.dll"]

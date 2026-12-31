@@ -38,7 +38,7 @@ The app also manages employees, absences and fortnight payroll with Costa Rican 
 | Data | JSON files by default; SQL Server 2022 (Docker) with `DataSource=Sql`, scripts in `SQL/` |
 | Auth | Cookie authentication |
 | Tests | xUnit, Moq, FluentAssertions and bUnit for the services and components; Playwright for browser tests |
-| Deploy | Docker (`Dockerfile`, `docker-compose.yml`) |
+| Deploy | Docker (`Dockerfile`, `docker-compose.yml`, `render.yaml`) |
 
 The solution is layered: `Filtec.Admin` (the web app), `Filtec.Services` and `Filtec.Services.Interface`, `Filtec.Data.Interface`, `Filtec.Data.Json` and `Filtec.Data.Sql`, `Filtec.Models`, `Filtec.Converters` and `Filtec.Library`.
 
@@ -77,6 +77,16 @@ It skips whatever is already done, so it is safe to run again. Open the app by t
    ```
 
 The connection string is in `src/Filtec.Admin/appsettings.json`. The development database starts nearly empty on purpose, so you add your own catalogue data. Production and QA settings already select SQL.
+
+## Live demo
+
+[`render.yaml`](render.yaml) publishes the app on [Render](https://render.com)'s free plan, running on the sample JSON data. In Render choose **New > Blueprint** and connect this repository. It redeploys `main` once the build and tests pass.
+
+- Sign in with `admin` / `admin`. Anyone can, so never put real data there.
+- Changes are lost whenever the service restarts or sleeps.
+- It sleeps after 15 minutes without traffic, and the next visit takes about a minute.
+
+Deploying to the Windows machine with SQL Server is manual: run the **Deploy** workflow from GitHub Actions.
 
 ## Tests
 
