@@ -18,7 +18,7 @@
             <TextArea @bind-Value="_model.Description" AutoSize="true" MinRows="3" MaxLength="3000" />
         </FormItem>
 
-        <div class="horario-row @(_hoursHasError ? "has-error" : "")">
+        <div class="horario-row @(ShowErrors && BadHours ? "field-error" : "")">
             <FormItem Label="De">
                 <TimepickerUI.Blazor.TimePicker @bind-Value="StartTimeStr"
                                                 ClockType="TimepickerUI.Blazor.TimePickerClockType.TwelveHour" />
@@ -30,7 +30,7 @@
         </div>
 
         <FormItem Label="Días de semana" Required>
-            <div class="days-group @(_daysHasError ? "has-error" : "")">
+            <div class="days-group group-box @(ShowErrors && NoDays ? "has-error" : "")">
                 @foreach (var opt in _dayOptions)
                 {
                     <Checkbox Value="@_selectedDays.Contains(opt.Value)"
@@ -42,8 +42,10 @@
     </Form>
 
     <AppTabs>
-        <TabPane Key="contactos" Tab="Contactos">
-            <div class="contacts-group @(_contactsHasError ? "has-error" : "")">
+        <TabPane Key="contactos">
+            <TabTemplate><RequiredTabTitle Text="Contactos" HasError="@(ShowErrors && NoContacts)" /></TabTemplate>
+            <ChildContent>
+            <div class="group-box @(ShowErrors && NoContacts ? "has-error" : "")">
                 <BaseTable TItem="SupplierContact" Id="Contacto" @key="_contactTableKey" @ref="_contactTable"
                            Columns="_contactColumns"
                            Data="_contacts"
@@ -55,6 +57,7 @@
                            OnDelete="@HandleContactDelete"
                            DeleteLabel="@(c => c.Name)" />
             </div>
+            </ChildContent>
         </TabPane>
 
         <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
@@ -75,9 +78,9 @@
     [Parameter] public EventCallback<Supplier> OnAdded   { get; set; }
     [Parameter] public EventCallback<Supplier> OnUpdated { get; set; }
 
-    private bool _daysHasError;
-    private bool _contactsHasError;
-    private bool _hoursHasError;
+    private bool NoDays     => !_selectedDays.Any();
+    private bool NoContacts => !_contacts.Any();
+    private bool BadHours   => _startTime.TimeOfDay >= _endTime.TimeOfDay;
 
     private BaseInput? _nameInput;
     private DateTime   _startTime;
@@ -125,9 +128,6 @@
         _startTime        = DateTime.Today.AddHours(8);
         _endTime          = DateTime.Today.AddHours(17);
         _selectedDays     = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
-        _daysHasError     = false;
-        _contactsHasError = false;
-        _hoursHasError    = false;
         _ = RecalculateContactTableAsync();
     }
 
@@ -145,9 +145,6 @@
                       .ToHashSet();
         _selectedTagIds   = supplier.SearchTagsIds?.ToList() ?? [];
         _newTagNames      = [];
-        _daysHasError     = false;
-        _contactsHasError = false;
-        _hoursHasError    = false;
         _ = RecalculateContactTableAsync();
     }
 
@@ -168,12 +165,9 @@
     {
         _nameInput?.Validate();
         var errors        = (_nameInput?.Errors ?? []).ToList();
-        _daysHasError     = !_selectedDays.Any();
-        _contactsHasError = !_contacts.Any();
-        _hoursHasError    = _startTime.TimeOfDay >= _endTime.TimeOfDay;
-        if (_hoursHasError)    errors.Add("La hora De debe ser menor que la hora Hasta.");
-        if (_daysHasError)     errors.Add("Debe seleccionar al menos un día.");
-        if (_contactsHasError) errors.Add("Debe agregar al menos un contacto.");
+        if (BadHours)   errors.Add("La hora De debe ser menor que la hora Hasta.");
+        if (NoDays)     errors.Add("Debe seleccionar al menos un día.");
+        if (NoContacts) errors.Add("Debe agregar al menos un contacto.");
         return errors;
     }
 
@@ -218,9 +212,6 @@
         _startTime      = DateTime.Today.AddHours(8);
         _endTime        = DateTime.Today.AddHours(17);
         // _selectedDays intentionally NOT reset — the day selection persists between records by design
-        _daysHasError     = false;
-        _contactsHasError = false;
-        _hoursHasError    = false;
         _form!.Reset();
         CaptureState();
     }
@@ -236,8 +227,6 @@
     {
         if (!_contacts.Contains(contact))
             _contacts.Add(contact);
-        if (_contactsHasError && _contacts.Any())
-            _contactsHasError = false;
         StateHasChanged();
     }
 
@@ -267,24 +256,12 @@
         if (DateTime.TryParseExact(value, "hh:mm tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
         {
             target = DateTime.Today.Add(dt.TimeOfDay);
-            ClearHoursErrorIfValid();
         }
-    }
-
-    // Mirror the days/contacts pattern: the hours error is only *set* on Save
-    // (Validate); changing a time merely *clears* it once the range is valid.
-    private void ClearHoursErrorIfValid()
-    {
-        if (_hoursHasError && _startTime.TimeOfDay < _endTime.TimeOfDay)
-            _hoursHasError = false;
     }
 
     private void ToggleDay(string day, bool isChecked)
     {
         if (isChecked) _selectedDays.Add(day);
         else           _selectedDays.Remove(day);
-
-        if (_daysHasError && _selectedDays.Any())
-            _daysHasError = false;
     }
 }

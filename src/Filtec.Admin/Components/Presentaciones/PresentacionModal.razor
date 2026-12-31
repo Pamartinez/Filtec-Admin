@@ -22,7 +22,7 @@
 
         <div class="pres-selects-row">
             <FormItem Label="Fórmula" Required>
-                <div class="@(_formulaError ? "select-field-error" : "select-field")">
+                <div class="@(ShowErrors && FormulaMissing ? "field-error" : "")">
                     <Select TItem="PresSelectItem"
                             TItemValue="Guid"
                             DataSource="_formulaOptions"
@@ -36,7 +36,7 @@
                 </div>
             </FormItem>
             <FormItem Label="Empaque" Required>
-                <div class="@(_empaqueError ? "select-field-error" : "select-field")">
+                <div class="@(ShowErrors && EmpaqueMissing ? "field-error" : "")">
                     <Select @key="_empaqueSelectKey"
                             TItem="PresSelectItem"
                             TItemValue="Guid"
@@ -96,11 +96,13 @@
             <div class="param-field">
                 <IntegerInput Label="Impuesto (%)"
                               Value="@_model.Tax"
+                              ValueExpression="@(() => _model.Tax)"
                               ValueChanged="@(v => { _model.Tax = v; RecalculatePrices(); })" />
             </div>
             <div class="param-field">
                 <IntegerInput Label="Redondeo"
                               Value="@_model.Round"
+                              ValueExpression="@(() => _model.Round)"
                               ValueChanged="@(v => { _model.Round = v; RecalculatePrices(); })" />
             </div>
         </div>
@@ -138,8 +140,9 @@
     [Parameter] public EventCallback<Presentacion> OnUpdated { get; set; }
 
     private BaseInput? _nameInput;
-    private bool _formulaError;
-    private bool _empaqueError;
+
+    private bool FormulaMissing => _model.FormulaId == Guid.Empty || !_formulaOptions.Any(f => f.Id == _model.FormulaId);
+    private bool EmpaqueMissing => _model.PackingId == Guid.Empty || !_empaqueOptions.Any(e => e.Id == _model.PackingId);
 
     // Select option. Label is what the closed Select and the type-ahead search use; Name/Meta feed
     // OptionRow so a long name wraps onto its own line instead of being cut off.
@@ -370,20 +373,14 @@
         _nameInput?.Validate();   // sets the field's own error styling
         var errors = (_nameInput?.Errors ?? []).ToList();
 
-        // Ganancia, Impuesto and Redondeo have no @ref, so per-input reflection never sees them.
-        // Whole-object validation is what makes their [Range] attributes real — the same approach
-        // ProductoModal takes.
+        // Whole-object validation is what collects the [Range] messages of the fields with no @ref.
         var results = new List<ValidationResult>();
         Validator.TryValidateObject(_model, new ValidationContext(_model), results, validateAllProperties: true);
         errors.AddRange(results.Select(r => r.ErrorMessage ?? ""));
 
-        // Invalid = empty GUID or GUID that no longer exists in the available options
-        _formulaError = _model.FormulaId == Guid.Empty || !_formulaOptions.Any(f => f.Id == _model.FormulaId);
-        _empaqueError = _model.PackingId == Guid.Empty || !_empaqueOptions.Any(e => e.Id == _model.PackingId);
-        if (_formulaError) errors.Add("La fórmula es requerida.");
-        if (_empaqueError) errors.Add("El empaque es requerido.");
+        if (FormulaMissing) errors.Add("La fórmula es requerida.");
+        if (EmpaqueMissing) errors.Add("El empaque es requerido.");
 
-        StateHasChanged(); // force re-render so Status="error" applies to the Select immediately
         return errors.Distinct().ToList();
     }
 
@@ -436,8 +433,6 @@
     protected override void ResetForm()
     {
         _nameInput?.Reset();
-        _formulaError       = false;
-        _empaqueError       = false;
         _model              = new PresentacionFormModel();
         _selectedFormula    = null;
         _selectedEmpaque    = null;
@@ -457,8 +452,6 @@
 
     private void OnFormulaChanged(PresSelectItem item)
     {
-        _formulaError = false;
-
         // AntDesign raises this while resolving a programmatically-set Value too, not only on a real
         // user pick — so OpenEdit triggers it. A no-op has to stay a no-op: otherwise opening a
         // grandfathered cross-family record would instantly "drop" the packing it exists to preserve.
@@ -486,8 +479,6 @@
 
     private void OnEmpaqueChanged(PresSelectItem? item)
     {
-        _empaqueError = false;
-
         if (item is null)
         {
             // Clear the model too, not just the display — otherwise Validate() passes on a stale

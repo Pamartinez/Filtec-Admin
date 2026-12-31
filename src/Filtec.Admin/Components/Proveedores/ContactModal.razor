@@ -11,8 +11,11 @@
 
     <Form Model="_model" @ref="_form">
         <BaseInput @bind-Value="_model.Name"  Label="Nombre"   Required MaxLength="255" @ref="_nameInput" />
-        <BaseInput @bind-Value="_model.Phone" Label="Teléfono" Placeholder="0000-0000" MaxLength="20" />
-        <BaseInput @bind-Value="_model.Email" Label="Correo"   Placeholder="correo@ejemplo.com" MaxLength="255" />
+        <BaseInput @bind-Value="_model.Phone" Label="Teléfono" Placeholder="0000-0000" MaxLength="20"
+                   Error="@PhoneOrEmailError" />
+        <BaseInput @bind-Value="_model.Email" Label="Correo"   Placeholder="correo@ejemplo.com" MaxLength="255"
+                   Error="@(PhoneOrEmailError ?? EmailError)" />
+        <p class="form-hint">Ingrese al menos un teléfono o un correo.</p>
     </Form>
 
 </BaseModal>
@@ -27,14 +30,22 @@
         _model = new() { Name = contact.Name, Phone = contact.Phone, Email = contact.Email };
     }
 
+    private string? PhoneOrEmailError =>
+        string.IsNullOrWhiteSpace(_model.Phone) && string.IsNullOrWhiteSpace(_model.Email)
+            ? "Ingrese un teléfono o correo electrónico."
+            : null;
+
+    private string? EmailError =>
+        !string.IsNullOrWhiteSpace(_model.Email) && !IsValidEmail(_model.Email)
+            ? "El correo no tiene el formato correcto."
+            : null;
+
     protected override List<string> Validate()
     {
         _nameInput?.Validate();
         var errors = (_nameInput?.Errors ?? []).ToList();
-        if (string.IsNullOrWhiteSpace(_model.Phone) && string.IsNullOrWhiteSpace(_model.Email))
-            errors.Add("Ingrese un teléfono o correo electrónico.");
-        if (!string.IsNullOrWhiteSpace(_model.Email) && !IsValidEmail(_model.Email))
-            errors.Add("El correo no tiene el formato correcto.");
+        if (PhoneOrEmailError is { } missing) errors.Add(missing);
+        if (EmailError is { } format) errors.Add(format);
         return errors;
     }
 

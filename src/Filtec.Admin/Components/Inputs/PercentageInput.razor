@@ -1,5 +1,4 @@
 @using System.Globalization
-@implements IDisposable
 
 <div data-numeric-input
      data-decimal-sep="@(_decimalSep.ToString())"
@@ -22,13 +21,10 @@
     [Parameter] public bool                      Required        { get; set; }
     [Parameter] public int                       DecimalPlaces   { get; set; } = 2;
 
-    [CascadingParameter] private EditContext? _editContext { get; set; }
-
     private BaseInput?   _baseInput;
     private string       _displayValue = string.Empty;
     private double       _prevValue;
     private bool         _prevSet;
-    private EditContext? _prevEditContext;
 
     private char _decimalSep => CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator[0];
 
@@ -44,20 +40,7 @@
         _displayValue = Value == 0
             ? "0"
             : Math.Round(Value * 100, DecimalPlaces).ToNumberFormat();
-
-        if (_prevEditContext == _editContext) return;
-
-        if (_prevEditContext is not null)
-            _prevEditContext.OnValidationStateChanged -= HandleValidationStateChanged;
-
-        if (_editContext is not null)
-            _editContext.OnValidationStateChanged += HandleValidationStateChanged;
-
-        _prevEditContext = _editContext;
     }
-
-    private void HandleValidationStateChanged(object? sender, ValidationStateChangedEventArgs _)
-        => _baseInput?.Validate();
 
     private async Task HandleValueChanged(string raw)
     {
@@ -106,11 +89,5 @@
         _prevSet      = false;
         _baseInput?.Reset();
         StateHasChanged();
-    }
-
-    public void Dispose()
-    {
-        if (_editContext is not null)
-            _editContext.OnValidationStateChanged -= HandleValidationStateChanged;
     }
 }

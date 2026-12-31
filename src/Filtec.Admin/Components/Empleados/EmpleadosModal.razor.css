@@ -24,11 +24,6 @@
     color: var(--text-secondary);
 }
 
-/* Red border on the Select wrapper when the access level is missing. */
-.emp-access-select.has-error ::deep .ant-select-selector {
-    border-color: #ff4d4f;
-}
-
 /* AntDesign DatePicker root is a child component element — reach it via ::deep. */
 ::deep .emp-datepicker {
     width: 100%;

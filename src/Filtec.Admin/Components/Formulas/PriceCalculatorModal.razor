@@ -18,6 +18,7 @@
                          ValueChanged="@((double v) => _model.Factor = v)"
                          ValueExpression="@(() => _model.Factor)"
                          Label="Factor"
+                         Required
                          @ref="_factorInput" />
 
             <div class="calc-btn-wrap">
@@ -63,7 +64,8 @@
     private void Calculate()
     {
         _factorInput?.Validate();
-        if (_factorInput?.Errors.Count > 0) return;
+        _baseModal!.SetShowErrors(_factorInput?.Errors.Count > 0);
+        if (_baseModal.ShowErrors) return;
 
         _newPrice = FormulaHelper.ApplyFactor(_cost, _model.Factor);
     }

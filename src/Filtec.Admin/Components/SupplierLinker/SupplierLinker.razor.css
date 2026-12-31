@@ -9,3 +9,8 @@
     display: flex;
     gap: 8px;
 }
+
+@media (max-width: 767px), (max-height: 500px) {
+    .supplier-linker { padding: 10px 6px; }
+    .supplier-linker-toolbar { flex-wrap: wrap; }
+}

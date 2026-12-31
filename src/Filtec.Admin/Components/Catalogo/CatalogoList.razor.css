@@ -3,3 +3,9 @@
     display: flex;
     flex-direction: column;
 }
+
+@media (max-width: 767px), (max-height: 500px) {
+    /* Only Nombre stays pinned: two pinned columns fill a phone screen. */
+    .module-page ::deep .ant-table-cell-fix-left:first-child { position: relative !important; }
+    .module-page ::deep .ant-table-cell-fix-left:nth-child(2) { left: 0 !important; }
+}

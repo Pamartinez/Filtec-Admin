@@ -51,8 +51,10 @@
 
         <AppTabs>
 
-            <TabPane Key="articulos" Tab="Materiales">
-                <div class="@("ingredients-group" + (_ingredientsHasError ? " has-error" : ""))">
+            <TabPane Key="articulos">
+                <TabTemplate><RequiredTabTitle Text="Materiales" HasError="@(ShowErrors && NoIngredients)" /></TabTemplate>
+                <ChildContent>
+                <div class="group-box @(ShowErrors && NoIngredients ? "has-error" : "")">
                     <BaseTable TItem="MaterialItem"
                                Id="Ingrediente"
                                @key="_ingredientTableKey"
@@ -68,6 +70,7 @@
                                OnDelete="HandleIngredientDelete"
                                DeleteLabel="@(i => i.Name ?? i.MaterialId.ToString())" />
                 </div>
+                </ChildContent>
             </TabPane>
 
             <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
@@ -96,7 +99,7 @@
     [Parameter] public EventCallback<Formula> OnAdded   { get; set; }
     [Parameter] public EventCallback<Formula> OnUpdated { get; set; }
 
-    private bool _ingredientsHasError;
+    private bool NoIngredients => !_ingredients.Any();
 
     private BaseInput?  _nameInput;
     private DoubleInput? _amountInput;
@@ -145,7 +148,6 @@
         _newTagNames         = [];
         _selectedIngredient  = null;
         _editingIngredient   = null;
-        _ingredientsHasError = false;
         _allTags             = _tagsState.Tags;
         _cost                = 0;
         InitUnitType();
@@ -164,7 +166,6 @@
         _newTagNames         = [];
         _selectedIngredient  = null;
         _editingIngredient   = null;
-        _ingredientsHasError = false;
         _allTags             = _tagsState.Tags;
         _unitSymbols         = (_unitOfTypes.GetUnitTypesSymbols().GetValueOrDefault(formula.UnitOf) ?? []).ToUnitItems();
         _cost                = formula.Cost;
@@ -191,8 +192,7 @@
         var errors           = (_nameInput?.Errors ?? [])
                                .Concat(_amountInput?.Errors ?? [])
                                .ToList();
-        _ingredientsHasError = !_ingredients.Any();
-        if (_ingredientsHasError)
+        if (NoIngredients)
             errors.Add("Debe agregar al menos un ingrediente.");
         return errors;
     }
@@ -238,7 +238,6 @@
         _newTagNames         = [];
         _selectedIngredient  = null;
         _editingIngredient   = null;
-        _ingredientsHasError = false;
         _ingredientTableKey++;
         _cost                = 0;
         _form!.Reset();
@@ -334,9 +333,6 @@
             if (idx >= 0) _ingredients[idx] = ingredient;
             _editingIngredient = null;
         }
-
-        if (_ingredientsHasError && _ingredients.Any())
-            _ingredientsHasError = false;
 
         _ingredientTableKey++;
         RecalculatePrices();

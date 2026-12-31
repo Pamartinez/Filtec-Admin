@@ -17,6 +17,7 @@
     <Form Model="_ingModel" @ref="_ingForm">
 
         <FormItem Label="Material" Required>
+            <div class="@(_baseModal?.ShowErrors == true && MaterialMissing ? "field-error" : "")">
             <Select TItem="Material"
                     TItemValue="Guid"
                     DataSource="@_filteredMaterials"
@@ -26,11 +27,13 @@
                     Disabled="@(_editingIngredient is not null)"
                     OnSelectedItemChanged="OnMaterialSelected"
                     Placeholder="Seleccione un material..." />
+            </div>
         </FormItem>
 
         <div class="ing-row">
             <NumberInput TValue="double"
                          Value="_ingModel.Amount"
+                         ValueExpression="@(() => _ingModel.Amount)"
                          ValueChanged="@((double v) => { _ingModel.Amount = v; RecalculatePrice(); })"
                          Label="Cantidad"
                          Required
@@ -105,14 +108,15 @@
         _baseModal!.Open();
     }
 
+    // Existence, not just emptiness: the tag filter can drop the chosen material out of the list.
+    private bool MaterialMissing =>
+        _ingModel.MaterialId == Guid.Empty || _allMaterials.All(m => m.Id != _ingModel.MaterialId);
+
     private List<string> Validate()
     {
         var errors = new List<string>();
 
-        // Existence, not just emptiness — the same defensive check PresentacionModal makes for its
-        // Fórmula and Empaque. The tag filter can drop the chosen material out of the list, leaving
-        // MaterialId set while _selectedMaterial is stale or null, and SaveAsync dereferences it.
-        if (_ingModel.MaterialId == Guid.Empty || _allMaterials.All(m => m.Id != _ingModel.MaterialId))
+        if (MaterialMissing)
             errors.Add("El material es requerido.");
 
         if (_ingModel.Amount <= 0) errors.Add("La cantidad debe ser mayor a 0.");

@@ -190,3 +190,10 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 767px), (max-height: 500px) {
+    .list-toolbar { padding: 8px 10px; }
+    .list-toolbar-row { gap: 8px; }
+    .cd-disc-head,
+    .cd-disc-row { grid-template-columns: 1fr 78px 96px; gap: 6px; padding: 8px 10px; }
+}

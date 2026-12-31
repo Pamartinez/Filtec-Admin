@@ -45,11 +45,13 @@
             <IntegerInput @bind-Value="_discountModel.FromQuantity"
                           Label="Desde"
                           Required
+                          Error="@OverlapError"
                           @ref="_fromInput" />
             <div>
                 <IntegerInput @bind-Value="_discountModel.ToQuantity"
                               Label="Hasta"
                               Required="@_hasUpperLimit"
+                              Error="@(_hasUpperLimit ? RangeError ?? OverlapError : null)"
                               Disabled="@(!_hasUpperLimit)"
                               @ref="_toInput" />
                 <FormItem Class="discount-checkbox-row">
@@ -200,6 +202,13 @@
         _discountModal!.Open();
     }
 
+    private string? RangeError =>
+        _discountModel.FromQuantity >= 1 && _discountModel.ToQuantity <= _discountModel.FromQuantity
+            ? "\"Hasta\" debe ser mayor que \"Desde\"."
+            : null;
+
+    private string? OverlapError => OverlappingTierErrors().FirstOrDefault();
+
     private List<string> ValidateDiscount()
     {
         _discountForm!.Validate();
@@ -215,8 +224,7 @@
             _toInput?.Validate();
             errors.AddRange(_toInput?.Errors ?? []);
 
-            if (_discountModel.FromQuantity >= 1 && _discountModel.ToQuantity <= _discountModel.FromQuantity)
-                errors.Add("\"Hasta\" debe ser mayor que \"Desde\".");
+            if (RangeError is { } range) errors.Add(range);
         }
         else
         {

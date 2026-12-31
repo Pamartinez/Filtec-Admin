@@ -42,10 +42,13 @@
     </Form>
 
     <AppTabs>
-        <TabPane Key="proveedores" Tab="Proveedores">
-            <div class="supplier-group @(_suppliersHasError ? "has-error" : "")">
-                <SupplierLinker @bind-SelectedIds="_supplierIds" />
-            </div>
+        <TabPane Key="proveedores">
+            <TabTemplate><RequiredTabTitle Text="Proveedores" HasError="@(ShowErrors && NoSuppliers)" /></TabTemplate>
+            <ChildContent>
+                <div class="group-box @(ShowErrors && NoSuppliers ? "has-error" : "")">
+                    <SupplierLinker @bind-SelectedIds="_supplierIds" />
+                </div>
+            </ChildContent>
         </TabPane>
         <TabPane Key="etiquetas" ForceRender="true" Tab="@UiStrings.SearchTags">
             <TagSelector @ref="_tagSelector" @bind-SelectedIds="_selectedTagIds"
@@ -74,7 +77,7 @@
     private TagSelector?     _tagSelector;
     private List<SearchTag>  _allTags        = [];
     private List<Guid>       _supplierIds    = [];
-    private bool             _suppliersHasError;
+    private bool             NoSuppliers => _supplierIds.Count == 0;
     private List<Guid>       _selectedTagIds = [];
     private List<string>     _newTagNames    = [];
 
@@ -87,7 +90,6 @@
     {
         InitUnitType();
         _supplierIds    = [];
-        _suppliersHasError = false;
         _selectedTagIds = [];
         _newTagNames    = [];
         _allTags        = _tagsState.Tags;
@@ -105,7 +107,6 @@
         };
         _unitSymbols    = _unitOfTypesService.GetUnitTypesSymbols()[material.UnitOf].ToUnitItems();
         _supplierIds    = material.Suppliers.ToList();
-        _suppliersHasError = false;
         _selectedTagIds = material.SearchTagsIds?.ToList() ?? [];
         _newTagNames    = [];
         _allTags        = _tagsState.Tags;
@@ -123,8 +124,7 @@
             .Concat(_amountInput?.Errors ?? [])
             .Concat(_priceInput?.Errors  ?? [])
             .ToList();
-        _suppliersHasError = _supplierIds.Count == 0;
-        if (_suppliersHasError)
+        if (NoSuppliers)
             errors.Add("Debe agregar al menos un proveedor.");
         return errors;
     }
@@ -167,7 +167,6 @@
         _amountInput?.Reset();
         _priceInput?.Reset();
         _supplierIds    = [];
-        _suppliersHasError = false;
         _selectedTagIds = [];
         _newTagNames    = [];
         InitUnitType();

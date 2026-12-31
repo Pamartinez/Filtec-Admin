@@ -24,3 +24,7 @@
 /* .confirm-message / .confirm-actions moved to wwwroot/app.css: SupplierLinker renders the same
    confirmation markup, and a scoped rule here cannot reach another component. */
 
+@media (max-width: 767px), (max-height: 500px) {
+    .list-toolbar { padding: 8px 10px; }
+    .list-toolbar-row { gap: 8px; }
+}

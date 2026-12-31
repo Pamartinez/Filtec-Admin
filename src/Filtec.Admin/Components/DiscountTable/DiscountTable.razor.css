@@ -61,3 +61,9 @@
     gap: 16px;
     align-items: end;
 }
+
+@media (max-width: 767px), (max-height: 500px) {
+    .discount-preview { grid-template-columns: 1fr 1fr; }
+    .discount-3col,
+    .discount-2col { grid-template-columns: 1fr 1fr; gap: 0 10px; }
+}

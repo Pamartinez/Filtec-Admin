@@ -16,6 +16,8 @@ public abstract class ModalBase<TEntity, TModel> : ComponentBase
 
     private string _openedState = "";
 
+    protected bool ShowErrors => _baseModal?.ShowErrors == true;
+
     public virtual void OpenAdd()
     {
         _editing = default;

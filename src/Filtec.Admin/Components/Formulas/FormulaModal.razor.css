@@ -44,15 +44,9 @@
     flex: 1;
 }
 
-.ingredients-group {
-    border: 1px solid transparent;
-    border-radius: 6px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.ingredients-group.has-error {
-    border-color: #ff4d4f;
-    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
-}
-
 ::deep textarea { resize: none; }
+
+@media (max-width: 767px), (max-height: 500px) {
+    .formula-row { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .formula-row-spacer { display: none; }
+}
