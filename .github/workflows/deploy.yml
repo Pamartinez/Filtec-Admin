@@ -128,7 +128,7 @@ jobs:
     needs: build-and-test
     # workflow_dispatch permite elegir cualquier rama en la interfaz de GitHub, y este guard es lo que
     # evita desplegar desde una rama cualquiera.
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: [self-hosted, windows, filtec-prod]
     timeout-minutes: 30
     permissions:

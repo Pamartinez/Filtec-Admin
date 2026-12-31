@@ -1,0 +1,20 @@
+# Public demo on the sample JSON data. Anyone can sign in with admin / admin.
+services:
+  - type: web
+    name: filtec-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /
+    envVars:
+      # Not Production: appsettings.Production.json selects SQL and only accepts the real hostname.
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Demo
+      - key: DataSource
+        value: Json
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "10000"
+      # Render terminates HTTPS in front of the container.
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
