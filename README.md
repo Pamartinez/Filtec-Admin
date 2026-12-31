@@ -54,7 +54,7 @@ The app stores its data as JSON files in `src/Filtec.Admin/DataBase` (not commit
 
 ### Catálogo React and Catálogo Vue
 
-Two extra tabs that copy Catálogo, one in React with Ant Design and one in Vue with Ant Design Vue. The sources are in `src/Filtec.Admin/ClientAppReact` (React) and `ClientAppVue`, with the API client and common styles in `ClientShared`. Both read from `GET /api/catalog`, `GET /api/catalog/{tipo}/{id}` and `GET /api/catalog/tags`, which are open like the Catálogo page. `dotnet build` runs `npm ci` and `npm run build` when the sources change, writing to `wwwroot/catalogo-react` and `wwwroot/catalogo-vue`. Deployment does not handle them yet: the `Dockerfile` has no Node.js.
+Two extra tabs that copy Catálogo, one in React with Ant Design and one in Vue with Ant Design Vue. The sources are in `src/Filtec.Admin/ClientAppReact` (React) and `ClientAppVue`, with the API client and common styles in `ClientShared`. Both read from `GET /api/catalog`, `GET /api/catalog/{tipo}/{id}` and `GET /api/catalog/tags`, which are open like the Catálogo page. `dotnet build` runs `npm ci` and `npm run build` when the sources change, writing to `wwwroot/catalogo-react` and `wwwroot/catalogo-vue`. The `Dockerfile` copies Node.js into the build stage so the image includes them.
 
 ### Local HTTPS on a new machine
 

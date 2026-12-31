@@ -7,6 +7,8 @@
 .github/
 **/.vs/
 **/node_modules/
+# Un bundle compilado en local haria que el publish se salte npm y suba ese.
+src/Filtec.Admin/wwwroot/catalogo-*/
 
 doc/
 qa/

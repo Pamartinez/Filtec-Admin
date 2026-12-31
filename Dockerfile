@@ -1,6 +1,12 @@
 # Versiones fijas, no sdk:10.0 / aspnet:10.0: esos tags flotan a "lo ultimo de hoy", asi que el
 # mismo commit compilaria distinto segun el dia. Subirlas es un cambio deliberado, no un accidente.
+FROM node:24.4.0-bookworm-slim AS node
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0.400 AS build
+# El publish compila las paginas de React y Vue con npm.
+COPY --from=node /usr/local/bin/node /usr/local/bin/
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 WORKDIR /src
 
 # Solo los .csproj primero para que la capa de restore quede en cache. Agregar un proyecto
