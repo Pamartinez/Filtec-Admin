@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Checkbox, Select } from 'antd';
-import type { Tag } from './api';
+import type { Tag } from '../../ClientShared/api';
 import { ImageButton } from './ImageButton';
 
 export function TagFilter({ tags, onSearch }: { tags: Tag[]; onSearch: (tagIds: string[]) => void }) {

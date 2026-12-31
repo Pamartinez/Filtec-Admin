@@ -7,8 +7,8 @@
     <!-- Lets the SQL credential be overridden outside source control: `dotnet user-secrets set` in
          Development, environment variables anywhere else. See doc/40-sql-server-docker.md. -->
     <UserSecretsId>filtec-admin-8f2c1d64</UserSecretsId>
-    <!-- Otherwise the web SDK publishes the .json files under ClientApp/node_modules. -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp\**</DefaultItemExcludes>
+    <!-- Otherwise the web SDK publishes the .json files under ClientAppReact/node_modules. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);ClientAppReact\**;ClientAppVue\**;ClientShared\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,21 +31,28 @@
     </None>
   </ItemGroup>
 
+  <!-- The pages built outside Blazor. Each writes to wwwroot/{Bundle}/. -->
   <ItemGroup>
-    <ReactSource Include="ClientApp\src\**;ClientApp\*.json;ClientApp\*.ts;ClientApp\index.html" />
+    <ClientApp Include="ClientAppReact" Bundle="catalogo-react" />
+    <ClientApp Include="ClientAppVue" Bundle="catalogo-vue" />
+    <ClientSource Include="ClientShared\**" />
+    <ClientSource Include="ClientAppReact\src\**;ClientAppReact\*.json;ClientAppReact\*.ts" />
+    <ClientSource Include="ClientAppVue\src\**;ClientAppVue\*.json;ClientAppVue\*.ts" />
   </ItemGroup>
 
-  <Target Name="BuildCatalogoReact" Inputs="@(ReactSource)" Outputs="wwwroot\catalogo-react\catalogo-react.js">
+  <!-- Skipped at design time: Visual Studio would run a second Vite build alongside the real one, which Vite refuses. -->
+  <Target Name="BuildClientApps" Condition="'$(DesignTimeBuild)' != 'true'" Inputs="@(ClientSource)" Outputs="wwwroot\catalogo-react\catalogo-react.js;wwwroot\catalogo-vue\catalogo-vue.js">
     <!-- use-system-ca: without it npm fails behind a proxy whose certificate only Windows trusts. -->
-    <Exec WorkingDirectory="ClientApp" Command="npm ci --no-audit --no-fund" Condition="!Exists('ClientApp\node_modules')" EnvironmentVariables="NODE_OPTIONS=--use-system-ca" />
-    <Exec WorkingDirectory="ClientApp" Command="npm run build" />
+    <Exec WorkingDirectory="%(ClientApp.Identity)" Command="npm ci --no-audit --no-fund" Condition="!Exists('%(ClientApp.Identity)\node_modules')" EnvironmentVariables="NODE_OPTIONS=--use-system-ca" />
+    <Exec WorkingDirectory="%(ClientApp.Identity)" Command="npm run build" />
   </Target>
 
   <!-- Files created during the build are not in the wwwroot glob yet, so they are added here. -->
-  <Target Name="IncludeCatalogoReact" DependsOnTargets="BuildCatalogoReact" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets">
+  <Target Name="IncludeClientApps" DependsOnTargets="BuildClientApps" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets">
     <ItemGroup>
-      <Content Remove="wwwroot\catalogo-react\**" />
-      <Content Include="wwwroot\catalogo-react\**" />
+      <ClientBundle Include="wwwroot\%(ClientApp.Bundle)\**" />
+      <Content Remove="@(ClientBundle)" />
+      <Content Include="@(ClientBundle)" />
     </ItemGroup>
   </Target>
 

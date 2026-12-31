@@ -22,5 +22,6 @@ DataBase/
 # keeps its own copy at C:\filtec\.env, outside the repo. Only .env.example is committed.
 .env
 
-# Built from src/Filtec.Admin/ClientApp
+# Built from src/Filtec.Admin/ClientAppReact and ClientAppVue
 src/Filtec.Admin/wwwroot/catalogo-react/
+src/Filtec.Admin/wwwroot/catalogo-vue/

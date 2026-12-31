@@ -5,13 +5,18 @@
 
 <div class="module-page">
 
-    <div class="module-header"><h2>Catálogo React</h2></div>
+    <div class="module-header"><h2>@Title</h2></div>
 
-    <div class="react-host" @ref="_host"></div>
+    <div class="client-app-host" @ref="_host"></div>
 
 </div>
 
+@* Hosts a page built outside Blazor. The bundle in wwwroot/{Bundle}/ exports mount(element). *@
+
 @code {
+    [Parameter, EditorRequired] public string Title  { get; set; } = "";
+    [Parameter, EditorRequired] public string Bundle { get; set; } = "";
+
     private ElementReference    _host;
     private IJSObjectReference? _module;
     private IJSObjectReference? _app;
@@ -21,10 +26,10 @@
     {
         if (!firstRender) return;
 
-        _module = await JS.InvokeAsync<IJSObjectReference>("import", $"./{Assets["catalogo-react/catalogo-react.js"]}");
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", $"./{Assets[$"{Bundle}/{Bundle}.js"]}");
         _app    = await _module.InvokeAsync<IJSObjectReference>("mount", _host);
 
-        // The React popup is portalled to <body> like the AntBlazor ones, so it has to close on navigation too.
+        // The app's popup is portalled to <body> like the AntBlazor ones, so it has to close on navigation too.
         _navRegistration = Modals.Register(() => _ = _app.InvokeVoidAsync("closeModal"));
         TagsState.OnChange += ReloadTags;
     }

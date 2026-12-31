@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Filtec.Admin.Controllers;
 
 /// <summary>
-/// Read-only data for the React Catálogo. Open without sign-in, like the Catálogo page itself.
+/// Read-only data for the React and Vue Catálogo pages. Open without sign-in, like the Catálogo page itself.
 /// Values are sent already formatted so both pages show the same text.
 /// </summary>
 [ApiController]

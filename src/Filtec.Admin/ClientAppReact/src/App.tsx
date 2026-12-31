@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { ConfigProvider, Skeleton, Table, message, type TableColumnsType, type ThemeConfig } from 'antd';
 import esES from 'antd/locale/es_ES';
-import { getCatalog, getDetail, getTags, type Detail, type Row, type Tag } from './api';
+import { getCatalog, getDetail, getTags, type Detail, type Row, type Tag } from '../../ClientShared/api';
 import { DetailModal } from './DetailModal';
 import { ImageButton } from './ImageButton';
 import { TagFilter } from './TagFilter';

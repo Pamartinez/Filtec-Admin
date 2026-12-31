@@ -17,12 +17,15 @@ public static class AccessPolicy
     /// <summary>The React version of Catálogo, visible to whoever sees Catálogo.</summary>
     public const string CatalogoReactModule = "catalogo-react";
 
+    /// <summary>The Vue version of Catálogo, visible to whoever sees Catálogo.</summary>
+    public const string CatalogoVueModule = "catalogo-vue";
+
     /// <summary>Whether the level may see/open the given module (by MainLayout menu key).</summary>
     public static bool CanAccessModule(AccessLevel level, string moduleKey) => level switch
     {
         AccessLevel.Admin => true,
         AccessLevel.Editor or AccessLevel.Viewer => !AdministracionModules.Contains(moduleKey),
-        AccessLevel.Catalogo => moduleKey is CatalogoModule or CatalogoReactModule,
+        AccessLevel.Catalogo => moduleKey is CatalogoModule or CatalogoReactModule or CatalogoVueModule,
         _ => false
     };
 

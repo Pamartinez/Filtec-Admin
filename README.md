@@ -44,7 +44,7 @@ The solution is layered: `Filtec.Admin` (the web app), `Filtec.Services` and `Fi
 
 ## Run it locally
 
-You need the .NET 10 SDK and Node.js (the build compiles the React Catálogo). On a new Windows machine, set up [local HTTPS](#local-https-on-a-new-machine) first.
+You need the .NET 10 SDK and Node.js (the build compiles the React and Vue Catálogo pages). On a new Windows machine, set up [local HTTPS](#local-https-on-a-new-machine) first.
 
 ```powershell
 dotnet run --project src/Filtec.Admin
@@ -52,9 +52,9 @@ dotnet run --project src/Filtec.Admin
 
 The app stores its data as JSON files in `src/Filtec.Admin/DataBase` (not committed). On the first run that folder is filled with sample data; sign in with `admin` / `admin`. Delete the folder to start over. `FolderPath` points it somewhere else. Run a single instance per folder.
 
-### Catálogo React
+### Catálogo React and Catálogo Vue
 
-The **Catálogo React** tab is a React and Ant Design copy of Catálogo. Its source is in `src/Filtec.Admin/ClientApp`, and it reads from `GET /api/catalog`, `GET /api/catalog/{tipo}/{id}` and `GET /api/catalog/tags`, which are open like the Catálogo page. `dotnet build` runs `npm ci` and `npm run build` when the sources change, writing to `wwwroot/catalogo-react`. Deployment does not handle it yet: the `Dockerfile` has no Node.js.
+Two extra tabs that copy Catálogo, one in React with Ant Design and one in Vue with Ant Design Vue. The sources are in `src/Filtec.Admin/ClientAppReact` (React) and `ClientAppVue`, with the API client and common styles in `ClientShared`. Both read from `GET /api/catalog`, `GET /api/catalog/{tipo}/{id}` and `GET /api/catalog/tags`, which are open like the Catálogo page. `dotnet build` runs `npm ci` and `npm run build` when the sources change, writing to `wwwroot/catalogo-react` and `wwwroot/catalogo-vue`. Deployment does not handle them yet: the `Dockerfile` has no Node.js.
 
 ### Local HTTPS on a new machine
 

@@ -42,6 +42,7 @@
         @* TopLevel emits the data-menu-key marker nav.js needs — see NavMenuItem. *@
         <NavMenuItem Key="catalogo" Icon="@Images.Catalog" Label="Catálogo" TopLevel="true" />
         <NavMenuItem Key="catalogo-react" Icon="@Images.Catalog" Label="Catálogo React" TopLevel="true" />
+        <NavMenuItem Key="catalogo-vue" Icon="@Images.Catalog" Label="Catálogo Vue" TopLevel="true" />
 
         @if (CanAccessAny("productos", "presentaciones"))
         {
@@ -81,7 +82,8 @@
     <div class="app-content">
 
         @Pane("catalogo",       @<CatalogoList />)
-        @Pane("catalogo-react", @<CatalogoReact />)
+        @Pane("catalogo-react", @<ClientAppHost Title="Catálogo React" Bundle="catalogo-react" />)
+        @Pane("catalogo-vue",   @<ClientAppHost Title="Catálogo Vue" Bundle="catalogo-vue" />)
         @Pane("materiales",     @<MaterialesList />)
         @Pane("empaques",       @<EmpaquesList />)
         @Pane("formulas",       @<FormulasList />)
@@ -135,7 +137,7 @@
 
     private static readonly HashSet<string> _validModules =
     [
-        "catalogo", "catalogo-react", "materiales", "empaques", "formulas",
+        "catalogo", "catalogo-react", "catalogo-vue", "materiales", "empaques", "formulas",
         "productos", "presentaciones", "proveedores", "etiquetas", "empleados", "ausencias"
     ];
 

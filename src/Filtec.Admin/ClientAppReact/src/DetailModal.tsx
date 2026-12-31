@@ -1,5 +1,5 @@
 import { Modal, Skeleton } from 'antd';
-import type { Detail } from './api';
+import type { Detail } from '../../ClientShared/api';
 import { ImageButton } from './ImageButton';
 
 /** `detail` is null while it loads. */

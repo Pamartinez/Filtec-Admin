@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App, type CatalogHandle } from './App';
+import '../../ClientShared/catalog.css';
 import './catalog.css';
 
 /** Entry point called by CatalogoReact.razor. */
