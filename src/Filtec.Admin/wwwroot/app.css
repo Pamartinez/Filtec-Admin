@@ -19,7 +19,7 @@
     --btn-edit: #F7941D;
     --btn-danger: #F15A24;
     --btn-refresh: #00AEEF;
-    --btn-cancel: #6B7280;
+    --btn-cancel: #374151;
     --btn-export: #43A047;
     --btn-view: #13C2C2;
     --btn-calc: #6A5ACD;
@@ -117,6 +117,11 @@ body {
 .btn-button .btn-icon {
     width: 30px !important;
     height: 30px !important;
+}
+
+.btn-button:focus-visible {
+    outline: 3px solid var(--ant-primary-color) !important;
+    outline-offset: 2px;
 }
 
 .btn-button[disabled] {

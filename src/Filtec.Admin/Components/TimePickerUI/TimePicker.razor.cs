@@ -52,6 +52,7 @@ public partial class TimePicker : ComponentBase, IAsyncDisposable
     private IJSObjectReference? _module;
     private ElementReference _clockFaceRef;
     private ElementReference _wrapperRef;
+    private ElementReference _inputRef;
 
     private bool _isMounted;
     private bool _isOpen;
@@ -147,6 +148,10 @@ public partial class TimePicker : ComponentBase, IAsyncDisposable
         });
     }
 
+    // Not on focus: tabbing through the field must not open the clock.
+    private Task OnInputKeyDown(KeyboardEventArgs e) =>
+        e.Key is "Enter" or " " ? OpenAsync() : Task.CompletedTask;
+
     public async Task CloseAsync(bool update = true)
     {
         if (!_isOpen) return;
@@ -167,6 +172,7 @@ public partial class TimePicker : ComponentBase, IAsyncDisposable
         if (_module is not null)
         {
             await _module.InvokeVoidAsync("unlockScroll");
+            await _module.InvokeVoidAsync("focusElement", _inputRef);
         }
     }
 

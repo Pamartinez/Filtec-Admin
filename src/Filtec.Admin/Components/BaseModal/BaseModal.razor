@@ -2,7 +2,6 @@
 
 <Modal Title="@Title"
        Visible="@_visible"
-       VisibleChanged="HandleVisibleChanged"
        OnCancel="HandleCancel"
        MaskClosable="false"
        Footer="@(FooterContent ?? _footer)"
@@ -171,8 +170,6 @@
         _visible = false;
         StateHasChanged();
     }
-
-    private void HandleVisibleChanged(bool v) => _visible = v;
 
     private async Task HandleCancel()
     {

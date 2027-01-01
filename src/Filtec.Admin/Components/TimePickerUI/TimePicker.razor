@@ -2,14 +2,15 @@
 @using TimepickerUI.Blazor.Clock
 
 <div class="tp-ui">
-    <input class="@_inputCssClass"
+    <input @ref="_inputRef"
+           class="@_inputCssClass"
            value="@Value"
            placeholder="@Placeholder"
            readonly
            disabled="@Disabled"
            aria-haspopup="dialog"
            @onclick="OpenAsync"
-           @onfocus="OpenAsync" />
+           @onkeydown="OnInputKeyDown" />
 </div>
 
 @if (_isMounted)
